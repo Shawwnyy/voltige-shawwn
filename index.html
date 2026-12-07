@@ -3654,7 +3654,7 @@ function gInput(kind) {
   if (kind === 'bird') { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.py = clamp((r.ly + kd('ArrowDown') - kd('ArrowUp')) * inv, -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW')), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS')), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
   else if (kind === 'foot') { c.mx = clamp(r.lx + kd('KeyD') - kd('KeyA'), -1, 1); c.my = clamp(-r.ly + kd('KeyW') - kd('KeyS'), -1, 1); c.lx = clamp(r.rx + kd('ArrowRight') - kd('ArrowLeft'), -1, 1); c.ly = clamp((-r.ry + kd('ArrowUp') - kd('ArrowDown')) * inv, -1, 1); }
   else { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW', 'ArrowUp'), Math.max(0, -r.ly)), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS', 'ArrowDown'), Math.max(0, r.ly)), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
-  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || keyEdge('KeyC'); c.ft = padBtn(11) || keyEdge('KeyJ'); c.map = keyEdge('KeyM') || (S.bmap === 'oui' && padBtn(1)); c.paul = keyEdge('KeyI');
+  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || keyEdge('KeyC'); c.ft = padBtn(11) || keyEdge('KeyJ'); c.job = keyEdge('KeyB'); c.map = keyEdge('KeyM') || (S.bmap === 'oui' && padBtn(1)); c.paul = keyEdge('KeyI');
   c.sl = padBtn(14) || keyEdge('KeyZ'); c.sr = padBtn(15) || keyEdge('KeyX'); c.hz = padBtn(13) || keyEdge('KeyG'); c.lt = padBtn(12) || keyEdge('KeyL'); c.use = padBtn(10) || keyEdge('KeyT') || (kind === 'foot' && padBtn(2));
   if (kind === 'foot') { const lt = r.lt > 0.6, rt = r.rt > 0.6; c.slide = c.sl || keyEdge('ControlLeft') || (lt && !Input.xlt); c.dash = c.sr || (rt && !Input.xrt); c.skate = keyEdge('KeyK') || c.lt; Input.xlt = lt; Input.xrt = rt; }
   return c;
@@ -3846,7 +3846,8 @@ function pickPoi(g, lo, hi, not) {
   const all = g.info.poi.filter((p) => !(not && not.includes(p))), me = { x: g.p[0], z: g.p[2] }, c = all.filter((p) => { const d = poiD(p, me); return d >= lo && d <= hi; }), L = c.length ? c : all; return L[(Math.random() * L.length) | 0];
 }
 function gNewQuest(g) {
-  g.q = null; if (S.quest !== 'oui' || !g.info.poi || g.info.poi.length < 3 || g.kind === 'train') return;
+  g.q = null; if (G.shift) { const jq = jobQuest(g); if (jq) { jq.si = 0; jq.t = 0; jq.dw = 0; jq.infr = 0; jq.late = false; jq.dist = 0; jq.shock = 0; g.q = jq; toast('MISSION DE SERVICE', '', 2.2, jq.title + (jq.client ? ' · ' + jq.client : '') + ' · ' + eur(jq.reward)); sfx('ding'); if (jq.kind === 'ligne') VO.say(jq.title + '. Premier arrêt : ' + jq.steps[0].poi.n + '.', 'qs', 2, true, true); else VO.say(jq.steps[0].lab + '.', 'qs', 2, true); } else g.nextQ = 6; return; }
+  if (S.quest !== 'oui' || !g.info.poi || g.info.poi.length < 3 || g.kind === 'train') return;
   const foot = g.kind === 'foot', sp = foot ? 3.4 : g.kind === 'bird' ? 14 : g.spec.cyc ? 5 : g.mode === 'autocar' ? 6.3 : 9, T = (d) => Math.round((d * 1.35) / sp + (foot ? 40 : 32)), me = { x: g.p[0], z: g.p[2] }, r = Math.random(); let q;
   if (g.mode === 'pied') {
     if (r < 0.62) { const a = pickPoi(g, 90, 330); q = { kind: 'goto', title: 'Balade', steps: [{ poi: a, type: 'goto', lab: 'Rends-toi à ' + a.n }], limit: T(poiD(me, a)), reward: 20 + Math.round(poiD(me, a) / 12) }; }
@@ -3873,15 +3874,15 @@ function gNewQuest(g) {
   if (q.kind === 'ligne') VO.say(q.title + '. Premier arrêt : ' + q.steps[0].poi.n + '.', 'qs', 2, true, true);
   toast('NOUVELLE MISSION', '', 2.2, q.title + (q.client ? ' · ' + q.client : '') + (q.steps.length && !foot ? ' · ralentis dans la zone pour valider' : '')); sfx('ding');
 }
-function gFail(g, why) { if (!g.q) return; toast('MISSION ÉCHOUÉE', 'crash', 2.2, why); sfx('miss'); g.q = null; g.nextQ = 5; }
+function gFail(g, why) { if (!g.q) return; jobFail(g, g.q); toast('MISSION ÉCHOUÉE', 'crash', 2.2, why); sfx('miss'); g.q = null; g.nextQ = 5; }
 function gDone(g) {
   const q = g.q; let rw = q.reward, tip = 0; if (q.late) rw *= 0.6; if (q.infr === 0 && S.rules !== 'libre') tip = Math.round(rw * 0.25); if (q.kind === 'taxi' && q.shock < 3) tip += 8;
   if (q.kind === 'ligne') VO.say('Terminus. Tous les voyageurs descendent. Merci de votre confiance.', 'qd', 2, true);
-  CAREER.cash += rw + tip; CAREER.q++; saveCareer(); toast('MISSION ACCOMPLIE', '', 2.6, '+' + eur(rw) + (tip ? ' · pourboire ' + eur(tip) : '') + (q.late ? ' · en retard' : '')); sfx('quest'); sfx('cash'); rumble(0.4, 0.6, 220); g.q = null; g.nextQ = 4;
+  CAREER.cash += rw + tip; CAREER.q++; saveCareer(); jobDone(g, q, rw, tip); if (!(G.shift && q.job)) toast('MISSION ACCOMPLIE', '', 2.6, '+' + eur(rw) + (tip ? ' · pourboire ' + eur(tip) : '') + (q.late ? ' · en retard' : '')); sfx('quest'); sfx('cash'); rumble(0.4, 0.6, 220); g.q = null; g.nextQ = 4;
 }
 function gQuestTick(g, W, dt) {
   const q = g.q, spd = g.spd, bird = g.kind === 'bird';
-  if (!q) { if (S.quest === 'oui' && g.nextQ > 0) { g.nextQ -= dt; if (g.nextQ <= 0) gNewQuest(g); } return; }
+  if (!q) { if ((S.quest === 'oui' || G.shift) && g.nextQ > 0) { g.nextQ -= dt; if (g.nextQ <= 0) gNewQuest(g); } return; }
   q.t += dt; q.dist += spd * dt; CAREER.km += spd * dt / 1000; if (g.kind === 'car' && g.dmgHit) q.shock++;
   if (q.kind === 'conduite') { if (q.dist >= q.goal) gDone(g); return; }
   const st = q.steps[q.si], foot = g.kind === 'foot'; if (!st) return;
@@ -3906,13 +3907,13 @@ function gHud(g, dt) {
   if (S.hud !== 'oui' || H.hud.classList.contains('off')) return;
   const bar = (v, n = 8) => '▮'.repeat(Math.round(v * n)) + '▯'.repeat(n - Math.round(v * n));
   let tl = '<b>' + g.spec.name.toUpperCase() + '</b> <span class="dim">' + G.world.name + '</span>';
-  if (S.quest === 'oui') {
+  if (S.quest === 'oui' || G.shift) {
     if (q) {
       const st = q.steps[q.si], lab = q.kind === 'conduite' ? q.lab : st ? st.lab : '', left = q.limit ? Math.max(0, q.limit - q.t) : 0, tx = st ? (foot ? st.poi.fx : st.poi.x) : 0, tz = st ? (foot ? st.poi.fz : st.poi.z) : 0;
       tl += '\nMISSION <b>' + q.title + '</b>\n' + lab + (q.kind === 'conduite' ? ' <b>' + Math.round(q.goal - q.dist) + '</b> m' : st ? ' · <b>' + Math.round(Math.hypot(g.p[0] - tx, g.p[2] - tz)) + '</b> m' : '');
       if (q.limit) tl += '\nTEMPS <b class="' + (q.late ? 'bad' : left < 20 ? 'warn' : 'good') + '">' + Math.floor(left / 60) + ':' + ('0' + Math.floor(left % 60)).slice(-2) + '</b>' + (q.late ? ' <span class="bad">retard</span>' : '');
       if (st && st.dwell && q.dw > 0) tl += '\n' + (st.type === 'stop' ? 'PASSAGERS ' : 'EMBARQUEMENT ') + bar(clamp(q.dw / st.dwell, 0, 1), 6);
-    } else tl += '\n<span class="dim">' + (S.quest === 'oui' && g.kind !== 'train' ? 'prochaine mission…  (Y)' : '') + '</span>';
+    } else tl += '\n<span class="dim">' + ((S.quest === 'oui' || G.shift) && g.kind !== 'train' ? 'prochaine mission…  (Y)' : '') + '</span>';
   }
   setTxt(H.tl, tl);
   if (g.kind === 'bird') setTxt(H.tr, 'ALT <b>' + Math.round(g.p[1] - G.world.ground(g.p[0], g.p[2])) + '</b> m · <b>' + eur(CAREER.cash) + '</b>' + (g.spec.plane ? '\nGAZ <b class="' + (g.th > 0.8 ? 'warn' : 'good') + '">' + bar(g.th) + '</b> ' + Math.round(g.th * 100) + ' %' + (g.stall ? ' <b class="bad">DÉCROCHAGE</b>' : g.onGround ? ' <span class="dim">au sol</span>' : '') + (g.onGround && g.s < 1.6 ? '\n<span class="dim"><b>A</b> / <b>X</b> / <b>T</b> : descendre</span>' : '') : '') + '\n<span class="dim">missions ' + CAREER.q + ' · ' + CAREER.km.toFixed(1) + ' km</span>' + (g.style ? '\nSTYLE <b class="good">' + g.style + '</b>' : ''));
@@ -3936,6 +3937,8 @@ function gmUpdate(dt) {
   if (G.scene) { sceneTick(g, W, dt); gHud(g, dt); return; }
   if (G.venue) { vnTick(g, W, dt); gHud(g, dt); return; }
   if (c.paul && !BM.open && !FT.open) { cboxOpen(g, null); gHud(g, dt); return; }
+  if (JB.open) { jobsTick(g, W, c, dt); gHud(g, dt); return; }
+  if (c.job && !BM.open && !FT.open) { jobsOpen(g); gHud(g, dt); return; }
   if (c.map && !BM.open && !FT.open && g.kind !== 'train') { bmOpen(g, W); gHud(g, dt); return; }
   if (BM.open) { bmTick(g, W, c, dt); gHud(g, dt); return; }
   if (ftTick(g, W, c)) { gHud(g, dt); return; }
@@ -3948,7 +3951,7 @@ function gmUpdate(dt) {
   if (G.pax) { if (paxTick(g, W, c, dt)) { gHud(g, dt); return; } gCamera(g, W, dt); gHud(g, dt); return; }
   if (c.cam) { S.vcam = S.vcam === 'cockpit' ? 'poursuite' : 'cockpit'; saveS(); toast(S.vcam === 'cockpit' ? (foot ? 'VUE SUBJECTIVE' : bird ? 'VUE DE L’OISEAU' : 'VUE COCKPIT') : 'VUE 3E PERSONNE', '', 0.7); }
   if (c.reset) { gmReset(g, W); toast('RETOUR AU DÉPART', '', 0.8); }
-  if (c.quest && S.quest === 'oui') { if (g.q) { g.q = null; toast('MISSION ABANDONNÉE', '', 1); g.nextQ = 1.2; } else g.nextQ = 0.01; }
+  if (c.quest && (S.quest === 'oui' || G.shift)) { if (g.q) { g.q = null; toast('MISSION ABANDONNÉE', '', 1); g.nextQ = 1.2; } else g.nextQ = 0.01; }
   if (foot && c.skate) { g.skate = !g.skate; toast(g.skate ? 'PATINS À ROULETTES' : 'PATINS ENLEVÉS', '', 1.2, g.skate ? 'vitesse de pointe 38 km/h · B pour pousser · glisse un peu dans les virages' : ''); sfx('tick'); }
   if (foot) { g.yaw -= c.lx * 2.6 * dt; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt, -1.35, 1.35); } else { g.look += (-c.lx * 1.7 - g.look) * Math.min(1, 6 * dt); g.lookY = (g.lookY || 0) + (clamp(c.ly, -1, 1) - (g.lookY || 0)) * Math.min(1, 6 * dt); }
   if (g.salto > 0) { g.salto += dt / 0.75; if (g.salto >= 1) g.salto = 0; }
@@ -3957,7 +3960,7 @@ function gmUpdate(dt) {
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
-  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt);
+  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt); jobTick(g, W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
   for (let i = 0; i < n; i++) { let o; if (bird) { if (g.spec.plane) { gPlaneStep(g, W, h, c); o = gPlaneCollide(g, W); } else { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; worst.ground = o.ground; worst.wall = o.wall; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
@@ -5358,6 +5361,7 @@ function aiReply(g, W, raw, who) {
   const per = clkPeriod(), tmsg = `Il est ${hourWords()}. ${hh >= 21 || hh < 5 ? 'La nuit est bien avancée' : hh < 8 ? 'Le jour se lève à peine' : hh < 12 ? 'La matinée bat son plein' : hh < 14 ? 'C’est l’heure du déjeuner' : hh < 18 ? 'L’après-midi suit son cours' : 'La soirée commence'}. Ici, une minute réelle fait dix minutes de jeu.`;
   let m;
   if (G.gps && t.length < 24 && /^(allons[ -]?s?y|on y va|vas[ -]?y|go|c est parti|d accord|ok|oui|ouais|merci)\b/.test(t)) return R([`C’est parti${N} ! Je te guide vers ${G.gps.n}. Suis la flèche sur la mini-carte ou ouvre la grande carte avec ${kbName(KB.phys('KeyM'))}.`, `Allons-y ! Direction ${G.gps.n}. Je te préviens à l’arrivée.`, `Super${N}, je suis avec toi : ${G.gps.n}, c’est par là.`]);
+  if (/\b(travail|travailler|emploi|boulot|metier|job|bosser|salaire|embauche|gagner (de l )?argent)\b/.test(t)) { const sh = G.shift, kk = kbName(KB.phys('KeyB')); return sh ? R([`Tu es déjà en service${N} : ${jobDef(sh.job).name.toLowerCase()}, ${sh.done} mission${sh.done > 1 ? 's' : ''} et ${eur(sh.earned)} gagnés. Appuie sur ${kk} pour finir ton service et toucher ton salaire.`]) : R([`Du boulot${N} ? Il y en a : taxi, livreur, bus, tram, guide, pilote. Appuie sur ${kk} pour ouvrir l’Emploi, choisis un métier, et prends ton service. Plus tu travailles, plus ton salaire monte.`, `Bonne idée${N} ! Ouvre l’Emploi avec ${kk}. Chaque métier se fait avec le bon véhicule, et on monte en niveau mission après mission.`]); }
   if ((m = t.match(/(?:je m appelle|moi c est|mon nom est|appelle moi|mon prenom est)\s+([a-z]+)/))) { const w = m[1][0].toUpperCase() + m[1].slice(1); CAREER.pname = w; saveCareer(); return `Enchanté ${w} ! ${pretty ? 'Je m’en souviendrai.' : 'Moi, c’est ' + who.name + '.'} Qu’est-ce qui t’amène en ville ?`; }
   { const r = aiSetTime(t); if (r) return r; }
   if (/(quelle heure|l heure|heure est|heure il|horloge|montre)/.test(t)) return tmsg;
@@ -5675,7 +5679,7 @@ const KB_ACT = [
   ['KeyT', 'Interagir : monter, descendre, entrer, s’asseoir'], ['KeyX', 'Dash · clignotant droit'], ['KeyZ', 'Glisser · clignotant gauche'], ['KeyE', 'Klaxon · onglet suivant'], ['KeyQ', 'Mission · onglet précédent'],
   ['KeyG', 'Feux de détresse · demander à conduire (tram)'], ['KeyL', 'Phares'], ['KeyK', 'Patins à roulettes'], ['KeyC', 'Changer de caméra'], ['KeyR', 'Retour au départ'],
   ['sep', 'Cartes, Paul, heure'],
-  ['KeyM', 'Grande carte'], ['KeyI', 'Parler à Paul (dialogue)'], ['KeyJ', 'Quitter un lieu · voyager (carte)'], ['Enter', 'Valider · GPS · attendre le tram'], ['Backspace', 'Retour'],
+  ['KeyM', 'Grande carte'], ['KeyI', 'Parler à Paul (dialogue)'], ['KeyB', 'Emploi : prendre / finir son service'], ['KeyJ', 'Quitter un lieu · voyager (carte)'], ['Enter', 'Valider · GPS · attendre le tram'], ['Backspace', 'Retour'],
   ['BracketRight', 'Avancer l’heure de jeu'], ['BracketLeft', 'Reculer l’heure de jeu'],
   ['sep', 'Jeu'],
   ['Escape', 'Pause · fermer (dialogue, carte)'], ['KeyP', 'Pause (2e touche)'], ['KeyN', 'Musique suivante'], ['KeyV', 'Vibrations'], ['KeyH', 'Afficher / cacher l’OSD'], ['KeyF', 'Plein écran'],
@@ -5728,6 +5732,113 @@ function kbItems() {
 window.addEventListener('keydown', (e) => { if (KB.padWait != null && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); KB.padWait = null; renderMenu(); return; } if (!KB.wait) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; KB.bind(e.code); }, true);
 /* Échap ferme le dialogue de Paul même si le champ n'a plus le focus (ou si Échap est réaffectée) */
 document.addEventListener('keydown', (e) => { if (e.code === 'Escape' && typeof PAUL !== 'undefined' && PAUL.open && !KB.wait) { e.stopImmediatePropagation(); e.preventDefault(); cboxClose(); } }, true);
+/* ============================ TRAVAIL : prendre son service, enchaîner les missions, monter en niveau, toucher son salaire ============================ */
+const JOBS = [
+  { id: 'taxi', ico: '🚕', name: 'Chauffeur de taxi', desc: 'Prends des clients à l’adresse indiquée et dépose-les à destination. Conduite souple = pourboire.', wage: 14, need: 'en taxi ou en voiture', ok: (g) => g.mode === 'taxi' || g.mode === 'voiture' },
+  { id: 'livraison', ico: '📦', name: 'Livreur', desc: 'Repas et colis : récupère chez le commerçant, livre avant que ça refroidisse.', wage: 12, need: 'à pied, vélo, trottinette ou voiture', ok: (g) => ['pied', 'velo', 'trottinette', 'voiture'].includes(g.mode) },
+  { id: 'bus', ico: '🚌', name: 'Conducteur de bus', desc: 'Une ligne, des arrêts : arrête-toi à chaque station, ne perds pas de temps.', wage: 16, need: 'en autocar', ok: (g) => g.mode === 'autocar' },
+  { id: 'tram', ico: '🚋', name: 'Conducteur de tram', desc: 'Conduis un tram : chaque arrêt marqué te rapporte, annonces comprises.', wage: 18, need: 'aux commandes d’un tram', ok: (g) => g.kind === 'train' && !!(g.tr && g.tr.tram) },
+  { id: 'guide', ico: '🧭', name: 'Guide touristique', desc: 'À pied : fais visiter quatre lieux de la ville, avec commentaires.', wage: 11, need: 'à pied', ok: (g) => g.mode === 'pied' },
+  { id: 'pilote', ico: '✈', name: 'Pilote de ligne', desc: 'Relie deux points en avion : décolle, vole, atterris sans casse.', wage: 30, need: 'aux commandes d’un avion', ok: (g) => g.kind === 'bird' && !!(g.spec && g.spec.plane) },
+];
+const JOB_LV = [0, 40, 120, 260, 480, 800], JOB_TT = ['Stagiaire', 'Débutant', 'Confirmé', 'Pro', 'Expert', 'Légende'];
+const jobDef = (id) => JOBS.find((j) => j.id === id);
+const jobStat = (id) => { CAREER.jobs = CAREER.jobs || {}; return CAREER.jobs[id] || (CAREER.jobs[id] = { xp: 0, done: 0, earned: 0 }); };
+const jobLvl = (xp) => { let l = 1; for (let i = 1; i < JOB_LV.length; i++) if (xp >= JOB_LV[i]) l = i + 1; return l; };
+const jobMult = (id) => 1 + 0.15 * (jobLvl(jobStat(id).xp) - 1);
+const absHours = () => G.t / 360; /* 1 h de jeu = 6 min réelles, comme l’horloge du monde */
+const JB = { open: false, sel: 0, slip: null, el: null };
+
+/* ---------- missions de service (même mécanique que les missions libres, mais payées au niveau du métier) ---------- */
+function jobQuest(g) {
+  const sh = G.shift, J = jobDef(sh.job), me = { x: g.p[0], z: g.p[2] }; if (!J.ok(g) || !g.info || !g.info.poi || g.info.poi.length < 3) return null;
+  const foot = g.kind === 'foot', sp = foot ? 3.4 : g.kind === 'bird' ? 14 : g.spec.cyc ? 5 : g.mode === 'autocar' ? 6.3 : 9, T = (d) => Math.round((d * 1.35) / sp + (foot ? 40 : 32)), m = jobMult(J.id); let q = null;
+  if (J.id === 'taxi') { const a = pickPoi(g, 70, 300), b = pickPoi(g, 160, 560, [a]), name = QCLIENT[(Math.random() * QCLIENT.length) | 0], dd = poiD(a, b); q = { kind: 'taxi', title: 'Course de taxi', client: name, steps: [{ poi: a, type: 'pick', lab: 'Prends ' + name + ' à ' + a.n, dwell: 1.4 }, { poi: b, type: 'drop', lab: 'Dépose ' + name + ' à ' + b.n, dwell: 1.2 }], limit: T(poiD(me, a) + dd), reward: Math.round((16 + dd * 0.14) * m) }; }
+  else if (J.id === 'livraison') { const a = pickPoi(g, 60, 280), b = pickPoi(g, 100, 420, [a]), d = poiD(me, a) + poiD(a, b), meal = Math.random() < 0.6; q = { kind: 'livraison', title: meal ? 'Repas à livrer' : 'Colis express', steps: [{ poi: a, type: 'pick', lab: (meal ? 'Récupère la commande chez ' : 'Récupère le colis chez ') + a.n, dwell: 0.8 }, { poi: b, type: 'drop', lab: 'Livre chez ' + b.n + (meal ? ' avant qu’il refroidisse' : ''), dwell: 0.8 }], limit: T(d) * (meal ? 0.9 : 1), reward: Math.round((30 + d / 9) * m) }; }
+  else if (J.id === 'bus') { const pool = g.info.poi.slice(), line = []; let cur = me; for (let k = 0; k < Math.min(5, pool.length); k++) { pool.sort((u, v) => poiD(u, cur) - poiD(v, cur)); const nxt = pool.splice(k === 0 ? Math.floor(Math.random() * Math.min(3, pool.length)) : 0, 1)[0]; line.push(nxt); cur = nxt; } let tot = 0, prev = me; for (const p of line) { tot += poiD(prev, p); prev = p; } q = { kind: 'ligne', title: 'Ligne ' + (1 + ((Math.random() * 9) | 0)), steps: line.map((p, i) => ({ poi: p, type: 'stop', lab: 'Arrêt ' + (i + 1) + '/' + line.length + ' : ' + p.n + ' — arrête-toi', dwell: 3 })), limit: T(tot) + 25 * line.length, reward: Math.round((60 + line.length * 20) * m) }; }
+  else if (J.id === 'guide') { const a = pickPoi(g, 60, 240), b = pickPoi(g, 60, 300, [a]), c = pickPoi(g, 60, 340, [a, b]), d = pickPoi(g, 60, 380, [a, b, c]); q = { kind: 'tour', title: 'Visite guidée', guide: true, steps: [a, b, c, d].map((p, i) => ({ poi: p, type: 'goto', dwell: 3.5, lab: 'Visite ' + (i + 1) + '/4 : ' + p.n })), limit: T(poiD(me, a) + poiD(a, b) + poiD(b, c) + poiD(c, d)) + 40, reward: Math.round(110 * m) }; }
+  else if (J.id === 'pilote') { const a = pickPoi(g, 260, 800), d = poiD(me, a); q = { kind: 'goto', title: 'Vol vers ' + a.n, steps: [{ poi: a, type: 'goto', lab: 'Vole jusqu’à ' + a.n }], limit: T(d), reward: Math.round((70 + d / 12) * m) }; }
+  if (q) q.job = J.id; return q;
+}
+const GUIDE_FACTS = ['Un lieu que les habitants adorent. Prenez le temps de lever les yeux.', 'Ici, tout le quartier se retrouve le week-end. Regardez les façades.', 'Un incontournable : on y vient du monde entier.', 'Petite anecdote : ce lieu a changé trois fois de nom en un siècle.', 'Vous voyez ? C’est ça, l’âme de la ville.'];
+/* appelé par gDone / gFail pour les missions de service */
+function jobDone(g, q, rw, tip) {
+  const sh = G.shift; if (!sh || q.job !== sh.job) return; const st = jobStat(sh.job), J = jobDef(sh.job), lv0 = jobLvl(st.xp);
+  let stars = 5; if (q.late) stars -= 1.5; if (q.infr > 0) stars -= 1; if (q.shock >= 3) stars -= 1; stars = clamp(Math.round(stars), 1, 5);
+  sh.done++; sh.earned += rw + tip; sh.tips += tip; sh.stars.push(stars); st.done++; st.earned += rw + tip; st.xp += Math.max(2, Math.round((rw + tip) / 6 * (0.6 + stars * 0.1))); saveCareer();
+  const lv1 = jobLvl(st.xp), line = ['Aïe, on peut mieux faire.', 'Un peu juste, mais ça passe.', 'Correct, merci.', 'Très bien, merci beaucoup !', 'Parfait, service impeccable !'][stars - 1];
+  if (q.kind === 'taxi') VO.say(q.client + ' : ' + line, 'jb', 2, false, false, /^(Mme|Léa|Chloé)/.test(q.client) ? 'f' : 'm');
+  toast('★'.repeat(stars) + '☆'.repeat(5 - stars) + ' ' + J.name.toUpperCase(), '', 2.2, 'mission ' + sh.done + ' · +' + eur(rw + tip) + ' · expérience ' + st.xp);
+  if (lv1 > lv0) { toast('NIVEAU ' + lv1 + ' — ' + JOB_TT[lv1 - 1].toUpperCase(), '', 3.2, J.name + ' · salaire +15 %'); VO.say('Promotion ! Tu es maintenant ' + JOB_TT[lv1 - 1] + ' ' + J.name.toLowerCase() + '.', 'jb', 1, true, true); sfx('quest'); }
+}
+function jobFail(g, q) { const sh = G.shift; if (!sh || !q || q.job !== sh.job) return; sh.fails++; const st = jobStat(sh.job); st.xp = Math.max(0, st.xp - 3); sh.stars.push(1); saveCareer(); }
+/* conducteur de tram : chaque arrêt rapporte au tarif du métier */
+function jobTramStop(g) {
+  const sh = G.shift; if (!sh || sh.job !== 'tram') return 12; const st = jobStat('tram'), pay = Math.round(14 * jobMult('tram')), lv0 = jobLvl(st.xp);
+  sh.done++; sh.earned += pay; sh.stars.push(5); st.done++; st.earned += pay; st.xp += 4; saveCareer(); if (jobLvl(st.xp) > lv0) { toast('NIVEAU ' + jobLvl(st.xp) + ' — ' + JOB_TT[jobLvl(st.xp) - 1].toUpperCase(), '', 3, 'Conducteur de tram'); sfx('quest'); } return pay;
+}
+/* ---------- service ---------- */
+function jobStart(g, id) {
+  if (G.shift) return; const J = jobDef(id); G.shift = { job: id, h0: absHours(), t0: G.t, done: 0, earned: 0, tips: 0, stars: [], fails: 0, hintT: 0 }; g.q = null; g.nextQ = 1.2;
+  toast(J.ico + ' SERVICE : ' + J.name.toUpperCase(), '', 2.6, J.ok(g) ? 'ta première mission arrive…' : 'il te faut être ' + J.need); VO.say('Tu prends ton service : ' + J.name.toLowerCase() + '. Bon courage !', 'jb', 1, true, true); sfx('ding');
+}
+function jobEnd(g, silent) {
+  const sh = G.shift; if (!sh) return; const J = jobDef(sh.job), st = jobStat(sh.job), m = jobMult(sh.job), hrs = Math.max(0.1, absHours() - sh.h0), wage = Math.round(J.wage * m * hrs), bonus = sh.done >= 5 ? Math.round(50 * m) : sh.done >= 3 ? Math.round(20 * m) : 0, total = wage + bonus;
+  const avg = sh.stars.length ? sh.stars.reduce((a, b) => a + b, 0) / sh.stars.length : 0; CAREER.cash += total; saveCareer();
+  JB.slip = { job: J, hrs, wage, bonus, done: sh.done, earned: sh.earned, tips: sh.tips, fails: sh.fails, total, grand: total + sh.earned, avg, lvl: jobLvl(st.xp) }; G.shift = null; if (g.q && g.q.job) { g.q = null; g.nextQ = 3; }
+  if (!silent) { toast('FIN DE SERVICE', '', 2.6, '+' + eur(total) + ' de salaire · ' + sh.done + ' mission' + (sh.done > 1 ? 's' : '')); VO.say('Fin de service. Salaire : ' + total + ' euros, plus ' + sh.earned + ' euros de missions. À demain !', 'jb', 1, true, true); sfx('cash'); }
+}
+function jobTick(g, W, dt) {
+  const sh = G.shift; const el = jobBadge(); if (!sh || S.hud !== 'oui') { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  const J = jobDef(sh.job), ok = J.ok(g), st = jobStat(sh.job), hrs = absHours() - sh.h0;
+  const html = J.ico + ' <b>' + J.name + '</b> · niv. ' + jobLvl(st.xp) + ' ' + JOB_TT[jobLvl(st.xp) - 1] + ' · ' + sh.done + ' mission' + (sh.done > 1 ? 's' : '') + ' · <b>' + eur(sh.earned) + '</b> · ' + (hrs < 1 ? Math.round(hrs * 60) + ' min' : hrs.toFixed(1) + ' h') + (ok ? '' : ' · <span style="color:#ffb64d">' + J.need + '</span>');
+  if (el._h !== html) { el._h = html; el.innerHTML = html; } if (el.style.display !== 'block') el.style.display = 'block';
+  if (J.id === 'tram' && ok && g.tr) {
+    const t = g.tr, ln = t.lane || t.lane0, sp = Math.abs(t.speed || 0), mid = t.s - t.len / 2, L = ln && ln.stn ? ln.stn.map((sn) => ({ sn, d: sn.s - mid, nm: mgTramName(ln.axis, ln.k, sn.id) })) : [], cur = L.find((e) => Math.abs(e.d) < 4); sh.tsd = sh.tsd || {};
+    if (cur && sp < 0.5) { sh.dw = (sh.dw || 0) + dt; const key = cur.sn.id + ':' + ln.dir; if (sh.dw > 1.4 && !sh.tsd[key]) { sh.tsd[key] = cur.sn.s; const pay = jobTramStop(g); sfx('door'); toast('ARRÊT ' + cur.nm.toUpperCase(), '', 1.8, '+' + eur(pay) + ' · ' + (2 + ((Math.random() * 12) | 0)) + ' voyageurs'); VO.say('Arrêt ' + cur.nm + '. Ouverture des portes.', 'jb', 4, true); } }
+    else sh.dw = 0;
+    for (const k in sh.tsd) if (Math.abs(sh.tsd[k] - mid) > 30) delete sh.tsd[k];
+  }
+  if (!ok) { sh.hintT -= dt; if (sh.hintT <= 0) { sh.hintT = 25; toast(J.ico + ' EN SERVICE', '', 2, 'il te faut être ' + J.need + ' pour recevoir des missions'); } }
+}
+function jobBadge() {
+  if (JB.badge) return JB.badge; const st = document.createElement('style'); st.textContent = '#shiftb{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(8,14,26,.8);border:1px solid rgba(120,255,180,.35);border-radius:10px;padding:4px 12px;color:#e6fff0;font:12px/1.4 system-ui,sans-serif;pointer-events:none;display:none;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}'; document.head.appendChild(st);
+  const d = document.createElement('div'); d.id = 'shiftb'; document.body.appendChild(d); return (JB.badge = d);
+}
+/* ---------- fenêtre « Emploi » ---------- */
+function jobsEl() {
+  if (JB.el) return JB.el; const st = document.createElement('style');
+  st.textContent = '#jobs{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(2,6,14,.62);backdrop-filter:blur(5px);font:14px/1.4 system-ui,sans-serif;color:#eaf6ff}#jobs .jp{width:min(760px,96vw);max-height:92vh;overflow:auto;background:rgba(10,16,30,.96);border:1px solid rgba(120,200,255,.35);border-radius:16px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}#jobs h2{margin:0 0 4px;font-size:20px;letter-spacing:.04em}#jobs .jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}#jobs .jc{opacity:.8;font-size:13px}#jobs .jr{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid transparent;cursor:pointer;margin:3px 0}#jobs .jr.sel{background:rgba(60,140,255,.18);border-color:rgba(120,200,255,.55)}#jobs .jr .ic{font-size:24px;text-align:center}#jobs .jr .nm{font-weight:700}#jobs .bar{height:5px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:4px;overflow:hidden}#jobs .bar i{display:block;height:100%;background:linear-gradient(90deg,#5cf,#7f9)}#jobs .tag{font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.1);white-space:nowrap}#jobs .tag.on{background:#1c8f4a;color:#fff}#jobs .tag.no{background:rgba(255,182,77,.18);color:#ffb64d}#jobs .jd{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05)}#jobs .jf{margin-top:10px;font-size:12px;opacity:.75}#jobs table{width:100%;border-collapse:collapse;margin-top:6px}#jobs td{padding:2px 0}#jobs td+td{text-align:right}#jobs .tot td{border-top:1px solid rgba(255,255,255,.25);font-weight:800;padding-top:5px}';
+  document.head.appendChild(st); const d = document.createElement('div'); d.id = 'jobs'; document.body.appendChild(d);
+  d.addEventListener('click', (e) => { const r = e.target.closest('.jr'); if (r) { JB.sel = +r.dataset.i; jobsRender(); jobsAct(G.gm); } else if (e.target === d) jobsClose(); });
+  return (JB.el = d);
+}
+function jobsOpen(g) { if (!g) return; JB.open = true; G.jobsUI = true; const cur = G.shift ? JOBS.findIndex((j) => j.id === G.shift.job) : JOBS.findIndex((j) => j.ok(g)); JB.sel = Math.max(0, cur); JB.slip = JB.slip && G.t - (JB.slipT || 0) < 0.1 ? JB.slip : JB.slip; jobsEl().style.display = 'flex'; jobsRender(); sfx('open'); }
+function jobsClose() { JB.open = false; G.jobsUI = false; JB.slip = null; if (JB.el) JB.el.style.display = 'none'; sfx('back'); }
+function jobsRender() {
+  const g = G.gm, el = jobsEl(), sh = G.shift, sel = JOBS[JB.sel];
+  const rows = JOBS.map((j, i) => { const st = jobStat(j.id), l = jobLvl(st.xp), nx = JOB_LV[l] || st.xp + 1, pv = JOB_LV[l - 1], pc = l >= JOB_LV.length ? 100 : Math.round((st.xp - pv) / (nx - pv) * 100), on = sh && sh.job === j.id, ok = j.ok(g);
+    return '<div class="jr' + (i === JB.sel ? ' sel' : '') + '" data-i="' + i + '"><div class="ic">' + j.ico + '</div><div><div class="nm">' + j.name + ' <span class="jc">· niv. ' + l + ' ' + JOB_TT[l - 1] + '</span></div><div class="bar"><i style="width:' + pc + '%"></i></div></div><div>' + (on ? '<span class="tag on">EN SERVICE</span>' : ok ? '<span class="tag">' + Math.round(j.wage * jobMult(j.id)) + ' €/h + missions</span>' : '<span class="tag no">' + j.need + '</span>') + '</div></div>'; }).join('');
+  const st = jobStat(sel.id), on = sh && sh.job === sel.id; let det = '<b>' + sel.ico + ' ' + sel.name + '</b><br>' + sel.desc + '<br><span class="jc">Missions faites : ' + st.done + ' · gains cumulés : ' + eur(st.earned) + ' · niveau ' + jobLvl(st.xp) + ' (salaire ×' + jobMult(sel.id).toFixed(2) + ')</span>';
+  if (sh) { const hrs = absHours() - sh.h0, avg = sh.stars.length ? (sh.stars.reduce((a, b) => a + b, 0) / sh.stars.length).toFixed(1) : '—'; det += '<br><br>🕒 <b>Service en cours : ' + jobDef(sh.job).name + '</b> — ' + (hrs < 1 ? Math.round(hrs * 60) + ' min' : hrs.toFixed(1) + ' h') + ' de jeu · ' + sh.done + ' mission' + (sh.done > 1 ? 's' : '') + ' · ' + eur(sh.earned) + ' · note ' + avg + '/5'; }
+  let slip = ''; if (JB.slip) { const p = JB.slip; slip = '<div class="jd"><b>🧾 Fiche de paie — ' + p.job.name + '</b><table><tr><td>Salaire (' + p.hrs.toFixed(1) + ' h de jeu)</td><td>' + eur(p.wage) + '</td></tr><tr><td>Prime d’objectif (' + p.done + ' mission' + (p.done > 1 ? 's' : '') + ')</td><td>' + eur(p.bonus) + '</td></tr><tr><td>Missions + pourboires (déjà encaissés)</td><td>' + eur(p.earned) + '</td></tr><tr class="tot"><td>Total de la journée</td><td>' + eur(p.grand) + '</td></tr></table><div class="jc">Note moyenne : ' + (p.avg ? p.avg.toFixed(1) + '/5' : '—') + ' · missions ratées : ' + p.fails + '</div></div>'; }
+  const act = on ? 'Entrée / A : finir mon service' : sh ? 'Entrée / A : changer de métier (termine d’abord ton service)' : 'Entrée / A : prendre mon service';
+  el.innerHTML = '<div class="jp"><div class="jh"><h2>💼 Emploi</h2><div class="jc">Solde : <b>' + eur(CAREER.cash) + '</b></div></div>' + rows + '<div class="jd">' + det + '</div>' + slip + '<div class="jf">↑ ↓ : choisir · ' + act + ' · Échap / B : fermer · un métier se pratique avec le bon véhicule ; les missions de service paient mieux et font monter en niveau.</div></div>';
+}
+function jobsAct(g) {
+  const sel = JOBS[JB.sel], sh = G.shift;
+  if (sh && sh.job === sel.id) { jobEnd(g, false); jobsRender(); return; }
+  if (sh) { toast('SERVICE EN COURS', 'crash', 1.6, 'termine d’abord ton service actuel'); sfx('nope'); return; }
+  jobStart(g, sel.id); JB.slip = null; jobsClose();
+}
+function jobsTick(g, W, c, dt) {
+  const up = keyEdge('ArrowUp') || keyEdge('KeyW') || padBtn(12), dn = keyEdge('ArrowDown') || keyEdge('KeyS') || padBtn(13);
+  if (up) { JB.sel = (JB.sel + JOBS.length - 1) % JOBS.length; sfx('tick'); jobsRender(); } if (dn) { JB.sel = (JB.sel + 1) % JOBS.length; sfx('tick'); jobsRender(); }
+  if (keyEdge('Enter') || padBtn(0)) jobsAct(g);
+  else if (keyEdge('Escape') || keyEdge('KeyB') || padBtn(1) || padBtn(9)) jobsClose();
+  Fx.update(dt); Amb.update(dt);
+}
+document.addEventListener('keydown', (e) => { if (e.code === 'Escape' && JB.open) { e.stopImmediatePropagation(); e.preventDefault(); jobsClose(); } }, true);
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -6229,6 +6340,7 @@ function menuItems() {
   const it = [], sel = (k, label) => ({ k, label, opts: OPT[k] });
   if (G.tab === 'jeu') {
     if (G.phase === 'pause') it.push({ btn: 'Reprendre', cls: 'go', act: resume });
+    if (G.phase === 'pause' && G.gm) it.push({ btn: '💼 Emploi : ' + (G.shift ? 'en service — ' + jobDef(G.shift.job).name + ' (finir mon service)' : 'prendre mon service (taxi, livreur, bus, tram…)'), act: () => { resume(); jobsOpen(G.gm); } });
     it.push({ btn: G.phase === 'pause' ? 'Recommencer' : goLbl()[0], cls: G.phase === 'pause' ? '' : 'go', act: () => { launch(); } });
     it.push({ sep: 'Terrain' }, sel('map', 'Terrain'));
     if (S.map === 'reel') { it.push({ k: 'cat', label: 'Catégorie', opts: CATS }); if (S.cat === 'perso') it.push({ search: true }); else { const inC = PLACES.filter((p) => p[4] === S.cat), cs = [...new Set(inC.map(countryOf))].sort((a, b) => (a === 'XO') - (b === 'XO') || countryName(a).localeCompare(countryName(b), 'fr')); if (S.country && !cs.includes(S.country)) S.country = ''; const lst = S.country ? inC.filter((p) => countryOf(p) === S.country) : inC; it.push({ k: 'country', label: 'Pays', opts: [['', 'Tous les pays (' + inC.length + ')'], ...cs.map((cc) => [cc, countryName(cc) + ' (' + inC.filter((p) => countryOf(p) === cc).length + ')'])] }, { k: 'place', label: 'Lieu (' + lst.length + ')', opts: lst.map((p) => [p[0], p[1]]) }); } it.push({ btn: '🎲 Lieu au hasard (' + PLACES.length + ' lieux)', cls: '', act: randomPlace }, { btn: '📍 Autour de moi', cls: '', act: geoHere }); }
