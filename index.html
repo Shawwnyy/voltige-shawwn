@@ -32,6 +32,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #sigs b{color:#1c3a24;opacity:.5;transition:none}#sigs b.on{color:#3dff6b;opacity:1;text-shadow:0 0 12px #3dff6b}#sigs #sgh{font-size:.8em;color:#3b2a10}#sigs #sgh.hz{color:#ffb020;opacity:1;text-shadow:0 0 12px #ff9000}#sigs #sgp{font-size:.62em;color:#233}#sigs #sgp.lt{color:#9fd4ff;opacity:1;text-shadow:0 0 10px #6bf}
 #hint{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);text-align:center;opacity:0;font-size:clamp(13px,2.3vh,20px);background:rgba(8,14,26,.62);border:1px solid rgba(120,200,255,.35);border-radius:10px;padding:7px 14px;pointer-events:none;white-space:nowrap}
 #ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
+#ride{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#05060a;z-index:9;pointer-events:none}#ride .rl{width:76px;height:76px;border-radius:50%;border:6px solid;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800}#ride .rt{font-size:clamp(16px,3vh,26px)}#ride .rs{color:var(--mut)}#ride .rb{width:min(420px,70vw);height:6px;background:#1b2030;border-radius:3px;overflow:hidden}#ride .rb i{display:block;height:100%;background:#9fe3ff}
 #dlg{position:absolute;left:50%;top:48%;transform:translateX(-50%);width:min(560px,90vw);opacity:0;transition:opacity .25s;background:rgba(10,16,30,.8);border:1px solid rgba(120,200,255,.45);border-radius:14px;padding:12px 16px;pointer-events:none;text-align:left}
 #dlg-who{font-size:12px;color:var(--mut);margin-bottom:4px}#dlg-txt{font-size:clamp(15px,2.6vh,22px);line-height:1.35;color:#fff}#dlg-ans{margin-top:8px;font-weight:700;font-size:clamp(14px,2.4vh,20px)}#dlg-ans.yes{color:#3dff6b}#dlg-ans.no{color:#ff6a7e}
 #gmark{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:none;text-align:center;font-size:12px}
@@ -139,7 +140,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
       <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
-      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA</div>
+      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
     </div>
@@ -1163,7 +1164,10 @@ function taper(b, zA, zB, wA, wB, ybA, ytA, ybB, ytB, c, m) {
 /* ---------- monde : colliders + grille spatiale ---------- */
 class World {
   constructor() { this.cs = 24; this.grid = new Map(); this.stamp = 0; this.moving = []; this.ground = () => 0; this.groundN = () => [0, 1, 0]; this.gates = []; this.trains = []; this.meshes = []; this.light = null; this.name = ''; this.bounds = 2500; }
-  ck(ix, iz) { return (ix + 4096) * 8192 + (iz + 4096); }
+  ck(ix, iz) { return (ix + 1048576) * 2097152 + (iz + 1048576); }
+  remove(o) {
+    const cs = this.cs; for (let ix = Math.floor(o.min[0] / cs); ix <= Math.floor(o.max[0] / cs); ix++) for (let iz = Math.floor(o.min[2] / cs); iz <= Math.floor(o.max[2] / cs); iz++) { const k = this.ck(ix, iz), a = this.grid.get(k); if (!a) continue; const i = a.indexOf(o); if (i >= 0) a.splice(i, 1); if (!a.length) this.grid.delete(k); }
+  }
   insert(o) {
     const cs = this.cs;
     for (let ix = Math.floor(o.min[0] / cs); ix <= Math.floor(o.max[0] / cs); ix++) for (let iz = Math.floor(o.min[2] / cs); iz <= Math.floor(o.max[2] / cs); iz++) {
@@ -1276,6 +1280,13 @@ function carBuilder(kind, len) {
     under(); b.box(0, 2.2, 0, w, 3.2, len - 0.4, T, 6); b.box(0, 3.95, 0, w - 0.3, 0.3, len - 0.6, COL.roof, 0, { solid: false }); windows(-hl + 1.8, hl - 1.8, 2.3, 3.4);
     b.box(0, 0.95, 0, w + 0.04, 0.5, len - 0.4, COL.white, 3, { solid: false }); for (const s of [-1, 1]) for (const z of [-hl * 0.55, hl * 0.55]) b.box(s * (w / 2 + 0.02), 1.7, z, 0.06, 1.8, 1.3, COL.dark, 0, { solid: false });
     b.box(0, 1.8, -hl + 0.05, 2.4, 1.1, 0.1, [1, 1, 1], 7, { solid: false }); b.box(0.85, 1.0, -hl - 0.02, 0.4, 0.22, 0.06, COL.wht, 2, { solid: false }); b.box(-0.85, 1.0, -hl - 0.02, 0.4, 0.22, 0.06, COL.wht, 2, { solid: false }); pantograph(0);
+  } else if (kind === 'tram') {
+    const tw = 2.5, ns = { solid: false }; b.box(0, 0.5, 0, 2.1, 0.4, len - 1.2, COL.dark, 0, ns); for (const z of [-hl * 0.6, hl * 0.6]) b.box(0, 0.35, z, 2.2, 0.6, 2.4, COL.steel, 3, ns);
+    b.box(0, 1.95, 0, tw, 2.5, len - 0.3, T, 6, ns); b.box(0, 0.95, 0, tw + 0.04, 0.45, len - 0.3, COL.white, 3, ns); for (const s of [-1, 1]) b.box(s * (tw / 2 + 0.02), 2.35, 0, 0.05, 1.05, len - 1.6, [1, 1, 1], 7, ns);
+    for (const s of [-1, 1]) for (const z of [-hl * 0.55, 0, hl * 0.55]) b.box(s * (tw / 2 + 0.03), 1.6, z, 0.07, 1.8, 1.1, COL.dark, 0, ns);
+    b.box(0, 3.3, 0, 2.0, 0.3, len - 1.5, COL.roof, 0, ns); b.box(0, 2.6, -hl + 0.05, 2.3, 1.2, 0.1, [1, 1, 1], 7, ns); b.box(0, 3.15, -hl + 0.05, 1.4, 0.22, 0.08, [1, 0.75, 0.15], 2, ns);
+    b.box(0.8, 1.0, -hl - 0.02, 0.4, 0.2, 0.06, COL.wht, 2, ns); b.box(-0.8, 1.0, -hl - 0.02, 0.4, 0.2, 0.06, COL.wht, 2, ns); b.box(0.8, 1.0, hl + 0.02, 0.4, 0.2, 0.06, COL.red, 2, ns); b.box(-0.8, 1.0, hl + 0.02, 0.4, 0.2, 0.06, COL.red, 2, ns);
+    b.box(0, 3.75, -hl * 0.3, 0.1, 0.9, 0.1, COL.steel, 3, { solid: false, pitch: 0.4 }); b.box(0, 4.2, -hl * 0.3 - 0.2, 1.5, 0.06, 0.1, COL.steel, 3, ns);
   } else if (kind === 'loco') {
     under(); b.box(0, 2.1, 0, 3.0, 3.0, len - 1, T, 6); b.box(0, 3.75, 0, 2.2, 0.4, len - 5, COL.roof, 0, { solid: false });
     for (const z of [-hl + 0.1, hl - 0.1]) b.box(0, 2.7, z, 2.4, 1.0, 0.1, [1, 1, 1], 7, { solid: false });
@@ -1309,7 +1320,7 @@ function carBuilder(kind, len) {
   }
   return b;
 }
-const CAR = { car: [4.4, 1.8, 1.5], taxi: [4.4, 1.8, 1.7], suv: [4.8, 1.95, 1.8], van: [5.4, 2.0, 2.1], truck: [16.5, 2.5, 4.2], bus: [12, 2.5, 3.2], tgvHead: [22, 3, 4.3], tgvMid: [20, 3, 4.3], tgvTail: [22, 3, 4.3], ter: [20, 3, 4.3], loco: [19, 3, 4.3], wagon: [14.5, 2.8, 3.6], wagon2: [14.5, 2.8, 3.6] };
+const CAR = { car: [4.4, 1.8, 1.5], taxi: [4.4, 1.8, 1.7], suv: [4.8, 1.95, 1.8], van: [5.4, 2.0, 2.1], truck: [16.5, 2.5, 4.2], bus: [12, 2.5, 3.2], tgvHead: [22, 3, 4.3], tgvMid: [20, 3, 4.3], tgvTail: [22, 3, 4.3], ter: [20, 3, 4.3], loco: [19, 3, 4.3], wagon: [14.5, 2.8, 3.6], wagon2: [14.5, 2.8, 3.6], tram: [15, 2.5, 3.5] };
 const PAINTS = [[0.1, 0.2, 0.55], [0.75, 0.1, 0.1], [0.9, 0.55, 0.08], [0.08, 0.45, 0.35], [0.55, 0.55, 0.58], [0.15, 0.15, 0.17], [0.7, 0.7, 0.2], [0.2, 0.5, 0.8]];
 const ROADK = new Set(['car', 'taxi', 'suv', 'van', 'truck', 'bus']);
 function makeCars(R, cache, spec, tint, rand) {
@@ -2308,6 +2319,159 @@ function mapAeroport(R, ctx) {
   setRoute(W, { p: [-1030, 7, 60] }, [[-880, 7, 60, 7], [-640, 9, 60, 7], [-420, 6, 60, 7], [-200, 10, 60, 7], [40, 7, 60, 7], [280, 14, 62, 7], [480, 26, 90, 7], [640, 40, 170, 8], [560, 40, 330, 8], [440, 26, 372, 7], [260, 22, 372, 7], [60, 22, 372, 7], [-160, 22, 372, 7], [-360, 20, 372, 7], [-540, 30, 340, 8], [-640, 30, 250, 8], [-720, 22, 130, 8], [-800, 12, 100, 8], [-840, 6, 70, 8]], 7); autoFixGates(W);
   return W;
 }
+/* ============================ MÉGAPOLE INFINIE : ville générée par morceaux, tram, stations de métro ============================ */
+const MG = { P: 96, RW: 26, RAD: 4, UNL: 5 };
+const mgMod = (a, n) => ((a % n) + n) % n;
+function mgH(a, b, c = 0) { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177) + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 16), 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
+function mgNoise(x, z, c = 0) { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz), a = mgH(ix, iz, c), b = mgH(ix + 1, iz, c), d = mgH(ix, iz + 1, c), e = mgH(ix + 1, iz + 1, c); return a + (b - a) * u + (d - a) * v + (a - b - d + e) * u * v; }
+const mgTramX = (i) => mgMod(i, 4) === 2, mgTramZ = (j) => mgMod(j, 4) === 2;
+const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
+const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
+const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
+/* station de métro à l'intersection (i,j) : 1 intersection sur 7, déterministe */
+function mgStation(i, j) {
+  if (mgH(i, j, 7) >= 0.14) return null; const { P, RW } = MG, h = mgH(i, j, 8);
+  return { i, j, name: MG_STN[(mgH(i, j, 9) * MG_STN.length) | 0], line: 1 + ((h * 9) | 0), x: i * P + RW / 2 + 8, z: j * P + RW / 2 + 8 };
+}
+function mgPoi(i, j) {
+  if (mgH(i, j, 3) > 0.6) return null; const { P } = MG, sd = 'nesw'[(mgH(i, j, 4) * 4) | 0], cx = (i + 0.5) * P, cz = (j + 0.5) * P; let x, z, fx, fz;
+  if (sd === 'n') { x = fx = cx; z = j * P + 9; fz = j * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (j + 1) * P - 9; fz = (j + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = i * P + 9; fx = i * P + 14.6; } else { z = fz = cz; x = (i + 1) * P - 9; fx = (i + 1) * P - 14.6; }
+  return { n: MG_NAMES[(mgH(i, j, 5) * MG_NAMES.length) | 0], x, z, fx, fz, r: 9, rf: 3.4 };
+}
+const mgDensity = (i, j) => { const d = Math.hypot(i, j), core = Math.exp(-d * d / 60); return clamp(0.25 + 0.95 * mgNoise(i / 6, j / 6, 21) + 0.5 * core, 0.25, 1.5); };
+
+/* ---------- un morceau = un bloc + la rue au nord + la rue à l'ouest + le carrefour nord-ouest ---------- */
+function mgChunkBuild(W, ci, cj) {
+  const { P, RW } = MG, b = new Builder(), X = ci * P, Z = cj * P, rand = rng((Math.imul(ci, 73856093) ^ Math.imul(cj, 19349663) ^ 0x9e3779b9) >>> 0), fh = mgDensity(ci, cj), st = mgStation(ci, cj), pal = (mgH(ci >> 2, cj >> 2, 33) * TPAL.length) | 0;
+  b.quad([X - 0.3, 0, Z - 0.3], [X - 0.3, 0, Z + P + 0.3], [X + P + 0.3, 0, Z + P + 0.3], [X + P + 0.3, 0, Z - 0.3], [0, 1, 0], [0.2, 0.21, 0.23], 4);
+  b.ribbon([[X, Z - RW / 2], [X, Z + P - RW / 2]], RW, 0.05, ASPH, 0); b.ribbon([[X - RW / 2, Z], [X + P - RW / 2, Z]], RW, 0.05, ASPH, 0);
+  const tx = mgTramX(ci), tz = mgTramZ(cj), za = Z + RW / 2 + 1, zb = Z + P - RW / 2 - 1, xa = X + RW / 2 + 1, xb = X + P - RW / 2 - 1;
+  /* marquage */
+  if (!tx) for (const s of [-1, 1]) b.ribbon([[X + s * 0.25, za], [X + s * 0.25, zb]], 0.16, 0.07, YELW, 2); if (!tz) for (const s of [-1, 1]) b.ribbon([[xa, Z + s * 0.25], [xb, Z + s * 0.25]], 0.16, 0.07, YELW, 2);
+  for (const o of tx ? [-7.6, 7.6] : [-5.6, 5.6]) dashLine(b, X + o, za, X + o, zb, 0.07, MARK, 3, 5, 0.18, 2); for (const o of tz ? [-7.6, 7.6] : [-5.6, 5.6]) dashLine(b, xa, Z + o, xb, Z + o, 0.07, MARK, 3, 5, 0.18, 2);
+  for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const o = -RW / 2 + 2.4 + k * 4.2; b.ribbon([[X + o, Z + s * (RW / 2 + 2.6)], [X + o, Z + s * (RW / 2 + 5.4)]], 1.5, 0.07, MARK, 0); b.ribbon([[X + s * (RW / 2 + 2.6), Z + o], [X + s * (RW / 2 + 5.4), Z + o], ], 1.5, 0.07, MARK, 0); }
+  /* avenues de tram : terre-plein central, deux voies ferrées, abribus, caténaire */
+  const tramSeg = (vert) => {
+    const a = vert ? za : xa, e = vert ? zb : xb, c = vert ? X : Z, mid = (a + e) / 2, len = e - a, ax = (u, v) => (vert ? [c + u, v] : [v, c + u]);
+    const bx = (u, y, v, su, sy, sv, col, m, o) => { const p = ax(u, v); b.box(p[0], y, p[1], vert ? su : sv, sy, vert ? sv : su, col, m, o); };
+    bx(0, 0.07, mid, 2.6, 0.14, len, [0.55, 0.55, 0.57], 0, { solid: false });
+    for (const u of [-2.8, 2.8]) { const p0 = ax(u, a), p1 = ax(u, e); dashLine(b, p0[0], p0[1], p1[0], p1[1], 0.075, [0.3, 0.25, 0.2], 0.35, 0.65, 2.1, 0); for (const r of [-0.72, 0.72]) { const q0 = ax(u + r, a), q1 = ax(u + r, e); b.ribbon([q0, q1], 0.1, 0.1, COL.steel, 3); } bx(u, 5.5, mid, 0.06, 0.06, len, [0.1, 0.1, 0.11], 0, { solid: false }); }
+    for (let t = a + 16; t < e - 8; t += 32) { bx(0, 3.1, t, 0.2, 6.2, 0.2, COL.steel, 0, { solid: false }); bx(0, 5.6, t, 6.2, 0.14, 0.14, COL.steel, 0, { solid: false }); }
+    const stopHere = vert ? mgMod(cj, 2) === 0 : mgMod(ci, 2) === 0;
+    if (stopHere) { bx(0, 3.0, mid, 2.7, 0.12, 12, [0.2, 0.55, 0.85], 6, { solid: false }); for (const sv of [-5.4, 5.4]) for (const su of [-1.1, 1.1]) bx(su, 1.5, mid + sv, 0.14, 3.0, 0.14, COL.steel, 0, { solid: false }); bx(0, 0.6, mid - 3, 0.5, 0.5, 3.4, [0.5, 0.35, 0.2], 0, { solid: false }); bx(0, 1.0, mid + 4.5, 0.12, 1.8, 1.5, [0.2, 0.55, 0.85], 2, { solid: false }); }
+  };
+  if (tx) tramSeg(true); if (tz) tramSeg(false);
+  /* bloc */
+  const cx = X + P / 2, cz = Z + P / 2, kind = st ? 0 : rand() * (fh > 1 ? 0.8 : 1.15), small = 0.13 + (fh < 0.6 ? 0.2 : 0);
+  b.box(cx, 0.1, cz, 71, 0.2, 71, [0.4, 0.4, 0.42], 0, { top: [0.5, 0.5, 0.52] });
+  if (kind < small) {
+    b.box(cx, 0.22, cz, 60, 0.04, 60, [0.16, 0.32, 0.12], 0, { solid: false });
+    for (let k = 0; k < 8; k++) { const x = cx + (rand() - 0.5) * 50, z = cz + (rand() - 0.5) * 50, s = 0.8 + rand() * 0.6; if (st && Math.hypot(x - st.x, z - st.z) < 9) continue; b.cyl(x, 0.2, z, 0.4 * s, 4 * s, 6, [0.28, 0.2, 0.12], 0); b.cone(x, 0.2 + 3 * s, z, 2.6 * s, 7 * s, 7, [0.1, 0.3, 0.12], 0); }
+    b.box(cx + 4, 1.2, cz + 4, 6, 2.4, 6, [0.7, 0.7, 0.72], 0);
+  } else if (kind < 0.35 || fh < 0.55) {
+    for (const [ox, oz] of [[-17, -17], [17, -17], [-17, 17], [17, 17]]) { if (rand() < 0.15) continue; const w = 24 + rand() * 6, h = (14 + rand() * 40) * Math.min(1.2, fh + 0.2), c = TPAL[(pal + ((rand() * 3) | 0)) % TPAL.length]; b.box(cx + ox, h / 2, cz + oz, w, h, w, c, 1, { top: [0.2, 0.2, 0.22] }); if (rand() < 0.5) b.box(cx + ox, h + 1.5, cz + oz, 1, 3, 1, COL.steel, 0, { solid: false }); }
+  } else {
+    const w = 36 + rand() * 14, h = (70 + rand() * 120) * fh, c = TPAL[(pal + ((rand() * 3) | 0)) % TPAL.length], bh = 14 + rand() * 12;
+    b.box(cx, bh / 2, cz, 62, bh, 62, [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8], 1, { top: [0.2, 0.2, 0.22] });
+    if (rand() < 0.5) { b.box(cx, bh + (h - bh) / 2, cz, w, h - bh, w, c, 1, { top: [0.2, 0.2, 0.22] }); b.box(cx, h + 12, cz, 1.4, 24, 1.4, COL.steel, 0, { solid: false }); b.box(cx, h + 24.4, cz, 1.1, 1.1, 1.1, COL.red, 2, { solid: false }); }
+    else { const w2 = w * 0.7; b.box(cx, bh + (h - bh) / 2, cz, w, h - bh, w, c, 1, { top: [0.2, 0.2, 0.22] }); b.box(cx, h + 6, cz, w2, 12, w2, [c[0] * 0.9, c[1] * 0.9, c[2] * 0.95], 1); b.box(cx, h + 14, cz, 1.2, 16, 1.2, COL.steel, 0, { solid: false }); b.box(cx, h + 22.5, cz, 1.1, 1.1, 1.1, COL.red, 2, { solid: false }); }
+    if (rand() < 0.6) { const NEON = [[1, 0.2, 0.6], [0.2, 0.9, 1], [1, 0.7, 0.1], [0.5, 0.3, 1], [0.2, 1, 0.5]], s = rand() < 0.5 ? -1 : 1, y = 20 + rand() * Math.min(60, h - 25); b.box(cx + s * (w / 2 + 0.4), y, cz + (rand() - 0.5) * 10, 0.5, 6 + rand() * 6, 12 + rand() * 6, NEON[(rand() * NEON.length) | 0], 2, { solid: false }); }
+  }
+  /* kiosque de métro */
+  if (st) {
+    const kx = st.x, kz = st.z, lc = MG_LINE[(st.line - 1) % MG_LINE.length], ns = { solid: false };
+    b.box(kx, 1.7, kz, 6, 3.4, 5, [0.78, 0.8, 0.84], 0); b.box(kx, 3.5, kz, 7, 0.2, 6, [0.3, 0.32, 0.38], 0, ns); b.box(kx - 1.4, 1.3, kz - 2.52, 2.6, 2.6, 0.05, [0.02, 0.02, 0.03], 0, ns); b.box(kx - 1.4, 2.7, kz - 2.54, 2.8, 0.25, 0.08, lc, 2, ns);
+    b.cyl(kx - 3.6, 0, kz - 3.2, 0.12, 5.4, 6, COL.steel, 0, ns); b.box(kx - 3.6, 5.8, kz - 3.2, 2.2, 2.2, 0.16, [0.75, 0.08, 0.1], 2, { solid: false, yaw: 0.785 }); b.box(kx - 3.6, 5.8, kz - 3.2, 1.5, 1.5, 0.2, [1, 1, 1], 2, { solid: false, yaw: 0.785 }); b.box(kx - 3.6, 5.8, kz - 3.2, 0.9, 0.9, 0.24, lc, 2, { solid: false, yaw: 0.785 });
+  }
+  /* lampadaires & feux */
+  for (const s of [-1, 1]) for (let k = 0; k < 2; k++) { const t = 20 + 44 * k; lampPost(b, X + s * (RW / 2 - 1.2), Z + t, 8, [1, 0.88, 0.62]); lampPost(b, X + t, Z + s * (RW / 2 - 1.2), 8, [1, 0.88, 0.62]); }
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x = X + sx * (RW / 2 + 0.8), z = Z + sz * (RW / 2 + 0.8); b.cyl(x, 0.2, z, 0.12, 6.3, 6, COL.steel, 0, { solid: false }); b.box(x, 6.4, z, 0.5, 1.3, 0.45, [0.05, 0.05, 0.06], 0, { solid: false }); }
+  return b;
+}
+function mgLoad(W, R, ci, cj) {
+  const b = mgChunkBuild(W, ci, cj), key = ci + ',' + cj, objs = []; W.addBoxes(b.boxes); W.addPolys(b.polys); for (const o of b.boxes) objs.push(o); for (const o of b.polys) objs.push(o);
+  const mesh = R.upload(b); W.mg.chunks.set(key, { ci, cj, objs, draw: { mesh, model: M4.ident() } }); W.mg.dirty = true;
+}
+function mgUnload(W, R, key) { const c = W.mg.chunks.get(key); if (!c) return; for (const o of c.objs) W.remove(o); R.free(c.draw.mesh); W.mg.chunks.delete(key); W.mg.dirty = true; }
+function mgStream(W, R, x, z, budget) {
+  const m = W.mg, P = MG.P, ci = Math.floor(x / P), cj = Math.floor(z / P), RAD = MG.RAD; let n = 0;
+  if (m.ci !== ci || m.cj !== cj) { m.ci = ci; m.cj = cj; m.need = []; for (let di = -RAD; di <= RAD; di++) for (let dj = -RAD; dj <= RAD; dj++) if (di * di + dj * dj <= (RAD + 0.5) * (RAD + 0.5)) m.need.push([ci + di, cj + dj, di * di + dj * dj]); m.need.sort((a, b) => a[2] - b[2]);
+    for (const k of [...m.chunks.keys()]) { const c = m.chunks.get(k); if (Math.abs(c.ci - ci) > RAD + 1 || Math.abs(c.cj - cj) > RAD + 1) mgUnload(W, R, k); } }
+  for (const [i, j] of m.need) { if (n >= budget) break; if (!m.chunks.has(i + ',' + j)) { mgLoad(W, R, i, j); n++; } }
+  if (m.dirty) { m.dirty = false; W.statics = [...m.chunks.values()].map((c) => c.draw); }
+}
+function mapMegapole(R, ctx) {
+  const W = new World(); W.name = 'Mégapole infinie — tram, métro & rues sans fin'; W.bounds = 1e9; W.nBuildings = 900;
+  const { P, RW } = MG; W.mg = { chunks: new Map(), ci: 1e9, cj: 1e9, need: [], dirty: true, lanes: new Map(), pc: [1e9, 1e9], R, ctx };
+  W.ground = () => 0; W.groundN = () => [0, 1, 0]; W.statics = [];
+  W.city = { P, RW, N: 1e9, inf: true }; W.sig = (i, j, ax) => sigAt(i, j, ax, G.t)[0]; W.sigInfo = (i, j, ax) => sigAt(i, j, ax, G.t);
+  W.stream = (x, z, budget = 2) => { mgStream(W, R, x, z, budget); mgTraffic(W, R, ctx, x, z); };
+  mgStream(W, R, 0, 0, 999);
+  const poiCache = { k: '', v: [] };
+  W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: () => 50,
+    get poi() {
+      const g = G.gm, x = g ? g.p[0] : 0, z = g ? g.p[2] : 0, bi = Math.floor(x / P), bj = Math.floor(z / P), k = bi + ',' + bj; if (poiCache.k === k) return poiCache.v;
+      const L = []; for (let i = bi - 5; i <= bi + 5; i++) for (let j = bj - 5; j <= bj + 5; j++) { const q = mgPoi(i, j); if (q) L.push(q); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, fx: s.x - 2.5, fz: s.z - 5.5, r: 9, rf: 3.4 }); }
+      L.sort((a, c) => Math.hypot(a.x - x, a.z - z) - Math.hypot(c.x - x, c.z - z)); poiCache.k = k; poiCache.v = L.slice(0, 16); return poiCache.v;
+    },
+    side: (x, z, vx, vz) => { const i = Math.round(x / P), j = Math.round(z / P), ox = x - i * P, oz = z - j * P, inX = Math.abs(ox) < RW / 2, inZ = Math.abs(oz) < RW / 2; if (inX && inZ) return null; if (inX) return vz < -3 ? ox < -1.5 : vz > 3 ? ox > 1.5 : null; if (inZ) return vx > 3 ? oz < -1.5 : vx < -3 ? oz > 1.5 : null; return null; },
+    zone: (x, z) => { const i = Math.round(x / P), j = Math.round(z / P), ax = Math.abs(x - i * P), az = Math.abs(z - j * P), H = RW / 2, inX = ax < H, inZ = az < H; if (!inX && !inZ) return null; if (inX && inZ) return { inter: [i, j] }; if (inX) return { road: 'ns', i, j, cw: az > 15.6 && az < 18.4 ? 'ns' : null }; return { road: 'ew', i, j, cw: ax > 15.6 && ax < 18.4 ? 'ew' : null }; } };
+  setRoute(W, { p: [0, 3, 330] }, [[0, 9, 280], [0, 6, 220], [0, 12, 160], [0, 7, 110], [-48, 7, 96], [-96, 10, 96], [-96, 7, 48], [-96, 26, 0], [-96, 7, -48], [-48, 7, -96], [0, 7, -96], [0, 11, -150], [0, 6, -210]], 4.2); autoFixGates(W);
+  return W;
+}
+
+/* ---------- circulation & trams : voies longues, véhicules recyclés autour du joueur ---------- */
+const MG_D = 40000;
+function mgLaneMake(W, R, ctx, axis, k, off, dir, vmax, tram) {
+  const { P, RW } = MG, vert = axis === 'ns', c = k * P + off, A = vert ? [c, dir < 0 ? MG_D : -MG_D] : [dir > 0 ? -MG_D : MG_D, c], B = vert ? [c, dir < 0 ? -MG_D : MG_D] : [dir > 0 ? MG_D : -MG_D, c];
+  const ln = { path: [A, B], L: 2 * MG_D, vmax, cars: [], ux: vert ? 0 : dir, uz: vert ? dir : 0, stops: [], axis, k, off, dir, tram: !!tram, vert, A0: vert ? A[1] : A[0], stn: [] }; (W.lanes || (W.lanes = [])).push(ln); return ln;
+}
+const mgLaneS = (ln, x, z) => Math.abs((ln.vert ? z : x) - ln.A0);
+function mgLaneStops(ln, pc) {
+  const { P, RW } = MG, kc = Math.round(pc / P); ln.kc = kc; ln.stops.length = 0; ln.stn.length = 0;
+  for (let q = kc - 14; q <= kc + 14; q++) {
+    const cc = q * P - ln.dir * (RW / 2 + 6.5); ln.stops.push({ s: Math.abs(cc - ln.A0), i: ln.vert ? ln.k : q, j: ln.vert ? q : ln.k, ax: ln.vert ? 'ns' : 'ew' });
+    if (ln.tram && mgMod(q, 2) === 0) ln.stn.push({ s: Math.abs((q + 0.5) * P - ln.A0), id: q });
+  }
+}
+function mgFill(W, R, ctx, ln, px, pz) {
+  const rand = rng((Math.imul(ln.k, 2654435761) ^ (ln.off * 1000 | 0) ^ (ln.vert ? 77 : 5)) >>> 0), pc = ln.vert ? pz : px, tf = { aucun: 0, normal: 1, dense: 0.6 }[S.traffic]; mgLaneStops(ln, pc);
+  if (ln.tram) { const tint = [[0.15, 0.55, 0.85], [0.85, 0.2, 0.2], [0.15, 0.65, 0.4], [0.9, 0.6, 0.1]][mgMod(ln.k, 4)], cars = makeCars(R, ctx.cache, [['tram', 2, tint]], tint, rand), s0 = Math.abs(pc - ln.A0) + (rand() - 0.5) * 300;
+    const tr = new Train(R, W, { path: ln.path, y: 0.11, speed: 0, s0, cars, loop: false }); tr.tram = true; tr.vmax = ln.vmax; tr.lane = ln; tr.base = ln.vmax; W.trains.push(tr); ln.cars.push(tr); return; }
+  if (tf === 0) return; const sp = 190 * (tf === undefined ? 1 : tf), n = Math.max(2, Math.floor(1400 / sp)), sc = Math.abs(pc - ln.A0);
+  for (let i = 0; i < n; i++) { const kind = pickKind(rand, false), cars = makeCars(R, ctx.cache, [[kind, 1, kind === 'taxi' ? [0.95, 0.78, 0.1] : null]], null, rand); const tr = new Train(R, W, { path: ln.path, y: 0.06, road: true, speed: ln.vmax, s0: sc - 700 + i * sp + (rand() - 0.5) * sp * 0.35 + cars[0].len, cars }); W.trains.push(tr); tr.lane = ln; tr.vmax = ln.vmax; ln.cars.push(tr); }
+}
+function mgLaneDrop(W, ln) {
+  for (const tr of ln.cars) { if (tr.owned) { tr.lane = null; continue; } const i = W.trains.indexOf(tr); if (i >= 0) W.trains.splice(i, 1); for (const c of tr.cars) { const j = W.moving.indexOf(c.box); if (j >= 0) W.moving.splice(j, 1); } }
+  const i = W.lanes.indexOf(ln); if (i >= 0) W.lanes.splice(i, 1);
+}
+function mgTraffic(W, R, ctx, x, z) {
+  const m = W.mg, { P } = MG, pi = Math.round(x / P), pj = Math.round(z / P); if (!m.lanes) return; const dtm = clamp(G.t - (m.t0 === undefined ? G.t : m.t0), 0, 0.25); m.t0 = G.t;
+  if (m.pc[0] !== pi || m.pc[1] !== pj) {
+    m.pc = [pi, pj]; const want = new Set();
+    for (const [axis, c] of [['ns', pi], ['ew', pj]]) for (let k = c - 2; k <= c + 2; k++) want.add(axis + k);
+    for (const key of [...m.lanes.keys()]) { const axis = key.slice(0, 2), k = +key.slice(2), c = axis === 'ns' ? pi : pj; if (Math.abs(k - c) > MG.UNL) { for (const ln of m.lanes.get(key)) mgLaneDrop(W, ln); m.lanes.delete(key); } }
+    for (const key of want) if (!m.lanes.has(key)) {
+      const axis = key.slice(0, 2), k = +key.slice(2), tram = axis === 'ns' ? mgTramX(k) : mgTramZ(k), o1 = tram ? 5.8 : 3.6, o2 = tram ? 9.4 : 7.6, L = [];
+      for (const [off, dir, v] of [[o1, axis === 'ns' ? -1 : 1, 13.5], [o2, axis === 'ns' ? -1 : 1, 11], [-o1, axis === 'ns' ? 1 : -1, 13], [-o2, axis === 'ns' ? 1 : -1, 10.5]]) L.push(mgLaneMake(W, R, ctx, axis, k, off, dir, v, false));
+      if (tram) for (const [off, dir] of [[2.8, axis === 'ns' ? -1 : 1], [-2.8, axis === 'ns' ? 1 : -1]]) L.push(mgLaneMake(W, R, ctx, axis, k, off, dir, 11, true));
+      m.lanes.set(key, L); for (const ln of L) mgFill(W, R, ctx, ln, x, z);
+    }
+  }
+  /* recyclage des véhicules trop loin, mise à jour des arrêts */
+  for (const L of m.lanes.values()) for (const ln of L) {
+    const pc = ln.vert ? z : x, sc = Math.abs(pc - ln.A0); if (Math.round(pc / P) !== ln.kc) mgLaneStops(ln, pc);
+    for (const tr of ln.cars) {
+      if (tr.owned) continue; const d = tr.s - sc;
+      if (tr.tram) {
+        let vt = tr.base, near = null; for (const sn of ln.stn) { const dd = sn.s - (tr.s - tr.len / 2); if (dd > -2 && dd < 70 && sn.id !== tr.served) { near = sn; break; } }
+        if (near) { const dd = near.s - (tr.s - tr.len / 2); if (dd < 1.2 && tr.speed < 0.6) { tr.dwell = (tr.dwell || 0) + dtm; vt = 0; if (tr.dwell > 8) { tr.served = near.id; tr.dwell = 0; } } else vt = Math.min(vt, Math.sqrt(Math.max(0.01, dd - 0.6) * 2.2)); } else tr.dwell = 0;
+        tr.vmax = vt;
+        if (Math.abs(d) > 900) { const ns = d > 0 ? sc - 650 - Math.random() * 120 : sc + 650 + Math.random() * 120; if (ln.cars.every((o) => o === tr || Math.abs(o.s - ns) > 120)) { tr.s = ns; tr.speed = 0; tr.served = null; } }
+      } else if (Math.abs(d) > 780) { const ns = d > 0 ? sc - 700 - Math.random() * 60 : sc + 700 + Math.random() * 60; if (ln.cars.every((o) => o === tr || Math.abs(o.s - ns) > 30)) { tr.s = ns; tr.speed = tr.vmax; } }
+    }
+  }
+}
 /* ============================ MUSIQUE : 100 % synthétisée dans le navigateur (aucun échantillon, aucun enregistrement : libre de droits) ============================ */
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const MS = {
@@ -3294,8 +3458,9 @@ function pedPlace(W, p, dt) {
   if (p.st === 'walk') p.yaw = Math.atan2(-dx, -dz); const b = p.box; if (p.st === 'down') { b.c = [x, -80, z]; b.v = [0, 0, 0]; } else { b.c = [x, 0.9, z]; b.v = [p.vx, 0, p.vz]; }
 }
 function pedsTick(W, dt) {
-  if (!W.peds) return; const { P, N } = W.city; G.crossObs = [];
+  if (!W.peds) return; const { P, N } = W.city; G.crossObs = []; const inf = W.city.inf, pp = G.gm ? G.gm.p : D.p, pbi = Math.round(pp[0] / P), pbj = Math.round(pp[2] / P);
   for (const p of W.peds) {
+    if (inf && p.st !== 'down' && !(p.chatT > 0) && Math.abs(p.x - pp[0]) + Math.abs(p.z - pp[2]) > 330) { const r = p.rand, n = { k: (r() * 2) | 0, i: pbi + ((r() * 7) | 0) - 3, j: pbj + ((r() * 7) | 0) - 3, sx: r() < 0.5 ? -1 : 1, sz: r() < 0.5 ? -1 : 1 }, nx = pedNext(n, N, r, null); p.a = n; p.b = nx[0]; p.kind = nx[2]; p.t = r(); p.st = 'walk'; }
     if (p.st === 'down') { p.dn -= dt; if (p.dn <= 0) { p.st = 'walk'; p.t = 0; } pedPlace(W, p, 0); continue; }
     if (p.chatT > 0) { p.chatT -= dt; p.vx = p.vz = 0; p.box.v = [0, 0, 0]; pedPlace(W, p, 0); if (p.face !== undefined) p.yaw = p.face; if (p.chatT <= 0) p.face = undefined; continue; }
     if (p.st === 'wait') { if (pedAllowed(W, p)) p.st = 'walk'; else { pedPlace(W, p, 0); p.vx = p.vz = 0; p.box.v = [0, 0, 0]; continue; } }
@@ -3348,7 +3513,7 @@ function gInput(kind) {
 /* ---------- démarrage ---------- */
 function gmStart(w) {
   gmInit(); const info = w.gm || (w.gm = gGeneric(w)), mode = GSPEC[S.move] ? S.move : 'voiture', sp = GSPEC[mode], foot = sp.kind === 'foot', s0 = foot ? info.spawn.foot : info.spawn.veh;
-  if (w.city && !w.peds) makePeds(w, 80); if (!w.city && !w.talkers) gSeedTalkers(w, info);
+  if (w.stream) w.stream(s0.x, s0.z, 999); if (w.city && !w.peds) makePeds(w, w.city.inf ? 110 : 80); if (!w.city && !w.talkers) gSeedTalkers(w, info);
   const g = G.gm = { mode, spec: sp, kind: sp.kind, p: [s0.x, 0, s0.z], yaw: s0.yaw, vx: 0, vz: 0, vy: 0, steer: 0, pitch: 0, look: 0, camYaw: s0.yaw, onGround: true, jumps: 0, salto: 0, walkD: 0, stepD: 0, bob: 0, bst: 1, boostOn: false, boostTog: false, bstDelay: 0, bfov: 0, dmg: 0, spd: 0, slip: 0, drift: 0, driftT: 0, spawn: s0, info, q: null, nextQ: 1.5, speedT: 0, wrongT: 0, roadT: 0, cool: {}, infr: 0, brake: 0, pp: null, flash: 0, lastRoll: 0, camP: null, trip: 0 };
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
@@ -3598,6 +3763,8 @@ function gHud(g, dt) {
 /* ---------- mise à jour du mode au sol ---------- */
 function gmUpdate(dt) {
   const g = G.gm, W = G.world, c = gInput(g.kind), foot = g.kind === 'foot', bird = g.kind === 'bird'; g.lastThr = c.thr || 0;
+  if (W.stream) W.stream(g.p[0], g.p[2], 2);
+  if (G.ride) { mgRideTick(g, W, dt); gHud(g, dt); return; }
   if (ftTick(g, W, c)) { gHud(g, dt); return; }
   if (padBtn(9) || keyEdge('Escape') || keyEdge('KeyP')) { pause(); return; }
   if (keyEdge('KeyN')) Music.next(1);
@@ -3855,7 +4022,7 @@ Object.assign(SFX, {
   nope: (c, o, t, v = 1) => { tn(c, o, t, 300, 0.12, 0.12 * v, 'square', 260); tn(c, o, t + 0.14, 210, 0.22, 0.12 * v, 'square', 180); },
 });
 Object.assign(GSPEC, { train: { kind: 'train', name: 'Train', mesh: 'train', len: 20, w: 3, h: 4.3, r: 1.5, cd: 26, ch: 8 } });
-GLIMIT.aeroport = 30;
+GLIMIT.aeroport = 30; GLIMIT.megapole = 50;
 
 /* ---------- véhicules pilotables (même table pour le trafic, les véhicules garés et les locations) ---------- */
 const VK = {
@@ -3997,6 +4164,7 @@ function gAiDecide(g, tg, offer) {
   const k = tg.vk, tr = gAiTraits(tg), cost = AI_COST[k] || 60, night = S.time === 'nuit';
   if ((k === 'avion' && CAREER.pts < 8) || (k === 'cessna' && CAREER.pts < 5)) return { ok: false, text: aiPick(AI_NO.pilot), hard: true };
   if (tg.speed > 2.5) return { ok: false, text: aiPick(AI_NO.moving), hard: true };
+  if (k === 'tram' && CAREER.pts < 4) return { ok: false, text: 'Il me faut un permis avec au moins 4 points (tu en as ' + Math.max(0, CAREER.pts) + ').', hard: true };
   if (k === 'train' && CAREER.pts < 6) return { ok: false, text: 'Il me faut un permis avec au moins 6 points (tu en as ' + Math.max(0, CAREER.pts) + ').', hard: true };
   if (offer && CAREER.cash < cost) return { ok: false, text: aiPick(AI_NO.poor), hard: true };
   let p = (AI_BASE[k] ?? 0.3) + 0.35 * (tr.kind - 0.5) - 0.3 * (tr.wary - 0.5) + 0.25 * (CAREER.pts / 12 - 0.5) - Math.min(0.25, CAREER.fines / 4000) - (night ? 0.08 : 0) - Math.min(0.2, (g.infr || 0) * 0.04) + (offer ? 0.38 : 0);
@@ -4015,7 +4183,7 @@ function gFindTarget(g, W) {
   for (const t of W.trains) {
     if (t.owned || t.plane) continue;
     if (t.road && t.cars.length === 1) { const b = t.cars[0].box; if (!b) continue; const d = Math.hypot(b.c[0] - px, b.c[2] - pz); if (d < 5.2) offer(d, { src: 'traffic', ref: t, vk: t.cars[0].kind || 'car', id: ((t.s * 10) | 0) + 1000, speed: Math.abs(t.speed), x: b.c[0], z: b.c[2], name: VWORD[t.cars[0].kind || 'car'], d }); }
-    else if (!t.road) { let dm = 1e9; for (const c of t.cars) { if (!c.box) continue; const d = Math.hypot(c.box.c[0] - px, c.box.c[2] - pz) - c.len / 2; if (d < dm) dm = d; } if (dm < 7) offer(dm, { src: 'train', ref: t, vk: 'train', id: (t.L | 0) + t.cars.length * 31, speed: Math.abs(t.speed), x: t.cars[0].box.c[0], z: t.cars[0].box.c[2], name: VWORD.train, d: dm }); }
+    else if (!t.road) { let dm = 1e9; for (const c of t.cars) { if (!c.box) continue; const d = Math.hypot(c.box.c[0] - px, c.box.c[2] - pz) - c.len / 2; if (d < dm) dm = d; } if (dm < 7) offer(dm, { src: 'train', ref: t, vk: t.tram ? 'tram' : 'train', id: ((t.s * 3) | 0) % 997 + t.cars.length * 31 + (t.tram ? 7 : 0), speed: Math.abs(t.speed), x: t.cars[0].box.c[0], z: t.cars[0].box.c[2], name: t.tram ? VWORD.tram : VWORD.train, d: dm }); }
   }
   return best;
 }
@@ -4032,7 +4200,7 @@ function gAsk(g, W, tg, offer) {
 }
 function gBoard(g, W, tg, cost) {
   if (cost) { CAREER.cash -= cost; saveCareer(); }
-  if (tg.vk === 'train') return gTrainBoard(g, W, tg.ref);
+  if (tg.vk === 'train' || tg.vk === 'tram') return gTrainBoard(g, W, tg.ref);
   let spec, mode, tint;
   if (tg.src === 'parked') { const p = tg.ref; spec = Object.assign({}, p.spec); mode = p.mode; tint = p.tint; gParkRemove(W, p); g.yawSet = p.yaw; }
   else {
@@ -4057,7 +4225,7 @@ function gExit(g, W) {
   if (g.spec.plane) JA.stop();
   if (g.kind === 'train') {
     const t = g.tr; if (!t || Math.abs(t.speed) > 0.6) { toast('ARRÊTE LE TRAIN', 'crash', 1, 'descends seulement à l’arrêt'); sfx('nope'); return; }
-    t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; const f = fwdOf(g.yaw), r = rgtOf(g.yaw); let x = g.p[0] - f[0] * 4 + r[0] * 3.2, z = g.p[2] - f[1] * 4 + r[1] * 3.2; if (!gFree(W, x, z, 0.6)) { x = g.p[0] - f[0] * 4 - r[0] * 3.2; z = g.p[2] - f[1] * 4 - r[1] * 3.2; }
+    t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; if (t.lane0) { if (W.lanes && W.lanes.includes(t.lane0)) { t.lane = t.lane0; t.lane0.cars.push(t); } else { const i = W.trains.indexOf(t); if (i >= 0) W.trains.splice(i, 1); for (const c of t.cars) { const j = W.moving.indexOf(c.box); if (j >= 0) W.moving.splice(j, 1); } } t.lane0 = null; } const f = fwdOf(g.yaw), r = rgtOf(g.yaw); let x = g.p[0] - f[0] * 4 + r[0] * 3.2, z = g.p[2] - f[1] * 4 + r[1] * 3.2; if (!gFree(W, x, z, 0.6)) { x = g.p[0] - f[0] * 4 - r[0] * 3.2; z = g.p[2] - f[1] * 4 - r[1] * 3.2; }
     gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x, z, yaw: g.yaw }); return;
   }
   if (g.spd > 1.6) { toast('ARRÊTE-TOI D’ABORD', 'crash', 1, 'descends à l’arrêt'); sfx('nope'); return; }
@@ -4075,7 +4243,8 @@ function gInteract(g, W, c, dt) {
   if (g.board) { gHint(''); return; }
   if (g.kind === 'foot') {
     if (W.parked) for (let i = W.parked.length - 1; i >= 0; i--) { const p = W.parked[i]; if (p.tmp && gOnLane(W, p.x, p.z) && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 60) gParkRemove(W, p); }
-    const tg = gFindTarget(g, W);
+    const tg = gFindTarget(g, W), ms = W.mg ? mgStationNear(W, g.p[0], g.p[2]) : null;
+    if (ms && (!tg || tg.d > 3)) { gHint('<b>T</b> / <b>X</b> : prendre le métro — <b>' + ms.name + '</b> <span class="dim">(ligne ' + ms.line + ' · 2 €)</span>'); if (c.use) mgMetroOpen(g, W, ms); return; }
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
     if (tg.src === 'ped') { gHint('<b>X</b> / <b>T</b> : saluer ' + tg.name + (g.chat && g.chat.ref === tg.ref && G.t - g.chat.t < 9 ? '<br><span class="warn">encore : continuer la conversation</span>' : '')); if (c.use) gTalk(g, W, tg); return; }
     const stopped = tg.speed <= 2.5; gHint('<b>T</b> / <b>X</b> : demander à conduire ' + tg.name + (stopped ? '' : ' <span class="dim">(en mouvement)</span>') + (g.ask && g.ask.offer && G.t - g.ask.t < 6 ? '<br><span class="warn">encore une fois : proposer de payer</span>' : ''));
@@ -4090,8 +4259,8 @@ function gHint(t) { if (!HX.hint) return; const h = S.hud === 'oui' ? t : ''; se
 /* ============================ CONDUITE D'UN TRAIN ============================ */
 const TRAIN_V = { tgvHead: 83, tgvMid: 83, tgvTail: 83, ter: 44, loco: 27, wagon: 25 };
 function gTrainBoard(g, W, t) {
-  const c0 = t.cars[0], vmax = TRAIN_V[c0.kind] || 40; t.owned = true; t.loop0 = t.loop; t.loop = false;
-  const spec = Object.assign({}, GSPEC.train, { len: c0.len, name: c0.kind && c0.kind.startsWith('tgv') ? 'TGV' : c0.kind === 'loco' ? 'Train de fret' : 'Train', vmax, acc: c0.kind && c0.kind.startsWith('tgv') ? 1.7 : c0.kind === 'loco' ? 1.1 : 1.9 });
+  const c0 = t.cars[0], vmax = TRAIN_V[c0.kind] || 40; t.owned = true; t.loop0 = t.loop; t.loop = false; if (t.lane) { const i = t.lane.cars.indexOf(t); if (i >= 0) t.lane.cars.splice(i, 1); t.lane0 = t.lane; t.lane = null; }
+  const spec = Object.assign({}, GSPEC.train, { len: c0.len, name: c0.kind && c0.kind.startsWith('tgv') ? 'TGV' : c0.kind === 'loco' ? 'Train de fret' : c0.kind === 'tram' ? 'Tram' : 'Train', vmax, acc: c0.kind && c0.kind.startsWith('tgv') ? 1.7 : c0.kind === 'loco' ? 1.1 : c0.kind === 'tram' ? 1.5 : 1.9 });
   const h = gTrainHead(t); gSwitch(g, W, 'train', spec, { x: h.x, z: h.z, yaw: h.yaw }); g.tr = t; g.p[1] = h.y; g.lim = Math.round(vmax * 3.6);
 }
 function gTrainHead(t) {
@@ -4334,10 +4503,10 @@ function ftEl() {
 function ftRender() {
   const el = ftEl(); if (!FT.open) { el.style.display = 'none'; return; }
   const rows = FT.list.map((o, i) => '<div class="ftr' + (i === FT.sel ? ' on' : '') + '"><span>' + o.n + '</span><b>' + (o.d < 1000 ? Math.round(o.d) + ' m' : (o.d / 1000).toFixed(1) + ' km') + '</b></div>').join('');
-  el.innerHTML = '<div class="fth">⚡ VOYAGE RAPIDE</div><div class="ftl">' + (rows || '<div class="ftr"><span>Aucun lieu sur cette carte</span></div>') + '</div><div class="ftf">↑↓ choisir · Entrée / A : y aller · N / Y : poser un repère ici · Suppr / X : effacer le repère · Échap / B : fermer</div>'; el.style.display = 'block';
+  el.innerHTML = '<div class="fth">' + (FT.metro ? '🚇 MÉTRO · station ' + FT.metro.name + ' · ticket 2 €' : '⚡ VOYAGE RAPIDE') + '</div><div class="ftl">' + (rows || '<div class="ftr"><span>Aucun lieu sur cette carte</span></div>') + '</div><div class="ftf">' + (FT.metro ? '↑↓ choisir la destination · Entrée / A : monter dans la rame · Échap / B : fermer' : '↑↓ choisir · Entrée / A : y aller · N / Y : poser un repère ici · Suppr / X : effacer le repère · Échap / B : fermer') + '</div>'; el.style.display = 'block';
   const on = el.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
 }
-function ftClose() { FT.open = false; ftRender(); }
+function ftClose() { FT.open = false; FT.metro = null; ftRender(); }
 function ftOpen(g, W) { FT.list = ftBuild(g, W); FT.sel = 0; FT.open = true; FT.ly = 0; sfx('open'); ftRender(); }
 function ftGo(g, W, o) {
   const bird = g.kind === 'bird', gy = W.ground(o.x, o.z);
@@ -4354,10 +4523,53 @@ function ftTick(g, W, c) {
   const n = FT.list.length;
   if (mv && n) { FT.sel = (FT.sel + mv + n) % n; sfx('tick'); ftRender(); }
   if (keyEdge('Escape') || keyEdge('KeyJ') || padBtn(1) || padBtn(11) || padBtn(9)) { ftClose(); sfx('back'); return true; }
-  if (keyEdge('KeyN') || padBtn(3)) { const m = ftMarks(W); if (m.length >= 12) { toast('TROP DE REPÈRES', 'crash', 1.2, 'efface-en un (Suppr / X)'); } else { m.push({ n: 'Repère ' + (m.length + 1), x: +g.p[0].toFixed(1), z: +g.p[2].toFixed(1), yaw: +g.yaw.toFixed(3) }); ftSaveMarks(W, m); FT.list = ftBuild(g, W); FT.sel = FT.list.findIndex((o) => o.mark === m.length - 1); toast('REPÈRE POSÉ', '', 1.1, m[m.length - 1].n); sfx('ding'); ftRender(); } return true; }
-  if ((keyEdge('Delete') || keyEdge('Backspace') || padBtn(2)) && n) { const o = FT.list[FT.sel]; if (o && o.mark !== undefined) { const m = ftMarks(W); m.splice(o.mark, 1); ftSaveMarks(W, m); FT.list = ftBuild(g, W); FT.sel = Math.min(FT.sel, Math.max(0, FT.list.length - 1)); toast('REPÈRE EFFACÉ', '', 1, o.n.replace('📍 ', '')); sfx('tick'); ftRender(); } else sfx('nope'); return true; }
-  if ((keyEdge('Enter') || keyEdge('Space') || keyEdge('KeyE') || keyEdge('KeyT') || padBtn(0)) && n) { const o = FT.list[FT.sel]; ftClose(); ftGo(g, W, o); return false; }
+  if (!FT.metro && (keyEdge('KeyN') || padBtn(3))) { const m = ftMarks(W); if (m.length >= 12) { toast('TROP DE REPÈRES', 'crash', 1.2, 'efface-en un (Suppr / X)'); } else { m.push({ n: 'Repère ' + (m.length + 1), x: +g.p[0].toFixed(1), z: +g.p[2].toFixed(1), yaw: +g.yaw.toFixed(3) }); ftSaveMarks(W, m); FT.list = ftBuild(g, W); FT.sel = FT.list.findIndex((o) => o.mark === m.length - 1); toast('REPÈRE POSÉ', '', 1.1, m[m.length - 1].n); sfx('ding'); ftRender(); } return true; }
+  if (!FT.metro && (keyEdge('Delete') || keyEdge('Backspace') || padBtn(2)) && n) { const o = FT.list[FT.sel]; if (o && o.mark !== undefined) { const m = ftMarks(W); m.splice(o.mark, 1); ftSaveMarks(W, m); FT.list = ftBuild(g, W); FT.sel = Math.min(FT.sel, Math.max(0, FT.list.length - 1)); toast('REPÈRE EFFACÉ', '', 1, o.n.replace('📍 ', '')); sfx('tick'); ftRender(); } else sfx('nope'); return true; }
+  if ((keyEdge('Enter') || keyEdge('Space') || keyEdge('KeyE') || keyEdge('KeyT') || padBtn(0)) && n) { const o = FT.list[FT.sel]; if (FT.metro) { mgRide(g, W, o); return false; } ftClose(); ftGo(g, W, o); return false; }
   return true;
+}
+/* ============================ VILLE INFINIE : tram conduisible, métro (voyage entre stations), recyclage des piétons ============================ */
+Object.assign(SFX, {
+  subway: (c, o, t, v = 1) => { nz(c, o, t, 3.6, 0.22 * v, 220, 70, 'lowpass', 0.8, 0.5); nz(c, o, t + 0.2, 3.2, 0.08 * v, 2200, 900, 'bandpass', 1.2, 0.6); },
+  metrochime: (c, o, t, v = 1) => { tn(c, o, t, 784, 0.35, 0.1 * v, 'sine'); tn(c, o, t + 0.22, 587, 0.5, 0.1 * v, 'sine'); },
+});
+TRAIN_V.tram = 18; VWORD.tram = 'le tram'; AI_BASE.tram = 0.28; AI_COST.tram = 40;
+AI_YES.tram = ['Je termine mon service : prends les commandes, respecte les arrêts !', 'Permis tramway vérifié. Bonne ligne !', 'D’accord, mais ne grille pas les feux.'];
+AI_NO.tram = ['Seuls les conducteurs de la compagnie conduisent le tram.', 'Règlement : pas de passager aux commandes.'];
+
+/* ---------- métro : stations proches, liste, trajet ---------- */
+function mgStationNear(W, x, z, R = 8) {
+  if (!W.mg) return null; const P = MG.P, bi = Math.round(x / P), bj = Math.round(z / P);
+  for (let i = bi - 1; i <= bi + 1; i++) for (let j = bj - 1; j <= bj + 1; j++) { const s = mgStation(i, j); if (s && Math.hypot(s.x - 1.4 - x, s.z - 3.5 - z) < R) return s; }
+  return null;
+}
+function mgStationsAround(W, x, z, maxD) {
+  const P = MG.P, bi = Math.round(x / P), bj = Math.round(z / P), r = Math.ceil(maxD / P), L = [];
+  for (let i = bi - r; i <= bi + r; i++) for (let j = bj - r; j <= bj + r; j++) { const s = mgStation(i, j); if (s) { const d = Math.hypot(s.x - x, s.z - z); if (d <= maxD) L.push({ st: s, d }); } }
+  return L.sort((a, b) => a.d - b.d);
+}
+function mgMetroOpen(g, W, here) {
+  const L = mgStationsAround(W, g.p[0], g.p[2], 2600).filter((o) => !(o.st.i === here.i && o.st.j === here.j)).slice(0, 14);
+  if (!L.length) { toast('AUCUNE STATION', '', 1.2, 'pas d’autre station à portée'); return; }
+  FT.metro = here; FT.list = L.map((o) => ({ n: 'L' + o.st.line + ' · ' + o.st.name, x: o.st.x, z: o.st.z, d: o.d, st: o.st })); FT.sel = 0; FT.open = true; FT.ly = 0; sfx('open'); ftRender();
+}
+function mgRide(g, W, o) {
+  const cost = 2; if (CAREER.cash < cost) { toast('PAS ASSEZ D’ARGENT', 'crash', 1.2, 'un ticket coûte ' + cost + ' €'); sfx('nope'); return; }
+  CAREER.cash -= cost; saveCareer(); const from = FT.metro, d = Math.hypot(o.x - g.p[0], o.z - g.p[2]);
+  G.ride = { t: 0, dur: clamp(3.4 + d / 260, 4, 11), o, from, swapped: false, d }; sfx('metrochime'); setTimeout(() => sfx('subway'), 700);
+  if (!G.rideEl) { const e = document.createElement('div'); e.id = 'ride'; (H.hud.parentNode || document.body).appendChild(e); G.rideEl = e; }
+  G.rideEl.style.display = 'flex'; G.rideEl.style.opacity = 0; ftClose(); FT.metro = null;
+}
+function mgRideTick(g, W, dt) {
+  const r = G.ride, e = G.rideEl; r.t += dt; const k = r.t / r.dur, line = r.o.st.line, lc = MG_LINE[(line - 1) % MG_LINE.length];
+  const op = k < 0.12 ? k / 0.12 : k > 0.88 ? (1 - k) / 0.12 : 1; e.style.opacity = clamp(op, 0, 1).toFixed(2);
+  const stops = Math.max(1, Math.round(r.d / 190)), cur = Math.min(stops, Math.floor(k * stops) + 1);
+  e.innerHTML = '<div class="rl" style="border-color:rgb(' + lc.map((v) => Math.round(v * 255)).join(',') + ');color:rgb(' + lc.map((v) => Math.round(v * 255)).join(',') + ')">' + line + '</div><div class="rt">Ligne ' + line + ' · direction <b>' + r.o.st.name + '</b></div><div class="rs">' + (k < 0.86 ? 'Station ' + cur + ' / ' + stops : 'Prochain arrêt : <b>' + r.o.st.name + '</b> · descente côté quai') + '</div><div class="rb"><i style="width:' + (k * 100).toFixed(0) + '%"></i></div>';
+  if (!r.swapped && k > 0.5) {
+    r.swapped = true; const s = r.o.st, fx = s.x - 1.4, fz = s.z - 5.2; g.p = [fx, 0, fz]; g.yaw = Math.PI; g.camYaw = g.yaw; g.vx = g.vz = 0; g.pp = [fx, fz]; g.camP = null; g.wxv = [0, 0, 0]; g.pitch = 0; g.q = null;
+    if (W.stream) W.stream(fx, fz, 60); sfx('metrochime');
+  }
+  if (r.t >= r.dur) { e.style.display = 'none'; G.ride = null; toast('STATION ' + r.o.st.name.toUpperCase(), '', 2, 'ligne ' + line + ' · sortie à l’air libre'); sfx('door'); }
 }
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
@@ -4510,7 +4722,7 @@ function applyRes() {
 window.addEventListener('resize', applyRes);
 
 /* ---------- mondes ---------- */
-const MAPS = { gare: mapGare, triage: mapTriage, viaduc: mapViaduc, ville: mapVille, parc: mapParc, autoroute: mapAutoroute, arene: mapArene, port: mapPort, aeroport: mapAeroport };
+const MAPS = { gare: mapGare, triage: mapTriage, viaduc: mapViaduc, ville: mapVille, parc: mapParc, autoroute: mapAutoroute, arene: mapArene, port: mapPort, aeroport: mapAeroport, megapole: mapMegapole };
 function disposeWorld(w) { if (!w) return; for (const s of w.statics || []) R.free(s.mesh); if (w.ctx) for (const k in w.ctx.cache) R.free(w.ctx.cache[k]); }
 function menuCamFor(name, w) {
   if (name === 'gare' || name === 'triage') { const x0 = name === 'gare' ? 0 : -8; return (t) => { const z = 280 - ((t * 17) % 600), p = [x0 + 7 * Math.sin(t * 0.21), 5 + 2.5 * Math.sin(t * 0.37), z]; return { pos: p, target: [p[0] + 5 * Math.sin(t * 0.13), p[1] - 1 + Math.sin(t * 0.3), z - 40] }; }; }
@@ -4523,7 +4735,7 @@ function menuCamFor(name, w) {
   if (name === 'aeroport') return (t) => { const x = -700 + ((t * 26) % 1400); return { pos: [x, 20 + 6 * Math.sin(t * 0.3), 180 + 20 * Math.sin(t * 0.17)], target: [x + 80, 10, 330] }; };
   const s = w.spawn.p; return (t) => { const a = t * 0.12; return { pos: [s[0] + Math.cos(a) * 40, s[1] + 15, s[2] + Math.sin(a) * 40], target: [s[0], s[1] - 4, s[2]] }; };
 }
-function buildWorld(name) { const ctx = { cache: {}, rand: rng({ gare: 1234, triage: 4321, ville: 777, parc: 2468, autoroute: 1357, arene: 8642, port: 9753, aeroport: 5151 }[name] || 99) }, w = MAPS[name](R, ctx); w.ctx = ctx; w.key = name; w.station = name === 'gare' || name === 'triage'; w.menuCam = menuCamFor(name, w); return w; }
+function buildWorld(name) { const ctx = { cache: {}, rand: rng({ gare: 1234, triage: 4321, ville: 777, parc: 2468, autoroute: 1357, arene: 8642, port: 9753, aeroport: 5151, megapole: 3003 }[name] || 99) }, w = MAPS[name](R, ctx); w.ctx = ctx; w.key = name; w.station = name === 'gare' || name === 'triage'; w.menuCam = menuCamFor(name, w); return w; }
 async function ensureResolved() { if (S.cat === 'perso' && S.q && G.resolvedQ !== S.q) await resolveQuery(S.q); }
 async function buildRealWorld(signal) {
   await ensureResolved(); let lat, lon, label, pl = null;
@@ -4774,6 +4986,7 @@ function renderFrame(cam, fxExtra) {
   WX.frame(cam);
   const W = G.world, L0 = LIGHTS[S.time] || LIGHTS.dore, fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk })), aspect = R.W / R.H;
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
+  if (W.stream) W.stream(cam.pos[0], cam.pos[2], 2);
   const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) for (const d of t.draws) draws.push(d); WX.draws(draws);
   if (W.sigInfo) sigDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
   if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
@@ -4825,7 +5038,7 @@ const OPT = {
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
   boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['tlong', 'Très long (10 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
   boostm: [['maintenir', 'Maintenir le bouton B'], ['bascule', 'Appuyer pour activer / couper']], boostfx: [['oui', 'Oui (flammes, traits de vitesse)'], ['non', 'Non']],
-  map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['reel', 'Lieu réel — OpenStreetMap']],
+  map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['dore', 'Heure dorée'], ['jour', 'Plein jour'], ['nuit', 'Nuit néon']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
   fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
@@ -4862,7 +5075,7 @@ function menuItems() {
     if (S.move !== 'drone') it.push(sel('quest', 'Quêtes'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
-    else if (['ville', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'));
+    else if (['ville', 'megapole', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'));
     it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
     it.push({ sep: 'Règles' }, sel('race', 'Mode'), sel('gsize', 'Taille des portiques'), sel('crash', 'Collisions'));
   } else if (G.tab === 'image') {
