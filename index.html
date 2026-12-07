@@ -34,10 +34,11 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
 #vo{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);max-width:72vw;padding:8px 16px;border-radius:10px;background:rgba(8,12,22,.74);color:#fff;font-size:clamp(13px,2.2vh,19px);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
 #mm{position:absolute;right:16px;top:92px;width:min(230px,34vw);height:min(230px,34vw);border-radius:50%;border:2px solid rgba(255,255,255,.4);box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:5;pointer-events:auto;cursor:pointer;display:none}
-#clk{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:6;display:none;pointer-events:none;background:rgba(10,14,28,.62);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 14px;font-size:14px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}#clk span{color:#b9c4e6;font-size:12px}
+#cbox{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);width:min(760px,94vw);display:none;flex-direction:column;gap:6px;background:rgba(10,14,28,.94);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:10px 14px;z-index:12;color:#eef}#cbox .cbh{font-weight:700}#cbox .cbh span{color:#9fb;font-weight:400;margin-left:8px}#cbox .cbl{max-height:32vh;overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:15px;line-height:1.4}#cbox .cbm.me{color:#ffd88a}#cbox .cbm.ai b{color:#7fe3ff}#cbox .cbi{display:flex;gap:8px}#cbox input{flex:1;background:#0b1020;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;font-size:15px}#cbox button{background:#2a6;color:#fff;border:0;border-radius:8px;padding:0 14px;cursor:pointer}
+#clk{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:6;display:none;pointer-events:auto;cursor:pointer;background:rgba(10,14,28,.66);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:4px 16px;font-size:20px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}#clk span{color:#b9c4e6;font-size:12px}
 #venue .vnclk{display:block;font-size:12px;font-weight:400;color:#c9c0e6;margin-top:2px}#venue .vnmu{color:var(--va,#ffb347);font-size:13px}#venue .vntabs{display:flex;gap:8px}#venue .vntabs span{padding:4px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font-size:13px;opacity:.55}#venue .vntabs span.on{opacity:1;border-color:var(--va,#ffb347);color:var(--va,#ffb347)}#venue .vnhe{color:#ff6b9e}#venue .vnb,#venue .vnp{border-color:var(--va,#6a5a8a)}#venue .vnd.on{border-color:var(--va,#ffb347)}#venue .vnt{text-align:center}
 #venue{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,8,16,.86);z-index:9;color:#f2ecff;padding:2vh 3vw}#venue .vnt{font-size:20px;font-weight:700;letter-spacing:.04em}#venue .vnw{display:flex;gap:20px;align-items:stretch;width:min(900px,94vw)}#venue .vnb{position:relative;width:240px;border:2px solid #6a5a8a;border-radius:10px;background:#141126;overflow:hidden;flex:none}#venue .vnf{height:64px;box-sizing:border-box;padding:8px 10px 8px 56px;border-bottom:1px solid #2c2547;display:flex;flex-direction:column;justify-content:center;font-size:14px;opacity:.5}#venue .vnf small{color:var(--mut);font-size:11px}#venue .vnf.on{opacity:1;background:rgba(255,200,120,.13)}#venue .vnm{position:absolute;left:12px;font-size:30px;top:14px}#venue .vnp{flex:1;background:rgba(20,17,38,.95);border:1px solid #6a5a8a;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}#venue .vnh2{font-size:18px;font-weight:700}#venue .vna{color:#c9c0e6;font-size:14px}#venue .vnd{display:flex;justify-content:space-between;padding:7px 12px;border-radius:8px;border:1px solid transparent;font-size:15px}#venue .vnd.on{background:rgba(255,200,120,.16);border-color:rgba(255,200,120,.55)}#venue .vns{min-height:48px;font-size:15px;line-height:1.4}#venue .vnc{color:var(--mut);font-size:13px}#venue .vnf2{color:var(--mut);font-size:13px}
-#bm{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,16,.82);z-index:8;padding:2vh 3vw}#bm .bmh{width:min(1100px,94vw);display:flex;justify-content:space-between;color:#cfe;font-size:15px}#bm .bmh span{color:var(--mut)}#bmc{width:min(1100px,94vw);height:min(600px,68vh);border:1px solid rgba(120,200,255,.45);border-radius:12px;cursor:grab;background:#0a101e}#bm .bmi{width:min(1100px,94vw);min-height:42px;background:rgba(10,16,30,.9);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:8px 14px;font-size:15px}#bm .bmf{width:min(1100px,94vw);color:var(--mut);font-size:12.5px}
+#bm{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,16,.82);z-index:8;padding:2vh 3vw}#bm .bmh{width:min(1800px,98vw);display:flex;justify-content:space-between;color:#cfe;font-size:15px}#bm .bmh span{color:var(--mut)}#bmc{width:min(1800px,98vw);height:min(72vh,860px);border:1px solid rgba(120,200,255,.45);border-radius:12px;cursor:grab;background:#0a101e}#bm .bmi{width:min(1800px,98vw);min-height:42px;background:rgba(10,16,30,.9);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:8px 14px;font-size:15px}#bm .bmb{margin-top:6px;font-size:14px}#bm .bmb div{display:inline-block;margin-right:14px}#bm .bmb i{font-style:normal;color:#fff;border-radius:4px;padding:0 5px;margin-right:4px;font-weight:700}#bm .bmf{width:min(1800px,98vw);color:var(--mut);font-size:12.5px}
 .ftw{display:flex;gap:12px;align-items:flex-start}.ftw .ftl{flex:1;min-width:0}#ftm{width:170px;height:170px;border-radius:10px;border:1px solid rgba(120,200,255,.35);flex:none}
 #tsig{position:absolute;left:50%;top:64px;transform:translateX(-50%);padding:6px 14px;border-radius:10px;background:rgba(8,12,22,.78);color:#fff;font-size:clamp(12px,2vh,17px);z-index:5;pointer-events:none;display:none;white-space:nowrap}#tsig .tg{display:inline-block;vertical-align:-3px;margin-right:4px;background:#fff}#tsig .tg.v{width:5px;height:16px}#tsig .tg.h{width:18px;height:5px;background:#ff4a3d;margin-bottom:5px}#tsig .tg.y{width:10px;height:10px;transform:rotate(45deg);background:#ffb320}#tsig .warn{color:#ffd060}
 #tpid{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:min(290px,60vw);background:rgba(6,10,18,.88);border:1px solid rgba(255,184,40,.55);border-radius:10px;padding:8px 12px;z-index:5;pointer-events:none;display:none;font-family:ui-monospace,Menlo,monospace}#tpid .tph{display:flex;justify-content:space-between;align-items:center;color:#ffb828;font-size:14px;margin-bottom:6px;border-bottom:1px solid rgba(255,184,40,.3);padding-bottom:5px}#tpid .tph span{background:#ffb828;color:#111;border-radius:4px;padding:0 6px;font-weight:700}#tpid .tpr{display:flex;align-items:center;gap:8px;color:#ffd77a;font-size:14px;padding:2px 0}#tpid .tpr i{font-style:normal;color:#fff;border-radius:4px;padding:0 6px;font-weight:700;font-size:12px}#tpid .tpr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tpid .tpr b{color:#ffb828}#tpid .tpr b.now{color:#7dff9a}#tpid .tpw{margin-top:6px;color:#ff9a5a;font-size:12px}
@@ -150,7 +151,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
       <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
-      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Tram à la RATP</b> · annonces avec carillon (prochain arrêt, correspondance métro, fermeture des portes, direction) · <b>écrans d’arrêt</b> : approche d’un arrêt de tram, l’écran affiche les prochains passages (minutes) et les perturbations météo · <b>passants</b> : après quelques échanges (<kbd>T</kbd>) l’IA peut t’inviter <b>au café</b>, puis <b>chez elle</b>, puis te proposer <b>un taff</b> (livraison payée) — <kbd>T</kbd> pour accepter, ignore pour refuser<br><b>Heure du jeu</b> · 1 min réelle = 10 min dans le jeu (affichée en haut) · option Ambiance « Cycle jour / nuit » : aube, jour, crépuscule et nuit suivent l’horloge · cafés ouverts 6 h–23 h 30, bars 17 h–4 h (enseignes allumées quand c’est ouvert)<br><b>Cafés &amp; bars</b> · approche-toi d’un café / bar (<kbd>T</kbd> / <kbd>X</kbd> pour entrer) ou accepte l’invitation d’un passant : <kbd>↑</kbd> monter / <kbd>↓</kbd> descendre (cave, rez-de-chaussée, salon, rooftop), <kbd>←→</kbd> + <kbd>Entrée</kbd> commander · <kbd>C</kbd> discuter (6 sujets qui s’approfondissent, affinité, secrets, bons plans) · ambiance sonore et visuelle par étage · l’alcool interdit le volant<br><b>Grande carte</b> · <kbd>M</kbd> ou clic sur la mini-carte : carte plein écran (glisser, molette), choisis un lieu (clic ou <kbd>E</kbd>/<kbd>Q</kbd>) puis <kbd>Entrée</kbd> = GPS (trait rose sur la mini-carte + annonce vocale) ou <kbd>T</kbd> = y aller tout de suite<br><b>Mini-carte</b> · coin de l’écran, le haut = ton cap · <kbd>N</kbd> change le zoom (140 / 320 / 720 m) puis la masque · bleu = tram · violet « M » = métro · cyan = objectif · le panneau de voyage rapide a aussi sa carte<br><b>À pied, aller plus vite</b> · <kbd>Maj</kbd> (B) courir : l’<b>élan</b> monte, au-delà de 55 % c’est le <b>sprint</b> (~35 km/h, saut plus long) · <kbd>Z</kbd> / <kbd>Ctrl</kbd> (LT, ← croix) <b>glissade</b> · <kbd>X</kbd> (RT, → croix) <b>dash</b> (2 s de recharge) · <kbd>K</kbd> (croix ↑) <b>patins à roulettes</b><br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
+      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Tram à la RATP</b> · annonces avec carillon (prochain arrêt, correspondance métro, fermeture des portes, direction) · <b>écrans d’arrêt</b> : approche d’un arrêt de tram, l’écran affiche les prochains passages (minutes) et les perturbations météo · <b>passants</b> : après quelques échanges (<kbd>T</kbd>) l’IA peut t’inviter <b>au café</b>, puis <b>chez elle</b>, puis te proposer <b>un taff</b> (livraison payée) — <kbd>T</kbd> pour accepter, ignore pour refuser<br><b>Paul (IA)</b> · <kbd>I</kbd> ou clic sur l’horloge : discussion écrite libre (heure, météo, prochain tram, « emmène-moi au bar / à la station ») ; sa voix est la voix masculine française du navigateur (Paul sous Windows) · <kbd>B</kbd> manette = grande carte (sprint / nitro sur <kbd>RB</kbd>, réglable)<br><b>Régler l’heure</b> · menu « Heure de départ » (aube, matin, midi… minuit), en jeu <kbd>]</kbd> / <kbd>[</kbd> = +1 h / −1 h (avec <kbd>Maj</kbd> : ±10 min), ou dis à Paul « mets l’heure à 22h30 », « passe à minuit », « avance de deux heures »<br><b>Heure du jeu</b> · 1 min réelle = 10 min dans le jeu (affichée en haut) · option Ambiance « Cycle jour / nuit » : aube, jour, crépuscule et nuit suivent l’horloge · cafés ouverts 6 h–23 h 30, bars 17 h–4 h (enseignes allumées quand c’est ouvert)<br><b>Cafés &amp; bars</b> · approche-toi d’un café / bar (<kbd>T</kbd> / <kbd>X</kbd> pour entrer) ou accepte l’invitation d’un passant : <kbd>↑</kbd> monter / <kbd>↓</kbd> descendre (cave, rez-de-chaussée, salon, rooftop), <kbd>←→</kbd> + <kbd>Entrée</kbd> commander · <kbd>C</kbd> discuter (6 sujets qui s’approfondissent, affinité, secrets, bons plans) · ambiance sonore et visuelle par étage · l’alcool interdit le volant<br><b>Grande carte</b> · <kbd>M</kbd> ou clic sur la mini-carte : carte plein écran (glisser, molette), choisis un lieu (clic ou <kbd>E</kbd>/<kbd>Q</kbd>) puis <kbd>Entrée</kbd> = GPS (trait rose sur la mini-carte + annonce vocale) ou <kbd>T</kbd> = y aller tout de suite<br><b>Mini-carte</b> · coin de l’écran, le haut = ton cap · <kbd>N</kbd> change le zoom (140 / 320 / 720 m) puis la masque · bleu = tram · violet « M » = métro · cyan = objectif · le panneau de voyage rapide a aussi sa carte<br><b>À pied, aller plus vite</b> · <kbd>Maj</kbd> (B) courir : l’<b>élan</b> monte, au-delà de 55 % c’est le <b>sprint</b> (~35 km/h, saut plus long) · <kbd>Z</kbd> / <kbd>Ctrl</kbd> (LT, ← croix) <b>glissade</b> · <kbd>X</kbd> (RT, → croix) <b>dash</b> (2 s de recharge) · <kbd>K</kbd> (croix ↑) <b>patins à roulettes</b><br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
     </div>
@@ -233,7 +234,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -2382,7 +2383,7 @@ function mgChunkBuild(W, ci, cj) {
     for (const u of [-2.8, 2.8]) { const p0 = ax(u, a), p1 = ax(u, e); dashLine(b, p0[0], p0[1], p1[0], p1[1], 0.075, [0.3, 0.25, 0.2], 0.35, 0.65, 2.1, 0); for (const r of [-0.72, 0.72]) { const q0 = ax(u + r, a), q1 = ax(u + r, e); b.ribbon([q0, q1], 0.1, 0.1, COL.steel, 3); } bx(u, 5.5, mid, 0.06, 0.06, len, [0.1, 0.1, 0.11], 0, { solid: false }); }
     for (let t = a + 16; t < e - 8; t += 32) { bx(0, 3.1, t, 0.2, 6.2, 0.2, COL.steel, 0, { solid: false }); bx(0, 5.6, t, 6.2, 0.14, 0.14, COL.steel, 0, { solid: false }); }
     const stopHere = vert ? mgMod(cj, 2) === 0 : mgMod(ci, 2) === 0;
-    if (stopHere) { bx(0, 0.18, mid, 2.5, 0.12, 64, [0.6, 0.6, 0.62], 0, { solid: false }); bx(1.5, 1.5, mid - 1, 0.1, 3, 0.1, COL.steel, 0, { solid: false }); bx(1.5, 3.1, mid - 1, 0.9, 0.9, 0.14, [0.1, 0.4, 0.8], 2, { solid: false }); bx(1.5, 3.1, mid - 1, 0.5, 0.5, 0.18, [1, 1, 1], 2, { solid: false }); bx(0, 3.0, mid, 2.7, 0.12, 12, [0.2, 0.55, 0.85], 6, { solid: false }); for (const sv of [-5.4, 5.4]) for (const su of [-1.1, 1.1]) bx(su, 1.5, mid + sv, 0.14, 3.0, 0.14, COL.steel, 0, { solid: false }); bx(0, 0.6, mid - 3, 0.5, 0.5, 3.4, [0.5, 0.35, 0.2], 0, { solid: false }); bx(-1.45, 1.9, mid + 1.5, 0.12, 1.3, 1.7, [0.03, 0.03, 0.04], 0, { solid: false }); for (let r = 0; r < 3; r++) bx(-1.38, 2.35 - r * 0.38, mid + 1.5, 0.05, 0.16, 1.3, [1, 0.72, 0.15], 2, { solid: false }); bx(-1.45, 0.95, mid + 1.5, 0.12, 1.9, 0.12, COL.steel, 0, { solid: false }); bx(0, 1.0, mid + 4.5, 0.12, 1.8, 1.5, [0.2, 0.55, 0.85], 2, { solid: false }); }
+    if (stopHere) { bx(0, 0.18, mid, 2.5, 0.12, 96, [0.6, 0.6, 0.62], 0, { solid: false }); bx(1.5, 1.5, mid - 1, 0.1, 3, 0.1, COL.steel, 0, { solid: false }); bx(1.5, 3.1, mid - 1, 0.9, 0.9, 0.14, [0.1, 0.4, 0.8], 2, { solid: false }); bx(1.5, 3.1, mid - 1, 0.5, 0.5, 0.18, [1, 1, 1], 2, { solid: false }); bx(0, 3.0, mid, 2.7, 0.12, 12, [0.2, 0.55, 0.85], 6, { solid: false }); for (const sv of [-5.4, 5.4]) for (const su of [-1.1, 1.1]) bx(su, 1.5, mid + sv, 0.14, 3.0, 0.14, COL.steel, 0, { solid: false }); bx(0, 0.6, mid - 3, 0.5, 0.5, 3.4, [0.5, 0.35, 0.2], 0, { solid: false }); bx(-1.45, 1.9, mid + 1.5, 0.12, 1.3, 1.7, [0.03, 0.03, 0.04], 0, { solid: false }); for (let r = 0; r < 3; r++) bx(-1.38, 2.35 - r * 0.38, mid + 1.5, 0.05, 0.16, 1.3, [1, 0.72, 0.15], 2, { solid: false }); bx(-1.45, 0.95, mid + 1.5, 0.12, 1.9, 0.12, COL.steel, 0, { solid: false }); bx(0, 1.0, mid + 4.5, 0.12, 1.8, 1.5, [0.2, 0.55, 0.85], 2, { solid: false }); }
   };
   if (tx) tramSeg(true); if (tz) tramSeg(false);
   /* bloc */
@@ -2496,7 +2497,7 @@ function mgLaneStops(ln, pc) {
 }
 function mgFill(W, R, ctx, ln, px, pz) {
   const rand = rng((Math.imul(ln.k, 2654435761) ^ (ln.off * 1000 | 0) ^ (ln.vert ? 77 : 5)) >>> 0), pc = ln.vert ? pz : px, tf = { aucun: 0, normal: 1, dense: 0.6 }[S.traffic]; mgLaneStops(ln, pc);
-  if (ln.tram) { const tint = [[0.15, 0.55, 0.85], [0.85, 0.2, 0.2], [0.15, 0.65, 0.4], [0.9, 0.6, 0.1]][mgMod(ln.k, 4)], cars = makeCars(R, ctx.cache, [['tram', 4, tint]], tint, rand), s0 = Math.abs(pc - ln.A0) + (rand() - 0.5) * 300;
+  if (ln.tram) { const tint = [[0.15, 0.55, 0.85], [0.85, 0.2, 0.2], [0.15, 0.65, 0.4], [0.9, 0.6, 0.1]][mgMod(ln.k, 4)], cars = makeCars(R, ctx.cache, [['tram', 6, tint]], tint, rand), s0 = Math.abs(pc - ln.A0) + (rand() - 0.5) * 300;
     const tr = new Train(R, W, { path: ln.path, y: 0.11, speed: 0, s0, cars, loop: false }); tr.tram = true; tr.vmax = ln.vmax; tr.lane = ln; tr.base = ln.vmax; W.trains.push(tr); ln.cars.push(tr); return; }
   if (tf === 0) return; const sp = 190 * (tf === undefined ? 1 : tf), n = Math.max(2, Math.floor(1400 / sp)), sc = Math.abs(pc - ln.A0);
   for (let i = 0; i < n; i++) { const kind = pickKind(rand, false), cars = makeCars(R, ctx.cache, [[kind, 1, kind === 'taxi' ? [0.95, 0.78, 0.1] : null]], null, rand); const tr = new Train(R, W, { path: ln.path, y: 0.06, road: true, speed: ln.vmax, s0: sc - 700 + i * sp + (rand() - 0.5) * sp * 0.35 + cars[0].len, cars }); W.trains.push(tr); tr.lane = ln; tr.vmax = ln.vmax; ln.cars.push(tr); }
@@ -3561,11 +3562,11 @@ function gGeneric(w) {
 /* ---------- entrée ---------- */
 function gInput(kind) {
   const r = Input.raw, K = Input.keys, kd = (a, b) => (K[a] || (b && K[b]) ? 1 : 0), inv = S.invp === 'oui' ? -1 : 1;
-  const c = { hb: !!(Input.prev[0] || K.Space), bh: !!(Input.prev[1] || K.ShiftLeft || K.ShiftRight), bp: padBtn(1) || keyEdge('ShiftLeft') || keyEdge('ShiftRight'), ap: padBtn(0) || keyEdge('Space') };
+  const c = { hb: !!(Input.prev[0] || K.Space), bh: !!((S.bmap === 'oui' ? Input.prev[5] : Input.prev[1]) || K.ShiftLeft || K.ShiftRight), bp: (S.bmap === 'oui' ? padBtn(5) : padBtn(1)) || keyEdge('ShiftLeft') || keyEdge('ShiftRight'), ap: padBtn(0) || keyEdge('Space') };
   if (kind === 'bird') { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.py = clamp((r.ly + kd('ArrowDown') - kd('ArrowUp')) * inv, -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW')), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS')), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
   else if (kind === 'foot') { c.mx = clamp(r.lx + kd('KeyD') - kd('KeyA'), -1, 1); c.my = clamp(-r.ly + kd('KeyW') - kd('KeyS'), -1, 1); c.lx = clamp(r.rx + kd('ArrowRight') - kd('ArrowLeft'), -1, 1); c.ly = clamp((-r.ry + kd('ArrowUp') - kd('ArrowDown')) * inv, -1, 1); }
   else { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW', 'ArrowUp'), Math.max(0, -r.ly)), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS', 'ArrowDown'), Math.max(0, r.ly)), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
-  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || keyEdge('KeyC'); c.ft = padBtn(11) || keyEdge('KeyJ'); c.map = keyEdge('KeyM');
+  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || keyEdge('KeyC'); c.ft = padBtn(11) || keyEdge('KeyJ'); c.map = keyEdge('KeyM') || (S.bmap === 'oui' && padBtn(1)); c.paul = keyEdge('KeyI');
   c.sl = padBtn(14) || keyEdge('KeyZ'); c.sr = padBtn(15) || keyEdge('KeyX'); c.hz = padBtn(13) || keyEdge('KeyG'); c.lt = padBtn(12) || keyEdge('KeyL'); c.use = padBtn(10) || keyEdge('KeyT') || (kind === 'foot' && padBtn(2));
   if (kind === 'foot') { const lt = r.lt > 0.6, rt = r.rt > 0.6; c.slide = c.sl || keyEdge('ControlLeft') || (lt && !Input.xlt); c.dash = c.sr || (rt && !Input.xrt); c.skate = keyEdge('KeyK') || c.lt; Input.xlt = lt; Input.xrt = rt; }
   return c;
@@ -3579,7 +3580,7 @@ function gmStart(w) {
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
 }
-function gmStop() { VO.stop(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
+function gmStop() { VO.stop(); if (G.cbox && typeof cboxClose === 'function') cboxClose(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
 function gmReset(g, W, cost) { const s = g.spawn; if (g.kind === 'train') { const t = g.tr; if (t) { t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; } gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: s.x, z: s.z, yaw: s.yaw }); return; } g.p[0] = s.x; g.p[2] = s.z; g.p[1] = W.ground(s.x, s.z); g.yaw = s.yaw; g.camYaw = s.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.dmg = 0; g.pp = [s.x, s.z]; g.boostOn = false; g.bst = 1; g.camP = null; g.hy = 0; g.hv = 0; if (g.kind === 'bird') gBirdStart(g, W); }
 
 /* ---------- nitro / course (mêmes réglages que le boost du drone) ---------- */
@@ -3842,9 +3843,11 @@ function gHud(g, dt) {
 function gmUpdate(dt) {
   const g = G.gm, W = G.world, c = gInput(g.kind), foot = g.kind === 'foot', bird = g.kind === 'bird'; g.lastThr = c.thr || 0;
   if (W.stream) W.stream(g.p[0], g.p[2], 2);
+  if (G.cbox) { gHud(g, dt); return; }
   if (G.ride) { mgRideTick(g, W, dt); gHud(g, dt); return; }
   if (G.scene) { sceneTick(g, W, dt); gHud(g, dt); return; }
   if (G.venue) { vnTick(g, W, dt); gHud(g, dt); return; }
+  if (c.paul && !BM.open && !FT.open) { cboxOpen(g, null); gHud(g, dt); return; }
   if (c.map && !BM.open && !FT.open && g.kind !== 'train') { bmOpen(g, W); gHud(g, dt); return; }
   if (BM.open) { bmTick(g, W, c, dt); gHud(g, dt); return; }
   if (ftTick(g, W, c)) { gHud(g, dt); return; }
@@ -3864,7 +3867,7 @@ function gmUpdate(dt) {
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
-  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt);
+  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
   for (let i = 0; i < n; i++) { let o; if (bird) { if (g.spec.plane) { gPlaneStep(g, W, h, c); o = gPlaneCollide(g, W); } else { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; worst.ground = o.ground; worst.wall = o.wall; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
@@ -4670,14 +4673,14 @@ Object.assign(SFX, {
 });
 const VO = {
   voice: null, last: Object.create(null), n: 0, subT: 0, el: null, inited: false,
-  init() { this.inited = true; try { const f = () => { const vs = window.speechSynthesis.getVoices(); this.voice = vs.find((v) => /^fr[-_]FR/i.test(v.lang)) || vs.find((v) => /^fr/i.test(v.lang)) || null; }; f(); window.speechSynthesis.onvoiceschanged = f; } catch (e) { /* pas de synthèse vocale */ } },
-  say(txt, key, gap = 6, chime = false, urgent = false) {
+  init() { this.inited = true; try { const f = () => { const vs = window.speechSynthesis.getVoices(); this.voice = vs.find((v) => /^fr[-_]FR/i.test(v.lang)) || vs.find((v) => /^fr/i.test(v.lang)) || null; if (typeof voPick === 'function') voPick(); }; f(); window.speechSynthesis.onvoiceschanged = f; } catch (e) { /* pas de synthèse vocale */ } },
+  say(txt, key, gap = 6, chime = false, urgent = false, who = 'm') {
     if (S.voix === 'non') return; const t = performance.now() / 1000; if (key) { if (this.last[key] && t - this.last[key] < gap) return; this.last[key] = t; }
     this.show(txt); if (chime) sfx(chime === 'tram' ? 'tramchime' : 'announce', 0.9);
     try {
       if (!this.inited) this.init(); const ss = window.speechSynthesis; if (!ss) return;
       if (urgent) { ss.cancel(); this.n = 0; } else if (this.n >= 2) return;
-      const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; if (this.voice) u.voice = this.voice; u.rate = 1.04; u.volume = 1; this.n++; u.onend = u.onerror = () => { this.n = Math.max(0, this.n - 1); }; ss.speak(u);
+      const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; { const vv = who === 'f' ? (this.voiceF || this.voice) : (this.voiceM || this.voice); if (vv) u.voice = vv; } u.rate = 1.02; u.pitch = who === 'f' ? 1.05 : 0.95; u.volume = 1; this.n++; u.onend = u.onerror = () => { this.n = Math.max(0, this.n - 1); }; ss.speak(u);
     } catch (e) { this.n = 0; }
   },
   show(txt) {
@@ -4875,14 +4878,14 @@ function tpEta(W, stop) {
       out.push({ line: tramLineOf(ln.axis, ln.k), term: tramTerm(ln, stop.id), eta: here ? 0 : d / Math.max(3.5, (tr.base || 11) * wk * 0.72) + between * 9, here, col: TRAM_COL[tramLineN(ln.axis, ln.k) % TRAM_COL.length], dir: ln.dir }); } }
   return out.sort((a, b) => a.eta - b.eta).slice(0, 4);
 }
-const tpFmt = (e) => e.here ? 'À quai' : e.eta < 45 ? 'Imminent' : Math.round(e.eta / 60) < 1 ? '1 min' : Math.round(e.eta / 60) + ' min';
+const tpFmt = (e) => e.here ? 'À quai' : e.eta < 9 ? 'Imminent' : Math.max(1, Math.round(e.eta / 6)) + ' min · ' + fmtMin(CLK.h * 60 + e.eta / 6);
 function tpTick(g, W, dt) {
   const el = document.getElementById('tpid') || (() => { const e = document.createElement('div'); e.id = 'tpid'; (H.hud.parentNode || document.body).appendChild(e); return e; })();
   if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   const stop = tpStopNear(g.p); if (!stop) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   el.acc = (el.acc || 0) + dt; if (el.acc < 0.25 && el.style.display === 'block') return; el.acc = 0;
   const list = tpEta(W, stop), wx = wxRail(), nm = mgTramName(stop.axis, stop.k, stop.id);
-  el.innerHTML = '<div class="tph">📟 <b>' + nm + '</b><span>' + tramLineOf(stop.axis, stop.k) + '</span></div>' + (list.length ? list.map((e) => '<div class="tpr"><i style="background:' + e.col + '">' + e.line + '</i><span>→ ' + e.term + '</span><b class="' + (e.here || e.eta < 45 ? 'now' : '') + '">' + tpFmt(e) + '</b></div>').join('') : '<div class="tpr"><span>Aucun passage prévu</span></div>') + (wx.msg ? '<div class="tpw">⚠ Trafic perturbé : ' + wx.msg + '</div>' : '');
+  el.innerHTML = '<div class="tph">📟 <b>' + nm + '</b><span>🕒 ' + clkStr() + ' · ' + tramLineOf(stop.axis, stop.k) + '</span></div>' + (list.length ? list.map((e) => '<div class="tpr"><i style="background:' + e.col + '">' + e.line + '</i><span>→ ' + e.term + '</span><b class="' + (e.here || e.eta < 9 ? 'now' : '') + '">' + tpFmt(e) + '</b></div>').join('') : '<div class="tpr"><span>Prochains (horaires) : ' + tpSched(stop.axis, stop.k, stop.id).slice(0, 2).map((e) => e.at + ' → ' + e.term).join(' · ') + '</span></div>') + (wx.msg ? '<div class="tpw">⚠ Trafic perturbé : ' + wx.msg + '</div>' : '');
   el.style.display = 'block';
   const nx = list[0]; if (nx && !nx.here && nx.eta < 22) VO.say('Attention, arrivée du tram ligne ' + nx.line + ' en direction de ' + nx.term + '. Éloignez-vous de la bordure du quai.', 'tp' + stop.axis + stop.k + stop.id, 45, 'tram');
 }
@@ -4937,6 +4940,7 @@ function bmPlaces(g, W, cx, cz, R) {
     const P = MG.P, i0 = Math.floor((cx - R) / P), i1 = Math.ceil((cx + R) / P), j0 = Math.floor((cz - R) / P), j1 = Math.ceil((cz + R) / P);
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const q = mgPoi(i, j); if (q) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie/.test(q.n) ? 'cafe' : 'poi' }); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, gx: s.x - 2.5, gz: s.z - 5.5, type: 'metro' }); }
   } else for (const q of (g.info.poi || [])) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie/.test(q.n) ? 'cafe' : 'poi' });
+  if (W.mg && R <= 2200) { const P = MG.P, i0 = Math.floor((cx - R) / P), i1 = Math.ceil((cx + R) / P), j0 = Math.floor((cz - R) / P), j1 = Math.ceil((cz + R) / P); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { if (mgTramX(i) && mgMod(j, 2) === 0) L.push({ n: 'Tram ' + mgTramName('ns', i, j), x: i * P, z: (j + 0.5) * P, gx: i * P + (foot ? 6 : 0), gz: (j + 0.5) * P, type: 'tram', axis: 'ns', k: i, id: j }); if (mgTramZ(j) && mgMod(i, 2) === 0) L.push({ n: 'Tram ' + mgTramName('ew', j, i), x: (i + 0.5) * P, z: j * P, gx: (i + 0.5) * P, gz: j * P + (foot ? 6 : 0), type: 'tram', axis: 'ew', k: j, id: i }); } }
   ftMarks(W).forEach((m) => L.push({ n: '📍 ' + m.n, x: m.x, z: m.z, gx: m.x, gz: m.z, yaw: m.yaw, type: 'mark' }));
   return L.filter((o) => Math.hypot(o.x - cx, o.z - cz) < R * 1.5);
 }
@@ -4949,16 +4953,20 @@ function mapPaint(c, w, h, px, pz, Rm, yaw, g, W, big, places, sel) {
     const { P, RW } = W.city, i0 = Math.floor((px - Rv) / P), i1 = Math.ceil((px + Rv) / P), j0 = Math.floor((pz - Rv) / P), j1 = Math.ceil((pz + Rv) / P), lw = Math.max(3, RW * sc), E = Rv * 1.6;
     c.strokeStyle = '#3b4358'; c.lineWidth = lw; c.beginPath(); for (let i = i0; i <= i1; i++) { const a = tr(i * P, pz - E), b = tr(i * P, pz + E); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); } for (let j = j0; j <= j1; j++) { const a = tr(px - E, j * P), b = tr(px + E, j * P); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); } c.stroke();
     if (W.mg) {
-      c.strokeStyle = '#4db8ff'; c.lineWidth = Math.max(1.5, 5.2 * sc); c.beginPath();
-      for (let i = i0; i <= i1; i++) if (mgTramX(i)) { const a = tr(i * P, pz - E), b = tr(i * P, pz + E); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
-      for (let j = j0; j <= j1; j++) if (mgTramZ(j)) { const a = tr(px - E, j * P), b = tr(px + E, j * P); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); } c.stroke();
+      c.lineWidth = Math.max(big ? 3 : 1.5, (big ? 8 : 5.2) * sc);
+      for (let i = i0; i <= i1; i++) if (mgTramX(i)) { c.strokeStyle = TRAM_COL[tramLineN('ns', i) % TRAM_COL.length]; c.beginPath(); const a = tr(i * P, pz - E), b = tr(i * P, pz + E); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      for (let j = j0; j <= j1; j++) if (mgTramZ(j)) { c.strokeStyle = TRAM_COL[tramLineN('ew', j) % TRAM_COL.length]; c.beginPath(); const a = tr(px - E, j * P), b = tr(px + E, j * P); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
       c.strokeStyle = '#d8d8d8'; c.lineWidth = Math.max(2, 9 * sc); c.setLineDash([5, 4]); c.beginPath(); for (let j = j0; j <= j1; j++) if (MG_RAIL(j)) { const a = tr(px - E, j * P + P / 2), b = tr(px + E, j * P + P / 2); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); } c.stroke(); c.setLineDash([]);
     }
   } else {
     const list = W.query([px, g.p[1], pz], Math.min(Rv, 600)); c.fillStyle = '#4a5268'; c.beginPath(); let n = 0;
     for (const o of list) { if (o.type !== 'box' || !o.R || o.c[1] + o.h[1] < 1.2 || (o.h[0] < 0.6 && o.h[2] < 0.6)) continue; if (++n > 900) break; mmBoxPath(c, o, tr); } c.fill();
   }
-  if (W.trains && (W.mg || W.city)) for (const t of W.trains) { const b = t.cars[0].box; if (Math.abs(b.c[0] - px) > Rv || Math.abs(b.c[2] - pz) > Rv) continue; const p = tr(b.c[0], b.c[2]); if (t.tram) { c.fillStyle = '#4db8ff'; c.fillRect(p[0] - 3.5, p[1] - 3.5, 7, 7); } else if (t.rail) { c.fillStyle = '#ffd060'; c.fillRect(p[0] - 3, p[1] - 3, 6, 6); } else if (Rm < 400 && !big) { c.fillStyle = 'rgba(190,200,220,0.7)'; c.fillRect(p[0] - 1.2, p[1] - 1.2, 2.4, 2.4); } }
+  if (W.trains && (W.mg || W.city)) for (const t of W.trains) {
+    const b = t.cars[0].box; if (Math.abs(b.c[0] - px) > Rv || Math.abs(b.c[2] - pz) > Rv) continue;
+    if (t.tram) { const e = t.cars[t.cars.length - 1].box, p0 = tr(b.c[0], b.c[2]), p1 = tr(e.c[0], e.c[2]), ln = t.lane || t.lane0, col = ln ? TRAM_COL[tramLineN(ln.axis, ln.k) % TRAM_COL.length] : '#4db8ff'; c.lineCap = 'round'; c.strokeStyle = '#0a1020'; c.lineWidth = big ? 13 : 9; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); c.strokeStyle = col; c.lineWidth = big ? 9 : 6; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = big ? 2.5 : 1.5; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); c.lineCap = 'butt'; if (big && ln) { c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(8,12,22,0.95)'; c.strokeText(tramLineOf(ln.axis, ln.k), (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 10); c.fillStyle = '#fff'; c.fillText(tramLineOf(ln.axis, ln.k), (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 10); c.textAlign = 'left'; } }
+    else { const p = tr(b.c[0], b.c[2]); if (t.rail) { c.fillStyle = '#ffd060'; c.fillRect(p[0] - 3.5, p[1] - 3.5, 7, 7); } else if (Rm < 400 && !big) { c.fillStyle = 'rgba(190,200,220,0.7)'; c.fillRect(p[0] - 1.2, p[1] - 1.2, 2.4, 2.4); } }
+  }
   const q = g.q, st = q && q.steps ? q.steps[q.si] : null, lim = half - (big ? 12 : 8);
   c.font = '11px sans-serif'; c.textAlign = 'left'; c.lineJoin = 'round';
   const labs = [];
@@ -4966,10 +4974,11 @@ function mapPaint(c, w, h, px, pz, Rm, yaw, g, W, big, places, sel) {
     const X = o.gx !== undefined ? o.x : (foot ? o.fx : o.x), Z = o.gx !== undefined ? o.z : (foot ? o.fz : o.z); if (st && st.poi === o) continue; const p = tr(X, Z); if (!big && Math.hypot(p[0] - cx, p[1] - cy) > lim) continue; if (big && (p[0] < 6 || p[1] < 6 || p[0] > w - 6 || p[1] > h - 6)) continue;
     const isSel = sel === o, metro = o.type === 'metro' || /^Métro/.test(o.n), rr = isSel ? 7 : metro ? 5 : 3.6;
     if (o.type === 'mark') { c.fillStyle = '#ff7ab8'; c.save(); c.translate(p[0], p[1]); c.rotate(0.785); c.fillRect(-rr, -rr, rr * 2, rr * 2); c.restore(); }
+    else if (o.type === 'tram') { c.fillStyle = TRAM_COL[tramLineN(o.axis, o.k) % TRAM_COL.length]; c.beginPath(); c.arc(p[0], p[1], isSel ? 8 : 6, 0, 6.2832); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 9px sans-serif'; c.textAlign = 'center'; c.fillText('T', p[0], p[1] + 3.3); c.font = '11px sans-serif'; c.textAlign = 'left'; }
     else if (metro) { c.fillStyle = '#b06cff'; c.fillRect(p[0] - rr, p[1] - rr, rr * 2, rr * 2); c.fillStyle = '#fff'; c.font = 'bold 9px sans-serif'; c.textAlign = 'center'; c.fillText('M', p[0], p[1] + 3.3); c.font = '11px sans-serif'; c.textAlign = 'left'; }
     else { c.fillStyle = o.type === 'cafe' ? '#ff9b5e' : o.type === 'bar' ? '#ff6bd0' : '#ffb84d'; c.beginPath(); c.arc(p[0], p[1], rr, 0, 6.2832); c.fill(); if ((o.type === 'cafe' || o.type === 'bar') && big) { c.fillStyle = '#2a1608'; c.font = '8px sans-serif'; c.textAlign = 'center'; c.fillText(o.type === 'bar' ? '🍸' : '☕', p[0], p[1] + 3); c.font = '11px sans-serif'; c.textAlign = 'left'; } }
     if (isSel) { const pul = 0.5 + 0.5 * Math.sin(performance.now() / 150); c.strokeStyle = '#35e0ff'; c.lineWidth = 2.5; c.beginPath(); c.arc(p[0], p[1], rr + 4 + pul * 3, 0, 6.2832); c.stroke(); }
-    if (big && (isSel || Rm < 900)) labs.push({ t: o.n.replace(/^Métro /, '').slice(0, 26), x: p[0] + rr + 5, y: p[1] + 4, sel: isSel });
+    if (big && (isSel || Rm < 900)) labs.push({ t: o.n.replace(/^Métro /, '').replace(/^Tram /, '').slice(0, 26), x: p[0] + rr + 5, y: p[1] + 4, sel: isSel });
   }
   /* étiquettes sans chevauchement : le lieu choisi d'abord, puis les autres s'il reste de la place */
   labs.sort((a, b) => (b.sel ? 1 : 0) - (a.sel ? 1 : 0)); const placed = [];
@@ -4990,7 +4999,7 @@ function mapPaint(c, w, h, px, pz, Rm, yaw, g, W, big, places, sel) {
 }
 /* grande carte */
 function bmEl() {
-  if (BM.el) return BM.el; const d = document.createElement('div'); d.id = 'bm'; d.innerHTML = '<div class="bmh"><b>🗺 CARTE</b><span id="bmt"></span></div><canvas id="bmc"></canvas><div class="bmi" id="bmi"></div><div class="bmf">Glisser / flèches : déplacer · molette / + − : zoom · clic / E-Q : choisir un lieu · <b>Entrée</b> : destination GPS · <b>T</b> : y aller maintenant · Espace : me recentrer · Échap / M : fermer</div>'; (H.hud.parentNode || document.body).appendChild(d); BM.el = d; BM.cv = d.querySelector('#bmc'); BM.c = BM.cv.getContext('2d');
+  if (BM.el) return BM.el; const d = document.createElement('div'); d.id = 'bm'; d.innerHTML = '<div class="bmh"><b>🗺 CARTE</b><span id="bmt"></span></div><canvas id="bmc"></canvas><div class="bmi" id="bmi"></div><div class="bmf">Glisser / flèches : déplacer · molette / + − : zoom · clic / E-Q : choisir un lieu · <b>Entrée</b> : destination GPS · <b>T</b> : y aller maintenant · Espace : me recentrer · Échap / M / B manette : fermer</div>'; (H.hud.parentNode || document.body).appendChild(d); BM.el = d; BM.cv = d.querySelector('#bmc'); BM.c = BM.cv.getContext('2d');
   const cv = BM.cv; cv.addEventListener('wheel', (e) => { e.preventDefault(); BM.R = clamp(BM.R * (e.deltaY > 0 ? 1.18 : 0.85), 120, 3200); BM.dirty = true; }, { passive: false });
   cv.addEventListener('mousedown', (e) => { BM.drag = { x: e.clientX, y: e.clientY, cx: BM.cx, cz: BM.cz, moved: false }; });
   window.addEventListener('mousemove', (e) => { const d = BM.drag; if (!d || !BM.open) return; const k = cv.width / cv.clientWidth, sc = (cv.height / 2 - 10) / BM.R, dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) + Math.abs(dy) > 4) d.moved = true; if (d.moved) { BM.cx = d.cx - dx * k / sc; BM.cz = d.cz - dy * k / sc; BM.dirty = true; } });
@@ -5004,7 +5013,11 @@ function bmRebuild(g, W, force) { const b = BM.built; if (force || !b || Math.hy
 function bmClose() { BM.open = false; if (BM.el) BM.el.style.display = 'none'; BM.drag = null; }
 function bmInfo(g, W) {
   const o = bmSel(), el = document.getElementById('bmi'); if (!o) { el.innerHTML = '<span class="dim">Aucun lieu sélectionné — clique sur un point, ou E / Q pour parcourir.</span>' + (G.gps ? '<br>GPS actif : <b>' + G.gps.n + '</b> · ' + Math.round(Math.hypot(G.gps.x - g.p[0], G.gps.z - g.p[2])) + ' m' : ''); return; }
-  const d = Math.hypot(o.x - g.p[0], o.z - g.p[2]); el.innerHTML = '<b>' + o.n + '</b> · ' + (d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km') + ' · ' + gDirWord(g, o.x, o.z) + '<br><span class="dim">Entrée : GPS · T : voyage immédiat</span>';
+  const d = Math.hypot(o.x - g.p[0], o.z - g.p[2]); let board = '';
+  if (o.type === 'tram') { const live = tpEta(W, { axis: o.axis, k: o.k, id: o.id }), sch = tpSched(o.axis, o.k, o.id); board = '<div class="bmb"><b>📟 Prochains trams · 🕒 ' + clkStr() + '</b>' + (live.length ? live.map((e) => '<div><i style="background:' + e.col + '">' + e.line + '</i> → ' + e.term + ' <b>' + tpFmt(e) + '</b></div>').join('') : sch.map((e) => '<div><i style="background:' + e.col + '">' + e.line + '</i> → ' + e.term + ' <b>' + e.at + ' · ' + e.min + ' min</b></div>').join('')) + '</div>'; }
+  else if (/^Métro/.test(o.n)) { const m = o.n.match(/\(L(\d+)\)/), ln = m ? +m[1] : 1, hw = 3 + (ln % 3), now = CLK.h * 60; board = '<div class="bmb"><b>🚇 Métro · 🕒 ' + clkStr() + '</b>' + [0, 1, 2].map((n) => { const t = (Math.floor(now / hw) + 1 + n) * hw; return '<div>Ligne ' + ln + ' <b>' + fmtMin(t) + ' · ' + Math.max(1, Math.round(t - now)) + ' min</b></div>'; }).join('') + '</div>'; }
+  else if (VN_RE.test(o.n)) { const k = vnKindOf(o.n); board = '<div class="bmb"><b>' + (vnOpenNow(k) ? '🟢 Ouvert' : '🔴 Fermé') + ' · ' + vnHours(k) + ' · 🕒 ' + clkStr() + '</b></div>'; }
+  el.innerHTML = '<b>' + o.n + '</b> · ' + (d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km') + ' · ' + gDirWord(g, o.x, o.z) + board + '<br><span class="dim">Entrée : GPS · T : voyage immédiat</span>';
 }
 function bmTick(g, W, c, dt) {
   const K = Input.keys, kd = (a) => (K[a] ? 1 : 0), R = BM.R;
@@ -5019,7 +5032,7 @@ function bmTick(g, W, c, dt) {
   const o = bmSel();
   if (o && (keyEdge('Enter') || padBtn(0))) { G.gps = { x: o.gx, z: o.gz, n: o.n.replace(/^📍 /, '') }; toast('GPS ACTIVÉ', '', 1.8, o.n + ' · ' + Math.round(Math.hypot(o.gx - g.p[0], o.gz - g.p[2])) + ' m'); VO.say('Itinéraire vers ' + o.n.replace(/^Métro /, 'la station ').replace(/^📍 /, '') + '. Distance : ' + Math.round(Math.hypot(o.gx - g.p[0], o.gz - g.p[2])) + ' mètres.', 'gps', 1, true, true); sfx('quest'); bmClose(); return false; }
   if (o && (keyEdge('KeyT') || keyEdge('KeyJ') || padBtn(3))) { if (g.kind === 'train') { toast('DESCENDS DU TRAIN', '', 1.2, 'voyage impossible en conduisant'); sfx('nope'); } else { bmClose(); ftGo(g, W, { n: o.n, x: o.gx, z: o.gz, yaw: undefined }); G.gps = null; return false; } }
-  if (BM.dirty || o) { BM.dirty = false; const r = mapPaint(BM.c, BM.cv.width, BM.cv.height, BM.cx, BM.cz, BM.R, 0, g, W, true, BM.list, o || null); BM.tr = r.tr; document.getElementById('bmt').textContent = Math.round(BM.R * 2) + ' m de large' + (G.gps ? ' · GPS : ' + G.gps.n : ''); bmInfo(g, W); }
+  if (BM.dirty || o) { BM.dirty = false; const r = mapPaint(BM.c, BM.cv.width, BM.cv.height, BM.cx, BM.cz, BM.R, 0, g, W, true, BM.list, o || null); BM.tr = r.tr; document.getElementById('bmt').textContent = '🕒 ' + clkStr() + ' · ' + Math.round(BM.R * 2) + ' m de large' + (G.gps ? ' · GPS : ' + G.gps.n : ''); bmInfo(g, W); }
   return true;
 }
 /* ============================ CAFÉS & BARS : étages, ambiances, vraies discussions ============================ */
@@ -5082,11 +5095,11 @@ function vnLines(v, i) {
   return { who, text: L[i] };
 }
 function vnArrive(g, first) {
-  const v = G.venue, l = vnLines(v, v.cur); v.line = '<b>' + l.who + '</b> « ' + l.text + ' »'; v.dirty = true; if (!v.seen[v.cur]) { v.seen[v.cur] = 1; VO.say(l.text, 'vn' + v.cur, 0.3); }
+  const v = G.venue, l = vnLines(v, v.cur); v.line = '<b>' + l.who + '</b> « ' + l.text + ' »'; v.dirty = true; if (!v.seen[v.cur]) { v.seen[v.cur] = 1; VO.say(l.text, 'vn' + v.cur, 0.3, false, false, v.fr && FEM.test(v.fr.name) ? 'f' : 'm'); }
   vaStart(vnStyleOf(v)); if (!first) sfx('tick');
 }
 /* ---------- discussions : sujets, profondeur croissante, affinité, secrets ---------- */
-const VN_TOPICS = [['vie', '💼', 'Sa vie, son travail'], ['ville', '🏙', 'La ville, le quartier'], ['idees', '💭', 'Idées & grands débats'], ['moi', '🧍', 'Parler de toi'], ['secret', '🤫', 'Un secret, un bon plan'], ['humeur', '🙂', 'Comment ça va ?']];
+const VN_TOPICS = [['ecrire', '✍', 'Écrire un message (discussion libre)'], ['vie', '💼', 'Sa vie, son travail'], ['ville', '🏙', 'La ville, le quartier'], ['idees', '💭', 'Idées & grands débats'], ['moi', '🧍', 'Parler de toi'], ['secret', '🤫', 'Un secret, un bon plan'], ['humeur', '🙂', 'Comment ça va ?']];
 function vnTalk(g, W, v, id) {
   const f = v.fr, p = f && f.p, tr = gAiTraits({ id: (p && p.id) || 7 }), work = f ? ((p && p.work) || 'dans un bureau près de la gare') : 'derrière ce comptoir depuis douze ans', d = v.dep[id] || 0, kind = tr.kind > 0.55, hh = Math.floor(CLK.h), N = (x) => x;
   const friends = Object.keys(CAREER.friends || {}).length, near = ((g.info && g.info.poi) || []).filter((q) => !VN_RE.test(q.n) && !/^Métro/.test(q.n)).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).sort((a, b) => a.d - b.d)[1 + ((Math.random() * 3) | 0)];
@@ -5137,7 +5150,8 @@ function vnTick(g, W, dt) {
   if (sx && v.mv <= 0) { if (v.mode === 'talk') v.tsel = (v.tsel + sx + VN_TOPICS.length) % VN_TOPICS.length; else { const m = VN_FL[v.cur].menu; v.sel = (v.sel + sx + m.length) % m.length; } v.dirty = true; sfx('tick'); }
   if (v.mv <= 0 && (keyEdge('Enter') || keyEdge('Space') || padBtn(0))) {
     if (v.mode === 'talk') {
-      const t = VN_TOPICS[v.tsel], text = vnTalk(g, W, v, t[0]), who = v.fr ? v.fr.name : v.bar.name + ', le serveur'; v.line = '<b>' + who + '</b> « ' + text + ' »'; v.dirty = true; VO.say(text, 'vnt', 0.1); sfx('tick');
+      if (VN_TOPICS[v.tsel][0] === 'ecrire') { cboxOpen(g, { kind: v.fr ? 'friend' : 'bar', name: v.fr ? v.fr.name : v.bar.name, f: v.fr ? FEM.test(v.fr.name) : false }); return; }
+      const t = VN_TOPICS[v.tsel], text = vnTalk(g, W, v, t[0]), who = v.fr ? v.fr.name : v.bar.name + ', le serveur'; v.line = '<b>' + who + '</b> « ' + text + ' »'; v.dirty = true; VO.say(text, 'vnt', 0.1, false, false, v.fr && FEM.test(v.fr.name) ? 'f' : 'm'); sfx('tick');
     } else {
       const it = VN_FL[v.cur].menu[v.sel];
       if (CAREER.cash < it[1]) { toast('PAS ASSEZ D’ARGENT', '', 1.2, it[0] + ' · ' + it[1] + ' €'); sfx('nope'); }
@@ -5160,22 +5174,27 @@ function vnDrunk(g, W, dt) {
 }
 /* ============================ HORLOGE DU JEU (1 min réelle = 10 min de jeu) · cycle jour/nuit · enseignes ============================ */
 const CLK = { h: 12, day: 1, el: null, last: '' };
+const clkCyc = () => S.time === 'cycle' || (S.heure && S.heure !== 'reel');
+function clkSet(h, quiet) { CLK.h = ((h % 24) + 24) % 24; CLK.last = ''; if (!quiet) { toast('🕒 ' + clkStr(), '', 1.6, 'heure réglée · ' + clkPeriod()); sfx('tick'); } }
 const CLK_KEYS = [[0, 'nuit'], [5, 'nuit'], [7, 'dore'], [9, 'jour'], [17, 'jour'], [19, 'dore'], [21, 'nuit'], [24, 'nuit']];
 function clkReset() {
-  const d = new Date(); CLK.day = 1; CLK.h = S.time === 'cycle' ? d.getHours() + d.getMinutes() / 60 : ({ dore: 18.6, jour: 12.5, nuit: 23.2 }[S.time] || 12);
+  PAUL.hello = true; PAUL.t = 0; PAUL.hn = -1;
+  const d = new Date(); CLK.day = 1; CLK.h = clkCyc() ? (S.heure && S.heure !== 'reel' ? (+S.heure.split(':')[0]) + (+S.heure.split(':')[1]) / 60 : d.getHours() + d.getMinutes() / 60) : ({ dore: 18.6, jour: 12.5, nuit: 23.2 }[S.time] || 12);
 }
-function clkTick(dt) { CLK.h += dt * 10 / 3600; if (CLK.h >= 24) { CLK.h -= 24; CLK.day++; } clkUI(true); }
+function clkTick(dt) {
+  if (typeof keyEdge === 'function' && !G.cbox && (G.phase === 'fly')) { const sh = Input.keys.ShiftLeft || Input.keys.ShiftRight; if (keyEdge('BracketRight')) clkSet(CLK.h + (sh ? 1 / 6 : 1)); else if (keyEdge('BracketLeft')) clkSet(CLK.h - (sh ? 1 / 6 : 1)); }
+  CLK.h += dt * 10 / 3600; if (CLK.h >= 24) { CLK.h -= 24; CLK.day++; } clkUI(true); }
 const clkStr = () => { const m = Math.floor(CLK.h * 60), hh = Math.floor(m / 60) % 24, mm = m % 60; return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
 const clkPeriod = () => { const h = CLK.h; return h < 5 ? 'nuit' : h < 8 ? 'aube' : h < 12 ? 'matin' : h < 14 ? 'midi' : h < 18 ? 'après-midi' : h < 21 ? 'soirée' : 'nuit'; };
-function clkIs(p) { if (S.time !== 'cycle') return S.time === p; const h = CLK.h; return p === 'nuit' ? (h < 6 || h >= 20.5) : p === 'dore' ? ((h >= 6 && h < 8.5) || (h >= 18 && h < 20.5)) : (h >= 8.5 && h < 18); }
+function clkIs(p) { if (!clkCyc()) return S.time === p; const h = CLK.h; return p === 'nuit' ? (h < 6 || h >= 20.5) : p === 'dore' ? ((h >= 6 && h < 8.5) || (h >= 18 && h < 20.5)) : (h >= 8.5 && h < 18); }
 function clkUI(show) {
   let el = CLK.el; if (!el) { el = CLK.el = document.createElement('div'); el.id = 'clk'; (H.hud.parentNode || document.body).appendChild(el); }
-  if (!show) { el.style.display = 'none'; return; } const s = clkStr() + '|' + CLK.day + '|' + S.time; el.style.display = 'block'; if (s === CLK.last) return; CLK.last = s;
-  const h = Math.floor(CLK.h), ic = h < 6 || h >= 21 ? '🌙' : h < 8 || h >= 18 ? '🌇' : '☀️'; el.innerHTML = ic + ' <b>' + clkStr() + '</b> <span>' + clkPeriod() + ' · jour ' + CLK.day + (S.time === 'cycle' ? '' : ' · ambiance fixe') + '</span>';
+  if (!show) { el.style.display = 'none'; return; } const s = clkStr() + '|' + CLK.day + '|' + clkCyc(); el.style.display = 'block'; if (s === CLK.last) return; CLK.last = s;
+  const h = Math.floor(CLK.h), ic = h < 6 || h >= 21 ? '🌙' : h < 8 || h >= 18 ? '🌇' : '☀️'; el.innerHTML = ic + ' <b>' + clkStr() + '</b> <span>' + clkPeriod() + ' · jour ' + CLK.day + (clkCyc() ? '' : ' · ambiance fixe') + '</span>';
 }
 const clkLerp = (a, b, t) => (Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : typeof a === 'number' ? a + (b - a) * t : a);
 function clkLight() {
-  if (S.time !== 'cycle') return LIGHTS[S.time] || LIGHTS.dore;
+  if (!clkCyc()) return LIGHTS[S.time] || LIGHTS.dore;
   const h = CLK.h; let i = 0; while (i < CLK_KEYS.length - 2 && h >= CLK_KEYS[i + 1][0]) i++;
   const [h0, n0] = CLK_KEYS[i], [h1, n1] = CLK_KEYS[i + 1], u = clamp((h - h0) / (h1 - h0), 0, 1), t = u * u * (3 - 2 * u), A = LIGHTS[n0], B = LIGHTS[n1], o = {};
   for (const k in A) o[k] = k === 'name' ? (t < 0.5 ? A.name : B.name) : clkLerp(A[k], B[k], t); o.sunDir = V.norm(o.sunDir); return o;
@@ -5195,6 +5214,108 @@ function vnDraws(W, cam, out) {
     out.push({ mesh: GM.cube, model: M4.basisModel([ns ? q.fx : q.fx + dir * 0.45, 3.2, ns ? q.fz + dir * 0.45 : q.fz], [ns ? 1.7 : 0.06, 0, 0], [0, 0.42, 0], [0, 0, ns ? 0.06 : 1.7]), tint: open ? tint : [0.22, 0.2, 0.2], glowK: open ? 2.6 : 0.1 });
     out.push({ mesh: GM.cube, model: M4.basisModel([ns ? q.fx : q.fx + dir * 0.3, 2.45, ns ? q.fz + dir * 0.3 : q.fz], [ns ? 2.4 : 0.5, 0, 0], [0, 0.07, 0], [0, 0, ns ? 0.5 : 2.4]), tint: open ? [tint[0] * 0.8, tint[1] * 0.8, tint[2] * 0.8] : [0.2, 0.18, 0.18], glowK: open ? 1.1 : 0 });
   }
+}
+/* ============================ PAUL : assistant IA (voix, heure, trams, GPS) + vraie discussion écrite ============================ */
+const PAUL = { t: 0, hello: false, hn: -1, el: null, log: [], who: null, open: false };
+const FEM = /^(Léa|Inès|Camille|Sofia|Yasmine|Chloé|Anaïs|Jade|Manon|Nora|Salomé|Chloe|Ines|Anais)/;
+const nrm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
+const pad2 = (n) => (n < 10 ? '0' : '') + n;
+const fmtMin = (m) => { m = ((Math.floor(m) % 1440) + 1440) % 1440; return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); };
+const hourWords = () => { const m = Math.floor(CLK.h * 60), h = Math.floor(m / 60) % 24, mi = m % 60; return h + ' heure' + (h > 1 ? 's' : '') + (mi ? ' ' + mi : ''); };
+/* horaires théoriques d'une station de tram (en minutes de jeu) */
+function tpSched(axis, k, id) {
+  const ln = tramLineN(axis, k), L = tramLineOf(axis, k), col = TRAM_COL[ln % TRAM_COL.length], hw = 5 + (ln % 3) * 2, now = CLK.h * 60, off = mgMod(k * 7 + id * 3, hw), res = [];
+  for (const dir of [1, -1]) { const tid = dir > 0 ? Math.ceil((id + 1) / 12) * 12 : Math.floor((id - 1) / 12) * 12, term = mgTramName(axis, k, tid), o = off + (dir < 0 ? Math.floor(hw / 2) : 0); for (let n = 0; n < 2; n++) { const t = (Math.floor((now - o) / hw) + 1 + n) * hw + o; res.push({ line: L, col, term, min: Math.max(1, Math.round(t - now)), at: fmtMin(t) }); } }
+  return res.sort((a, b) => a.min - b.min).slice(0, 4);
+}
+function tpNearestStop(g, W) {
+  if (!W.mg) return null; const P = MG.P; let best = null;
+  const k0 = Math.round(g.p[0] / P), z0 = g.p[2];
+  for (let k = k0 - 4; k <= k0 + 4; k++) if (mgTramX(k)) { const id = 2 * Math.round((z0 / P - 0.5) / 2), x = k * P, z = (id + 0.5) * P, d = Math.hypot(x - g.p[0], z - z0); if (!best || d < best.d) best = { axis: 'ns', k, id, x, z, d }; }
+  const j0 = Math.round(g.p[2] / P), x0 = g.p[0];
+  for (let k = j0 - 4; k <= j0 + 4; k++) if (mgTramZ(k)) { const id = 2 * Math.round((x0 / P - 0.5) / 2), x = (id + 0.5) * P, z = k * P, d = Math.hypot(x - x0, z - g.p[2]); if (!best || d < best.d) best = { axis: 'ew', k, id, x, z, d }; }
+  if (best) best.name = mgTramName(best.axis, best.k, best.id); return best;
+}
+/* ---------- voix : Paul (masculine, française) ou voix féminine pour les amies ---------- */
+function voPick() {
+  try { const vs = window.speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang)), fr = vs.find((v) => /^fr[-_]FR/i.test(v.lang)) || vs[0] || null;
+    VO.voiceM = S.voixnom === 'auto' ? fr : (vs.find((v) => /paul/i.test(v.name)) || vs.find((v) => /thomas|henri|claude|antoine|nicolas|male|homme|guillaume|remy|rémy/i.test(v.name)) || fr);
+    VO.voiceF = vs.find((v) => /hortense|julie|amelie|amélie|audrey|marie|female|femme|denise|eloise|éloïse/i.test(v.name)) || fr; VO.voice = VO.voiceM; } catch (e) { /* pas de voix */ }
+}
+/* ---------- moteur de réponses : comprend l'heure, la météo, les trams, les lieux… ---------- */
+const AI_CAT = [['bar|pub|verre|boire|cocktail', /^Bar |Pub|Karaok/], ['cafe|brasserie|croissant|petit dej', /Caf|Brasserie/], ['metro', /^Métro/], ['hotel de ville|mairie', /Hôtel de ville/], ['hotel', /Hôtel Excelsior/], ['musee|expo', /Musée|Galerie/], ['cinema|film', /Cinéma/], ['gare', /Gare/], ['pharmacie', /Pharmacie/], ['boulangerie|pain', /Boulangerie/], ['hopital|urgence', /Hôpital/], ['poste', /poste/], ['banque|argent liquide', /Banque/], ['bibliotheque|livre', /Biblio/], ['theatre|spectacle', /Théâtre/], ['universite|fac', /Univers/], ['stade|sport', /Stade/], ['marche', /Marché/], ['piscine|nager', /Piscine/], ['commissariat|police', /Commissariat/], ['centre commercial|shopping', /Centre commercial/], ['opera', /Opéra/]];
+function aiPois(g, W, re) { const foot = g.kind === 'foot'; return ((g.info && g.info.poi) || []).filter((q) => re.test(q.n)).map((q) => ({ q, x: foot && q.fx !== undefined ? q.fx : q.x, z: foot && q.fz !== undefined ? q.fz : q.z, d: Math.hypot(q.x - g.p[0], q.z - g.p[2]) })).sort((a, b) => a.d - b.d); }
+function aiGo(g, W, x, z, n) { G.gps = { x, z, n }; sfx('quest'); toast('GPS ACTIVÉ', '', 1.6, n); }
+function aiSetTime(t) {
+  let m, h = null; const NUM = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, douze: 12 };
+  if ((m = t.match(/(avance|recule)\w* (?:de |d )?(un|une|deux|trois|quatre|cinq|six|sept|huit|douze|\d+) ?(heure|h)/))) { const n = NUM[m[2]] || +m[2]; clkSet(CLK.h + (m[1] === 'avance' ? n : -n), true); return `C’est fait : il est maintenant ${clkStr()} (${clkPeriod()}).`; }
+  if (/(demain matin|lendemain)/.test(t)) { CLK.day++; clkSet(7.5, true); return `Nous voilà le lendemain, jour ${CLK.day}, ${clkStr()}. Bien dormi ?`; }
+  if (!/(mets|met |mettre|regle|regler|change|changer|passe|passer|fixe|fixer|il est|on est|fais|faire)/.test(t)) return null;
+  if ((m = t.match(/(\d{1,2})\s*(?:h|:|heures?)\s*(\d{2})?/))) h = +m[1] + (m[2] ? +m[2] / 60 : 0);
+  else if (/minuit/.test(t)) h = 0; else if (/\bmidi\b/.test(t)) h = 12; else if (/(aube|lever)/.test(t)) h = 6.5; else if (/apres midi/.test(t)) h = 15; else if (/matin/.test(t)) h = 9; else if (/coucher/.test(t)) h = 19; else if (/soir/.test(t)) h = 19.5; else if (/nuit/.test(t)) h = 23;
+  if (h === null || h < 0 || h >= 24) return null;
+  if (!clkCyc()) S.heure = ((h | 0) < 10 ? '0' : '') + (h | 0) + ':00'; clkSet(h, true); return `D’accord, il est maintenant ${clkStr()} (${clkPeriod()}). Le ciel s’adapte, et les bars ou cafés ouvrent selon l’heure.`;
+}
+function aiReply(g, W, raw, who) {
+  const t = nrm(raw).trim(), wx = (WXT[WX.kind] && WXT[WX.kind].label) || '', hh = Math.floor(CLK.h), nm = CAREER.pname, pretty = who.kind === 'paul', R = (a) => a[(Math.random() * a.length) | 0], N = nm ? ', ' + nm : '';
+  const per = clkPeriod(), tmsg = `Il est ${hourWords()}. ${hh >= 21 || hh < 5 ? 'La nuit est bien avancée' : hh < 8 ? 'Le jour se lève à peine' : hh < 12 ? 'La matinée bat son plein' : hh < 14 ? 'C’est l’heure du déjeuner' : hh < 18 ? 'L’après-midi suit son cours' : 'La soirée commence'}. Ici, une minute réelle fait dix minutes de jeu.`;
+  let m;
+  if ((m = t.match(/(?:je m appelle|moi c est|mon nom est|appelle moi|mon prenom est)\s+([a-z]+)/))) { const w = m[1][0].toUpperCase() + m[1].slice(1); CAREER.pname = w; saveCareer(); return `Enchanté ${w} ! ${pretty ? 'Je m’en souviendrai.' : 'Moi, c’est ' + who.name + '.'} Qu’est-ce qui t’amène en ville ?`; }
+  { const r = aiSetTime(t); if (r) return r; }
+  if (/(quelle heure|l heure|heure est|heure il|horloge|montre)/.test(t)) return tmsg;
+  if (/(quel jour|la date|combien de jours)/.test(t)) return `On est au jour ${CLK.day} de ta vie ici. Il est ${clkStr()}.`;
+  if (/(meteo|quel temps|il pleut|pluie|neige|vent|orage|tornade|brouillard|froid|chaud)/.test(t)) { const r = wxRail(); return `Côté météo : ${wx ? wx.replace(/^\S+\s*/, '').toLowerCase() : 'ciel dégagé'}. ${r.msg ? r.msg + '.' : 'Les trams roulent normalement.'} Il est ${clkStr()}.`; }
+  const goto = /(emmene|conduis|guide|itineraire|gps|va a|aller|direction|trouve|cherche|ou est|ou se trouve|le plus proche|la plus proche)/.test(t);
+  if (/(station|arret|tram)/.test(t) && !/metro/.test(t) && (goto || /prochain|proche|horaire|passe/.test(t))) {
+    const s = tpNearestStop(g, W); if (!s) return 'Il n’y a pas de tram sur cette carte. Essaie la Mégapole infinie !';
+    const live = W.mg ? tpEta(W, s) : [], sch = tpSched(s.axis, s.k, s.id), lst = (live.length ? live.map((e) => `${e.line} vers ${e.term} ${tpFmt(e)}`) : sch.map((e) => `${e.line} vers ${e.term} à ${e.at} (${e.min} min)`)).slice(0, 3).join(' ; ');
+    if (goto) { aiGo(g, W, s.x + (g.kind === 'foot' ? 6 : 0), s.z, 'Station ' + s.name); return `Je te guide vers la station ${s.name}, à ${Math.round(s.d)} mètres. Prochains passages : ${lst}.`; }
+    return `La station la plus proche, c’est ${s.name}, à ${Math.round(s.d)} mètres. Prochains passages : ${lst}. Dis « emmène-moi à la station » et je lance le GPS.`;
+  }
+  for (const [kw, re] of AI_CAT) if (new RegExp('\\b(' + kw + ')').test(t)) {
+    const L = aiPois(g, W, re), open = (q) => (re === AI_CAT[0][1] ? vnOpenNow('bar') : re === AI_CAT[1][1] ? vnOpenNow('cafe') : true); const q = L.find((o) => open(o.q)) || L[0];
+    if (!q) return `Je ne vois pas de ${kw.split('|')[0]} dans le coin. Éloigne-toi un peu, ou ouvre la grande carte (M).`;
+    const isV = VN_RE.test(q.q.n), op = isV ? vnOpenNow(vnKindOf(q.q.n)) : true, d = Math.round(q.d / 10) * 10;
+    if (goto || /(emmene|va |veux|envie)/.test(t)) { aiGo(g, W, q.x, q.z, q.q.n); return `Allons-y : ${q.q.n}, à ${d} mètres, ${gDirWord(g, q.x, q.z)}.${isV ? (op ? ' C’est ouvert !' : ' Attention, c’est fermé pour l’instant : ' + vnHours(vnKindOf(q.q.n)) + '.') : ''}`; }
+    return `Le plus proche : ${q.q.n}, à ${d} mètres, ${gDirWord(g, q.x, q.z)}.${isV ? (op ? ' C’est ouvert à cette heure.' : ' Il est ' + clkStr() + ' : c’est fermé (' + vnHours(vnKindOf(q.q.n)) + ').') : ''} Dis « emmène-moi » et je lance le GPS.`;
+  }
+  if (/(ouvert|ferme|horaire)/.test(t)) return `Il est ${clkStr()}. Les cafés sont ouverts de 6 h à 23 h 30 (${vnOpenNow('cafe') ? 'ouverts' : 'fermés'} maintenant) ; les bars de 17 h à 4 h (${vnOpenNow('bar') ? 'ouverts' : 'fermés'} maintenant).`;
+  if (/(bonjour|salut|hello|coucou|bonsoir|hey)/.test(t)) return `${hh >= 18 || hh < 5 ? 'Bonsoir' : 'Bonjour'}${N} ! Il est ${clkStr()}. Tu veux un café, un bar, un tram, ou juste discuter ?`;
+  if (/(ca va|comment vas|comment tu vas|la forme|comment allez)/.test(t)) return R([`Très bien, merci${N} ! J’aime bien ${per === 'nuit' ? 'les nuits de cette ville' : 'ce moment de la journée'}. Et toi ?`, `Ça roule, comme un tram à l’heure ! Et toi, ça va ?`]);
+  if (/(qui es tu|t appelles|ton nom|tu es qui|presente toi)/.test(t)) return pretty ? 'Je suis Paul, une IA qui vit dans cette ville. Je connais les horaires, les stations, les bars… et j’aime bien discuter.' : `Moi, c’est ${who.name}. Je ${who.kind === 'bar' ? 'tiens ce bar' : 'vis dans le coin'}, et j’aime bien parler avec les gens de passage.`;
+  if (/(merci|super|genial|cool)/.test(t)) return R([`Avec plaisir${N} !`, 'De rien, c’est un plaisir.', 'Content que ça te plaise !']);
+  if (/(blague|drole|rire)/.test(t)) return R(['Pourquoi le tram est toujours calme ? Parce qu’il garde ses rails !', 'Un piéton et un tram se rencontrent… le piéton avait la priorité, mais pas le courage de vérifier.', 'Mon bar préféré ? Celui qui est ouvert quand j’ai soif, mais jamais pendant que je conduis.']);
+  if (/(argent|combien|solde|euros|portefeuille)/.test(t)) return `Tu as ${Math.round(CAREER.cash)} € en poche et ${CAREER.pts} points sur ton permis.`;
+  if (/(ami|amis|copain)/.test(t)) { const n = Object.keys(CAREER.friends || {}).length; return n ? `Tu as ${n} ami${n > 1 ? 's' : ''} ici : ${Object.keys(CAREER.friends).slice(0, 4).join(', ')}. Continue de discuter avec les gens !` : 'Pas encore d’amis ici. Salue des passants (X / T) : certains t’inviteront au café ou au bar.'; }
+  if (/(aide|help|commande|touche|comment)/.test(t)) return 'M (ou B sur la manette) ouvre la grande carte, I me parle, T entre dans un café ou prend le tram, C discute dans un bar, N change le zoom de la mini-carte, J voyage vite. Demande-moi l’heure, la météo, un tram, un bar…';
+  if (/(fatigue|dormir|sommeil|tard|epuise)/.test(t)) return `Il est ${clkStr()}${hh >= 22 || hh < 5 ? ', c’est tard en effet. Un dernier verre au rooftop, ou un café pour tenir ?' : '. Un café te remettrait d’aplomb !'}`;
+  if (/(conseil|que faire|ennui|idee|propose|quoi faire)/.test(t)) return hh >= 17 || hh < 4 ? 'À cette heure, les bars sont ouverts : essaie la cave pour le jazz, ou le rooftop pour la vue. Dis « emmène-moi au bar ».' : hh >= 6 ? 'Un café en terrasse, puis un tour de tram pour voir la ville. Dis « emmène-moi au café ».' : 'À cette heure, plus rien n’ouvre avant 6 h… sauf le tram fantôme, dit-on !';
+  if (/(ville|quartier|histoire|legende|fantome)/.test(t)) return 'On raconte qu’à trois heures du matin, un tram fantôme passe à l’intersection des deux grandes avenues. Personne ne l’a jamais pris… tu veux essayer ?';
+  if (/(au revoir|a plus|bye|ciao|bonne nuit|a bientot)/.test(t)) return `${hh >= 21 || hh < 5 ? 'Bonne nuit' : 'À bientôt'}${N} ! Il est ${clkStr()}. Je reste dans le coin.`;
+  if (/(heure|temps)/.test(t)) return tmsg;
+  return R([`Intéressant${N}… raconte-m’en plus. Qu’est-ce qui t’amène en ville à ${hh >= 21 || hh < 5 ? 'cette heure tardive' : 'cette heure'} ?`, 'Hmm, je ne suis pas sûr de bien comprendre, mais j’aime l’idée. Tu veux parler de la ville, de l’heure, des trams ou d’un bar ?', `Bonne question${t.includes('?') ? '' : ' (même sans point d’interrogation)'}. Je dirais que ça dépend de l’heure : il est ${clkStr()}. Et toi, tu en penses quoi ?`]);
+}
+/* ---------- boîte de discussion ---------- */
+function cboxEl() {
+  if (PAUL.el) return PAUL.el; const d = document.createElement('div'); d.id = 'cbox'; d.innerHTML = '<div class="cbh"></div><div class="cbl"></div><div class="cbi"><input id="cbin" type="text" maxlength="160" autocomplete="off" placeholder="Écris à voix haute… (Entrée : envoyer · Échap : fermer)"><button id="cbsend">Envoyer</button></div>'; (H.hud.parentNode || document.body).appendChild(d); PAUL.el = d;
+  const inp = d.querySelector('#cbin'); const send = () => { const v = inp.value.trim(); if (!v) return; inp.value = ''; cboxSay(v); };
+  inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') send(); else if (e.key === 'Escape') cboxClose(); }); d.querySelector('#cbsend').onclick = send; return d;
+}
+function cboxRender() { const l = PAUL.el.querySelector('.cbl'); l.innerHTML = PAUL.log.slice(-7).map((m) => '<div class="cbm ' + (m.me ? 'me' : 'ai') + '"><b>' + m.n + '</b> ' + m.t + '</div>').join(''); l.scrollTop = 1e6; }
+function cboxOpen(g, who) {
+  const el = cboxEl(); PAUL.who = who || { kind: 'paul', name: 'Paul' }; G.cbox = true; PAUL.open = true; el.style.display = 'flex'; el.querySelector('.cbh').innerHTML = (PAUL.who.kind === 'paul' ? '🤖 Paul · assistant IA' : '💬 ' + PAUL.who.name) + ' <span>' + clkStr() + '</span>';
+  if (!PAUL.log.length || PAUL.log.who !== PAUL.who.name) { PAUL.log = []; PAUL.log.who = PAUL.who.name; const hi = PAUL.who.kind === 'paul' ? `Salut${CAREER.pname ? ' ' + CAREER.pname : ''}, c’est Paul. Il est ${clkStr()}. Demande-moi l’heure, la météo, le prochain tram, ou « emmène-moi au bar ».` : `Oui ? Il est ${clkStr()}, on peut discuter de tout.`; PAUL.log.push({ n: PAUL.who.name, t: hi }); VO.say(hi, 'cb', 0.1, false, true, PAUL.who.f ? 'f' : 'm'); }
+  cboxRender(); setTimeout(() => el.querySelector('#cbin').focus(), 30); sfx('open');
+}
+function cboxClose() { if (!PAUL.el) return; PAUL.el.style.display = 'none'; G.cbox = false; PAUL.open = false; try { document.activeElement && document.activeElement.blur(); } catch (e) { /* ok */ } sfx('back'); }
+function cboxSay(txt) {
+  const g = G.gm, W = G.world, who = PAUL.who || { kind: 'paul', name: 'Paul' }; PAUL.log.push({ n: CAREER.pname || 'Toi', t: txt.replace(/</g, '&lt;'), me: 1 });
+  const r = aiReply(g, W, txt, who); PAUL.log.push({ n: who.name, t: r }); cboxRender(); VO.say(r, 'cb', 0.1, false, true, who.f ? 'f' : 'm'); if (G.venue) { G.venue.aff += 0.5; }
+}
+function paulTick(g, W, dt) {
+  PAUL.t += dt;
+  if (PAUL.hello && PAUL.t > 2.5) { PAUL.hello = false; const s = `Salut${CAREER.pname ? ' ' + CAREER.pname : ''}, c’est Paul, ton assistant IA. Il est ${hourWords()}. Appuie sur I pour me parler, et sur M ou B pour la grande carte.`; VO.say(s, 'paulhi', 5, false, false, 'm'); toast('PAUL · ASSISTANT IA', '', 2.4, 'I : discuter · ' + clkStr()); }
+  const hn = Math.floor(CLK.h); if (PAUL.hn < 0) PAUL.hn = hn; else if (hn !== PAUL.hn) { PAUL.hn = hn; if (!G.cbox && !G.venue) { VO.say('Il est ' + hn + ' heure' + (hn > 1 ? 's' : '') + '.', 'hour', 20, false, false, 'm'); toast('🕒 ' + pad2(hn) + ':00', '', 1.4, clkPeriod()); } }
 }
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
@@ -5663,7 +5784,7 @@ function toggleFS() { try { if (document.fullscreenElement) document.exitFullscr
 /* ============================ MENU ============================ */
 const OPT = {
   move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
-  quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], voix: [['oui', 'Oui (annonces d’arrêts, passages à niveau, piétons)'], ['non', 'Non (silence)']], minimap: [['oui', 'Oui (coin de l’écran, touche N : zoom)'], ['non', 'Non']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
+  quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], voix: [['oui', 'Oui (annonces d’arrêts, passages à niveau, piétons)'], ['non', 'Non (silence)']], heure: [['reel', 'Heure réelle de ton ordinateur'], ['06:00', 'Aube · 06 h'], ['08:00', 'Matin · 08 h'], ['12:00', 'Midi · 12 h'], ['15:00', 'Après-midi · 15 h'], ['18:30', 'Crépuscule · 18 h 30'], ['20:00', 'Soirée · 20 h'], ['22:00', 'Nuit · 22 h'], ['00:00', 'Minuit · 00 h'], ['03:00', 'Petit matin · 03 h']], voixnom: [['paul', 'Paul (voix masculine française, si disponible)'], ['auto', 'Voix par défaut du navigateur']], bmap: [['oui', 'Grande carte (sprint / nitro sur RB)'], ['non', 'Sprint / nitro comme avant']], minimap: [['oui', 'Oui (coin de l’écran, touche N : zoom)'], ['non', 'Non']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
   boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['tlong', 'Très long (10 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
@@ -5699,14 +5820,14 @@ function menuItems() {
     it.push({ btn: G.phase === 'pause' ? 'Recommencer' : goLbl()[0], cls: G.phase === 'pause' ? '' : 'go', act: () => { launch(); } });
     it.push({ sep: 'Terrain' }, sel('map', 'Terrain'));
     if (S.map === 'reel') { it.push({ k: 'cat', label: 'Catégorie', opts: CATS }); if (S.cat === 'perso') it.push({ search: true }); else { const inC = PLACES.filter((p) => p[4] === S.cat), cs = [...new Set(inC.map(countryOf))].sort((a, b) => (a === 'XO') - (b === 'XO') || countryName(a).localeCompare(countryName(b), 'fr')); if (S.country && !cs.includes(S.country)) S.country = ''; const lst = S.country ? inC.filter((p) => countryOf(p) === S.country) : inC; it.push({ k: 'country', label: 'Pays', opts: [['', 'Tous les pays (' + inC.length + ')'], ...cs.map((cc) => [cc, countryName(cc) + ' (' + inC.filter((p) => countryOf(p) === cc).length + ')'])] }, { k: 'place', label: 'Lieu (' + lst.length + ')', opts: lst.map((p) => [p[0], p[1]]) }); } it.push({ btn: '🎲 Lieu au hasard (' + PLACES.length + ' lieux)', cls: '', act: randomPlace }, { btn: '📍 Autour de moi', cls: '', act: geoHere }); }
-    it.push(sel('race', 'Mode'), sel('time', 'Ambiance'));
+    it.push(sel('race', 'Mode'), sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'));
     it.push({ sep: 'Déplacement : drone, oiseau, à pied, vélo, trottinette, voiture, taxi, autocar' }, sel('move', 'Déplacement'));
     if (S.move === 'drone') it.push(sel('dcam', 'Caméra du drone (touche C / clic stick D)'));
-    if (S.move !== 'drone') it.push(sel('quest', 'Quêtes'), sel('voix', 'Voix off'), sel('minimap', 'Mini-carte'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
+    if (S.move !== 'drone') it.push(sel('quest', 'Quêtes'), sel('voix', 'Voix off'), sel('voixnom', 'Voix de l’IA'), sel('bmap', 'Bouton B manette (au sol)'), sel('minimap', 'Mini-carte'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
     else if (['ville', 'megapole', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'));
-    it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
+    it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
     it.push({ sep: 'Règles' }, sel('race', 'Mode'), sel('gsize', 'Taille des portiques'), sel('crash', 'Collisions'));
   } else if (G.tab === 'image') {
     it.push({ sep: 'Image' }, sel('res', 'Résolution'), sel('auto', 'Résolution dynamique'), sel('aa', 'Anticrénelage'), sel('bloom', 'Lueur (bloom)'), sel('fish', 'Objectif fish-eye'), sel('grain', 'Grain caméra'), sel('fov', 'Champ de vision'));
