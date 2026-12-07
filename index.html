@@ -41,6 +41,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #bm{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,16,.82);z-index:8;padding:2vh 3vw}#bm .bmh{width:min(1800px,98vw);display:flex;justify-content:space-between;color:#cfe;font-size:15px}#bm .bmh span{color:var(--mut)}#bmc{width:min(1800px,98vw);height:min(72vh,860px);border:1px solid rgba(120,200,255,.45);border-radius:12px;cursor:grab;background:#0a101e}#bm .bmi{width:min(1800px,98vw);min-height:42px;background:rgba(10,16,30,.9);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:8px 14px;font-size:15px}#bm .bmb{margin-top:6px;font-size:14px}#bm .bmb div{display:inline-block;margin-right:14px}#bm .bmb i{font-style:normal;color:#fff;border-radius:4px;padding:0 5px;margin-right:4px;font-weight:700}#bm .bmf{width:min(1800px,98vw);color:var(--mut);font-size:12.5px}
 .ftw{display:flex;gap:12px;align-items:flex-start}.ftw .ftl{flex:1;min-width:0}#ftm{width:170px;height:170px;border-radius:10px;border:1px solid rgba(120,200,255,.35);flex:none}
 #tsig{position:absolute;left:50%;top:64px;transform:translateX(-50%);padding:6px 14px;border-radius:10px;background:rgba(8,12,22,.78);color:#fff;font-size:clamp(12px,2vh,17px);z-index:5;pointer-events:none;display:none;white-space:nowrap}#tsig .tg{display:inline-block;vertical-align:-3px;margin-right:4px;background:#fff}#tsig .tg.v{width:5px;height:16px}#tsig .tg.h{width:18px;height:5px;background:#ff4a3d;margin-bottom:5px}#tsig .tg.y{width:10px;height:10px;transform:rotate(45deg);background:#ffb320}#tsig .warn{color:#ffd060}
+#tpid.sitb{width:min(380px,70vw);font-size:1.18em;border-color:rgba(255,184,40,.95);box-shadow:0 0 28px rgba(255,184,40,.25)}
 #tpid{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:min(290px,60vw);background:rgba(6,10,18,.88);border:1px solid rgba(255,184,40,.55);border-radius:10px;padding:8px 12px;z-index:5;pointer-events:none;display:none;font-family:ui-monospace,Menlo,monospace}#tpid .tph{display:flex;justify-content:space-between;align-items:center;color:#ffb828;font-size:14px;margin-bottom:6px;border-bottom:1px solid rgba(255,184,40,.3);padding-bottom:5px}#tpid .tph span{background:#ffb828;color:#111;border-radius:4px;padding:0 6px;font-weight:700}#tpid .tpr{display:flex;align-items:center;gap:8px;color:#ffd77a;font-size:14px;padding:2px 0}#tpid .tpr i{font-style:normal;color:#fff;border-radius:4px;padding:0 6px;font-weight:700;font-size:12px}#tpid .tpr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tpid .tpr b{color:#ffb828}#tpid .tpr b.now{color:#7dff9a}#tpid .tpw{margin-top:6px;color:#ff9a5a;font-size:12px}
 #scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#2a1d14,#07060a);z-index:9;pointer-events:none;padding:0 8vw;text-align:center}#scene .sti{font-size:clamp(20px,4vh,34px);font-weight:700;color:#ffd9a0}#scene .stl{font-size:clamp(16px,3vh,26px);line-height:1.5;max-width:900px}#scene .stl b{color:#ffb84d}#scene .sts{color:var(--mut);font-size:13px}
 #ride{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#05060a;z-index:9;pointer-events:none}#ride .rl{width:76px;height:76px;border-radius:50%;border:6px solid;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800}#ride .rt{font-size:clamp(16px,3vh,26px)}#ride .rs{color:var(--mut)}#ride .rb{width:min(420px,70vw);height:6px;background:#1b2030;border-radius:3px;overflow:hidden}#ride .rb i{display:block;height:100%;background:#9fe3ff}
@@ -234,7 +235,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  keys: {}, move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  keys: {}, pads: {}, move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -261,9 +262,11 @@ function pollPad() {
     if (Input.padName !== p.id) { Input.padName = p.id; el.className = 'ok'; el.querySelector('span').textContent = 'Manette détectée : ' + p.id.replace(/\(.*?\)/g, '').replace(/Vendor.*$/, '').trim().slice(0, 48); }
     const a = p.axes, b = p.buttons;
     const L = dz2(a[0] || 0, a[1] || 0, 0.09), R = dz2(a[2] || 0, a[3] || 0, 0.09);
-    Input.raw = { lx: L[0], ly: L[1], rx: R[0], ry: R[1], lt: b[6] ? b[6].value : 0, rt: b[7] ? b[7].value : 0 };
+    const pm = S.pads, lg = (i) => (pm && pm[i] !== undefined ? pm[i] : i), ph = (l) => { for (const k in pm) if (pm[k] === l) return +k; return l; };
+    Input.raw = { lx: L[0], ly: L[1], rx: R[0], ry: R[1], lt: b[ph(6)] ? b[ph(6)].value : 0, rt: b[ph(7)] ? b[ph(7)].value : 0 };
     const now = b.map((x) => !!(x && (x.pressed || x.value > 0.6)));
-    for (let i = 0; i < now.length; i++) Input.edge[i] = now[i] && !Input.prev[i];
+    if (typeof KB !== 'undefined' && KB.padWait != null) { Input.edge = Object.create(null); for (let i = 0; i < now.length; i++) if (now[i] && !Input.prev[i]) { KB.padBind(i); break; } }
+    else { const ed = Object.create(null); for (let i = 0; i < now.length; i++) if (now[i] && !Input.prev[i]) ed[lg(i)] = true; Input.edge = ed; }
     if (now.some(Boolean) || Math.abs(L[0]) + Math.abs(L[1]) + Math.abs(R[0]) + Math.abs(R[1]) > 0.3) Input.usedPad = true;
     Input.prev = now;
   } else {
@@ -4895,8 +4898,8 @@ function tpEta(W, stop) {
 }
 const tpFmt = (e) => e.here ? 'À quai' : e.eta < 9 ? 'Imminent' : Math.max(1, Math.round(e.eta / 6)) + ' min · ' + fmtMin(CLK.h * 60 + e.eta / 6);
 function tpTick(g, W, dt) {
-  const el = document.getElementById('tpid') || (() => { const e = document.createElement('div'); e.id = 'tpid'; (H.hud.parentNode || document.body).appendChild(e); return e; })();
-  if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || G.pax || G.sit || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  const el = document.getElementById('tpid') || (() => { const e = document.createElement('div'); e.id = 'tpid'; (H.hud.parentNode || document.body).appendChild(e); return e; })(); el.classList.toggle('sitb', !!G.sit);
+  if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || G.pax || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   const stop = tpStopNear(g.p); if (!stop) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   el.acc = (el.acc || 0) + dt; if (el.acc < 0.25 && el.style.display === 'block') return; el.acc = 0;
   const list = tpEta(W, stop), wx = wxRail(), nm = mgTramName(stop.axis, stop.k, stop.id);
@@ -5612,7 +5615,15 @@ const KB = {
     if (gB !== g) { m[p] = g; m[cur] = gB; for (const k in m) if (m[k] === k) delete m[k]; S.keys = m; saveS(); KB._c = null; sfx('ok'); }
     renderMenu();
   },
-  reset() { S.keys = {}; KB._c = null; saveS(); sfx('ok'); renderMenu(); },
+  padWait: null,
+  padPhys(l) { const m = S.pads; for (const p in m) if (m[p] === l) return +p; return l; },
+  padStart(l) { KB.wait = null; KB.padWait = l; renderMenu(); setTimeout(() => { if (KB.padWait === l) { KB.padWait = null; renderMenu(); } }, 9000); },
+  padBind(p) {
+    const l = KB.padWait; KB.padWait = null; if (l == null) return; const m = { ...S.pads }, cur = KB.padPhys(l), lB = m[p] !== undefined ? m[p] : p;
+    if (lB !== l) { m[p] = l; m[cur] = lB; for (const k in m) if (m[k] === +k) delete m[k]; S.pads = m; saveS(); sfx('ok'); }
+    renderMenu();
+  },
+  reset() { S.keys = {}; S.pads = {}; KB.padWait = null; KB._c = null; saveS(); sfx('ok'); renderMenu(); },
 };
 /* réécrit les touches annoncées à l'écran (« <b>T</b> : monter ») d'après les réglages */
 function kRel(s) {
@@ -5620,6 +5631,8 @@ function kRel(s) {
   const sig = JSON.stringify(m); if (KB._c !== sig) { KB._c = sig; KB._t = {}; for (const a of KB_ACT) { if (a[0] === 'sep') continue; const p = KB.phys(a[0]); if (p !== a[0]) { const d = kbName(a[0]); if (!/^[ABXY]$/.test(d)) KB._t[d] = kbName(p); } } }
   return s.replace(/<b>([^<]{1,14})<\/b>/g, (m0, l) => KB._t[l] ? '<b>' + KB._t[l] + '</b>' : m0);
 }
+const KB_PAD = [['A', 'Saut · valider · GPS · se lever'], ['B', 'Courir · retour · carte (réglage « Bouton B »)'], ['X', 'Interagir · dash · klaxon'], ['Y', 'Mission · téléporter (carte) · attendre le tram'], ['LB', 'Caméra · onglet précédent'], ['RB', 'Caméra · onglet suivant · sprint'], ['LT', 'Glisser · frein (gâchette)'], ['RT', 'Gaz · dash (gâchette)'], ['Select', 'Retour au départ'], ['Start', 'Pause · fermer'], ['L3', 'Interagir (clic stick gauche)'], ['R3', 'Caméra (clic stick droit)'], ['Croix ↑', 'Croix haut'], ['Croix ↓', 'Croix bas · feux de détresse'], ['Croix ←', 'Croix gauche · phares'], ['Croix →', 'Croix droite']];
+const kbPadName = (i) => (KB_PAD[i] ? KB_PAD[i][0] : 'bouton ' + i);
 function kbItems() {
   const it = [{ sep: 'Touches du clavier — clique une ligne (ou Entrée), puis appuie sur la nouvelle touche. Les deux actions qui se partagent une touche sont échangées. Échap : annuler.' }];
   for (const a of KB_ACT) {
@@ -5627,11 +5640,13 @@ function kbItems() {
     const waiting = KB.wait === a[0], ph = KB.phys(a[0]), ch = ph !== a[0];
     it.push({ k: 'kb-' + a[0], btn: waiting ? '⌨ ' + a[1] + ' — appuie sur la nouvelle touche…' : a[1] + '   ▸   ' + kbName(ph) + (ch ? '  (défaut : ' + kbName(a[0]) + ')' : ''), cls: waiting ? 'go' : '', act: () => KB.start(a[0]) });
   }
-  it.push({ sep: 'Remise à zéro' }, { k: 'kb-reset', btn: '↺ Remettre toutes les touches par défaut', cls: '', act: () => KB.reset() });
+  it.push({ sep: 'Manette — clique une ligne, puis appuie sur le bouton de ta manette qui doit faire cette action (9 s pour choisir). Deux boutons qui se partagent une action sont échangés.' });
+  KB_PAD.forEach((a, i) => { const waiting = KB.padWait === i, ph = KB.padPhys(i), ch = ph !== i; it.push({ k: 'kp-' + i, btn: waiting ? '🎮 ' + a[0] + ' — appuie sur le bouton de ta manette…' : '🎮 ' + a[0] + ' · ' + a[1] + '   ▸   ' + kbPadName(ph) + (ch ? '  (défaut : ' + a[0] + ')' : ''), cls: waiting ? 'go' : '', act: () => KB.padStart(i) }); });
+  it.push({ sep: 'Remise à zéro' }, { k: 'kb-reset', btn: '↺ Remettre clavier et manette par défaut', cls: '', act: () => KB.reset() });
   return it;
 }
 /* capture : pendant l'attente d'une touche, tout est intercepté avant le jeu */
-window.addEventListener('keydown', (e) => { if (!KB.wait) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; KB.bind(e.code); }, true);
+window.addEventListener('keydown', (e) => { if (KB.padWait != null && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); KB.padWait = null; renderMenu(); return; } if (!KB.wait) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; KB.bind(e.code); }, true);
 /* Échap ferme le dialogue de Paul même si le champ n'a plus le focus (ou si Échap est réaffectée) */
 document.addEventListener('keydown', (e) => { if (e.code === 'Escape' && typeof PAUL !== 'undefined' && PAUL.open && !KB.wait) { e.stopImmediatePropagation(); e.preventDefault(); cboxClose(); } }, true);
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
