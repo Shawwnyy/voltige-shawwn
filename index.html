@@ -235,7 +235,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  keys: {}, pads: {}, move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  feux: 'normal', keys: {}, pads: {}, move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -1900,11 +1900,15 @@ function dashLine(b, x0, z0, x1, z1, y, col, dash, gap, w = 0.2, m = 2) {
   for (let s = 0; s < L; s += dash + gap) { const e = Math.min(L, s + dash); b.ribbon([[x0 + dx * s, z0 + dz * s], [x0 + dx * e, z0 + dz * e]], w, y, col, m); }
 }
 /* feux tricolores : cycle de 46 s (vert 18 · orange 3 · rouge de dégagement 2 · vert croisé 18 · orange 3 · rouge 2), déphasé en damier */
-const SIG_T = 46;
+/* durée du vert réglable (réglage « Feux ») : cycle = 2 × vert + 10 s (2 orange + 2 rouge de dégagement ×2) */
+let SIG_G = 18, SIG_T = 46;
+const SIG_GREEN = { court: 8, normal: 18, long: 30, tres: 50 };
+function sigApply() { SIG_G = SIG_GREEN[S.feux] || 18; SIG_T = 2 * SIG_G + 10; }
+sigApply();
 function sigAt(i, j, ax, t) {
-  const u = (t + ((((j - i) * 8) % SIG_T) + SIG_T)) % SIG_T; /* onde verte : décalage de 8 s par bloc */
-  if (ax === 'ns') return u < 18 ? ['g', u] : u < 21 ? ['y', u - 18] : ['r', u - 21];
-  return u >= 23 && u < 41 ? ['g', u - 23] : u >= 41 && u < 44 ? ['y', u - 41] : ['r', u >= 44 ? u - 44 : u + 2];
+  const g = SIG_G, T = SIG_T, o = Math.round(8 * T / 46), u = (t + ((((j - i) * o) % T) + T)) % T; /* onde verte : décalage par bloc */
+  if (ax === 'ns') return u < g ? ['g', u] : u < g + 3 ? ['y', u - g] : ['r', u - g - 3];
+  const a = g + 5, e = a + g; return u >= a && u < e ? ['g', u - a] : u >= e && u < e + 3 ? ['y', u - e] : ['r', u >= e + 3 ? u - e - 3 : u + (T - e - 3)];
 }
 function cityLane(R, W, ctx, rand, path, speed, spacing, P, RW, N) {
   const [A, B] = path, vertical = A[0] === B[0], dir = Math.sign(vertical ? B[1] - A[1] : B[0] - A[0]), stops = [];
@@ -2911,6 +2915,81 @@ const Music = {
     const f = fm ? (low ? 1800 : mode === 'menu' ? 9000 : clamp(9000 + speed * 100, 9000, 16000)) : (low ? 350 : mode === 'menu' ? 1800 : clamp(3200 + speed * 140, 3200, 14000)); Aud.mlp.frequency.setTargetAtTime(f, t, 0.15);
   },
 };
+/* ---------- groupe « Énergie » : synthwave, techno, house, drum & bass, chiptune, funk, reggae, trance, hip-hop, latin, épique (tout est généré, rien n'est copié) ---------- */
+Object.assign(STYLES, {
+  en_synth: mkStyle('Synthwave · autoroute de nuit', 'Energie', 108, {
+    prog: [[45, 'm'], [41, 'M'], [48, 'M'], [43, 'M']],
+    pad: { wave: 'sawtooth', det: [-8, 8], vol: 0.016, lp: 1400, a: 0.5, send: 0.5 },
+    bass: { pat: 'x.xxx.xxx.xxx.xx', vol: 0.12, wave: 'sawtooth', lp: 420, lpEnd: 260, oct: -24, len: 1 },
+    kick: 'x...x...x...x...', kv: 0.4, kf0: 130, snare: '....x.......x...', sv: 0.18, ssend: 0.35, hat: 'x.x.x.x.x.x.x.xo', hv: 0.032,
+    arp: { pat: '0.1.2.1.0.1.2.1.', wave: 'sawtooth', vol: 0.014, oct: 2, lp: 2600, send: 0.45, len: 0.9, rel: 0.8 },
+    mel: { root: 69, sc: MIN5, pats: ['5...3...4...2...', '7...5.4.3...2...', '5.5.7...5...3...', '4...3.2.0.......'], vol: 0.032, len: 3, send: 0.5, p: 0.7 } }),
+  en_techno: mkStyle('Techno · hall de gare', 'Energie', 128, {
+    prog: [[45, 'm'], [45, 'm'], [43, 'm'], [41, 'M']],
+    bass: { pat: '.x.x.x.x.x.x.x.x', vol: 0.16, wave: 'sawtooth', lp: 260, lpEnd: 140, oct: -24, len: 0.8 },
+    kick: 'x...x...x...x...', kv: 0.5, kf0: 140, kf1: 40, snare: '................', hat: '..o...o...o...o.', hv: 0.05,
+    stab: { pat: 'x..x..x...x..x..', wave: 'square', vol: 0.012, oct: 1, len: 0.7, lp: 1500, send: 0.3 },
+    extra(t, k, s) { if (k % 4 === 3) MS.swell(t + 8 * s, s * 8, 0.04, 400, 6000); } }),
+  en_house: mkStyle('House · rooftop', 'Energie', 122, {
+    swing: 0.1, prog: [[48, 'm7'], [53, 'm7'], [46, 'M7'], [51, 'M7']],
+    stab: { pat: '..x...x...x...x.', keys: true, vol: 0.03, oct: 0, len: 1.2, send: 0.4 },
+    bass: { pat: 'x..x..x...x.x...', vol: 0.15, wave: 'sine', oct: -24, len: 1.6, h: 0.3 },
+    kick: 'x...x...x...x...', kv: 0.46, kf0: 130, snare: '....x.......x...', sv: 0.14, ssend: 0.3, hat: '..x...x...x...xo', hv: 0.04,
+    mel: { root: 72, sc: MAJ5, pats: ['4.......2...3...', '5...4.......7...', '7.......5...4...', '3...2.......0...'], vol: 0.03, len: 2, send: 0.5, p: 0.6 } }),
+  en_dnb: mkStyle('Drum & bass · course urbaine', 'Energie', 172, {
+    prog: [[45, 'm'], [43, 'M'], [41, 'M'], [43, 'M']],
+    bass: { pat: 'x.....x...x.....', vol: 0.18, wave: 'sawtooth', lp: 300, lpEnd: 120, oct: -24, len: 3 },
+    kick: 'x.........x.....', kv: 0.5, kf0: 140, snare: '....x.......x...', sv: 0.22, ssend: 0.25, hat: 'x.x.x.x.x.x.x.xx', hv: 0.03,
+    pad: { wave: 'triangle', det: [-6, 6], vol: 0.02, lp: 1200, a: 0.5, send: 0.6 },
+    mel: { root: 69, sc: MIN5, pats: ['5...3...4...2...', '3.4.5...3...0...', '7...5...4.......', '2...3.......0...'], vol: 0.03, len: 3, send: 0.6, p: 0.5 } }),
+  en_chip: mkStyle('Chiptune · arcade', 'Energie', 140, {
+    prog: [[48, 'M'], [45, 'm'], [41, 'M'], [43, 'M']],
+    bass: { pat: 'x.x.x.x.x.x.x.x.', vol: 0.1, wave: 'square', lp: 900, oct: -12, len: 0.9 },
+    kick: 'x...x...x...x...', kv: 0.3, kf0: 160, snare: '....x.......x...', sv: 0.12, ssend: 0.05, hat: 'x.x.x.x.x.x.x.x.', hv: 0.025,
+    arp: { pat: '0120210201202102', wave: 'square', vol: 0.022, oct: 2, send: 0.15, len: 0.8, rel: 0.6 },
+    mel: { root: 72, sc: MAJ5, pats: ['4.5.7...5.4.2...', '7.7.5.4.2...0...', '5.4.2.4.5...7...', '2.4.5.7.9.......'], vol: 0.03, len: 1.6, send: 0.15, p: 0.85 } }),
+  en_funk: mkStyle('Funk · taxi de nuit', 'Energie', 106, {
+    swing: 0.14, prog: [[40, 'd7'], [40, 'd7'], [45, 'd7'], [43, 'd7']],
+    stab: { pat: 'x..x..x...x.x...', keys: true, vol: 0.026, oct: 1, len: 0.8, send: 0.25 },
+    bass: { pat: 'x..xx..x.x.xx.x.', vol: 0.17, wave: 'sawtooth', lp: 500, lpEnd: 300, oct: -24, len: 1, h: 0.2 },
+    kick: 'x.....x..x......', kv: 0.4, kf0: 120, snare: '....x.......x..x', sv: 0.16, ssend: 0.2, hat: 'x.xxx.xxx.xxx.xx', hv: 0.03,
+    mel: { root: 64, sc: MAJ5, pats: ['4.5.7...5...4...', '7...5.4.2...0...', '5.5.4...2.4.5...', '3...2.......0...'], vol: 0.035, len: 1.5, send: 0.3, p: 0.6 } }),
+  en_reggae: mkStyle('Reggae · terrasse', 'Energie', 78, {
+    prog: [[45, 'm7'], [50, 'm7'], [43, 'M'], [45, 'm7']],
+    stab: { pat: '..x...x...x...x.', keys: true, vol: 0.03, oct: 1, len: 0.7, send: 0.3 },
+    bass: { pat: 'x.....x...x.x...', vol: 0.18, wave: 'sine', oct: -24, len: 2.5, h: 0.4 },
+    kick: '........x.......', kv: 0.4, kf0: 100, snare: '........x.......', sv: 0.14, ssend: 0.3, hat: 'x.x.x.x.x.x.x.x.', hv: 0.02,
+    mel: { root: 69, sc: MIN5, pats: ['....5...3.......', '3...4...5...2...', '....7...5.4.....', '2...3.......0...'], vol: 0.04, len: 3, send: 0.4, p: 0.6 } }),
+  en_trance: mkStyle('Trance · décollage', 'Energie', 138, {
+    prog: [[45, 'm'], [41, 'M'], [43, 'M'], [38, 'm']],
+    pad: { wave: 'sawtooth', det: [-12, 0, 12], vol: 0.014, lp: 2200, a: 0.3, send: 0.5 },
+    bass: { pat: '.xxx.xxx.xxx.xxx', vol: 0.13, wave: 'sawtooth', lp: 320, oct: -24, len: 0.7 },
+    kick: 'x...x...x...x...', kv: 0.46, kf0: 140, snare: '....x.......x...', sv: 0.1, ssend: 0.4, hat: '..o...o...o...o.', hv: 0.045,
+    arp: { pat: 'x.xxx.xxx.xxx.xx', wave: 'sawtooth', vol: 0.011, oct: 2, lp: 3200, send: 0.5, len: 0.6, rel: 0.7 },
+    extra(t, k, s) { if (k % 4 === 3) MS.swell(t + 6 * s, s * 10, 0.05, 500, 7000); } }),
+  en_hiphop: mkStyle('Hip-hop · coin de rue', 'Energie', 92, {
+    swing: 0.2, prog: [[50, 'm7'], [46, 'M7'], [48, 'M7'], [45, 'd7']],
+    stab: { pat: 'x.....x...x.....', keys: true, vol: 0.034, oct: 0, len: 2, send: 0.3 },
+    bass: { pat: 'x..x......x.x...', vol: 0.17, wave: 'sine', oct: -24, len: 2, h: 0.3, punch: 1 },
+    kick: 'x..x......x.....', kv: 0.45, kf0: 120, snare: '....x.......x...', sv: 0.2, ssend: 0.2, hat: 'x.x.x.xxx.x.x.x.', hv: 0.026,
+    mel: { root: 74, sc: MIN5, pats: ['5...3...4...2...', '3.4.5...3...0...', '7...5...4...2...', '2...3...0.......'], vol: 0.04, len: 3, send: 0.4, p: 0.55 } }),
+  en_latin: mkStyle('Salsa · marché du dimanche', 'Energie', 98, {
+    swing: 0.08, prog: [[45, 'm7'], [50, 'm7'], [43, 'd7'], [48, 'M7']],
+    stab: { pat: 'x..x..x.x..x..x.', keys: true, vol: 0.03, oct: 1, len: 0.9, send: 0.25 },
+    bass: { pat: 'x..x..x.x..x..x.', vol: 0.16, wave: 'sine', oct: -24, len: 1.4, h: 0.4 },
+    kick: 'x...x...x...x...', kv: 0.3, kf0: 110, snare: '..x..x..x..x..x.', sv: 0.07, ssend: 0.15, hat: 'x.x.x.x.x.x.x.x.', hv: 0.026,
+    mel: { root: 69, sc: MIN5, pats: ['5.4.3...5.7...5.', '7.5.4.3.2...0...', '5.5.7.9.7.5.4...', '3.4.5...3...0...'], vol: 0.04, len: 1.4, send: 0.3, p: 0.7 } }),
+  en_epic: mkStyle('Épique · mission impossible', 'Energie', 120, {
+    prog: [[45, 'm'], [48, 'M'], [43, 'M'], [41, 'M']],
+    pad: { wave: 'sawtooth', det: [-10, 10], vol: 0.02, lp: 1000, a: 0.6, send: 0.6 },
+    bass: { pat: 'x.xxx.xxx.xxx.xx', vol: 0.12, wave: 'sawtooth', lp: 380, oct: -24, len: 0.9 },
+    kick: 'x..x..x.x..x..x.', kv: 0.5, kf0: 120, kf1: 38, snare: '....x.......x...', sv: 0.28, ssend: 0.5, hat: 'x.x.x.x.x.x.x.x.', hv: 0.03,
+    arp: { pat: '0.1.2.1.0.1.2.1.', wave: 'sawtooth', vol: 0.012, oct: 1, lp: 1800, send: 0.5, len: 1, rel: 0.8 },
+    mel: { root: 69, sc: MIN5, pats: ['5...7...8...7...', '7...5...4...2...', '5.5.7.8.7...5...', '4...5.4.2.......'], vol: 0.045, len: 3, send: 0.6, p: 0.8 },
+    extra(t, k, s) { if (k % 4 === 3) MS.swell(t + 4 * s, s * 12, 0.06, 300, 5000); } }),
+});
+for (const id of ['en_synth', 'en_techno', 'en_house', 'en_dnb', 'en_chip', 'en_funk', 'en_reggae', 'en_trance', 'en_hiphop', 'en_latin', 'en_epic']) { STYLES[id].norm = 1.25; MUSIC_LIST.push(id); }
+MUSIC_GROUPS.push(['Energie', 'Énergie · synthwave, techno, house, drum & bass, funk, reggae… (11 styles)']);
 /* ============================ ATTERRISSAGE ============================ */
 /* hauteur de la surface (sol, toit, tablier…) sous le point (x, z), en descendant depuis ymax ; null si ymax est déjà dans de la matière */
 function surfHit(W, x, y, z) {
@@ -3470,7 +3549,7 @@ function sigDraws(W, cam, out) {
         out.push({ mesh: GM.cube, model: M4.basisModel([x, 6.4 + dy, z], [sxs, 0, 0], [0, 0.3, 0], [0, 0, szs]), tint: col, glowK: 3.2 });
       }
       /* feux piétons : « bonhomme » vert les 12 premières secondes du vert, clignotant ensuite, rouge sinon */
-      { const inf = W.sigInfo(i, j, ax), ps = inf[0] === 'g' ? (inf[1] < 12 || ((G.t * 3) | 0) % 2 ? 'g' : 'o') : 'r';
+      { const inf = W.sigInfo(i, j, ax), ps = inf[0] === 'g' ? (inf[1] < SIG_G * 0.66 || ((G.t * 3) | 0) % 2 ? 'g' : 'o') : 'r';
         if (ps !== 'o') for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
           const px = i * P + sx * (RW / 2 + 0.8), pz = j * P + sz * (RW / 2 + 0.8), x = ax === 'ns' ? px - sx * 0.22 : px, z = ax === 'ns' ? pz : pz - sz * 0.22, yy = ps === 'r' ? 2.95 : 2.6;
           out.push({ mesh: GM.cube, model: M4.basisModel([x, yy, z], [ax === 'ns' ? 0.05 : 0.18, 0, 0], [0, 0.22, 0], [0, 0, ax === 'ns' ? 0.18 : 0.05]), tint: ps === 'g' ? GM.SG.g : GM.SG.r, glowK: 3 });
@@ -6115,6 +6194,7 @@ function toggleFS() { try { if (document.fullscreenElement) document.exitFullscr
 
 /* ============================ MENU ============================ */
 const OPT = {
+  feux: [['court', 'Courts (cycle ≈ 26 s)'], ['normal', 'Normaux (cycle ≈ 46 s)'], ['long', 'Longs (cycle ≈ 70 s)'], ['tres', 'Très longs (cycle ≈ 110 s)']],
   move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
   quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], voix: [['oui', 'Oui (annonces d’arrêts, passages à niveau, piétons)'], ['non', 'Non (silence)']], heure: [['reel', 'Heure réelle de ton ordinateur'], ['06:00', 'Aube · 06 h'], ['08:00', 'Matin · 08 h'], ['12:00', 'Midi · 12 h'], ['15:00', 'Après-midi · 15 h'], ['18:30', 'Crépuscule · 18 h 30'], ['20:00', 'Soirée · 20 h'], ['22:00', 'Nuit · 22 h'], ['00:00', 'Minuit · 00 h'], ['03:00', 'Petit matin · 03 h']], voixnom: [['paul', 'Paul (voix masculine française, si disponible)'], ['auto', 'Voix par défaut du navigateur']], bmap: [['oui', 'Grande carte (sprint / nitro sur RB)'], ['non', 'Sprint / nitro comme avant']], minimap: [['oui', 'Oui (coin de l’écran, touche N : zoom)'], ['non', 'Non']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
@@ -6158,7 +6238,7 @@ function menuItems() {
     if (S.move !== 'drone') it.push(sel('quest', 'Quêtes'), sel('voix', 'Voix off'), sel('voixnom', 'Voix de l’IA'), sel('bmap', 'Bouton B manette (au sol)'), sel('minimap', 'Mini-carte'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
-    else if (['ville', 'megapole', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'));
+    else if (['ville', 'megapole', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'), sel('feux', 'Feux de circulation : durée du cycle'));
     it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
     it.push({ sep: 'Règles' }, sel('race', 'Mode'), sel('gsize', 'Taille des portiques'), sel('crash', 'Collisions'));
   } else if (G.tab === 'image') {
@@ -6186,7 +6266,7 @@ function menuItems() {
 function optIndex(item) { const v = S[item.k]; let i = item.opts.findIndex((o) => o[0] === v); if (i < 0 && typeof v === 'number') { let bd = 1e9; item.opts.forEach((o, j) => { const d = Math.abs(o[0] - v); if (d < bd) { bd = d; i = j; } }); } return Math.max(0, i); }
 function changeOpt(item, dir) {
   sfx('tick'); const n = item.opts.length, i = (optIndex(item) + dir + n) % n; S[item.k] = item.opts[i][1 - 1]; saveS();
-  if (item.k === 'res' || item.k === 'aa') applyRes(); if (item.k === 'vol' && Aud.ok) Aud.master.gain.value = S.vol; if (item.k === 'music') { Aud.init(); Music.start(); }
+  if (item.k === 'feux') { sigApply(); toast('FEUX ' + OPT.feux[optIndex(item)][1].toUpperCase(), '', 1.4); } if (item.k === 'res' || item.k === 'aa') applyRes(); if (item.k === 'vol' && Aud.ok) Aud.master.gain.value = S.vol; if (item.k === 'music') { Aud.init(); Music.start(); }
   if (item.k === 'hud') H.hud.classList.toggle('off', S.hud !== 'oui' || G.phase === 'menu'); if (item.k === 'map' || item.k === 'place') { if (item.k === 'map' && S.map !== 'reel' && G.world && G.world.key !== S.map) swapBackdrop(S.map); }
   if (item.k === 'cat' && S.cat !== 'perso') { const inC = PLACES.filter((p) => p[4] === S.cat); let l = S.country ? inC.filter((p) => countryOf(p) === S.country) : inC; if (!l.length) { S.country = ''; l = inC; } if (l[0]) S.place = l[0][0]; saveS(); }
   if (item.k === 'country') { const l = PLACES.filter((p) => p[4] === S.cat && (!S.country || countryOf(p) === S.country)); if (l[0] && !l.some((p) => p[0] === S.place)) S.place = l[0][0]; saveS(); }
