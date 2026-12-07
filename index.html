@@ -2497,8 +2497,13 @@ function mgLaneStops(ln, pc) {
 }
 function mgFill(W, R, ctx, ln, px, pz) {
   const rand = rng((Math.imul(ln.k, 2654435761) ^ (ln.off * 1000 | 0) ^ (ln.vert ? 77 : 5)) >>> 0), pc = ln.vert ? pz : px, tf = { aucun: 0, normal: 1, dense: 0.6 }[S.traffic]; mgLaneStops(ln, pc);
-  if (ln.tram) { const tint = [[0.15, 0.55, 0.85], [0.85, 0.2, 0.2], [0.15, 0.65, 0.4], [0.9, 0.6, 0.1]][mgMod(ln.k, 4)], cars = makeCars(R, ctx.cache, [['tram', 6, tint]], tint, rand), s0 = Math.abs(pc - ln.A0) + (rand() - 0.5) * 300;
-    const tr = new Train(R, W, { path: ln.path, y: 0.11, speed: 0, s0, cars, loop: false }); tr.tram = true; tr.vmax = ln.vmax; tr.lane = ln; tr.base = ln.vmax; W.trains.push(tr); ln.cars.push(tr); return; }
+  if (ln.tram) {
+    /* rames régulières : une toutes les SP mètres (≈ 35 s) sur toute la fenêtre autour du joueur */
+    const tint = [[0.15, 0.55, 0.85], [0.85, 0.2, 0.2], [0.15, 0.65, 0.4], [0.9, 0.6, 0.1]][mgMod(ln.k, 4)], SP = 330, sc0 = Math.abs(pc - ln.A0), ph = rand() * SP;
+    for (let s0 = ph + Math.ceil((sc0 - 820 - ph) / SP) * SP; s0 <= sc0 + 820; s0 += SP) {
+      const cars = makeCars(R, ctx.cache, [['tram', 6, tint]], tint, rand), tr = new Train(R, W, { path: ln.path, y: 0.11, speed: 0, s0, cars, loop: false });
+      tr.tram = true; tr.vmax = ln.vmax; tr.lane = ln; tr.base = ln.vmax; W.trains.push(tr); ln.cars.push(tr);
+    } return; }
   if (tf === 0) return; const sp = 190 * (tf === undefined ? 1 : tf), n = Math.max(2, Math.floor(1400 / sp)), sc = Math.abs(pc - ln.A0);
   for (let i = 0; i < n; i++) { const kind = pickKind(rand, false), cars = makeCars(R, ctx.cache, [[kind, 1, kind === 'taxi' ? [0.95, 0.78, 0.1] : null]], null, rand); const tr = new Train(R, W, { path: ln.path, y: 0.06, road: true, speed: ln.vmax, s0: sc - 700 + i * sp + (rand() - 0.5) * sp * 0.35 + cars[0].len, cars }); W.trains.push(tr); tr.lane = ln; tr.vmax = ln.vmax; ln.cars.push(tr); }
 }
@@ -2526,9 +2531,9 @@ function mgTraffic(W, R, ctx, x, z) {
       if (tr.owned) continue; const d = tr.s - sc;
       if (tr.tram) {
         let vt = tr.base * wxRail().k, near = null; for (const sn of ln.stn) { const dd = sn.s - (tr.s - tr.len / 2); if (dd > -2 && dd < 70 && sn.id !== tr.served) { near = sn; break; } }
-        if (near) { const dd = near.s - (tr.s - tr.len / 2); if (dd < 1.2 && tr.speed < 0.6) { tr.dwell = (tr.dwell || 0) + dtm; vt = 0; if (tr.dwell > 8) { tr.served = near.id; tr.dwell = 0; } } else vt = Math.min(vt, Math.sqrt(Math.max(0.01, dd - 0.6) * 2.2)); } else tr.dwell = 0;
+        if (near) { const dd = near.s - (tr.s - tr.len / 2); if (dd < 1.2 && tr.speed < 0.6) { tr.dwell = (tr.dwell || 0) + dtm; vt = 0; if (tr.dwell > 12) { tr.served = near.id; tr.dwell = 0; } } else vt = Math.min(vt, Math.sqrt(Math.max(0.01, dd - 0.6) * 2.2)); } else tr.dwell = 0;
         tr.vmax = vt;
-        if (Math.abs(d) > 900) { const ns = d > 0 ? sc - 650 - Math.random() * 120 : sc + 650 + Math.random() * 120; if (ln.cars.every((o) => o === tr || Math.abs(o.s - ns) > 120)) { tr.s = ns; tr.speed = 0; tr.served = null; } }
+        if (Math.abs(d) > 860) { const ns = tr.s + (d > 0 ? -1700 : 1700); if (ln.cars.every((o) => o === tr || Math.abs(o.s - ns) > 115)) { tr.s = ns; tr.served = null; tr.dwell = 0; } }
       } else if (Math.abs(d) > 780) { const ns = d > 0 ? sc - 700 - Math.random() * 60 : sc + 700 + Math.random() * 60; if (ln.cars.every((o) => o === tr || Math.abs(o.s - ns) > 30)) { tr.s = ns; tr.speed = tr.vmax; } }
     }
   }
@@ -3580,7 +3585,7 @@ function gmStart(w) {
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
 }
-function gmStop() { VO.stop(); if (G.cbox && typeof cboxClose === 'function') cboxClose(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
+function gmStop() { VO.stop(); G.pax = null; if (G._paxEl) G._paxEl.style.display = 'none'; if (G.cbox && typeof cboxClose === 'function') cboxClose(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
 function gmReset(g, W, cost) { const s = g.spawn; if (g.kind === 'train') { const t = g.tr; if (t) { t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; } gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: s.x, z: s.z, yaw: s.yaw }); return; } g.p[0] = s.x; g.p[2] = s.z; g.p[1] = W.ground(s.x, s.z); g.yaw = s.yaw; g.camYaw = s.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.dmg = 0; g.pp = [s.x, s.z]; g.boostOn = false; g.bst = 1; g.camP = null; g.hy = 0; g.hv = 0; if (g.kind === 'bird') gBirdStart(g, W); }
 
 /* ---------- nitro / course (mêmes réglages que le boost du drone) ---------- */
@@ -3856,6 +3861,7 @@ function gmUpdate(dt) {
   if (keyEdge('KeyV')) { S.vibon = S.vibon === 'oui' ? 'non' : 'oui'; saveS(); toast(S.vibon === 'oui' ? 'VIBRATIONS ACTIVÉES' : 'VIBRATIONS DÉSACTIVÉES', '', 1); if (S.vibon === 'oui') rumble(0.6, 0.6, 200); }
   if (keyEdge('KeyH')) { S.hud = S.hud === 'oui' ? 'non' : 'oui'; H.hud.classList.toggle('off', S.hud !== 'oui'); saveS(); }
   if (keyEdge('KeyF')) toggleFS();
+  if (G.pax) { if (paxTick(g, W, c, dt)) { gHud(g, dt); return; } gCamera(g, W, dt); gHud(g, dt); return; }
   if (c.cam) { S.vcam = S.vcam === 'cockpit' ? 'poursuite' : 'cockpit'; saveS(); toast(S.vcam === 'cockpit' ? (foot ? 'VUE SUBJECTIVE' : bird ? 'VUE DE L’OISEAU' : 'VUE COCKPIT') : 'VUE 3E PERSONNE', '', 0.7); }
   if (c.reset) { gmReset(g, W); toast('RETOUR AU DÉPART', '', 0.8); }
   if (c.quest && S.quest === 'oui') { if (g.q) { g.q = null; toast('MISSION ABANDONNÉE', '', 1); g.nextQ = 1.2; } else g.nextQ = 0.01; }
@@ -4334,6 +4340,12 @@ function gInteract(g, W, c, dt) {
     if (ms && (!tg || tg.d > 3)) { gHint('<b>T</b> / <b>X</b> : prendre le métro — <b>' + ms.name + '</b> <span class="dim">(ligne ' + ms.line + ' · 2 €)</span>'); if (c.use) mgMetroOpen(g, W, ms); return; }
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
     if (tg.src === 'ped') { gHint('<b>X</b> / <b>T</b> : saluer ' + tg.name + (g.chat && g.chat.ref === tg.ref && G.t - g.chat.t < 9 ? '<br><span class="warn">encore : continuer la conversation</span>' : '')); if (c.use) gTalk(g, W, tg); return; }
+    if (tg.vk === 'tram' && tg.ref.lane && !tg.ref.owned) {
+      const ok = tg.speed <= 0.8, ln = tg.ref.lane;
+      gHint((ok ? '<b>T</b> / <b>X</b> : monter dans le tram <b>' + tramLineOf(ln.axis, ln.k) + '</b> <span class="dim">(ticket 2 €)</span>' : '<span class="dim">tram en marche — attends son arrêt à la station</span>') + ' · <b>G</b> : demander à conduire');
+      if (c.use) { if (ok) paxBoard(g, W, tg.ref); else { toast('TRAM EN MARCHE', '', 1, 'attends qu’il s’arrête à la station'); sfx('nope'); } } else if (c.hz) gAsk(g, W, tg, false);
+      return;
+    }
     const stopped = tg.speed <= 2.5; gHint('<b>T</b> / <b>X</b> : demander à conduire ' + tg.name + (stopped ? '' : ' <span class="dim">(en mouvement)</span>') + (g.ask && g.ask.offer && G.t - g.ask.t < 6 ? '<br><span class="warn">encore une fois : proposer de payer</span>' : ''));
     if (c.use) { const again = g.ask && g.ask.offer && g.ask.tg.ref === tg.ref && G.t - g.ask.t < 6.5; gAsk(g, W, tg, !!again); }
     return;
@@ -4881,7 +4893,7 @@ function tpEta(W, stop) {
 const tpFmt = (e) => e.here ? 'À quai' : e.eta < 9 ? 'Imminent' : Math.max(1, Math.round(e.eta / 6)) + ' min · ' + fmtMin(CLK.h * 60 + e.eta / 6);
 function tpTick(g, W, dt) {
   const el = document.getElementById('tpid') || (() => { const e = document.createElement('div'); e.id = 'tpid'; (H.hud.parentNode || document.body).appendChild(e); return e; })();
-  if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || G.pax || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   const stop = tpStopNear(g.p); if (!stop) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   el.acc = (el.acc || 0) + dt; if (el.acc < 0.25 && el.style.display === 'block') return; el.acc = 0;
   const list = tpEta(W, stop), wx = wxRail(), nm = mgTramName(stop.axis, stop.k, stop.id);
@@ -5317,6 +5329,150 @@ function paulTick(g, W, dt) {
   if (PAUL.hello && PAUL.t > 2.5) { PAUL.hello = false; const s = `Salut${CAREER.pname ? ' ' + CAREER.pname : ''}, c’est Paul, ton assistant IA. Il est ${hourWords()}. Appuie sur I pour me parler, et sur M ou B pour la grande carte.`; VO.say(s, 'paulhi', 5, false, false, 'm'); toast('PAUL · ASSISTANT IA', '', 2.4, 'I : discuter · ' + clkStr()); }
   const hn = Math.floor(CLK.h); if (PAUL.hn < 0) PAUL.hn = hn; else if (hn !== PAUL.hn) { PAUL.hn = hn; if (!G.cbox && !G.venue) { VO.say('Il est ' + hn + ' heure' + (hn > 1 ? 's' : '') + '.', 'hour', 20, false, false, 'm'); toast('🕒 ' + pad2(hn) + ':00', '', 1.4, clkPeriod()); } }
 }
+/* ============================ PASSAGER DE TRAM : monter à l'arrêt, marcher / s'asseoir dans la rame, annonces, descendre à une station ============================ */
+const PAX_FL = 0.95, PAX_EYE = 1.62;
+function paxHash(a, b) { let h = Math.imul((a | 0) ^ 0x9e3779b9, 2654435761) ^ Math.imul((b | 0) + 1013, 2246822519); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
+/* repère local de la rame : u = distance depuis la tête (avant) vers l'arrière, v = latéral (droite +) */
+function paxFrame(t, u) {
+  const s = t.s - u, a = t.sample(s + 1.2), b = t.sample(s - 1.2), c = t.sample(s); let fx = a[0] - b[0], fz = a[1] - b[1]; const L = Math.hypot(fx, fz) || 1; fx /= L; fz /= L;
+  return { x: c[0], z: c[1], f: [fx, fz], r: [-fz, fx] };
+}
+function paxSeats(t) {
+  if (t.pxSeats) return t.pxSeats; t.pid = t.pid || ((Math.random() * 1e9) | 0); const out = []; let off = 0;
+  t.cars.forEach((c, k) => { for (const f of [0.075, 0.355, 0.645, 0.925]) for (const sd of [-1, 1]) out.push({ u: off + c.len * f, v: sd * 0.84, sd, car: k, i: out.length }); off += c.len; });
+  t.pxSeats = out; return out;
+}
+function paxDens() { const h = CLK.h; return (h >= 7 && h < 9.5) || (h >= 16.5 && h < 19.5) ? 0.8 : h >= 22 || h < 5.5 ? 0.18 : 0.45; }
+const paxOcc = (t, s) => (t.pxSit && t.pxSit === s.i) ? false : paxHash(t.pid, s.i * 7 + ((CLK.day || 0) | 0)) < paxDens();
+/* arrêts de la ligne, triés dans le sens de marche */
+function paxStops(t) {
+  const ln = t.lane; if (!ln || !ln.stn) return []; const mid = t.s - t.len / 2;
+  return ln.stn.map((sn) => ({ sn, d: sn.s - mid, nm: mgTramName(ln.axis, ln.k, sn.id) })).sort((a, b) => a.d - b.d);
+}
+function paxDoors(t) {
+  const L = paxStops(t), cur = L.find((e) => Math.abs(e.d) < 4); const sp = Math.abs(t.speed);
+  const open = !!cur && sp < 0.3 && (t.dwell || 0) > 0.4 && (t.dwell || 0) < 10.2;
+  return { open, cur, next: L.find((e) => e.d > 8), list: L.filter((e) => e.d > 8).slice(0, 3) };
+}
+/* ---------- monter ---------- */
+function paxBoard(g, W, t, free) {
+  const ln = t.lane; if (!ln) return; paxSeats(t); const fare = 2;
+  if (!free) { if (CAREER.cash >= fare) { CAREER.cash -= fare; saveCareer(); } else toast('PAS DE MONNAIE', '', 1.4, 'tu voyages sans ticket cette fois'); }
+  let bu = 8, bd = 1e9; for (let u = 2.5; u < t.len - 2.5; u += 1) { const F = paxFrame(t, u), d = Math.hypot(F.x - g.p[0], F.z - g.p[2]); if (d < bd) { bd = d; bu = u; } }
+  const F = paxFrame(t, bu), side = ((g.p[0] - F.x) * F.r[0] + (g.p[2] - F.z) * F.r[1]) >= 0 ? 1 : -1, dir = [-side * F.r[0], -side * F.r[1]];
+  G.pax = { tr: t, u: bu, v: side * 0.55, seat: null, last: null, doorsPrev: false, spkDone: {}, depDone: {}, t0: G.t };
+  g.yaw = Math.atan2(-dir[0], -dir[1]); g.camYaw = g.yaw; g.pitch = 0; g.show = false; g.vx = g.vz = 0; sfx('door');
+  const line = tramLineOf(ln.axis, ln.k), term = tramTerm(ln, (paxDoors(t).next || { sn: { id: 0 } }).sn.id);
+  toast('TRAM ' + line, '', 2, 'à bord · direction ' + term + ' · Espace : s’asseoir · T : descendre (portes ouvertes)');
+  VO.say('Bienvenue à bord du tram ligne ' + line + ', direction ' + term + '.', 'pb', 1, 'tram');
+}
+/* ---------- descendre ---------- */
+function paxLeave(g, W, silent, doorsSide) {
+  const P = G.pax; if (!P) return; const t = P.tr, ln = t.lane; G.pax = null; if (t) t.pxSit = null; g.show = true;
+  let x = g.p[0], z = g.p[2];
+  if (!silent && ln) { const F = paxFrame(t, P.u); x = ln.vert ? ln.k * MG.P : F.x; z = ln.vert ? F.z : ln.k * MG.P; }
+  g.p = [x, W.ground(x, z), z]; g.vx = g.vz = g.vy = 0; g.pp = [x, z]; g.onGround = true; g.camP = null; g.yh = null; g.hy = 0; g.hv = 0; g.pitch = 0; if (!silent) sfx('door');
+  if (!silent) { const e = P.stopName; toast('VOUS ÊTES DESCENDU', '', 1.8, e ? 'arrêt ' + e : ''); }
+}
+/* ---------- carte d'information voyageur ---------- */
+function paxEl() {
+  if (G._paxEl) return G._paxEl; const st = document.createElement('style');
+  st.textContent = '#pax{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:21;min-width:300px;max-width:min(580px,92vw);background:rgba(8,14,26,.84);border:1px solid rgba(120,200,255,.35);border-radius:12px;padding:8px 12px;color:#e6f6ff;font:13px/1.35 system-ui,sans-serif;pointer-events:none;display:none;backdrop-filter:blur(6px)}#pax .pl{display:flex;gap:8px;align-items:center;font-weight:700}#pax .ln{padding:1px 8px;border-radius:6px;color:#fff;font-weight:800}#pax .dr{margin-left:auto;font-size:12px;padding:1px 9px;border-radius:99px;color:#fff}#pax .o{background:#1c8f4a}#pax .c{background:#8f2a2a}#pax .nx{margin-top:4px}#pax .rt{margin-top:3px;font-size:12px;opacity:.78}';
+  document.head.appendChild(st); const el = document.createElement('div'); el.id = 'pax'; document.body.appendChild(el); G._paxEl = el; return el;
+}
+function paxHud(t, D) {
+  const el = paxEl(), ln = t.lane; if (!G.pax || S.hud !== 'oui') { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  const n = tramLineN(ln.axis, ln.k), line = 'T' + (1 + n), col = TRAM_COL[n], nx = D.next, term = nx ? tramTerm(ln, nx.sn.id) : '—';
+  const eta = nx ? nx.d / Math.max(3.5, Math.abs(t.speed)) : 0, stopped = D.cur && Math.abs(t.speed) < 0.5;
+  const html = '<div class="pl"><span class="ln" style="background:' + col + '">' + line + '</span><span>→ ' + term + '</span><span class="dr ' + (D.open ? 'o' : 'c') + '">' + (D.open ? '🚪 portes ouvertes' : '🚪 portes fermées') + '</span></div>'
+    + '<div class="nx">' + (stopped ? 'À l’arrêt : <b>' + D.cur.nm + '</b>' : nx ? 'Prochain arrêt : <b>' + nx.nm + '</b> — ' + Math.round(nx.d) + ' m · ' + fmtMin(CLK.h * 60 + eta / 6) : '') + '</div>'
+    + '<div class="rt">' + D.list.slice(1).map((e) => e.nm).join(' › ') + (D.list.length > 1 ? ' · ' : '') + '🕒 ' + clkStr() + '</div>';
+  if (el._h !== html) { el._h = html; el.innerHTML = html; } if (el.style.display !== 'block') el.style.display = 'block';
+}
+/* ---------- annonces comme dans un vrai tram ---------- */
+function paxVoice(g, W, t, D) {
+  const P = G.pax, ln = t.lane, line = tramLineOf(ln.axis, ln.k);
+  if (D.next && D.next.d < 260 && Math.abs(t.speed) > 1.5 && !P.spkDone['n' + D.next.sn.id]) { P.spkDone['n' + D.next.sn.id] = 1; VO.say('Prochain arrêt : ' + D.next.nm + '.' + tramCorr(W, ln, D.next.sn.id), 'pn', 3, 'tram'); }
+  if (D.open && D.cur && !P.spkDone['a' + D.cur.sn.id]) { P.spkDone['a' + D.cur.sn.id] = 1; P.stopName = D.cur.nm; VO.say('Arrêt ' + D.cur.nm + '. Ouverture des portes. Descente côté quai.', 'pa', 2, 'tram', true); sfx('door'); toast('ARRÊT ' + D.cur.nm.toUpperCase(), '', 2, 'T / X : descendre'); }
+  if (!D.open && D.cur && P.spkDone['a' + D.cur.sn.id] && !P.depDone[D.cur.sn.id] && (t.dwell || 0) >= 10.2) { P.depDone[D.cur.sn.id] = 1; VO.say('Attention, fermeture des portes. Tram ligne ' + line + ', direction ' + tramTerm(ln, D.cur.sn.id) + '.', 'pd', 2, 'tram'); sfx('tick'); }
+  if (D.open !== P.doorsPrev) { P.doorsPrev = D.open; if (!D.open) sfx('door'); }
+}
+/* ---------- tick : appelé à la place du pas de marche normal ---------- */
+function paxTick(g, W, c, dt) {
+  const P = G.pax, t = P.tr;
+  if (!t || !t.lane || !W.trains.includes(t)) { paxLeave(g, W, true); return false; }
+  if (P.last && Math.hypot(g.p[0] - P.last[0], g.p[2] - P.last[2]) > 6) { paxLeave(g, W, true); return false; }        /* téléporté ailleurs (carte…) */
+  if (c.reset) { paxLeave(g, W, true); gmReset(g, W); toast('RETOUR AU DÉPART', '', 0.8); return false; }
+  for (const o of W.trains) o.update(dt);
+  const D = paxDoors(t); P.D = D; paxSeats(t);
+  /* regard + déplacement dans la rame */
+  g.yaw -= c.lx * 2.6 * dt; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt, -1.3, 1.3);
+  const F0 = paxFrame(t, P.u), st = P.seat;
+  if (!st) {
+    const f = fwdOf(g.yaw), r = rgtOf(g.yaw); let mx = c.mx, my = c.my; const m = Math.hypot(mx, my); if (m > 1) { mx /= m; my /= m; }
+    const sp = (g.boostOn ? 3.4 : 2.1) * dt, wx = f[0] * my + r[0] * mx, wz = f[1] * my + r[1] * mx;
+    P.u = clamp(P.u - (wx * F0.f[0] + wz * F0.f[1]) * sp, 2.4, t.len - 2.4); P.v = clamp(P.v + (wx * F0.r[0] + wz * F0.r[1]) * sp, -0.98, 0.98);
+    if (m > 0.2) P.step = (P.step || 0) + sp * 4.4;
+  }
+  /* sièges */
+  const sit = keyEdge('Space') || padBtn(0);
+  if (sit) {
+    if (st) { P.seat = null; t.pxSit = null; sfx('tick'); }
+    else { let best = null, bd = 3.2; for (const s of t.pxSeats) { const d = Math.hypot(s.u - P.u, (s.v - P.v) * 1.4); if (d < bd && !paxOcc(t, s)) { bd = d; best = s; } } if (best) { P.seat = best; t.pxSit = best.i; P.u = best.u; P.v = best.v * 0.9; const dir = [-best.sd * F0.r[0], -best.sd * F0.r[1]]; g.yaw = Math.atan2(-dir[0], -dir[1]); g.pitch = 0; sfx('tick'); } else toast('PAS DE PLACE LIBRE ICI', '', 0.9, 'approche-toi d’un siège libre'); }
+  }
+  /* portes / descente */
+  if (c.use) { if (D.open) { paxLeave(g, W, false); return false; } else { toast('PORTES FERMÉES', '', 1, 'attends le prochain arrêt'); sfx('nope'); } }
+  paxVoice(g, W, t, D);
+  const near = !P.seat && t.pxSeats.some((s) => Math.hypot(s.u - P.u, (s.v - P.v) * 1.4) < 3.2 && !paxOcc(t, s));
+  gHint(D.open ? '<b>T</b> / <b>X</b> : descendre — ' + (D.cur ? D.cur.nm : '') + (st ? ' <span class="dim">· Espace : se lever</span>' : '') : st ? '<span class="dim"><b>Espace</b> / <b>A</b> : se lever</span>' : near ? '<span class="dim"><b>Espace</b> / <b>A</b> : s’asseoir</span>' : '<span class="dim">à bord — les portes s’ouvrent à l’arrêt</span>');
+  /* position monde / caméra */
+  const F = paxFrame(t, P.u), floor = t.y + PAX_FL, wx = F.x + F.r[0] * P.v, wz = F.z + F.r[1] * P.v;
+  g.p = [wx, floor, wz]; P.last = [wx, floor, wz]; g.pp = [wx, wz]; g.vx = F.f[0] * t.speed; g.vz = F.f[1] * t.speed; g.vy = 0; g.onGround = true; g.spd = Math.abs(t.speed); g.show = false;
+  const sw = Math.sin(G.t * 9.5) * 0.006 * clamp(Math.abs(t.speed) / 9, 0, 1.4), bob = (P.step ? Math.sin(P.step) * 0.018 : 0) * (st ? 0 : 1), eye = (st ? 1.12 : PAX_EYE) + sw + bob;
+  const pos = [wx, floor + eye, wz], cp = Math.cos(g.pitch), f2 = fwdOf(g.yaw), aim = [pos[0] + f2[0] * cp, pos[1] + Math.sin(g.pitch), pos[2] + f2[1] * cp];
+  G.cam = { pos, basis: lookAt(pos, aim), fov: (S.vcam === 'poursuite' ? 78 : 74) * D2R, speed: Math.abs(t.speed) };
+  /* monde & sons */
+  G.obs = (G.crossObs || []).slice(); trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt);
+  paxHud(t, D);
+  Aud.update(0, 0, false); Eng.update(true, Math.abs(t.speed) * 1.2, 0.25, 0, 'train'); Music.update(dt, 3, 'fly', false);
+  Fx.update(dt); Amb.update(dt); updateParts(dt); G.dmg = Math.max(0, G.dmg - dt * 1.6); G.glitch = Math.max(0, G.glitch - dt * 1.1);
+  if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) { H.toast.style.opacity = 0; H.sub.textContent = ''; } }
+  return true;
+}
+/* ---------- intérieur de la rame, dessiné dans le repère de la rame ---------- */
+function paxDraws(W, cam, out) {
+  const P = G.pax; if (!P || !P.tr) return; if (!GM.ready) gmInit(); const t = P.tr, seats = paxSeats(t), fl = t.y + PAX_FL, night = clkIs('nuit');
+  const cube = (u, v, y, su, sy, sv, col, gl) => { const F = paxFrame(t, u); out.push({ mesh: GM.cube, model: M4.basisModel([F.x + F.r[0] * v, y, F.z + F.r[1] * v], [F.r[0] * sv, 0, F.r[1] * sv], [0, sy, 0], [-F.f[0] * su, 0, -F.f[1] * su]), tint: col, glowK: gl || 0 }); };
+  const ped = (u, v, y, fc, sc, tint) => { const F = paxFrame(t, u), fx = fc[0] * F.f[0] + fc[1] * F.r[0], fz = fc[0] * F.f[1] + fc[1] * F.r[1]; out.push({ mesh: GM.ped, model: M4.basisModel([F.x + F.r[0] * v, y, F.z + F.r[1] * v], [-fz, 0, fx], [0, sc, 0], [-fx, 0, -fz]), tint }); };
+  let off = 0;
+  t.cars.forEach((c, k) => {
+    const uc = off + c.len / 2, L = c.len; off += c.len; if (Math.abs(uc - P.u) > 44) return;
+    cube(uc, 0, fl - 0.04, L - 0.2, 0.08, 2.4, [0.22, 0.24, 0.28], 0.1);                          /* plancher */
+    cube(uc, 0, fl + 2.14, L - 0.2, 0.08, 2.5, [0.74, 0.77, 0.82], 0.1);                         /* toit / plafond */
+    for (const sv of [-0.55, 0.55]) cube(uc, sv, fl + 2.08, L - 1.5, 0.04, 0.16, [1, 1, 0.92], 1.8);   /* néons */
+    const open = !!(P.D && P.D.open), cuts = open ? [0, 0.225, 0.5, 0.775, 1] : [0, 1], u0 = off - L;
+    for (const sd of [-1, 1]) {
+      for (let i = 0; i < cuts.length - 1; i += open ? 1 : 1) {                                  /* habillage bas + linteau, ouverts aux portes */
+        let a0 = u0 + cuts[i] * L + (i > 0 && open ? 0.95 : 0.1), a1 = u0 + cuts[i + 1] * L - (i < cuts.length - 2 && open ? 0.95 : 0.1); if (a1 <= a0) continue;
+        cube((a0 + a1) / 2, sd * 1.2, fl + 0.5, a1 - a0, 1.0, 0.07, [0.78, 0.82, 0.88], 0.2);
+      }
+      cube(uc, sd * 1.2, fl + 2.02, L - 0.2, 0.26, 0.09, [0.8, 0.83, 0.88], 0.2);                  /* bandeau haut */
+      for (let q = 0.4; q < L; q += 3.2) cube(u0 + q, sd * 1.2, fl + 1.5, 0.12, 1.1, 0.1, [0.82, 0.84, 0.88], 0.2);   /* montants de vitres */
+      if (!open) for (const f of [0.225, 0.5, 0.775]) cube(u0 + L * f, sd * 1.2, fl + 1.0, 1.8, 2.0, 0.05, [0.3, 0.42, 0.55], 0.25);  /* portes fermées */
+    }
+    for (const f of [0.225, 0.5, 0.775]) for (const sx of [-0.3, 0.3]) cube(u0 + L * f + sx * 0.3, sx, fl + 1.05, 0.06, 2.1, 0.06, [0.95, 0.78, 0.12], 0.45);   /* barres jaunes près des portes */
+    if (k === 0 || k === t.cars.length - 1) { const fr = k === 0; cube(fr ? off - L + 0.15 : off - 0.15, 0, fl + 1.05, 0.1, 2.1, 2.4, [0.1, 0.11, 0.13], 0.15); cube(fr ? off - L + 0.22 : off - 0.22, 0, fl + 1.9, 0.04, 0.16, 1.2, [1, 0.7, 0.15], 2.4); }
+  });
+  for (const s of seats) {
+    if (Math.abs(s.u - P.u) > 44) continue; const occ = paxOcc(t, s);
+    cube(s.u, s.v, fl + 0.22, 1.0, 0.1, 0.5, [0.14, 0.32, 0.62], 0.3);                            /* assise */
+    cube(s.u, s.sd * 1.1, fl + 0.4, 1.0, 0.1, 0.5, [0.16, 0.3, 0.55], 0.12); cube(s.u, s.sd * 1.14, fl + 0.7, 1.0, 0.7, 0.07, [0.14, 0.3, 0.58], 0.28);   /* pied + dossier */
+    if (occ) ped(s.u, s.v - s.sd * 0.1, fl + 0.02, [0, -s.sd], 0.8, PAX_TINTS[(paxHash(t.pid, s.i) * PAX_TINTS.length) | 0]);
+  }
+  /* quelques voyageurs debout aux barres */
+  t.cars.forEach((c, k) => { for (let j = 0; j < 3; j++) { const id = 400 + k * 5 + j; if (paxHash(t.pid, id) >= paxDens() * 0.6) continue; const u = (t.cars.slice(0, k).reduce((s, o) => s + o.len, 0)) + c.len * [0.37, 0.5, 0.63][j] + paxHash(t.pid, id + 50) * 0.8, v = (paxHash(t.pid, id + 99) - 0.5) * 0.9; if (Math.abs(u - P.u) < 1.1 && Math.abs(v - P.v) < 0.7) continue; if (Math.abs(u - P.u) > 44) continue; ped(u, v, fl, [Math.cos(id), Math.sin(id)], 1, PAX_TINTS[(paxHash(t.pid, id + 7) * PAX_TINTS.length) | 0]); } });
+}
+const PAX_TINTS = [[0.55, 0.2, 0.2], [0.2, 0.35, 0.6], [0.25, 0.5, 0.3], [0.7, 0.55, 0.2], [0.35, 0.3, 0.45], [0.5, 0.5, 0.52], [0.7, 0.35, 0.5], [0.18, 0.2, 0.25]];
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -5738,8 +5894,8 @@ function renderFrame(cam, fxExtra) {
   const W = G.world, L0 = clkLight(), fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk })), aspect = R.W / R.H;
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
   if (W.stream) W.stream(cam.pos[0], cam.pos[2], 2);
-  const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) for (const d of t.draws) draws.push(d); WX.draws(draws);
-  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
+  const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) { if (G.pax && G.pax.tr === t) continue; for (const d of t.draws) draws.push(d); } WX.draws(draws);
+  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.pax && G.gm) paxDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
   if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
     for (let i = G.gi; i < Math.min(W.gates.length, G.gi + 4); i++) {
       const g = W.gates[i], right = V.norm(V.cross([0, 1, 0], g.n)), up = V.cross(g.n, right), r = g.r, k = i - G.gi;
