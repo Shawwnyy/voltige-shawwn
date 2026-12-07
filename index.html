@@ -34,6 +34,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
 #vo{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);max-width:72vw;padding:8px 16px;border-radius:10px;background:rgba(8,12,22,.74);color:#fff;font-size:clamp(13px,2.2vh,19px);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
 #mm{position:absolute;right:16px;top:92px;width:min(230px,34vw);height:min(230px,34vw);border-radius:50%;border:2px solid rgba(255,255,255,.4);box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:5;pointer-events:auto;cursor:pointer;display:none}
+#venue{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,8,16,.86);z-index:9;color:#f2ecff;padding:2vh 3vw}#venue .vnt{font-size:20px;font-weight:700;letter-spacing:.04em}#venue .vnw{display:flex;gap:20px;align-items:stretch;width:min(900px,94vw)}#venue .vnb{position:relative;width:240px;border:2px solid #6a5a8a;border-radius:10px;background:#141126;overflow:hidden;flex:none}#venue .vnf{height:64px;box-sizing:border-box;padding:8px 10px 8px 56px;border-bottom:1px solid #2c2547;display:flex;flex-direction:column;justify-content:center;font-size:14px;opacity:.5}#venue .vnf small{color:var(--mut);font-size:11px}#venue .vnf.on{opacity:1;background:rgba(255,200,120,.13)}#venue .vnm{position:absolute;left:12px;font-size:30px;top:14px}#venue .vnp{flex:1;background:rgba(20,17,38,.95);border:1px solid #6a5a8a;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}#venue .vnh2{font-size:18px;font-weight:700}#venue .vna{color:#c9c0e6;font-size:14px}#venue .vnd{display:flex;justify-content:space-between;padding:7px 12px;border-radius:8px;border:1px solid transparent;font-size:15px}#venue .vnd.on{background:rgba(255,200,120,.16);border-color:rgba(255,200,120,.55)}#venue .vns{min-height:48px;font-size:15px;line-height:1.4}#venue .vnc{color:var(--mut);font-size:13px}#venue .vnf2{color:var(--mut);font-size:13px}
 #bm{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,16,.82);z-index:8;padding:2vh 3vw}#bm .bmh{width:min(1100px,94vw);display:flex;justify-content:space-between;color:#cfe;font-size:15px}#bm .bmh span{color:var(--mut)}#bmc{width:min(1100px,94vw);height:min(600px,68vh);border:1px solid rgba(120,200,255,.45);border-radius:12px;cursor:grab;background:#0a101e}#bm .bmi{width:min(1100px,94vw);min-height:42px;background:rgba(10,16,30,.9);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:8px 14px;font-size:15px}#bm .bmf{width:min(1100px,94vw);color:var(--mut);font-size:12.5px}
 .ftw{display:flex;gap:12px;align-items:flex-start}.ftw .ftl{flex:1;min-width:0}#ftm{width:170px;height:170px;border-radius:10px;border:1px solid rgba(120,200,255,.35);flex:none}
 #tsig{position:absolute;left:50%;top:64px;transform:translateX(-50%);padding:6px 14px;border-radius:10px;background:rgba(8,12,22,.78);color:#fff;font-size:clamp(12px,2vh,17px);z-index:5;pointer-events:none;display:none;white-space:nowrap}#tsig .tg{display:inline-block;vertical-align:-3px;margin-right:4px;background:#fff}#tsig .tg.v{width:5px;height:16px}#tsig .tg.h{width:18px;height:5px;background:#ff4a3d;margin-bottom:5px}#tsig .tg.y{width:10px;height:10px;transform:rotate(45deg);background:#ffb320}#tsig .warn{color:#ffd060}
@@ -147,7 +148,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
       <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
-      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Tram à la RATP</b> · annonces avec carillon (prochain arrêt, correspondance métro, fermeture des portes, direction) · <b>écrans d’arrêt</b> : approche d’un arrêt de tram, l’écran affiche les prochains passages (minutes) et les perturbations météo · <b>passants</b> : après quelques échanges (<kbd>T</kbd>) l’IA peut t’inviter <b>au café</b>, puis <b>chez elle</b>, puis te proposer <b>un taff</b> (livraison payée) — <kbd>T</kbd> pour accepter, ignore pour refuser<br><b>Grande carte</b> · <kbd>M</kbd> ou clic sur la mini-carte : carte plein écran (glisser, molette), choisis un lieu (clic ou <kbd>E</kbd>/<kbd>Q</kbd>) puis <kbd>Entrée</kbd> = GPS (trait rose sur la mini-carte + annonce vocale) ou <kbd>T</kbd> = y aller tout de suite<br><b>Mini-carte</b> · coin de l’écran, le haut = ton cap · <kbd>N</kbd> change le zoom (140 / 320 / 720 m) puis la masque · bleu = tram · violet « M » = métro · cyan = objectif · le panneau de voyage rapide a aussi sa carte<br><b>À pied, aller plus vite</b> · <kbd>Maj</kbd> (B) courir : l’<b>élan</b> monte, au-delà de 55 % c’est le <b>sprint</b> (~35 km/h, saut plus long) · <kbd>Z</kbd> / <kbd>Ctrl</kbd> (LT, ← croix) <b>glissade</b> · <kbd>X</kbd> (RT, → croix) <b>dash</b> (2 s de recharge) · <kbd>K</kbd> (croix ↑) <b>patins à roulettes</b><br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
+      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Tram à la RATP</b> · annonces avec carillon (prochain arrêt, correspondance métro, fermeture des portes, direction) · <b>écrans d’arrêt</b> : approche d’un arrêt de tram, l’écran affiche les prochains passages (minutes) et les perturbations météo · <b>passants</b> : après quelques échanges (<kbd>T</kbd>) l’IA peut t’inviter <b>au café</b>, puis <b>chez elle</b>, puis te proposer <b>un taff</b> (livraison payée) — <kbd>T</kbd> pour accepter, ignore pour refuser<br><b>Cafés &amp; bars</b> · approche-toi d’un café / bar (<kbd>T</kbd> / <kbd>X</kbd> pour entrer) ou accepte l’invitation d’un passant : <kbd>↑</kbd> monter / <kbd>↓</kbd> descendre (cave, rez-de-chaussée, salon, rooftop), <kbd>←→</kbd> + <kbd>Entrée</kbd> commander · l’alcool interdit le volant<br><b>Grande carte</b> · <kbd>M</kbd> ou clic sur la mini-carte : carte plein écran (glisser, molette), choisis un lieu (clic ou <kbd>E</kbd>/<kbd>Q</kbd>) puis <kbd>Entrée</kbd> = GPS (trait rose sur la mini-carte + annonce vocale) ou <kbd>T</kbd> = y aller tout de suite<br><b>Mini-carte</b> · coin de l’écran, le haut = ton cap · <kbd>N</kbd> change le zoom (140 / 320 / 720 m) puis la masque · bleu = tram · violet « M » = métro · cyan = objectif · le panneau de voyage rapide a aussi sa carte<br><b>À pied, aller plus vite</b> · <kbd>Maj</kbd> (B) courir : l’<b>élan</b> monte, au-delà de 55 % c’est le <b>sprint</b> (~35 km/h, saut plus long) · <kbd>Z</kbd> / <kbd>Ctrl</kbd> (LT, ← croix) <b>glissade</b> · <kbd>X</kbd> (RT, → croix) <b>dash</b> (2 s de recharge) · <kbd>K</kbd> (croix ↑) <b>patins à roulettes</b><br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
     </div>
@@ -2346,7 +2347,7 @@ function zebraSet(b, cx, cz) {
     }
   }
 }
-const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
+const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Brasserie du Coin', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
 const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
 const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
 /* station de métro à l'intersection (i,j) : 1 intersection sur 7, déterministe */
@@ -3576,7 +3577,7 @@ function gmStart(w) {
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
 }
-function gmStop() { VO.stop(); if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
+function gmStop() { VO.stop(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
 function gmReset(g, W, cost) { const s = g.spawn; if (g.kind === 'train') { const t = g.tr; if (t) { t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; } gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: s.x, z: s.z, yaw: s.yaw }); return; } g.p[0] = s.x; g.p[2] = s.z; g.p[1] = W.ground(s.x, s.z); g.yaw = s.yaw; g.camYaw = s.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.dmg = 0; g.pp = [s.x, s.z]; g.boostOn = false; g.bst = 1; g.camP = null; g.hy = 0; g.hv = 0; if (g.kind === 'bird') gBirdStart(g, W); }
 
 /* ---------- nitro / course (mêmes réglages que le boost du drone) ---------- */
@@ -3841,6 +3842,7 @@ function gmUpdate(dt) {
   if (W.stream) W.stream(g.p[0], g.p[2], 2);
   if (G.ride) { mgRideTick(g, W, dt); gHud(g, dt); return; }
   if (G.scene) { sceneTick(g, W, dt); gHud(g, dt); return; }
+  if (G.venue) { vnTick(g, W, dt); gHud(g, dt); return; }
   if (c.map && !BM.open && !FT.open && g.kind !== 'train') { bmOpen(g, W); gHud(g, dt); return; }
   if (BM.open) { bmTick(g, W, c, dt); gHud(g, dt); return; }
   if (ftTick(g, W, c)) { gHud(g, dt); return; }
@@ -3860,7 +3862,7 @@ function gmUpdate(dt) {
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
-  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt);
+  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
   for (let i = 0; i < n; i++) { let o; if (bird) { if (g.spec.plane) { gPlaneStep(g, W, h, c); o = gPlaneCollide(g, W); } else { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; worst.ground = o.ground; worst.wall = o.wall; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
@@ -4323,6 +4325,7 @@ function gInteract(g, W, c, dt) {
   if (g.kind === 'foot') {
     if (W.parked) for (let i = W.parked.length - 1; i >= 0; i--) { const p = W.parked[i]; if (p.tmp && gOnLane(W, p.x, p.z) && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 60) gParkRemove(W, p); }
     const tg = gFindTarget(g, W), ms = W.mg ? mgStationNear(W, g.p[0], g.p[2]) : null;
+    const vq = gVenueNear(g, W); if (vq && (!tg || tg.d > 3) && !(ms && Math.hypot(ms.x - g.p[0], ms.z - g.p[2]) < 6)) { gHint('<b>T</b> / <b>X</b> : entrer — <b>' + vq.n + '</b> <span class="dim">(monter, descendre, commander)</span>'); if (c.use) gVenue(g, W, { name: vq.n, kind: /^Bar |Pub/.test(vq.n) ? 'bar' : 'cafe' }); return; }
     if (ms && (!tg || tg.d > 3)) { gHint('<b>T</b> / <b>X</b> : prendre le métro — <b>' + ms.name + '</b> <span class="dim">(ligne ' + ms.line + ' · 2 €)</span>'); if (c.use) mgMetroOpen(g, W, ms); return; }
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
     if (tg.src === 'ped') { gHint('<b>X</b> / <b>T</b> : saluer ' + tg.name + (g.chat && g.chat.ref === tg.ref && G.t - g.chat.t < 9 ? '<br><span class="warn">encore : continuer la conversation</span>' : '')); if (c.use) gTalk(g, W, tg); return; }
@@ -4769,7 +4772,7 @@ function voTick(g, W, dt) {
 const MM = { el: null, c: null, zoom: 0, acc: 9, ok: false };
 const MM_R = [140, 320, 720];
 function mmInit() {
-  const e = document.createElement('canvas'); e.id = 'mm'; e.width = 340; e.height = 340; e.title = 'Cliquer : grande carte (M)'; e.onclick = () => { if (G.gm && !BM.open && !FT.open && !G.ride && !G.scene) bmOpen(G.gm, G.world); }; (H.hud.parentNode || document.body).appendChild(e); MM.el = e; MM.c = e.getContext('2d');
+  const e = document.createElement('canvas'); e.id = 'mm'; e.width = 340; e.height = 340; e.title = 'Cliquer : grande carte (M)'; e.onclick = () => { if (G.gm && !BM.open && !FT.open && !G.ride && !G.scene && !G.venue) bmOpen(G.gm, G.world); }; (H.hud.parentNode || document.body).appendChild(e); MM.el = e; MM.c = e.getContext('2d');
 }
 function mmBoxPath(c, o, tr) {
   const R = o.R, ex = [R[0], R[6]], ez = [R[2], R[8]], hx = o.h[0], hz = o.h[2], P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => tr(o.c[0] + ex[0] * hx * a + ez[0] * hz * b, o.c[2] + ex[1] * hx * a + ez[1] * hz * b));
@@ -4889,7 +4892,8 @@ function gChatOffer(g, W, p, tr) {
   const f = gFriend(p), friendly = tr.kind > 0.55, wary = tr.wary > 0.62, name = gPedName(p); if (wary && f === 0) return null; if (f === 0 && Math.random() > (friendly ? 0.85 : 0.5)) return null;
   const work = p.work || (p.work = cpick(SOC_JOBS));
   if (f >= 1 && Math.random() < 0.45) return { kind: 'job', text: 'Mon patron cherche quelqu’un de fiable pour des livraisons, je travaille ' + work + '. C’est un vrai taff, bien payé. Ça t’intéresse ?', me: 'T : accepter le taff 💼  ·  (ignore pour refuser)' };
-  if (f === 0) return { kind: 'cafe', text: 'Dis… tu as un moment ? Je t’invite prendre un café, juste à côté.', me: 'T : accepter le café ☕  ·  (ignore pour refuser)' };
+  if (f >= 1 && Math.random() < 0.35) return { kind: 'bar', text: 'On se prend un verre dans un bar ? Il y a une cave super et un rooftop avec une vue incroyable, juste à côté.', me: 'T : aller au bar 🍸  ·  (ignore pour refuser)' };
+  if (f === 0) return Math.random() < 0.5 ? { kind: 'cafe', text: 'Dis… tu as un moment ? Je t’invite prendre un café, juste à côté. On pourra monter à l’étage.', me: 'T : accepter le café ☕  ·  (ignore pour refuser)' } : { kind: 'bar', text: 'Dis… tu as un moment ? On boit un verre au bar d’à côté ? Il y a une cave et même un rooftop.', me: 'T : aller au bar 🍸  ·  (ignore pour refuser)' };
   if (f === 1) return { kind: 'home', text: 'On se connaît un peu maintenant ! Passe boire un thé chez moi, j’habite à deux pas.', me: 'T : aller chez ' + name + ' 🏠  ·  (ignore pour refuser)' };
   return { kind: 'job', text: 'Mon patron cherche quelqu’un de fiable pour des livraisons, je travaille ' + work + '. Ça t’intéresse ?', me: 'T : accepter le taff 💼  ·  (ignore pour refuser)' };
 }
@@ -4906,14 +4910,8 @@ function sceneTick(g, W, dt) {
 function gSocial(g, W, p, of) {
   const name = gPedName(p), f = gFriend(p), work = p.work || (p.work = cpick(SOC_JOBS)), wx = gWeatherChat(), poi = (g.info && g.info.poi || []).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).filter((o) => o.d > 25).sort((a, b) => a.d - b.d)[(Math.random() * 4) | 0];
   const cafe = ((g.info && g.info.poi) || []).find((q) => /Caf/.test(q.n)), befriend = (msg) => { CAREER.friends = CAREER.friends || {}; CAREER.friends[name] = f + 1; saveCareer(); toast('NOUVEL AMI : ' + name.toUpperCase(), '', 2.4, msg); sfx('quest'); p.chatT = 3; };
-  if (of.kind === 'cafe') {
-    gScene('Café' + (cafe ? ' — ' + cafe.n.replace(/^Café (de |du |des )?/i, '') : ' du coin'), '☕', [
-      { text: 'Vous vous installez en terrasse. Deux cafés arrivent, bien chauds.' },
-      { who: name, text: cpick(wx) },
-      { who: name, text: 'Moi, je travaille ' + work + '. Et toi, tu fais quoi de tes journées ? Tu as l’air de beaucoup bouger !' },
-      { who: name, text: poi ? 'Si tu as le temps, va voir ' + poi.q.n + ' : c’est ' + gDirWord(g, poi.q.fx, poi.q.fz) + ', à ' + Math.round(poi.d / 10) * 10 + ' mètres. Et prends le tram, c’est plus sympa que le métro !' : 'Prends le tram quand tu peux, c’est plus sympa que le métro !' },
-      { who: name, text: 'Merci pour ce moment ! On se revoit bientôt, j’espère. Passe chez moi un de ces jours.' },
-    ], () => { g.bst = 1; befriend('amitié niveau 1 · tu es reposé(e) : endurance pleine'); });
+  if (of.kind === 'cafe' || of.kind === 'bar') {
+    gVenue(g, W, { name: gVenueFor(g, of.kind), kind: of.kind, friend: { name, p }, onLeave: (n) => { g.bst = 1; befriend('amitié niveau ' + (f + 1) + (n ? ' · ' + n + ' commande' + (n > 1 ? 's' : '') : ' · à une prochaine fois') + ' · endurance pleine'); } });
   } else if (of.kind === 'home') {
     gScene('Chez ' + name, '🏠', [
       { text: 'Tu montes au troisième étage. ' + name + ' ouvre la porte : « Entre, fais comme chez toi ! »' },
@@ -4934,8 +4932,8 @@ function bmPlaces(g, W, cx, cz, R) {
   const L = [], foot = g.kind === 'foot';
   if (W.mg) {
     const P = MG.P, i0 = Math.floor((cx - R) / P), i1 = Math.ceil((cx + R) / P), j0 = Math.floor((cz - R) / P), j1 = Math.ceil((cz + R) / P);
-    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const q = mgPoi(i, j); if (q) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /Caf/.test(q.n) ? 'cafe' : 'poi' }); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, gx: s.x - 2.5, gz: s.z - 5.5, type: 'metro' }); }
-  } else for (const q of (g.info.poi || [])) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /Caf/.test(q.n) ? 'cafe' : 'poi' });
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const q = mgPoi(i, j); if (q) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie/.test(q.n) ? 'cafe' : 'poi' }); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, gx: s.x - 2.5, gz: s.z - 5.5, type: 'metro' }); }
+  } else for (const q of (g.info.poi || [])) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie/.test(q.n) ? 'cafe' : 'poi' });
   ftMarks(W).forEach((m) => L.push({ n: '📍 ' + m.n, x: m.x, z: m.z, gx: m.x, gz: m.z, yaw: m.yaw, type: 'mark' }));
   return L.filter((o) => Math.hypot(o.x - cx, o.z - cz) < R * 1.5);
 }
@@ -4966,7 +4964,7 @@ function mapPaint(c, w, h, px, pz, Rm, yaw, g, W, big, places, sel) {
     const isSel = sel === o, metro = o.type === 'metro' || /^Métro/.test(o.n), rr = isSel ? 7 : metro ? 5 : 3.6;
     if (o.type === 'mark') { c.fillStyle = '#ff7ab8'; c.save(); c.translate(p[0], p[1]); c.rotate(0.785); c.fillRect(-rr, -rr, rr * 2, rr * 2); c.restore(); }
     else if (metro) { c.fillStyle = '#b06cff'; c.fillRect(p[0] - rr, p[1] - rr, rr * 2, rr * 2); c.fillStyle = '#fff'; c.font = 'bold 9px sans-serif'; c.textAlign = 'center'; c.fillText('M', p[0], p[1] + 3.3); c.font = '11px sans-serif'; c.textAlign = 'left'; }
-    else { c.fillStyle = o.type === 'cafe' ? '#ff9b5e' : '#ffb84d'; c.beginPath(); c.arc(p[0], p[1], rr, 0, 6.2832); c.fill(); if (o.type === 'cafe' && big) { c.fillStyle = '#2a1608'; c.font = '8px sans-serif'; c.textAlign = 'center'; c.fillText('☕', p[0], p[1] + 3); c.font = '11px sans-serif'; c.textAlign = 'left'; } }
+    else { c.fillStyle = o.type === 'cafe' ? '#ff9b5e' : o.type === 'bar' ? '#ff6bd0' : '#ffb84d'; c.beginPath(); c.arc(p[0], p[1], rr, 0, 6.2832); c.fill(); if ((o.type === 'cafe' || o.type === 'bar') && big) { c.fillStyle = '#2a1608'; c.font = '8px sans-serif'; c.textAlign = 'center'; c.fillText(o.type === 'bar' ? '🍸' : '☕', p[0], p[1] + 3); c.font = '11px sans-serif'; c.textAlign = 'left'; } }
     if (isSel) { const pul = 0.5 + 0.5 * Math.sin(performance.now() / 150); c.strokeStyle = '#35e0ff'; c.lineWidth = 2.5; c.beginPath(); c.arc(p[0], p[1], rr + 4 + pul * 3, 0, 6.2832); c.stroke(); }
     if (big && (isSel || Rm < 900)) labs.push({ t: o.n.replace(/^Métro /, '').slice(0, 26), x: p[0] + rr + 5, y: p[1] + 4, sel: isSel });
   }
@@ -5020,6 +5018,82 @@ function bmTick(g, W, c, dt) {
   if (o && (keyEdge('KeyT') || keyEdge('KeyJ') || padBtn(3))) { if (g.kind === 'train') { toast('DESCENDS DU TRAIN', '', 1.2, 'voyage impossible en conduisant'); sfx('nope'); } else { bmClose(); ftGo(g, W, { n: o.n, x: o.gx, z: o.gz, yaw: undefined }); G.gps = null; return false; } }
   if (BM.dirty || o) { BM.dirty = false; const r = mapPaint(BM.c, BM.cv.width, BM.cv.height, BM.cx, BM.cz, BM.R, 0, g, W, true, BM.list, o || null); BM.tr = r.tr; document.getElementById('bmt').textContent = Math.round(BM.R * 2) + ' m de large' + (G.gps ? ' · GPS : ' + G.gps.n : ''); bmInfo(g, W); }
   return true;
+}
+/* ============================ CAFÉS & BARS : monter / descendre les étages ============================ */
+const VN_FL = [
+  { lv: -1, n: 'Cave', ico: '🍸', amb: 'Voûtes de pierre, jazz en sourdine, lumière ambrée : le bar caché sous la rue.', menu: [['Cocktail maison', 9, 1], ['Verre de vin rouge', 6, 1], ['Jus pressé', 4, 0]] },
+  { lv: 0, n: 'Rez-de-chaussée', ico: '☕', amb: 'Le comptoir en zinc, la machine à café qui siffle, la rue derrière la vitre.', menu: [['Café crème', 3, 0], ['Expresso', 2, 0], ['Croissant + jus', 5, 0]] },
+  { lv: 1, n: 'Étage — salon', ico: '🛋', amb: 'Canapés, livres, tables basses : on y parle tranquillement.', menu: [['Chocolat chaud', 4, 0], ['Thé', 3, 0], ['Bière pression', 5, 1]] },
+  { lv: 2, n: 'Rooftop', ico: '🌆', amb: 'Toit-terrasse : la ville s’étend à tes pieds, les trams brillent entre les avenues.', menu: [['Spritz', 8, 1], ['Mojito', 9, 1], ['Limonade', 4, 0]] },
+];
+const VN_RE = /Caf|^Bar |Pub|Brasserie/;
+function gVenueNear(g, W) {
+  if (g.kind !== 'foot') return null; let best = null, bd = 1e9;
+  for (const q of ((g.info && g.info.poi) || [])) { if (!VN_RE.test(q.n)) continue; const d = Math.hypot(q.fx - g.p[0], q.fz - g.p[2]); if (d < Math.max(7, (q.rf || 3.4) + 4) && d < bd) { bd = d; best = q; } }
+  return best;
+}
+function gVenueFor(g, kind) { const L = ((g.info && g.info.poi) || []).filter((q) => (kind === 'bar' ? /^Bar |Pub/ : /Caf|Brasserie/).test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2])); return L[0] ? L[0].n : (kind === 'bar' ? 'Le bar du coin' : 'Le café du coin'); }
+function vnEl() {
+  let el = document.getElementById('venue'); if (el) return el; el = document.createElement('div'); el.id = 'venue'; (H.hud.parentNode || document.body).appendChild(el); return el;
+}
+function gVenue(g, W, o) {
+  const el = vnEl(), start = 1;
+  G.venue = { name: o.name, kind: o.kind, fr: o.friend || null, onLeave: o.onLeave, cur: start, fy: start + 1, mv: 0, sel: 0, orders: 0, drunk: 0, line: '', el, ly: 0, dirty: true, seen: {}, t: 0 };
+  el.style.display = 'flex'; sfx('open'); vnArrive(g, true);
+}
+function vnLines(v, i) {
+  const who = v.fr ? v.fr.name : 'Le serveur', f = v.fr;
+  const L = [
+    f ? 'Ici, c’est la cave : plus calme, et le jazz est excellent. Qu’est-ce que je te commande ?' : 'Bienvenue à la cave ! Le cocktail maison est la spécialité.',
+    f ? 'On commence au comptoir ? Tu peux monter à l’étage ou descendre à la cave quand tu veux.' : 'Bienvenue ! Installez-vous où vous voulez : la cave, l’étage ou le rooftop.',
+    f ? 'À l’étage on est tranquilles, parfait pour discuter. Tu prends quoi ?' : 'Voilà le salon, prenez votre temps.',
+    f ? 'Regarde cette vue ! On voit toute la ville, jusqu’aux tramways. Je te l’avais dit !' : 'Le rooftop : la plus belle vue du quartier.',
+  ];
+  return { who, text: L[i] };
+}
+function vnArrive(g, first) {
+  const v = G.venue, l = vnLines(v, v.cur); v.line = '<b>' + l.who + '</b> « ' + l.text + ' »'; v.dirty = true; if (!v.seen[v.cur]) { v.seen[v.cur] = 1; VO.say(l.text, 'vn' + v.cur, 0.3); }
+  if (!first) sfx('tick');
+}
+function vnRender(g) {
+  const v = G.venue, fl = VN_FL[v.cur], rows = VN_FL.slice().reverse().map((f) => '<div class="vnf' + (f.lv === fl.lv ? ' on' : '') + '"><b>' + f.ico + ' ' + f.n + '</b><small>niveau ' + (f.lv > 0 ? '+' + f.lv : f.lv) + '</small></div>').join('');
+  const menu = fl.menu.map((m, i) => '<div class="vnd' + (i === v.sel ? ' on' : '') + '"><span>' + m[0] + (m[2] ? ' <em>🍷</em>' : '') + '</span><b>' + m[1] + ' €</b></div>').join('');
+  v.el.innerHTML = '<div class="vnt">' + (v.kind === 'bar' ? '🍸' : '☕') + ' ' + v.name + (v.fr ? ' · avec ' + v.fr.name : '') + '</div><div class="vnw"><div class="vnb">' + rows + '<div class="vnm">🧍</div></div><div class="vnp"><div class="vnh2">' + fl.ico + ' ' + fl.n + '</div><div class="vna">' + fl.amb + '</div><div class="vnl">' + menu + '</div><div class="vns">' + v.line + '</div><div class="vnc">Solde : <b>' + Math.round(CAREER.cash) + ' €</b> · commandes : ' + v.orders + (g.tipsy > 0 ? ' · <span class="warn">tu as bu : pas de volant !</span>' : '') + '</div></div></div><div class="vnf2"><b>↑</b> monter · <b>↓</b> descendre · <b>←→</b> choisir · <b>Entrée</b> commander · <b>Échap</b> sortir</div>';
+  v.mk = v.el.querySelector('.vnm'); v.dirty = false;
+}
+function vnClose(g, silent) {
+  const v = G.venue; if (!v) return; G.venue = null; v.el.style.display = 'none'; if (silent) return; sfx('back');
+  if (v.onLeave) v.onLeave(v.orders); else toast('À BIENTÔT', '', 1.4, v.name);
+}
+function vnTick(g, W, dt) {
+  const v = G.venue; v.t += dt; const ly = Input.raw.ly, rx = Input.raw.lx;
+  let mv = (keyEdge('ArrowDown') || keyEdge('KeyS') || padBtn(13) ? -1 : 0) + (keyEdge('ArrowUp') || keyEdge('KeyW') || padBtn(12) ? 1 : 0);
+  if (ly < -0.6 && v.ly >= -0.6) mv = 1; else if (ly > 0.6 && v.ly <= 0.6) mv = -1; v.ly = ly;
+  const sx = (keyEdge('ArrowRight') || keyEdge('KeyD') || padBtn(15) ? 1 : 0) - (keyEdge('ArrowLeft') || keyEdge('KeyA') || padBtn(14) ? 1 : 0);
+  if (keyEdge('Escape') || keyEdge('Backspace') || padBtn(1) || keyEdge('KeyJ')) { vnClose(g); return; }
+  if (v.mv > 0) v.mv -= dt;
+  else if (mv) { const n = clamp(v.cur + mv, 0, 3); if (n !== v.cur) { v.cur = n; v.sel = 0; v.mv = 0.85; sfx('slide'); toast(mv > 0 ? 'TU MONTES' : 'TU DESCENDS', '', 0.8, VN_FL[n].n); v.line = '<span class="dim">' + (mv > 0 ? 'Tu montes l’escalier…' : 'Tu descends l’escalier…') + '</span>'; v.dirty = true; v.arr = true; } else { sfx('nope'); } }
+  if (v.mv <= 0 && v.arr) { v.arr = false; vnArrive(g); }
+  if (sx && v.mv <= 0) { const m = VN_FL[v.cur].menu; v.sel = (v.sel + sx + m.length) % m.length; v.dirty = true; sfx('tick'); }
+  if (v.mv <= 0 && (keyEdge('Enter') || keyEdge('Space') || padBtn(0))) {
+    const it = VN_FL[v.cur].menu[v.sel];
+    if (CAREER.cash < it[1]) { toast('PAS ASSEZ D’ARGENT', '', 1.2, it[0] + ' · ' + it[1] + ' €'); sfx('nope'); }
+    else {
+      CAREER.cash -= it[1]; v.orders++; saveCareer(); sfx('coffee');
+      if (it[2]) { g.tipsy = (g.tipsy || 0) + 30; v.drunk++; } else g.bst = 1;
+      const who = v.fr ? v.fr.name : 'Le serveur', say = it[2] ? (v.fr ? 'À ta santé ! Mais ne prends pas le volant après, d’accord ?' : 'À votre santé ! Et pas de volant après, hein.') : (v.fr ? 'Excellent choix, ' + it[0].toLowerCase() + ' ! Ça fait du bien.' : 'Et un ' + it[0].toLowerCase() + ', voilà !');
+      v.line = '<b>' + who + '</b> « ' + say + ' »'; v.dirty = true; VO.say(say, 'vno', 0.2); toast(it[0].toUpperCase(), '', 1.2, '−' + it[1] + ' € · ' + (it[2] ? 'attention à l’alcool' : 'endurance pleine'));
+    }
+  }
+  if (v.dirty) vnRender(g);
+  v.fy += (v.cur - v.fy) * Math.min(1, dt * 6);
+  if (v.mk) v.mk.style.top = ((3 - v.fy) * 64 + 14) + 'px';
+}
+/* conduite sous alcool + léger tangage de la caméra tant que dure l'effet */
+function vnDrunk(g, W, dt) {
+  if (!(g.tipsy > 0)) return; g.tipsy = Math.max(0, g.tipsy - dt); const k = Math.min(1, g.tipsy / 10);
+  if (g.kind === 'foot') g.yaw += Math.sin(G.t * 1.9) * 0.22 * dt * k; else if (g.kind === 'car' && Math.hypot(g.vx || 0, g.vz || 0) > 7) { g.yaw += Math.sin(G.t * 1.6) * 0.18 * dt * k; if (g.tipsy > 1) gInfr(g, 'alcool', 'Conduite sous l’emprise de l’alcool', 300, 6, 'tu as bu au bar', 25); }
+  if (g.tipsy <= 0) toast('TU AS DESSAOÛLÉ', '', 1.4, 'tu peux reprendre le volant');
 }
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
