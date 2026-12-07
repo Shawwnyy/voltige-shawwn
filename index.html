@@ -32,6 +32,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #sigs b{color:#1c3a24;opacity:.5;transition:none}#sigs b.on{color:#3dff6b;opacity:1;text-shadow:0 0 12px #3dff6b}#sigs #sgh{font-size:.8em;color:#3b2a10}#sigs #sgh.hz{color:#ffb020;opacity:1;text-shadow:0 0 12px #ff9000}#sigs #sgp{font-size:.62em;color:#233}#sigs #sgp.lt{color:#9fd4ff;opacity:1;text-shadow:0 0 10px #6bf}
 #hint{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);text-align:center;opacity:0;font-size:clamp(13px,2.3vh,20px);background:rgba(8,14,26,.62);border:1px solid rgba(120,200,255,.35);border-radius:10px;padding:7px 14px;pointer-events:none;white-space:nowrap}
 #ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
+#vo{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);max-width:72vw;padding:8px 16px;border-radius:10px;background:rgba(8,12,22,.74);color:#fff;font-size:clamp(13px,2.2vh,19px);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
 #ride{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#05060a;z-index:9;pointer-events:none}#ride .rl{width:76px;height:76px;border-radius:50%;border:6px solid;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800}#ride .rt{font-size:clamp(16px,3vh,26px)}#ride .rs{color:var(--mut)}#ride .rb{width:min(420px,70vw);height:6px;background:#1b2030;border-radius:3px;overflow:hidden}#ride .rb i{display:block;height:100%;background:#9fe3ff}
 #dlg{position:absolute;left:50%;top:48%;transform:translateX(-50%);width:min(560px,90vw);opacity:0;transition:opacity .25s;background:rgba(10,16,30,.8);border:1px solid rgba(120,200,255,.45);border-radius:14px;padding:12px 16px;pointer-events:none;text-align:left}
 #dlg-who{font-size:12px;color:var(--mut);margin-bottom:4px}#dlg-txt{font-size:clamp(15px,2.6vh,22px);line-height:1.35;color:#fff}#dlg-ans{margin-top:8px;font-weight:700;font-size:clamp(14px,2.4vh,20px)}#dlg-ans.yes{color:#3dff6b}#dlg-ans.no{color:#ff6a7e}
@@ -140,7 +141,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
       <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
-      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
+      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
     </div>
@@ -223,7 +224,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'dore', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  move: 'drone', dcam: 'fpv', quest: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -1952,9 +1953,7 @@ function mapVille(R, ctx) {
     }
   }
   for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
-    const cx = i * P, cz = j * P; for (const s of [-1, 1]) for (let k = 0; k < 6; k++) {
-      const o = -RW / 2 + 2.4 + k * 4.2; b.ribbon([[cx + o, cz + s * (RW / 2 + 2.6)], [cx + o, cz + s * (RW / 2 + 5.4)]], 1.5, 0.07, MARK, 0); b.ribbon([[cx + s * (RW / 2 + 2.6), cz + o], [cx + s * (RW / 2 + 5.4), cz + o]], 1.5, 0.07, MARK, 0);
-    }
+    zebraSet(b, i * P, j * P);
   }
   /* blocs */
   const towers = [];
@@ -2325,6 +2324,22 @@ const mgMod = (a, n) => ((a % n) + n) % n;
 function mgH(a, b, c = 0) { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177) + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 16), 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
 function mgNoise(x, z, c = 0) { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz), a = mgH(ix, iz, c), b = mgH(ix + 1, iz, c), d = mgH(ix, iz + 1, c), e = mgH(ix + 1, iz + 1, c); return a + (b - a) * u + (d - a) * v + (a - b - d + e) * u * v; }
 const mgTramX = (i) => mgMod(i, 4) === 2, mgTramZ = (j) => mgMod(j, 4) === 2;
+const MG_RAIL = (j) => mgMod(j, 8) === 3;
+/* passage piéton réaliste : rayures longitudinales de 0,55 m, ligne d'arrêt côté véhicules, panneaux bleus sur le trottoir */
+function zebraSet(b, cx, cz) {
+  const H = 13, WH = [0.92, 0.92, 0.9], BL = [0.1, 0.32, 0.75], ns = { solid: false };
+  for (const s of [-1, 1]) {
+    for (let k = 0; k < 23; k++) { const o = -H + 0.9 + k * 1.1; b.ribbon([[cx + o, cz + s * (H + 2.4)], [cx + o, cz + s * (H + 5.6)]], 0.55, 0.07, WH, 0); b.ribbon([[cx + s * (H + 2.4), cz + o], [cx + s * (H + 5.6), cz + o]], 0.55, 0.07, WH, 0); }
+    const zl = cz + s * (H + 6.5), xl = cx + s * (H + 6.5);
+    b.ribbon([[s > 0 ? cx + 0.6 : cx - H + 0.4, zl], [s > 0 ? cx + H - 0.4 : cx - 0.6, zl]], 0.5, 0.07, WH, 0);
+    b.ribbon([[xl, s > 0 ? cz - H + 0.4 : cz + 0.6], [xl, s > 0 ? cz - 0.6 : cz + H - 0.4]], 0.5, 0.07, WH, 0);
+    for (const t of [-1, 1]) {
+      for (const [x, z] of [[cx + t * (H + 0.9), cz + s * (H + 4)], [cx + s * (H + 4), cz + t * (H + 0.9)]]) {
+        b.cyl(x, 0, z, 0.05, 2.5, 6, COL.steel, 0, ns); b.box(x, 2.7, z, 0.62, 0.62, 0.62, BL, 2, ns); b.box(x, 2.7, z, 0.34, 0.4, 0.66, WH, 2, ns); b.box(x, 2.7, z, 0.66, 0.4, 0.34, WH, 2, ns);
+      }
+    }
+  }
+}
 const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
 const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
 const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
@@ -2349,7 +2364,7 @@ function mgChunkBuild(W, ci, cj) {
   /* marquage */
   if (!tx) for (const s of [-1, 1]) b.ribbon([[X + s * 0.25, za], [X + s * 0.25, zb]], 0.16, 0.07, YELW, 2); if (!tz) for (const s of [-1, 1]) b.ribbon([[xa, Z + s * 0.25], [xb, Z + s * 0.25]], 0.16, 0.07, YELW, 2);
   for (const o of tx ? [-7.6, 7.6] : [-5.6, 5.6]) dashLine(b, X + o, za, X + o, zb, 0.07, MARK, 3, 5, 0.18, 2); for (const o of tz ? [-7.6, 7.6] : [-5.6, 5.6]) dashLine(b, xa, Z + o, xb, Z + o, 0.07, MARK, 3, 5, 0.18, 2);
-  for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const o = -RW / 2 + 2.4 + k * 4.2; b.ribbon([[X + o, Z + s * (RW / 2 + 2.6)], [X + o, Z + s * (RW / 2 + 5.4)]], 1.5, 0.07, MARK, 0); b.ribbon([[X + s * (RW / 2 + 2.6), Z + o], [X + s * (RW / 2 + 5.4), Z + o], ], 1.5, 0.07, MARK, 0); }
+  zebraSet(b, X, Z);
   /* avenues de tram : terre-plein central, deux voies ferrées, abribus, caténaire */
   const tramSeg = (vert) => {
     const a = vert ? za : xa, e = vert ? zb : xb, c = vert ? X : Z, mid = (a + e) / 2, len = e - a, ax = (u, v) => (vert ? [c + u, v] : [v, c + u]);
@@ -2362,9 +2377,10 @@ function mgChunkBuild(W, ci, cj) {
   };
   if (tx) tramSeg(true); if (tz) tramSeg(false);
   /* bloc */
-  const cx = X + P / 2, cz = Z + P / 2, kind = st ? 0 : rand() * (fh > 1 ? 0.8 : 1.15), small = 0.13 + (fh < 0.6 ? 0.2 : 0);
+  const cx = X + P / 2, cz = Z + P / 2, kind = st ? 0 : rand() * (fh > 1 ? 0.8 : 1.15), small = 0.13 + (fh < 0.6 ? 0.2 : 0), rail = MG_RAIL(cj);
   b.box(cx, 0.1, cz, 71, 0.2, 71, [0.4, 0.4, 0.42], 0, { top: [0.5, 0.5, 0.52] });
-  if (kind < small) {
+  if (rail) { mgRailBlock(b, X, Z, rand, pal); mgCrossing(b, X, cz); }
+  else if (kind < small) {
     b.box(cx, 0.22, cz, 60, 0.04, 60, [0.16, 0.32, 0.12], 0, { solid: false });
     for (let k = 0; k < 8; k++) { const x = cx + (rand() - 0.5) * 50, z = cz + (rand() - 0.5) * 50, s = 0.8 + rand() * 0.6; if (st && Math.hypot(x - st.x, z - st.z) < 9) continue; b.cyl(x, 0.2, z, 0.4 * s, 4 * s, 6, [0.28, 0.2, 0.12], 0); b.cone(x, 0.2 + 3 * s, z, 2.6 * s, 7 * s, 7, [0.1, 0.3, 0.12], 0); }
     b.box(cx + 4, 1.2, cz + 4, 6, 2.4, 6, [0.7, 0.7, 0.72], 0);
@@ -2388,6 +2404,30 @@ function mgChunkBuild(W, ci, cj) {
   for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x = X + sx * (RW / 2 + 0.8), z = Z + sz * (RW / 2 + 0.8); b.cyl(x, 0.2, z, 0.12, 6.3, 6, COL.steel, 0, { solid: false }); b.box(x, 6.4, z, 0.5, 1.3, 0.45, [0.05, 0.05, 0.06], 0, { solid: false }); }
   return b;
 }
+function mgRailBlock(b, X, Z, rand, pal) {
+  const { P, RW } = MG, cz = Z + P / 2, cx = X + P / 2, ns = { solid: false }, xa = X + RW / 2, xb = X + P - RW / 2, ST = COL.steel;
+  b.box(cx, 0.24, cz, 70, 0.04, 25, [0.2, 0.3, 0.15], 0, ns); b.ribbon([[xa, cz], [xb, cz]], 9.8, 0.09, [0.4, 0.38, 0.36], 0);
+  b.ribbon([[X - RW / 2, cz], [X + RW / 2, cz]], 9, 0.075, [0.16, 0.16, 0.17], 0);
+  for (const tz of [-2.2, 2.2]) {
+    dashLine(b, xa, cz + tz, xb, cz + tz, 0.1, [0.3, 0.24, 0.18], 0.4, 0.6, 2.5, 0);
+    for (const r of [-0.72, 0.72]) b.ribbon([[X - RW / 2, cz + tz + r], [xb, cz + tz + r]], 0.1, 0.12, ST, 3);
+  }
+  for (const x of [xa + 10, xa + 42]) { for (const s of [-1, 1]) b.cyl(x, 0, cz + s * 6.6, 0.12, 7.4, 6, ST, 0, ns); b.box(x, 7.3, cz, 0.15, 0.15, 13.4, ST, 0, ns); }
+  for (const tz of [-2.2, 2.2]) b.box(cx, 6.3, cz + tz, 58, 0.04, 0.04, [0.08, 0.08, 0.09], 0, ns);
+  for (const s of [-1, 1]) { b.box(cx, 0.65, cz + s * 12, 58, 1.3, 0.06, [0.3, 0.34, 0.34], 0, ns); }
+  for (const s of [-1, 1]) for (let k = 0; k < 2; k++) { const w = 26, h = 8 + rand() * 12, c = TPAL[(pal + ((rand() * 3) | 0)) % TPAL.length]; b.box(cx - 16 + k * 32, h / 2, cz + s * 24, w, h, 18, c, 1, { top: [0.2, 0.2, 0.22] }); }
+  for (let k = 0; k < 5; k++) { const x = xa + 8 + rand() * 54, z = cz + (rand() < 0.5 ? -1 : 1) * (14.5 + rand() * 4), sc = 0.8 + rand() * 0.5; b.cyl(x, 0.2, z, 0.3 * sc, 3 * sc, 6, [0.28, 0.2, 0.12], 0); b.cone(x, 0.2 + 2.2 * sc, z, 2 * sc, 5 * sc, 7, [0.1, 0.3, 0.12], 0); }
+}
+/* passage à niveau : barrières (dynamiques), feux, panneaux, ligne d'arrêt */
+function mgCrossing(b, X, cz) {
+  const ns = { solid: false }, WH = [0.95, 0.95, 0.95], RED = [0.9, 0.1, 0.1], ST = COL.steel;
+  for (const s of [-1, 1]) {
+    b.ribbon([[s > 0 ? X + 0.6 : X - 12.6, cz + s * 9.4], [s > 0 ? X + 12.6 : X - 0.6, cz + s * 9.4]], 0.5, 0.07, WH, 0);
+    for (let k = 0; k < 4; k++) b.ribbon([[s > 0 ? X + 1 + k * 3 : X - 12 + k * 3, cz + s * 5.4 - 0.5], [s > 0 ? X + 3.4 + k * 3 : X - 9.6 + k * 3, cz + s * 5.4 + 0.5]], 0.4, 0.07, YELW, 0);
+    const px = X + s * 11.8, pz = cz + s * 7.2; b.box(px, 0.7, pz, 0.5, 1.4, 0.5, [0.92, 0.92, 0.92], 0); b.box(px, 0.95, pz, 0.52, 0.3, 0.52, RED, 0, ns);
+    const mx = X + s * 12.8, mz = cz + s * 6.6; b.cyl(mx, 0, mz, 0.1, 3.9, 6, ST, 0, ns); b.box(mx, 3.7, mz, 1.1, 0.6, 0.3, [0.05, 0.05, 0.06], 0, ns); b.box(mx, 4.7, mz, 1, 1, 0.07, WH, 0, ns); b.box(mx, 4.7, mz, 0.85, 0.2, 0.09, RED, 0, ns); b.box(mx, 4.7, mz, 0.2, 0.85, 0.09, RED, 0, ns);
+  }
+}
 function mgLoad(W, R, ci, cj) {
   const b = mgChunkBuild(W, ci, cj), key = ci + ',' + cj, objs = []; W.addBoxes(b.boxes); W.addPolys(b.polys); for (const o of b.boxes) objs.push(o); for (const o of b.polys) objs.push(o);
   const mesh = R.upload(b); W.mg.chunks.set(key, { ci, cj, objs, draw: { mesh, model: M4.ident() } }); W.mg.dirty = true;
@@ -2405,7 +2445,8 @@ function mapMegapole(R, ctx) {
   const { P, RW } = MG; W.mg = { chunks: new Map(), ci: 1e9, cj: 1e9, need: [], dirty: true, lanes: new Map(), pc: [1e9, 1e9], R, ctx };
   W.ground = () => 0; W.groundN = () => [0, 1, 0]; W.statics = [];
   W.city = { P, RW, N: 1e9, inf: true }; W.sig = (i, j, ax) => sigAt(i, j, ax, G.t)[0]; W.sigInfo = (i, j, ax) => sigAt(i, j, ax, G.t);
-  W.stream = (x, z, budget = 2) => { mgStream(W, R, x, z, budget); mgTraffic(W, R, ctx, x, z); };
+  W.rc = { rows: new Map(), recs: new Map() }; W.railClosed = (i, rj) => rcWarn(W, i, rj);
+  W.stream = (x, z, budget = 2) => { mgStream(W, R, x, z, budget); mgTraffic(W, R, ctx, x, z); mgRails(W, R, ctx, x, z); };
   mgStream(W, R, 0, 0, 999);
   const poiCache = { k: '', v: [] };
   W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: () => 50,
@@ -2415,7 +2456,7 @@ function mapMegapole(R, ctx) {
       L.sort((a, c) => Math.hypot(a.x - x, a.z - z) - Math.hypot(c.x - x, c.z - z)); poiCache.k = k; poiCache.v = L.slice(0, 16); return poiCache.v;
     },
     side: (x, z, vx, vz) => { const i = Math.round(x / P), j = Math.round(z / P), ox = x - i * P, oz = z - j * P, inX = Math.abs(ox) < RW / 2, inZ = Math.abs(oz) < RW / 2; if (inX && inZ) return null; if (inX) return vz < -3 ? ox < -1.5 : vz > 3 ? ox > 1.5 : null; if (inZ) return vx > 3 ? oz < -1.5 : vx < -3 ? oz > 1.5 : null; return null; },
-    zone: (x, z) => { const i = Math.round(x / P), j = Math.round(z / P), ax = Math.abs(x - i * P), az = Math.abs(z - j * P), H = RW / 2, inX = ax < H, inZ = az < H; if (!inX && !inZ) return null; if (inX && inZ) return { inter: [i, j] }; if (inX) return { road: 'ns', i, j, cw: az > 15.6 && az < 18.4 ? 'ns' : null }; return { road: 'ew', i, j, cw: ax > 15.6 && ax < 18.4 ? 'ew' : null }; } };
+    zone: (x, z) => { const i = Math.round(x / P), j = Math.round(z / P), ax = Math.abs(x - i * P), az = Math.abs(z - j * P), H = RW / 2, inX = ax < H, inZ = az < H; if (!inX && !inZ) return null; if (inX && inZ) return { inter: [i, j] }; if (inX) return { road: 'ns', i, j, cw: az > 15.4 && az < 18.6 ? 'ns' : null }; return { road: 'ew', i, j, cw: ax > 15.4 && ax < 18.6 ? 'ew' : null }; } };
   setRoute(W, { p: [0, 3, 330] }, [[0, 9, 280], [0, 6, 220], [0, 12, 160], [0, 7, 110], [-48, 7, 96], [-96, 10, 96], [-96, 7, 48], [-96, 26, 0], [-96, 7, -48], [-48, 7, -96], [0, 7, -96], [0, 11, -150], [0, 6, -210]], 4.2); autoFixGates(W);
   return W;
 }
@@ -2431,6 +2472,7 @@ function mgLaneStops(ln, pc) {
   const { P, RW } = MG, kc = Math.round(pc / P); ln.kc = kc; ln.stops.length = 0; ln.stn.length = 0;
   for (let q = kc - 14; q <= kc + 14; q++) {
     const cc = q * P - ln.dir * (RW / 2 + 6.5); ln.stops.push({ s: Math.abs(cc - ln.A0), i: ln.vert ? ln.k : q, j: ln.vert ? q : ln.k, ax: ln.vert ? 'ns' : 'ew' });
+    if (ln.vert && MG_RAIL(q)) { const zc = q * P + P / 2, cc = zc - ln.dir * 10.5; ln.stops.push({ s: Math.abs(cc - ln.A0), i: ln.k, j: q, ax: 'ns', rail: true }); }
     if (ln.tram && mgMod(q, 2) === 0) ln.stn.push({ s: Math.abs((q + 0.5) * P - ln.A0), id: q });
   }
 }
@@ -3419,7 +3461,7 @@ function trafficTick(W, dt) {
       for (const o of cars) if (o !== tr) { let d = ((o.s - o.len) - tr.s) % RL; if (d < 0) d += RL; if (d > RL - 8) d = 0; if (d < gap) { gap = d; vo = o.speed; } }
       if (gap < 1e8) vt = Math.min(vt, Math.sqrt(Math.max(0, vo * vo + 10 * Math.max(0, gap - 2.4))));
       if (ln.stops && W.sigInfo) for (const st of ln.stops) {
-        const d = st.s - tr.s; if (d < -0.4 || d > 75) continue; const s = W.sigInfo(st.i, st.j, st.ax)[0]; if (s === 'g') continue;
+        const d = st.s - tr.s; if (d < -0.4 || d > 75) continue; const s = st.rail ? (W.railClosed && W.railClosed(st.i, st.j) ? 'r' : 'g') : W.sigInfo(st.i, st.j, st.ax)[0]; if (s === 'g') continue;
         if (s === 'y' && tr.speed * tr.speed / (2 * Math.max(d, 0.1)) > 6.5) continue; vt = Math.min(vt, Math.sqrt(10 * Math.max(0, d - 0.6)));
       }
       if (obs.length) {
@@ -3518,7 +3560,7 @@ function gmStart(w) {
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
 }
-function gmStop() { if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
+function gmStop() { VO.stop(); if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
 function gmReset(g, W, cost) { const s = g.spawn; if (g.kind === 'train') { const t = g.tr; if (t) { t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; } gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: s.x, z: s.z, yaw: s.yaw }); return; } g.p[0] = s.x; g.p[2] = s.z; g.p[1] = W.ground(s.x, s.z); g.yaw = s.yaw; g.camYaw = s.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.dmg = 0; g.pp = [s.x, s.z]; g.boostOn = false; g.bst = 1; g.camP = null; g.hy = 0; g.hv = 0; if (g.kind === 'bird') gBirdStart(g, W); }
 
 /* ---------- nitro / course (mêmes réglages que le boost du drone) ---------- */
@@ -3658,6 +3700,7 @@ function gRules(g, W, dt) {
     }
     if (info.side && spd > 3) { const w = info.side(g.p[0], g.p[2], g.vx, g.vz); g.wrongT = w ? g.wrongT + dt : Math.max(0, g.wrongT - 2 * dt); if (g.wrongT > 2.2) { gInfr(g, 'sens', 'CIRCULATION À CONTRESENS', 135, 4, '', 14); g.wrongT = 0; } }
     gRedLight(g, W);
+    if (info.zone && G.crossObs && G.crossObs.length && spd > 3) { const z = info.zone(g.p[0], g.p[2]); if (z && z.cw) for (const o of G.crossObs) if (Math.hypot(o.x - g.p[0], o.z - g.p[2]) < 7) { gInfr(g, 'prio', 'PRIORITÉ AU PIÉTON NON RESPECTÉE', 135, 4, '', 10); break; } }
   } else if (g.kind === 'foot' && S.rules !== 'libre' && info.zone) {
     const z = info.zone(g.p[0], g.p[2]);
     if (z && z.cw && spd > 0.6 && W.sigInfo(z.i, z.j, z.cw)[0] !== 'r') gInfr(g, 'pcross', 'TRAVERSÉE AU ROUGE', 35, 0, 'piéton', 9);
@@ -3706,11 +3749,13 @@ function gNewQuest(g) {
     let tot = 0, prev = me; for (const p of line) { tot += poiD(prev, p); prev = p; } q = { kind: 'ligne', title: 'Ligne ' + (1 + ((Math.random() * 9) | 0)), steps: line.map((p, i) => ({ poi: p, type: 'stop', lab: 'Arrêt ' + (i + 1) + '/' + line.length + ' : ' + p.n + ' — arrête-toi', dwell: 3 })), limit: T(tot) + 25 * line.length, reward: 60 + line.length * 20 };
   }
   q.si = 0; q.t = 0; q.dw = 0; q.infr = 0; q.late = false; q.dist = q.dist || 0; q.shock = 0; g.q = q;
+  if (q.kind === 'ligne') VO.say(q.title + '. Premier arrêt : ' + q.steps[0].poi.n + '.', 'qs', 2, true, true);
   toast('NOUVELLE MISSION', '', 2.2, q.title + (q.client ? ' · ' + q.client : '') + (q.steps.length && !foot ? ' · ralentis dans la zone pour valider' : '')); sfx('ding');
 }
 function gFail(g, why) { if (!g.q) return; toast('MISSION ÉCHOUÉE', 'crash', 2.2, why); sfx('miss'); g.q = null; g.nextQ = 5; }
 function gDone(g) {
   const q = g.q; let rw = q.reward, tip = 0; if (q.late) rw *= 0.6; if (q.infr === 0 && S.rules !== 'libre') tip = Math.round(rw * 0.25); if (q.kind === 'taxi' && q.shock < 3) tip += 8;
+  if (q.kind === 'ligne') VO.say('Terminus. Tous les voyageurs descendent. Merci de votre confiance.', 'qd', 2, true);
   CAREER.cash += rw + tip; CAREER.q++; saveCareer(); toast('MISSION ACCOMPLIE', '', 2.6, '+' + eur(rw) + (tip ? ' · pourboire ' + eur(tip) : '') + (q.late ? ' · en retard' : '')); sfx('quest'); sfx('cash'); rumble(0.4, 0.6, 220); g.q = null; g.nextQ = 4;
 }
 function gQuestTick(g, W, dt) {
@@ -3720,6 +3765,7 @@ function gQuestTick(g, W, dt) {
   if (q.kind === 'conduite') { if (q.dist >= q.goal) gDone(g); return; }
   const st = q.steps[q.si], foot = g.kind === 'foot'; if (!st) return;
   const tx = foot ? st.poi.fx : st.poi.x, tz = foot ? st.poi.fz : st.poi.z, rad = foot ? st.poi.rf : bird ? st.poi.r * (g.spec.plane ? 14 : 3.4) : st.poi.r, inside = Math.hypot(g.p[0] - tx, g.p[2] - tz) < rad && (!bird || g.p[1] - W.ground(tx, tz) < (g.spec.plane ? 320 : 140)), slow = foot || bird || spd < (st.type === 'goto' ? 7 : st.type === 'stop' ? 0.8 : 2.2);
+  if (q.kind === 'ligne') { q.vo = q.vo || { near: -1, at: -1 }; const dd = Math.hypot(g.p[0] - tx, g.p[2] - tz); if (dd < 170 && dd > rad && q.vo.near !== q.si) { q.vo.near = q.si; VO.say('Prochain arrêt : ' + st.poi.n + '.', 'qn', 3, true); } if (inside && slow && q.vo.at !== q.si) { q.vo.at = q.si; VO.say('Arrêt ' + st.poi.n + '. Ouverture des portes.', 'qa', 2, true, true); } }
   if (inside && slow) { if (st.dwell && q.dw === 0 && st.type === 'stop') sfx('door'); q.dw += dt; if (q.dw >= (st.dwell || 0)) {
     q.dw = 0; q.si++; sfx('ding');
     if (q.kind === 'ligne') { const pax = 2 + ((Math.random() * 7) | 0); CAREER.cash += 20; saveCareer(); if (q.si < q.steps.length) toast('ARRÊT ' + q.si + '/' + q.steps.length, '', 1.5, pax + ' voyageurs · +20 €'); }
@@ -3781,7 +3827,7 @@ function gmUpdate(dt) {
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
-  trafficTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt);
+  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
   for (let i = 0; i < n; i++) { let o; if (bird) { if (g.spec.plane) { gPlaneStep(g, W, h, c); o = gPlaneCollide(g, W); } else { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; worst.ground = o.ground; worst.wall = o.wall; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
@@ -4556,7 +4602,7 @@ function mgMetroOpen(g, W, here) {
 function mgRide(g, W, o) {
   const cost = 2; if (CAREER.cash < cost) { toast('PAS ASSEZ D’ARGENT', 'crash', 1.2, 'un ticket coûte ' + cost + ' €'); sfx('nope'); return; }
   CAREER.cash -= cost; saveCareer(); const from = FT.metro, d = Math.hypot(o.x - g.p[0], o.z - g.p[2]);
-  G.ride = { t: 0, dur: clamp(3.4 + d / 260, 4, 11), o, from, swapped: false, d }; sfx('metrochime'); setTimeout(() => sfx('subway'), 700);
+  G.ride = { t: 0, dur: clamp(3.4 + d / 260, 4, 11), o, from, swapped: false, d, v1: false, v2: false }; sfx('metrochime'); VO.say('Ligne ' + o.st.line + ', direction ' + o.st.name + '. Attention à la fermeture des portes.', 'm1', 1, false, true); setTimeout(() => sfx('subway'), 700);
   if (!G.rideEl) { const e = document.createElement('div'); e.id = 'ride'; (H.hud.parentNode || document.body).appendChild(e); G.rideEl = e; }
   G.rideEl.style.display = 'flex'; G.rideEl.style.opacity = 0; ftClose(); FT.metro = null;
 }
@@ -4565,11 +4611,125 @@ function mgRideTick(g, W, dt) {
   const op = k < 0.12 ? k / 0.12 : k > 0.88 ? (1 - k) / 0.12 : 1; e.style.opacity = clamp(op, 0, 1).toFixed(2);
   const stops = Math.max(1, Math.round(r.d / 190)), cur = Math.min(stops, Math.floor(k * stops) + 1);
   e.innerHTML = '<div class="rl" style="border-color:rgb(' + lc.map((v) => Math.round(v * 255)).join(',') + ');color:rgb(' + lc.map((v) => Math.round(v * 255)).join(',') + ')">' + line + '</div><div class="rt">Ligne ' + line + ' · direction <b>' + r.o.st.name + '</b></div><div class="rs">' + (k < 0.86 ? 'Station ' + cur + ' / ' + stops : 'Prochain arrêt : <b>' + r.o.st.name + '</b> · descente côté quai') + '</div><div class="rb"><i style="width:' + (k * 100).toFixed(0) + '%"></i></div>';
+  if (!r.v1 && k > 0.62) { r.v1 = true; VO.say('Prochaine station : ' + r.o.st.name + '. Descente côté quai.', 'm2', 1, true); }
   if (!r.swapped && k > 0.5) {
     r.swapped = true; const s = r.o.st, fx = s.x - 1.4, fz = s.z - 5.2; g.p = [fx, 0, fz]; g.yaw = Math.PI; g.camYaw = g.yaw; g.vx = g.vz = 0; g.pp = [fx, fz]; g.camP = null; g.wxv = [0, 0, 0]; g.pitch = 0; g.q = null;
     if (W.stream) W.stream(fx, fz, 60); sfx('metrochime');
   }
-  if (r.t >= r.dur) { e.style.display = 'none'; G.ride = null; toast('STATION ' + r.o.st.name.toUpperCase(), '', 2, 'ligne ' + line + ' · sortie à l’air libre'); sfx('door'); }
+  if (r.t >= r.dur) { e.style.display = 'none'; G.ride = null; toast('STATION ' + r.o.st.name.toUpperCase(), '', 2, 'ligne ' + line + ' · sortie à l’air libre'); sfx('door'); VO.say('Station ' + r.o.st.name + '. Sortie.', 'm3', 1, true, true); }
+}
+/* ============================ VOIX OFF (annonces) + PASSAGES À NIVEAU (barrières, feux, cloche, trains) ============================ */
+Object.assign(SFX, {
+  rcbell: (c, o, t, v = 1) => { tn(c, o, t, 1480, 0.2, 0.1 * v, 'sine'); tn(c, o, t, 2210, 0.16, 0.05 * v, 'sine'); },
+  announce: (c, o, t, v = 1) => { tn(c, o, t, 660, 0.3, 0.09 * v, 'sine'); tn(c, o, t + 0.2, 880, 0.4, 0.09 * v, 'sine'); },
+});
+const VO = {
+  voice: null, last: Object.create(null), n: 0, subT: 0, el: null, inited: false,
+  init() { this.inited = true; try { const f = () => { const vs = window.speechSynthesis.getVoices(); this.voice = vs.find((v) => /^fr[-_]FR/i.test(v.lang)) || vs.find((v) => /^fr/i.test(v.lang)) || null; }; f(); window.speechSynthesis.onvoiceschanged = f; } catch (e) { /* pas de synthèse vocale */ } },
+  say(txt, key, gap = 6, chime = false, urgent = false) {
+    if (S.voix === 'non') return; const t = performance.now() / 1000; if (key) { if (this.last[key] && t - this.last[key] < gap) return; this.last[key] = t; }
+    this.show(txt); if (chime) sfx('announce', 0.9);
+    try {
+      if (!this.inited) this.init(); const ss = window.speechSynthesis; if (!ss) return;
+      if (urgent) { ss.cancel(); this.n = 0; } else if (this.n >= 2) return;
+      const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; if (this.voice) u.voice = this.voice; u.rate = 1.04; u.volume = 1; this.n++; u.onend = u.onerror = () => { this.n = Math.max(0, this.n - 1); }; ss.speak(u);
+    } catch (e) { this.n = 0; }
+  },
+  show(txt) {
+    if (!this.el) { const e = document.createElement('div'); e.id = 'vo'; (H.hud.parentNode || document.body).appendChild(e); this.el = e; }
+    this.el.textContent = '🔊 ' + txt; this.el.style.opacity = 1; this.subT = 4.2;
+  },
+  tick(dt) { if (this.subT > 0) { this.subT -= dt; if (this.subT <= 0 && this.el) this.el.style.opacity = 0; } },
+  stop() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* rien */ } this.n = 0; if (this.el) this.el.style.opacity = 0; this.last = Object.create(null); },
+};
+
+/* ---------- rails : un train par voie et par rangée, recyclé autour du joueur ---------- */
+const mgTramName = (axis, k, id) => MG_STN[(mgH(k, id, axis === 'ns' ? 41 : 42) * MG_STN.length) | 0];
+function mgRails(W, R, ctx, x, z) {
+  const rc = W.rc, { P } = MG, pj = Math.round(z / P), px = x; if (!rc) return;
+  for (let rj = pj - 7; rj <= pj + 7; rj++) if (MG_RAIL(rj) && !rc.rows.has(rj)) {
+    const rand = rng((Math.imul(rj, 2246822519) ^ 0xabc123) >>> 0), cz = rj * P + P / 2, trains = [];
+    for (const [dir, tz] of [[1, -2.2], [-1, 2.2]]) {
+      const tint = [[0.9, 0.18, 0.28], [0.15, 0.55, 0.85], [0.9, 0.55, 0.1], [0.15, 0.75, 0.45]][(rand() * 4) | 0], cars = makeCars(R, ctx.cache, [['ter', 3 + ((rand() * 2) | 0)]], tint, rand), path = dir > 0 ? [[-MG_D, cz + tz], [MG_D, cz + tz]] : [[MG_D, cz + tz], [-MG_D, cz + tz]];
+      const head = px - dir * (200 + rand() * 500), tr = new Train(R, W, { path, y: 0.12, speed: 20 + rand() * 9, s0: dir > 0 ? head + MG_D : MG_D - head, cars, loop: false }); tr.rdir = dir; tr.rail = true; W.trains.push(tr); trains.push(tr);
+    }
+    rc.rows.set(rj, { rj, trains });
+  }
+  for (const [rj, row] of [...rc.rows]) {
+    if (Math.abs(rj - pj) > 10) { for (const tr of row.trains) { if (tr.owned) continue; const i = W.trains.indexOf(tr); if (i >= 0) W.trains.splice(i, 1); for (const c of tr.cars) { const j = W.moving.indexOf(c.box); if (j >= 0) W.moving.splice(j, 1); } } rc.rows.delete(rj); continue; }
+    for (const tr of row.trains) {
+      if (tr.owned) continue; const dir = tr.rdir, head = dir > 0 ? -MG_D + tr.s : MG_D - tr.s, rel = (head - px) * dir;
+      if (rel > 900 || rel < -1700) { const nh = px - dir * (900 + Math.random() * 500); tr.s = dir > 0 ? nh + MG_D : MG_D - nh; tr.speed = 20 + Math.random() * 9; }
+    }
+  }
+}
+/* vrai si un train arrive (ou occupe encore) le passage de la rue i sur la rangée rj */
+function rcWarn(W, i, rj) {
+  const row = W.rc && W.rc.rows.get(rj); if (!row) return false; const xc = i * MG.P;
+  for (const tr of row.trains) {
+    const dir = tr.rdir, head = dir > 0 ? -MG_D + tr.s : MG_D - tr.s, hx = (head - xc) * dir, spd = Math.abs(tr.speed), warnD = 30 + Math.max(spd, 9) * 6.5;
+    if (hx > -warnD && hx - tr.len < 17) return true;
+  }
+  return false;
+}
+function rcRec(W, i, rj) {
+  const k = i + ',' + rj; let r = W.rc.recs.get(k); if (r) return r;
+  r = { i, rj, a: 0, warn: false, wt: 0, bt: 0, boxes: [] }; const xc = i * MG.P, zc = rj * MG.P + MG.P / 2;
+  for (const s of [-1, 1]) { const b = { type: 'box', c: [xc + s * 6.3, -80, zc + s * 7.2], h: [5.5, 0.2, 0.2], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], v: [0, 0, 0], s }; W.moving.push(b); r.boxes.push(b); }
+  W.rc.recs.set(k, r); return r;
+}
+function rcDrop(W, k) { const r = W.rc.recs.get(k); if (!r) return; for (const b of r.boxes) { const j = W.moving.indexOf(b); if (j >= 0) W.moving.splice(j, 1); } W.rc.recs.delete(k); }
+function rcTick(W, dt) {
+  const rc = W.rc; if (!rc) return; const g = G.gm, p = g ? g.p : D.p, { P } = MG, pi = Math.round(p[0] / P), pj = Math.round(p[2] / P);
+  for (const [k, r] of [...rc.recs]) if (Math.abs(r.i - pi) > 4 || Math.abs(r.rj - pj) > 4) rcDrop(W, k);
+  let bell = null, bd = 1e9;
+  for (const rj of rc.rows.keys()) { if (Math.abs(rj - pj) > 3) continue; for (let i = pi - 3; i <= pi + 3; i++) {
+    const r = rcRec(W, i, rj), w = rcWarn(W, i, rj); if (w) r.wt += dt; else r.wt = 0; r.warn = w;
+    if (w && r.wt > 1.6) r.a = Math.min(1, r.a + dt / 2); else if (!w) r.a = Math.max(0, r.a - dt / 2.2);
+    for (const b of r.boxes) b.c[1] = r.a > 0.85 ? 1.05 : -80;
+    const xc = i * P, zc = rj * P + P / 2, d = Math.hypot(xc - p[0], zc - p[2]); if ((w || r.a > 0) && d < bd) { bd = d; bell = r; }
+    if (g && g.kind === 'car' && S.rules !== 'libre' && w && r.a > 0.45 && Math.abs(p[0] - xc) < 13 && Math.abs(p[2] - zc) < 4.5 && g.spd > 3) gInfr(g, 'pn', 'PASSAGE À NIVEAU : BARRIÈRES BAISSÉES', 135, 4, '', 12);
+  } }
+  if (bell && bd < 150) { bell.bt -= dt; if (bell.bt <= 0) { bell.bt = 0.4; sfx('rcbell', clamp(1 - bd / 150, 0.1, 1)); } }
+}
+function rcDraws(W, cam, out) {
+  const rc = W.rc; if (!rc || !rc.recs.size) return; if (!GM.ready) gmInit(); const { P } = MG, cx = cam.pos[0], cz = cam.pos[2], flash = ((G.t * 1.8) | 0) % 2;
+  for (const r of rc.recs.values()) {
+    const xc = r.i * P, zc = r.rj * P + P / 2; if (Math.abs(xc - cx) > 320 || Math.abs(zc - cz) > 320) continue;
+    for (const s of [-1, 1]) {
+      const px = xc + s * 11.8, pz = zc + s * 7.2, ang = (1 - r.a) * 1.38, ux = -s * Math.cos(ang), uy = Math.sin(ang), seg = 11 / 6; let vx = -uy, vy = ux; if (vy < 0) { vx = -vx; vy = -vy; }
+      for (let n = 0; n < 6; n++) { const t = (n + 0.5) * seg; out.push({ mesh: GM.cube, model: M4.basisModel([px + ux * t, 1.05 + uy * t, pz], [ux * seg, uy * seg, 0], [vx * 0.2, vy * 0.2, 0], [0, 0, 0.2]), tint: n % 2 ? [0.95, 0.95, 0.95] : [0.9, 0.1, 0.1], glowK: 0.6 }); }
+      const mx = xc + s * 12.8, mz = zc + s * 6.6, on = r.warn || r.a > 0.02;
+      for (const q of [0, 1]) { const lit = on && flash === q; out.push({ mesh: GM.cube, model: M4.basisModel([mx + (q ? 0.3 : -0.3), 3.7, mz + s * 0.18], [0.2, 0, 0], [0, 0.2, 0], [0, 0, 0.12]), tint: lit ? [1, 0.1, 0.08] : [0.2, 0.03, 0.03], glowK: lit ? 4 : 0 }); }
+    }
+  }
+}
+
+/* ---------- annonces : tram, bus, passages à niveau, piétons ---------- */
+function voTick(g, W, dt) {
+  VO.tick(dt); if (S.voix === 'non') return; const p = g.p, spd = g.spd || 0;
+  /* tram conduit par le joueur */
+  if (g.kind === 'train' && g.tr && g.tr.tram && g.tr.lane0) {
+    const tr = g.tr, ln = tr.lane0, head = tr.s - tr.len / 2;
+    for (const sn of ln.stn || []) {
+      const d = sn.s - head, nm = mgTramName(ln.axis, ln.k, sn.id), key = ln.axis + ln.k + ':' + sn.id;
+      if (d > 8 && d < 230 && tr.spkNext !== key && !(tr.spkDone && tr.spkDone[key])) { tr.spkNext = key; VO.say('Prochain arrêt : ' + nm + '.', 'tn', 3, true); }
+      if (Math.abs(d) < 9 && Math.abs(tr.speed) < 1 && !(tr.spkDone && tr.spkDone[key])) { (tr.spkDone = tr.spkDone || {})[key] = 1; VO.say('Arrêt ' + nm + '. Ouverture des portes.', 'ta', 2, true, true); const pax = 3 + ((Math.random() * 9) | 0); CAREER.cash += 12; saveCareer(); toast('ARRÊT ' + nm.toUpperCase(), '', 1.6, pax + ' voyageurs · +12 €'); sfx('door'); }
+    }
+  }
+  /* passages à niveau */
+  if (W.rc && (g.kind === 'car' || g.kind === 'train' || (g.spec && g.spec.cyc))) {
+    const { P } = MG, rj = Math.round((p[2] - P / 2) / P), i = Math.round(p[0] / P);
+    if (MG_RAIL(rj) || MG_RAIL(rj + 1) || MG_RAIL(rj - 1)) for (const r of [rj - 1, rj, rj + 1]) if (MG_RAIL(r) && W.rc.rows.has(r)) {
+      const xc = i * P, zc = r * P + P / 2, d = Math.hypot(xc - p[0], zc - p[2]);
+      if (d < 70) { if (rcWarn(W, i, r)) VO.say('Attention, train. Passage à niveau fermé, arrêtez-vous.', 'pn', 14, false, true); else if (spd > 1.5) VO.say('Passage à niveau. Soyez prudent.', 'pn0', 25); }
+    }
+  }
+  /* piétons sur le passage devant le véhicule */
+  if ((g.kind === 'car' || (g.spec && g.spec.cyc)) && spd > 2 && G.crossObs && G.crossObs.length) {
+    const L = Math.hypot(g.vx, g.vz) || 1, ux = g.vx / L, uz = g.vz / L;
+    for (const o of G.crossObs) { const dx = o.x - p[0], dz = o.z - p[2], al = dx * ux + dz * uz, lat = Math.abs(-dx * uz + dz * ux); if (al > 3 && al < 32 && lat < 7) { VO.say('Attention, piétons sur le passage.', 'ped', 9, false, false); break; } }
+  }
 }
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
@@ -4931,7 +5091,7 @@ function toggleMode() { if (G.auto) { setAuto(false, 'COMMANDE MANUELLE'); retur
 function updateGame(dt) {
   if (G.gm) { gmUpdate(dt); return; }
   const W = G.world; let c = readControls(dt);
-  G.obs = []; trafficTick(W, dt); for (const t of W.trains) t.update(dt);
+  G.obs = []; trafficTick(W, dt); for (const t of W.trains) t.update(dt); if (W.rc) rcTick(W, dt);
   if (padBtn(9) || keyEdge('Escape') || keyEdge('KeyP')) { pause(); return; }
   if (padBtn(8) || keyEdge('KeyM')) toggleMode();
   if (padBtn(3) || keyEdge('KeyL')) setAuto(!G.auto);
@@ -4988,7 +5148,7 @@ function renderFrame(cam, fxExtra) {
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
   if (W.stream) W.stream(cam.pos[0], cam.pos[2], 2);
   const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) for (const d of t.draws) draws.push(d); WX.draws(draws);
-  if (W.sigInfo) sigDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
+  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
   if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
     for (let i = G.gi; i < Math.min(W.gates.length, G.gi + 4); i++) {
       const g = W.gates[i], right = V.norm(V.cross([0, 1, 0], g.n)), up = V.cross(g.n, right), r = g.r, k = i - G.gi;
@@ -5033,7 +5193,7 @@ function toggleFS() { try { if (document.fullscreenElement) document.exitFullscr
 /* ============================ MENU ============================ */
 const OPT = {
   move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
-  quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
+  quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], voix: [['oui', 'Oui (annonces d’arrêts, passages à niveau, piétons)'], ['non', 'Non (silence)']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
   boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['tlong', 'Très long (10 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
@@ -5072,7 +5232,7 @@ function menuItems() {
     it.push(sel('race', 'Mode'), sel('time', 'Ambiance'));
     it.push({ sep: 'Déplacement : drone, oiseau, à pied, vélo, trottinette, voiture, taxi, autocar' }, sel('move', 'Déplacement'));
     if (S.move === 'drone') it.push(sel('dcam', 'Caméra du drone (touche C / clic stick D)'));
-    if (S.move !== 'drone') it.push(sel('quest', 'Quêtes'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
+    if (S.move !== 'drone') it.push(sel('quest', 'Quêtes'), sel('voix', 'Voix off'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
     else if (['ville', 'megapole', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'));
