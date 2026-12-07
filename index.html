@@ -31,6 +31,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #sigs{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:none;gap:18px;align-items:center;font-size:clamp(22px,4.2vh,40px);pointer-events:none}
 #sigs b{color:#1c3a24;opacity:.5;transition:none}#sigs b.on{color:#3dff6b;opacity:1;text-shadow:0 0 12px #3dff6b}#sigs #sgh{font-size:.8em;color:#3b2a10}#sigs #sgh.hz{color:#ffb020;opacity:1;text-shadow:0 0 12px #ff9000}#sigs #sgp{font-size:.62em;color:#233}#sigs #sgp.lt{color:#9fd4ff;opacity:1;text-shadow:0 0 10px #6bf}
 #hint{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);text-align:center;opacity:0;font-size:clamp(13px,2.3vh,20px);background:rgba(8,14,26,.62);border:1px solid rgba(120,200,255,.35);border-radius:10px;padding:7px 14px;pointer-events:none;white-space:nowrap}
+#ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
 #dlg{position:absolute;left:50%;top:48%;transform:translateX(-50%);width:min(560px,90vw);opacity:0;transition:opacity .25s;background:rgba(10,16,30,.8);border:1px solid rgba(120,200,255,.45);border-radius:14px;padding:12px 16px;pointer-events:none;text-align:left}
 #dlg-who{font-size:12px;color:var(--mut);margin-bottom:4px}#dlg-txt{font-size:clamp(15px,2.6vh,22px);line-height:1.35;color:#fff}#dlg-ans{margin-top:8px;font-weight:700;font-size:clamp(14px,2.4vh,20px)}#dlg-ans.yes{color:#3dff6b}#dlg-ans.no{color:#ff6a7e}
 #gmark{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:none;text-align:center;font-size:12px}
@@ -138,7 +139,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
       <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
-      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus ou d’un train : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>T</kbd> pour descendre · permis requis pour le train</div>
+      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
     </div>
@@ -2299,8 +2300,8 @@ function mapAeroport(R, ctx) {
   addTraffic(R, W, ctx, rand, [[-540, 372], [540, 372]], 6, 170, { kinds: ['bus', 'van', 'bus'], lane: {} });
   addTraffic(R, W, ctx, rand, [[808, 1250], [808, 590]], 11, 160, { kinds: ['car', 'suv', 'taxi'], lane: {} }); addTraffic(R, W, ctx, rand, [[792, 590], [792, 1250]], 11, 170, { kinds: ['car', 'bus', 'car'], lane: {} });
   /* ----- infos pour les modes au sol ----- */
-  const POI = [['Terminal 1', 0, 593, 0, 520], ['Gare de la navette', 140, 581, 140, 551], ['Parking P1', -300, 581, -300, 616], ['Tour de contrôle', 620, 372, 620, 360], ['Porte A1', -360, 372, -360, 362], ['Porte A5', 360, 372, 360, 362], ['Hangar Alpha', -880, 300, -880, 284], ['Zone fret', 780, 300, 780, 280], ['Poste de sécurité', 450, 587, 450, 560], ['Route périphérique', 700, -86, 700, -78]];
-  W.gm = { lights: false, spawn: { foot: { x: 40, z: 523, yaw: Math.PI }, veh: { x: -140, z: 593, yaw: -Math.PI / 2 } }, limit: (x, z) => (z > 560 || z < -70 ? 30 : 20),
+  const POI = [['Terminal 1', 0, 593, 0, 520], ['Gare de la navette', 140, 581, 140, 551], ['Parking P1', -300, 581, -300, 616], ['Tour de contrôle', 620, 372, 620, 360], ['Porte A1', -360, 372, -360, 362], ['Porte A5', 360, 372, 360, 362], ['Hangar Alpha', -880, 300, -880, 284], ['Zone fret', 780, 300, 780, 280], ['Poste de sécurité', 450, 587, 450, 560], ['Route périphérique', 700, -86, 700, -78], ['Piste Ouest : avions', -800, 100, -800, 128], ['Piste Est : avions', 800, 100, 800, 128]];
+  W.gm = { planes: [{ kind: 'avion', x: -800, z: 96, yaw: 0, tint: [0.1, 0.3, 0.7] }, { kind: 'cessna', x: -300, z: 90, yaw: 0, tint: [0.9, 0.15, 0.1] }, { kind: 'avion', x: 800, z: 96, yaw: 0, tint: [0.8, 0.12, 0.1] }, { kind: 'cessna', x: 300, z: 90, yaw: 0, tint: [0.95, 0.75, 0.1] }], lights: false, spawn: { foot: { x: 40, z: 523, yaw: Math.PI }, veh: { x: -140, z: 593, yaw: -Math.PI / 2 } }, limit: (x, z) => (z > 560 || z < -70 ? 30 : 20),
     poi: POI.map(([n, x, z, fx, fz]) => ({ n, x, z, fx, fz, r: 11, rf: 3.4 })),
     side: (x, z, vx, vz) => { if (Math.abs(z - 587) > 13 || Math.abs(vx) < Math.abs(vz) * 0.7) return null; return vx > 3 ? z < 586 : vx < -3 ? z > 588 : null; } };
   W.ground = () => 0; W.groundN = () => [0, 1, 0]; finishWorld(W, R, b);
@@ -3339,7 +3340,7 @@ function gInput(kind) {
   if (kind === 'bird') { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.py = clamp((r.ly + kd('ArrowDown') - kd('ArrowUp')) * inv, -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW')), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS')), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
   else if (kind === 'foot') { c.mx = clamp(r.lx + kd('KeyD') - kd('KeyA'), -1, 1); c.my = clamp(-r.ly + kd('KeyW') - kd('KeyS'), -1, 1); c.lx = clamp(r.rx + kd('ArrowRight') - kd('ArrowLeft'), -1, 1); c.ly = clamp((-r.ry + kd('ArrowUp') - kd('ArrowDown')) * inv, -1, 1); }
   else { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW', 'ArrowUp'), Math.max(0, -r.ly)), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS', 'ArrowDown'), Math.max(0, r.ly)), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
-  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || padBtn(11) || keyEdge('KeyC');
+  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || keyEdge('KeyC'); c.ft = padBtn(11) || keyEdge('KeyJ');
   c.sl = padBtn(14) || keyEdge('KeyZ'); c.sr = padBtn(15) || keyEdge('KeyX'); c.hz = padBtn(13) || keyEdge('KeyG'); c.lt = padBtn(12) || keyEdge('KeyL'); c.use = padBtn(10) || keyEdge('KeyT') || (kind === 'foot' && padBtn(2));
   return c;
 }
@@ -3350,9 +3351,9 @@ function gmStart(w) {
   if (w.city && !w.peds) makePeds(w, 80); if (!w.city && !w.talkers) gSeedTalkers(w, info);
   const g = G.gm = { mode, spec: sp, kind: sp.kind, p: [s0.x, 0, s0.z], yaw: s0.yaw, vx: 0, vz: 0, vy: 0, steer: 0, pitch: 0, look: 0, camYaw: s0.yaw, onGround: true, jumps: 0, salto: 0, walkD: 0, stepD: 0, bob: 0, bst: 1, boostOn: false, boostTog: false, bstDelay: 0, bfov: 0, dmg: 0, spd: 0, slip: 0, drift: 0, driftT: 0, spawn: s0, info, q: null, nextQ: 1.5, speedT: 0, wrongT: 0, roadT: 0, cool: {}, infr: 0, brake: 0, pp: null, flash: 0, lastRoll: 0, camP: null, trip: 0 };
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
-  H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
+  H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
 }
-function gmStop() { if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
+function gmStop() { if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
 function gmReset(g, W, cost) { const s = g.spawn; if (g.kind === 'train') { const t = g.tr; if (t) { t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; } gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: s.x, z: s.z, yaw: s.yaw }); return; } g.p[0] = s.x; g.p[2] = s.z; g.p[1] = W.ground(s.x, s.z); g.yaw = s.yaw; g.camYaw = s.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.dmg = 0; g.pp = [s.x, s.z]; g.boostOn = false; g.bst = 1; g.camP = null; g.hy = 0; g.hv = 0; if (g.kind === 'bird') gBirdStart(g, W); }
 
 /* ---------- nitro / course (mêmes réglages que le boost du drone) ---------- */
@@ -3415,7 +3416,7 @@ function gFootStep(g, W, h, c) {
 /* ---------- caméra ---------- */
 function gCamera(g, W, dt) {
   const sp = g.spec, spd = Math.hypot(g.vx, g.vz); let pos, aim, fov;
-  if (g.kind === 'bird') { gBirdCamera(g, W, dt); return; }
+  if (g.kind === 'bird') { if (g.spec.plane) gPlaneCamera(g, W, dt); else gBirdCamera(g, W, dt); return; }
   if (g.kind === 'train') { gTrainCamera(g, W, dt); return; }
   if (g.kind === 'foot' && S.vcam === 'cockpit') {
     const bob = g.onGround ? Math.sin(g.walkD * 4.2) * 0.035 * clamp(spd / 3, 0, 1.6) : 0, f = fwdOf(g.yaw), cp = Math.cos(g.pitch), sal = g.salto > 0 ? g.salto : 0;
@@ -3440,7 +3441,7 @@ function gmDraws(W, cam, out) {
   const g = G.gm; pedDraws(W, cam, out); gTalkDraws(W, cam, out); if (!g) return; gParkedDraws(W, cam, out); gTrafficLamps(W, cam, out);
   if (g.kind === 'car') gLampsDraw(g, W, out);
   if (g.kind === 'train') return;
-  if (g.kind === 'bird') { if (g.show) gBirdDraw(g, W, out); }
+  if (g.kind === 'bird') { if (g.show) { if (g.spec.plane) gPlaneDraw(g, W, out); else gBirdDraw(g, W, out); } }
   else if (g.kind === 'foot') { if (g.show) gAvatarDraw(g, W, out); }
   else if (g.spec.cyc) { if (g.show) gCycDraw(g, W, out); else { const b = cam.basis, p = cam.pos, mv = (x, y, z) => [p[0] + b[0][0] * x + b[1][0] * y - b[2][0] * z, p[1] + b[0][1] * x + b[1][1] * y - b[2][1] * z, p[2] + b[0][2] * x + b[1][2] * y - b[2][2] * z]; out.push({ mesh: GM.cube, model: M4.basisModel(mv(0, -0.42, 0.62), V.mul(b[0], 0.56), V.mul(b[1], 0.03), V.mul(b[2], 0.03)), tint: [0.05, 0.05, 0.06], glowK: 0 }); } }
   else if (g.kind === 'car') {
@@ -3553,7 +3554,7 @@ function gQuestTick(g, W, dt) {
   q.t += dt; q.dist += spd * dt; CAREER.km += spd * dt / 1000; if (g.kind === 'car' && g.dmgHit) q.shock++;
   if (q.kind === 'conduite') { if (q.dist >= q.goal) gDone(g); return; }
   const st = q.steps[q.si], foot = g.kind === 'foot'; if (!st) return;
-  const tx = foot ? st.poi.fx : st.poi.x, tz = foot ? st.poi.fz : st.poi.z, rad = foot ? st.poi.rf : bird ? st.poi.r * 3.4 : st.poi.r, inside = Math.hypot(g.p[0] - tx, g.p[2] - tz) < rad && (!bird || g.p[1] - W.ground(tx, tz) < 140), slow = foot || bird || spd < (st.type === 'goto' ? 7 : st.type === 'stop' ? 0.8 : 2.2);
+  const tx = foot ? st.poi.fx : st.poi.x, tz = foot ? st.poi.fz : st.poi.z, rad = foot ? st.poi.rf : bird ? st.poi.r * (g.spec.plane ? 14 : 3.4) : st.poi.r, inside = Math.hypot(g.p[0] - tx, g.p[2] - tz) < rad && (!bird || g.p[1] - W.ground(tx, tz) < (g.spec.plane ? 320 : 140)), slow = foot || bird || spd < (st.type === 'goto' ? 7 : st.type === 'stop' ? 0.8 : 2.2);
   if (inside && slow) { if (st.dwell && q.dw === 0 && st.type === 'stop') sfx('door'); q.dw += dt; if (q.dw >= (st.dwell || 0)) {
     q.dw = 0; q.si++; sfx('ding');
     if (q.kind === 'ligne') { const pax = 2 + ((Math.random() * 7) | 0); CAREER.cash += 20; saveCareer(); if (q.si < q.steps.length) toast('ARRÊT ' + q.si + '/' + q.steps.length, '', 1.5, pax + ' voyageurs · +20 €'); }
@@ -3568,7 +3569,7 @@ function gQuestTick(g, W, dt) {
 /* ---------- HUD ---------- */
 function gHud(g, dt) {
   gSigHud(g); const spd = g.spd || 0, foot = g.kind === 'foot', q = g.q, info = g.info;
-  { const on = !H.hud.classList.contains('off') && !foot && g.kind !== 'bird' || (g.kind === 'bird' && !H.hud.classList.contains('off') && g.s > 30), so = on ? clamp(clamp(((g.kind === 'bird' ? spd * 0.62 : spd) - 30) / 30, 0, 1) * 0.8 + (g.boostOn && S.boostfx === 'oui' ? 0.35 : 0), 0, 1).toFixed(2) : '0.00'; if (H.spd._o !== so) { H.spd._o = so; H.spd.style.opacity = so; } }
+  { const on = !H.hud.classList.contains('off') && !foot && g.kind !== 'bird' || (g.kind === 'bird' && !H.hud.classList.contains('off') && g.s > 30), so = on ? clamp(clamp(((g.kind === 'bird' ? spd * (g.spec.plane ? 0.3 : 0.62) : spd) - 30) / 30, 0, 1) * 0.8 + (g.boostOn && S.boostfx === 'oui' ? 0.35 : 0), 0, 1).toFixed(2) : '0.00'; if (H.spd._o !== so) { H.spd._o = so; H.spd.style.opacity = so; } }
   g.flash = Math.max(0, g.flash - dt * 2.2); const fl = g.flash.toFixed(2); if (H.fl._o !== fl) { H.fl._o = fl; H.fl.style.opacity = fl; }
   if (S.hud !== 'oui' || H.hud.classList.contains('off')) return;
   const bar = (v, n = 8) => '▮'.repeat(Math.round(v * n)) + '▯'.repeat(n - Math.round(v * n));
@@ -3582,9 +3583,9 @@ function gHud(g, dt) {
     } else tl += '\n<span class="dim">' + (S.quest === 'oui' && g.kind !== 'train' ? 'prochaine mission…  (Y)' : '') + '</span>';
   }
   setTxt(H.tl, tl);
-  if (g.kind === 'bird') setTxt(H.tr, 'ALT <b>' + Math.round(g.p[1] - G.world.ground(g.p[0], g.p[2])) + '</b> m · <b>' + eur(CAREER.cash) + '</b>\n<span class="dim">missions ' + CAREER.q + ' · ' + CAREER.km.toFixed(1) + ' km</span>' + (g.style ? '\nSTYLE <b class="good">' + g.style + '</b>' : ''));
+  if (g.kind === 'bird') setTxt(H.tr, 'ALT <b>' + Math.round(g.p[1] - G.world.ground(g.p[0], g.p[2])) + '</b> m · <b>' + eur(CAREER.cash) + '</b>' + (g.spec.plane ? '\nGAZ <b class="' + (g.th > 0.8 ? 'warn' : 'good') + '">' + bar(g.th) + '</b> ' + Math.round(g.th * 100) + ' %' + (g.stall ? ' <b class="bad">DÉCROCHAGE</b>' : g.onGround ? ' <span class="dim">au sol</span>' : '') + (g.onGround && g.s < 1.6 ? '\n<span class="dim"><b>A</b> / <b>X</b> / <b>T</b> : descendre</span>' : '') : '') + '\n<span class="dim">missions ' + CAREER.q + ' · ' + CAREER.km.toFixed(1) + ' km</span>' + (g.style ? '\nSTYLE <b class="good">' + g.style + '</b>' : ''));
   else setTxt(H.tr, 'PERMIS <b class="' + (CAREER.pts <= 4 ? 'bad' : CAREER.pts <= 8 ? 'warn' : 'good') + '">' + Math.max(0, CAREER.pts) + '</b>/12 · <b>' + eur(CAREER.cash) + '</b>\n<span class="dim">missions ' + CAREER.q + ' · ' + CAREER.km.toFixed(1) + ' km' + (S.rules === 'libre' ? ' · règles désactivées' : S.rules === 'souple' ? ' · mode souple' : '') + '</span>' + (g.style ? '\nSTYLE <b class="good">' + g.style + '</b>' : ''));
-  const bird = g.kind === 'bird', cyc = !!g.spec.cyc, A = S.abtn === 'off' ? '' : g.kind === 'train' ? 'A frein d’urgence' : bird ? 'A tonneau' : foot ? 'A saut (×2 : salto)' : cyc ? 'A saut' : 'A frein à main', B = S.bbtn !== 'boost' || g.mode === 'autocar' || g.kind === 'train' ? '' : bird ? 'B piqué' : foot ? 'B courir' : cyc ? 'B sprint' : 'B nitro';
+  const bird = g.kind === 'bird', cyc = !!g.spec.cyc, A = S.abtn === 'off' ? '' : g.kind === 'train' ? 'A frein d’urgence' : bird ? (g.spec.plane ? '' : 'A tonneau') : foot ? 'A saut (×2 : salto)' : cyc ? 'A saut' : 'A frein à main', B = S.bbtn !== 'boost' || g.mode === 'autocar' || g.kind === 'train' ? '' : bird ? (g.spec.plane ? 'B postcombustion' : 'B piqué') : foot ? 'B courir' : cyc ? 'B sprint' : 'B nitro';
   setTxt(H.bl, (foot || bird ? '' : 'ÉTAT <b class="' + (g.dmg > 70 ? 'bad' : g.dmg > 40 ? 'warn' : 'good') + '">' + bar(1 - g.dmg / 100) + '</b>\n') + (B ? (foot || cyc ? 'ENDURANCE ' : bird ? 'ÉLAN ' : 'NITRO ') + '<b class="' + (g.boostOn ? 'warn' : g.bst > 0.99 ? 'good' : '') + '">' + bar(g.bst) + '</b>\n' : '') + '<span class="dim">' + [A, B, g.kind === 'train' ? 'X sifflet · T descendre' : foot ? 'Y mission · T demander à conduire' : bird ? 'X chant · Y mission' : cyc ? 'X sonnette · Y mission' : 'X klaxon · Y mission'].filter(Boolean).join(' · ') + '</span>');
   if (foot || bird) setTxt(H.br, '<b>' + (spd * 3.6).toFixed(0) + '</b> km/h\n<span class="dim">' + (Input.pad ? '🎮 manette' : '⌨ clavier') + '</span>');
   else { const over = spd * 3.6 > g.lim + (g.lim < 100 ? 5 : g.lim * 0.05); setTxt(H.br, '<span class="lim' + (over ? ' over' : '') + '">' + g.lim + '</span> <b class="' + (over ? 'bad' : '') + '">' + Math.round(spd * 3.6) + '</b> km/h\n<span class="dim">' + (Input.pad ? '🎮 manette' : '⌨ clavier') + '</span>'); }
@@ -3597,6 +3598,7 @@ function gHud(g, dt) {
 /* ---------- mise à jour du mode au sol ---------- */
 function gmUpdate(dt) {
   const g = G.gm, W = G.world, c = gInput(g.kind), foot = g.kind === 'foot', bird = g.kind === 'bird'; g.lastThr = c.thr || 0;
+  if (ftTick(g, W, c)) { gHud(g, dt); return; }
   if (padBtn(9) || keyEdge('Escape') || keyEdge('KeyP')) { pause(); return; }
   if (keyEdge('KeyN')) Music.next(1);
   if (keyEdge('KeyV')) { S.vibon = S.vibon === 'oui' ? 'non' : 'oui'; saveS(); toast(S.vibon === 'oui' ? 'VIBRATIONS ACTIVÉES' : 'VIBRATIONS DÉSACTIVÉES', '', 1); if (S.vibon === 'oui') rumble(0.6, 0.6, 200); }
@@ -3607,16 +3609,16 @@ function gmUpdate(dt) {
   if (c.quest && S.quest === 'oui') { if (g.q) { g.q = null; toast('MISSION ABANDONNÉE', '', 1); g.nextQ = 1.2; } else g.nextQ = 0.01; }
   if (foot) { g.yaw -= c.lx * 2.6 * dt; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt, -1.35, 1.35); } else { g.look += (-c.lx * 1.7 - g.look) * Math.min(1, 6 * dt); g.lookY = (g.lookY || 0) + (clamp(c.ly, -1, 1) - (g.lookY || 0)) * Math.min(1, 6 * dt); }
   if (g.salto > 0) { g.salto += dt / 0.75; if (g.salto >= 1) g.salto = 0; }
-  const xExit = c.padX && !foot && !bird && (g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6);
-  if (c.horn && !foot && !xExit) { sfx(bird ? 'tweet' : g.kind === 'train' ? 'trainhorn' : g.spec.cyc ? 'bell' : 'honk', 1); rumble(0.15, 0.3, 120, true); }
+  const xExit = c.padX && !foot && (bird ? !!(g.spec.plane && g.onGround && g.s < 1.6) : g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6);
+  if (c.horn && !foot && !xExit) { sfx(bird ? (g.spec.plane ? 'honk' : 'tweet') : g.kind === 'train' ? 'trainhorn' : g.spec.cyc ? 'bell' : 'honk', 1); rumble(0.15, 0.3, 120, true); }
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
   trafficTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
-  for (let i = 0; i < n; i++) { let o; if (bird) { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; } if (o.ped) worst.ped = o.ped; }
+  for (let i = 0; i < n; i++) { let o; if (bird) { if (g.spec.plane) { gPlaneStep(g, W, h, c); o = gPlaneCollide(g, W); } else { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; worst.ground = o.ground; worst.wall = o.wall; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
-  if (bird) { gBirdAfter(g, W, dt, worst); gQuestTick(g, W, dt); } else { gImpact(g, worst, W); gRules(g, W, dt); gTurnRule(g, W, dt); gQuestTick(g, W, dt); }
+  if (bird) { if (g.spec.plane) { const k1 = g.kind; gPlaneAfter(g, W, dt, worst); if (g.kind !== k1) { gCamera(g, W, dt); gHud(g, dt); return; } } else { gBirdAfter(g, W, dt, worst); if (typeof JA !== 'undefined') JA.stop(); } gQuestTick(g, W, dt); } else { gImpact(g, worst, W); gRules(g, W, dt); gTurnRule(g, W, dt); gQuestTick(g, W, dt); }
   if (g.drift === undefined) g.drift = 0; if (!foot && g.slip > 3.2 && g.spd > 8 && S.abtn !== 'off') { g.drift += g.slip * dt * 12; g.driftT = 0.6; } else if (g.driftT > 0) { g.driftT -= dt; if (g.driftT <= 0 && g.drift > 60) { const pts = Math.round(g.drift); g.style = (g.style || 0) + pts; toast('DRIFT', '', 0.9, '+' + pts + ' style'); g.drift = 0; } else if (g.driftT <= 0) g.drift = 0; }
   gCamera(g, W, dt);
   D.p = bird ? g.p.slice() : [g.p[0], g.p[1] + 1.5, g.p[2]]; D.v = [g.vx, g.vy, g.vz]; D.state = 'fly'; D.thr = foot ? 0 : (c.thr || 0); D.boostOn = false;
@@ -3763,6 +3765,7 @@ function gAvatarDraw(g, W, out) {
 
 /* ============================ OISEAU ============================ */
 function gBirdStart(g, W) {
+  if (g.spec.plane) return gPlaneStart(g, W);
   g.p[1] = W.ground(g.p[0], g.p[2]) + 32; g.s = 15; g.pitch = -0.05; g.roll = 0; g.spin = 0; g.spinA = 0; g.fph = 0; g.flA = 0.15; g.stun = 0; g.tweetT = 3; g.ftick = 0; g.hit = 0;
   const f = fwdOf(g.yaw); g.vx = f[0] * g.s; g.vz = f[1] * g.s; g.vy = 0; g.vf = g.s;
 }
@@ -3924,7 +3927,7 @@ function gParkAdd(W, kind, x, z, yaw, tint, tmp) {
 }
 function gParkRemove(W, p) { const i = W.parked.indexOf(p); if (i >= 0) W.parked.splice(i, 1); const j = W.moving.indexOf(p.box); if (j >= 0) W.moving.splice(j, 1); }
 function gSeedParked(W, s0) {
-  W.parked = []; const rnd = rng(31337), items = ['velo', 'trottinette', 'car', 'velo', 'suv', 'taxi', 'trottinette', 'van']; let k = 0;
+  W.parked = []; gSeedPlanes(W); const rnd = rng(31337), items = ['velo', 'trottinette', 'car', 'velo', 'suv', 'taxi', 'trottinette', 'van']; let k = 0;
   for (let ring = 6; ring <= 70 && k < items.length; ring += 2.5) for (let a = 0; a < 12 && k < items.length; a++) {
     const ang = rnd() * TAU, x = s0.x + Math.cos(ang) * ring, z = s0.z + Math.sin(ang) * ring, it = items[k], cyc = it === 'velo' || it === 'trottinette';
     if (Math.abs(x) > (W.bounds || 1e9) - 10 || Math.abs(z) > (W.bounds || 1e9) - 10) continue; if (!gFree(W, x, z, cyc ? 1.2 : 3.2) || gOnRoad(W, x, z)) continue;
@@ -3941,7 +3944,7 @@ function gOnRoad(W, x, z) {
 }
 const gOnLane = (W, x, z) => { if (!W.lanes) return false; for (const ln of W.lanes) if (nearPoly(ln.path, x, z, 4)) return true; return false; };
 function gParkedDraws(W, cam, out) {
-  if (!W.parked || !W.parked.length) return; gm4Init(); const cx = cam.pos[0], cz = cam.pos[2], C = GM.cache;
+  if (!W.parked || !W.parked.length) return; gm4Init(); gm7Init(); const cx = cam.pos[0], cz = cam.pos[2], C = GM.cache;
   for (const p of W.parked) {
     if ((p.x - cx) ** 2 + (p.z - cz) ** 2 > 90000) continue; const y = W.ground(p.x, p.z), f = fwdOf(p.yaw), r = rgtOf(p.yaw), R3 = [r[0], 0, r[1]], B3 = [-f[0], 0, -f[1]], sp = p.spec;
     if (sp.cyc) {
@@ -3992,6 +3995,7 @@ function gAiTraits(t) { let h = (t.id || 1) * 2654435761 >>> 0; const r = () => 
 /* décision : renvoie { ok, text, hint } ; deterministe pour les règles dures, aléatoire pondéré sinon */
 function gAiDecide(g, tg, offer) {
   const k = tg.vk, tr = gAiTraits(tg), cost = AI_COST[k] || 60, night = S.time === 'nuit';
+  if ((k === 'avion' && CAREER.pts < 8) || (k === 'cessna' && CAREER.pts < 5)) return { ok: false, text: aiPick(AI_NO.pilot), hard: true };
   if (tg.speed > 2.5) return { ok: false, text: aiPick(AI_NO.moving), hard: true };
   if (k === 'train' && CAREER.pts < 6) return { ok: false, text: 'Il me faut un permis avec au moins 6 points (tu en as ' + Math.max(0, CAREER.pts) + ').', hard: true };
   if (offer && CAREER.cash < cost) return { ok: false, text: aiPick(AI_NO.poor), hard: true };
@@ -4006,7 +4010,7 @@ function gAiDecide(g, tg, offer) {
 function gFindTarget(g, W) {
   let best = null, bd = 1e9; const px = g.p[0], pz = g.p[2];
   const offer = (d, t) => { if (d < bd) { bd = d; best = t; } };
-  if (W.parked) for (const p of W.parked) { const d = Math.hypot(p.x - px, p.z - pz); if (d < 3.6) offer(d, { src: 'parked', ref: p, vk: p.kind, id: p.id, speed: 0, x: p.x, z: p.z, name: VWORD[p.kind], d }); }
+  if (W.parked) for (const p of W.parked) { let d = Math.hypot(p.x - px, p.z - pz), ok = d < 3.6; if (p.spec && p.spec.plane) { const f = fwdOf(p.yaw), dx = px - p.x, dz = pz - p.z, al = Math.abs(dx * f[0] + dz * f[1]), ac = Math.abs(dx * f[1] - dz * f[0]); ok = al < p.spec.len / 2 + 3 && ac < Math.max(p.spec.w / 2 + 3.5, 5); d = ac; } if (ok) offer(d, { src: 'parked', ref: p, vk: p.kind, id: p.id, speed: 0, x: p.x, z: p.z, name: VWORD[p.kind], d }); }
   gPedTargets(W, px, pz, offer);
   for (const t of W.trains) {
     if (t.owned || t.plane) continue;
@@ -4037,17 +4041,20 @@ function gBoard(g, W, tg, cost) {
     const f = t.sample(t.s), f2 = t.sample(t.s - 4); g.yawSet = Math.atan2(-(f[0] - f2[0]), -(f[1] - f2[1]));
   }
   gSwitch(g, W, mode, spec, { x: tg.x, z: tg.z, yaw: g.yawSet, tint });
+  if (spec.plane && tg.src === 'parked') { const p = tg.ref; g.slot = p.tmp ? null : { kind: p.kind, x: p.x, z: p.z, yaw: p.yaw, tint: p.tint }; }
 }
 /* change de mode en gardant le joueur au même endroit */
 function gSwitch(g, W, mode, spec, o) {
   g.mode = mode; g.spec = spec; g.kind = spec.kind; if (o.tint) spec.tint = o.tint;
   g.p = [o.x, W.ground(o.x, o.z), o.z]; g.yaw = o.yaw; g.camYaw = o.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.look = 0; g.lookY = 0; g.pitch = 0; g.camP = null; g.boostOn = false; g.boostTog = false; g.bst = 1; g.hy = 0; g.hv = 0; g.dmg = 0; g.vf = 0; g.slip = 0; g.brake = 0;
   g.q = null; g.nextQ = 3.5; g.pp = [o.x, o.z]; g.sig = gSigNew(); g.yh = null; g.tr = null; g.board = null; g.boardAt = 0; g.ask = null; g.cool = {}; g.show = true; g.onGround = true; g.salto = 0; g.walkD = 0;
-  G.obs = []; sfx('door'); const foot = spec.kind === 'foot';
+  if (spec.plane) gPlaneInit(g, W); else g.slot = null; G.obs = []; sfx('door'); const foot = spec.kind === 'foot';
   toast(spec.name.toUpperCase(), '', 1.6, foot ? 'tu es à pied · T / L3 / X : demander à conduire' : spec.kind === 'train' ? 'RT : traction · LT : frein · A : frein d’urgence · X : sifflet · T : descendre (à l’arrêt)' : 'T / L3 : descendre (à l’arrêt) · Z/X ou croix ◀▶ : clignotants · L : phares');
 }
 function gExit(g, W) {
-  if (g.kind === 'bird') return; const sp = g.spec;
+  if (g.kind === 'bird' && !g.spec.plane) return; const sp = g.spec;
+  if (g.spec.plane && !g.onGround) { toast('EN VOL !', 'crash', 0.9, 'descends seulement au sol, à l’arrêt'); sfx('nope'); return; }
+  if (g.spec.plane) JA.stop();
   if (g.kind === 'train') {
     const t = g.tr; if (!t || Math.abs(t.speed) > 0.6) { toast('ARRÊTE LE TRAIN', 'crash', 1, 'descends seulement à l’arrêt'); sfx('nope'); return; }
     t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; const f = fwdOf(g.yaw), r = rgtOf(g.yaw); let x = g.p[0] - f[0] * 4 + r[0] * 3.2, z = g.p[2] - f[1] * 4 + r[1] * 3.2; if (!gFree(W, x, z, 0.6)) { x = g.p[0] - f[0] * 4 - r[0] * 3.2; z = g.p[2] - f[1] * 4 - r[1] * 3.2; }
@@ -4063,7 +4070,7 @@ function gExit(g, W) {
 /* appelé à chaque image au sol : cible, dialogue, montée, descente */
 function gInteract(g, W, c, dt) {
   if (g_dlgT > 0) { g_dlgT -= dt; if (g_dlgT <= 0 && HX.dlg) HX.dlg.style.opacity = 0; }
-  if (g.kind === 'bird') { gHint(''); return; }
+  if (g.kind === 'bird') { if (g.spec.plane) { const st = g.onGround && g.s < 1.6; gHint(st ? '<span class="dim"><b>A</b> / <b>X</b> / <b>T</b> : descendre</span>' : ''); if (st && (c.use || c.padX || c.padA)) gExit(g, W); } else gHint(''); return; }
   if (g.board && G.t >= g.boardAt) { const b = g.board; g.board = null; gBoard(g, W, b.tg, b.cost); return; }
   if (g.board) { gHint(''); return; }
   if (g.kind === 'foot') {
@@ -4173,6 +4180,185 @@ function gTalk(g, W, tg) {
   const ln = gChatLine(g, W, p, tr, ch.stage > 4 ? 4 : ch.stage); p.chatT = ln.end ? 1.5 : 10; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); if (p.st === 'wait') p.st = 'wait';
   gDialog('🤖 IA · ' + name, '« ' + ln.text + ' »', ln.me, 'yes', 6.5); sfx('open'); if (ln.end) { g.chat = null; CAREER.chats = (CAREER.chats || 0) + 1; }
 }
+/* ============================ AVIONS PILOTABLES : décollage, vol, décrochage, atterrissage, réacteurs ============================ */
+Object.assign(GSPEC, {
+  avion: { kind: 'bird', plane: 'airliner', name: 'Avion de ligne', mesh: 'airliner', tint: [0.1, 0.3, 0.7], len: 57, w: 6, h: 7.4, r: 3, cd: 58, ch: 16, vs: 30, vr: 46, th: 13, vmax: 92, crashG: 9.5, crashW: 15, eye: [22, 5.7], prop: false,
+    sph: [[26, 0, 4.4, 1.6], [18, 0, 4.8, 2.6], [8, 0, 4.8, 2.7], [-2, 0, 4.8, 2.7], [-12, 0, 4.8, 2.7], [-22, 0, 4.8, 2.6], [-30, 0, 5.8, 2], [-31, 0, 11, 2], [-5, 17, 4.4, 1.2], [-5, -17, 4.4, 1.2], [-4, 7.3, 2.7, 1.4], [-4, -7.3, 2.7, 1.4]] },
+  cessna: { kind: 'bird', plane: 'cessna', name: 'Avion de tourisme', mesh: 'cessna', tint: [0.88, 0.14, 0.1], len: 9, w: 2, h: 2.8, r: 1.3, cd: 19, ch: 5, vs: 17, vr: 24, th: 7, vmax: 62, crashG: 7.5, crashW: 11, eye: [0.8, 1.9], prop: true,
+    sph: [[2.6, 0, 1.2, 0.8], [0.6, 0, 1.2, 1], [-1.6, 0, 1.3, 0.95], [-3.4, 0, 1.5, 0.8], [-4.2, 0, 2.3, 0.7], [0.4, 5.2, 2.1, 0.5], [0.4, -5.2, 2.1, 0.5]] },
+});
+Object.assign(VK, { avion: { mode: 'avion', name: 'Avion de ligne', mesh: 'airliner', plane: true }, cessna: { mode: 'cessna', name: 'Avion de tourisme', mesh: 'cessna', plane: true } });
+VWORD.avion = 'l’avion de ligne'; VWORD.cessna = 'l’avion de tourisme';
+AI_BASE.avion = 0.12; AI_BASE.cessna = 0.3; AI_COST.avion = 400; AI_COST.cessna = 180;
+AI_YES.avion = ['Brevet vérifié : le poste de pilotage est à toi.', 'Pleins faits, check-list faite. Bon vol, ne le raye pas !', 'Tu as l’air de savoir ce que tu fais. Allez, installe-toi.'];
+AI_YES.cessna = ['Elle est pleine : un tour de piste, pas plus !', 'OK pour un vol. Fais attention au vent de travers.', 'Vas-y, elle est facile à poser.'];
+AI_NO.pilot = ['Il faut un brevet de pilote : ton permis est trop entamé.', 'Je ne confie pas mes avions à quelqu’un avec si peu de points.'];
+const gSpecForOrig = gSpecFor;
+gSpecFor = function (kind, tint) { const b = VK[kind]; if (b && b.plane) { const s = Object.assign({}, GSPEC[b.mode]); if (tint) s.tint = tint; return { mode: b.mode, spec: s }; } return gSpecForOrig(kind, tint); };
+
+/* ---------- maillages ---------- */
+function cessnaBuilder() {
+  const b = new Builder(), ns = { solid: false }, T = [1, 1, 1], W = [0.95, 0.95, 0.97], D = [0.08, 0.08, 0.1], GL = [0.1, 0.16, 0.22];
+  b.box(0, 1.15, 0.2, 1.15, 1.2, 4.6, W, 0, ns); b.box(0, 1.1, -2.5, 1.05, 1.0, 1.3, W, 0, ns); b.box(0, 1.1, -3.2, 1.08, 1.02, 0.18, T, 6, ns); b.box(0, 1.68, -0.4, 1.02, 0.55, 1.8, GL, 7, ns);
+  b.box(0, 1.3, 3.6, 0.55, 0.75, 2.6, W, 0, ns); b.box(0, 2.15, -0.2, 10.4, 0.1, 1.5, W, 0, ns); b.box(0, 2.165, -0.2, 10.42, 0.1, 0.4, T, 6, ns);
+  for (const s of [-1, 1]) { rod(b, [s * 0.5, 1.3, -0.2], [s * 3.4, 2.1, -0.2], 0.06, D); rod(b, [s * 0.5, 0.9, -0.2], [s * 0.85, 0.42, -0.45], 0.05, D); b.box(s * 0.85, 0.28, -0.45, 0.14, 0.56, 0.56, D, 0, ns); }
+  b.box(0, 2.25, 4.8, 0.1, 1.5, 1.0, T, 6, ns); b.box(0, 1.6, 4.75, 3.2, 0.08, 0.8, W, 0, ns); b.box(0, 0.25, -2.0, 0.12, 0.5, 0.5, D, 0, ns); rod(b, [0, 0.9, -2.0], [0, 0.45, -2.0], 0.05, D); return b;
+}
+function cessnaPropBuilder() { const b = new Builder(), ns = { solid: false }, D = [0.09, 0.09, 0.1]; b.box(0, 0, 0, 2.15, 0.14, 0.07, D, 0, ns); b.box(0, 0, 0, 0.14, 0.4, 0.09, [0.9, 0.2, 0.1], 0, ns); return b; }
+function gm7Init() {
+  gmInit(); const C = GM.cache; if (C.airliner) return;
+  const bm = new Builder(); airliner(bm, (x, y, z) => [z, y, -(x + 6)], { body: [0.84, 0.86, 0.9], acc: [1, 1, 1], accMat: 6 }); C.airliner = R.upload(bm);
+  C.cessna = R.upload(cessnaBuilder()); C.cessnaProp = R.upload(cessnaPropBuilder());
+}
+
+/* ---------- moteur : réacteur / hélice synthétisés ---------- */
+const JA = {
+  ok: false,
+  build() {
+    if (this.ok || !fxBus()) return; const c = Aud.ctx;
+    const mk = (type, f, q) => { const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = nbuf(c); s.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(Aud.sfxBus); s.start(0, Math.random()); return { g, fl }; };
+    this.roar = mk('lowpass', 400, 0.7); this.hiss = mk('bandpass', 2600, 0.9); this.rum = mk('lowpass', 130, 0.5);
+    this.wg = c.createGain(); this.wg.gain.value = 0; this.wo = c.createOscillator(); this.wo.type = 'sawtooth'; this.wo.frequency.value = 400; this.wf = c.createBiquadFilter(); this.wf.type = 'bandpass'; this.wf.frequency.value = 1400; this.wf.Q.value = 3; this.wo.connect(this.wf); this.wf.connect(this.wg); this.wg.connect(Aud.sfxBus); this.wo.start();
+    this.po = c.createOscillator(); this.po.type = 'sawtooth'; this.po.frequency.value = 60; this.pg = c.createGain(); this.pg.gain.value = 0; this.pl = c.createBiquadFilter(); this.pl.type = 'lowpass'; this.pl.frequency.value = 700; this.po.connect(this.pl); this.pl.connect(this.pg); this.pg.connect(Aud.sfxBus); this.po.start(); this.ok = true;
+  },
+  update(on, th, sp, prop, bo) {
+    if (!this.ok) { if (on) this.build(); if (!this.ok) return; } const t = Aud.ctx.currentTime;
+    if (!on) return this.stop();
+    this.roar.g.gain.setTargetAtTime((prop ? 0.03 : 0.04) + (prop ? 0.1 : 0.2) * th * (1 + 0.5 * bo), t, 0.12); this.roar.fl.frequency.setTargetAtTime(prop ? 300 + 600 * th : 240 + 1500 * th + 500 * bo, t, 0.12);
+    this.hiss.g.gain.setTargetAtTime(prop ? 0.01 + sp / 900 : 0.015 + 0.07 * th + sp / 700, t, 0.15); this.hiss.fl.frequency.setTargetAtTime(1800 + sp * 14 + th * 900, t, 0.15);
+    this.rum.g.gain.setTargetAtTime(0.06 + 0.2 * th, t, 0.2);
+    this.wg.gain.setTargetAtTime(prop ? 0 : th * 0.022 * (1 + bo), t, 0.1); this.wo.frequency.setTargetAtTime(380 + 2000 * th + 300 * bo, t, 0.1);
+    this.pg.gain.setTargetAtTime(prop ? 0.06 + 0.08 * th : 0, t, 0.1); this.po.frequency.setTargetAtTime(48 + 90 * th, t, 0.1);
+  },
+  stop() { if (!this.ok) return; const t = Aud.ctx.currentTime; for (const n of [this.roar.g, this.hiss.g, this.rum.g, this.wg, this.pg]) n.gain.setTargetAtTime(0, t, 0.08); },
+};
+
+/* ---------- départ ---------- */
+function gPlaneInit(g, W) { g.th = 0; g.s = 0; g.vy = 0; g.pitch = 0; g.roll = 0; g.stun = 0; g.hit = 0; g.airT = 0; g.stall = false; g.wasGnd = true; g.touch = null; g.propA = 0; g.onGround = true; g.show = true; g.alarmT = 0; g.wxv = [0, 0, 0]; }
+function gPlaneStart(g, W) {
+  const sp = g.spec; gPlaneInit(g, W);
+  if (W.airport) { g.p = [-1060, 0, 9]; g.yaw = -Math.PI / 2; g.camYaw = g.yaw; }
+  else { g.p[1] = W.ground(g.p[0], g.p[2]) + 170; g.s = sp.vs * 2.1; g.th = 0.55; g.onGround = false; g.wasGnd = false; g.airT = 10; const f = fwdOf(g.yaw); g.vx = f[0] * g.s; g.vz = f[1] * g.s; }
+}
+/* ---------- dynamique ---------- */
+function gPlaneStep(g, W, h, c) {
+  const sp = g.spec, k = g.stun > 0 ? 0.5 : 1; let gy = W.ground(g.p[0], g.p[2]), alt = g.p[1] - gy; const gnd = alt < 0.08 && g.vy <= 0.3; g.onGround = gnd;
+  g.th = clamp(g.th + (c.thr * 0.5 - c.brk * 0.7) * h, 0, 1); if (alt > 1500) g.th = Math.min(g.th, 0.2);
+  const bo = g.boostOn ? 1 : 0, T = sp.th * g.th * (1 + 0.75 * bo), kd = sp.th / (sp.vmax * sp.vmax), lc = clamp((g.s - sp.vs * 0.78) / (sp.vs * 0.5), 0, 1);
+  g.stall = !gnd && g.s < sp.vs * 0.78 && alt > 4;
+  let a = T - kd * g.s * g.s - 8.8 * g.vy / Math.max(g.s, 22); if (gnd) a -= (g.s > 0.05 ? 0.45 : 0) + c.brk * (g.s > 0.05 ? 6 + g.s * 0.12 : 0); g.s = Math.max(0, g.s + a * h);
+  const rot = g.s > sp.vr * 0.9, auth = gnd ? (rot ? 1 : 0) : clamp(g.s / sp.vs, 0.25, 1.2);
+  g.pitch += c.py * k * 0.7 * auth * h; if (Math.abs(c.py) < 0.1) g.pitch -= g.pitch * 0.35 * h * (gnd ? 4 : 1);
+  if (g.stall) g.pitch -= ((1 - lc) * 0.6 + 0.2) * h; if (gnd && !rot) g.pitch -= g.pitch * Math.min(1, 3 * h);
+  g.pitch = clamp(g.pitch, gnd ? -0.02 : -0.95, 0.62);
+  const vyT = g.s * Math.sin(g.pitch) * lc - (1 - lc) * (alt > 2 ? 16 : 0) - (alt > 0.02 ? Math.max(0, 0.4 - g.th) * 5 * lc : 0); g.vy += (vyT - g.vy) * Math.min(1, h * (alt > 2 ? 1.6 : 6));
+  if (!gnd) { g.roll += (c.sx * k * 0.95 - g.roll) * Math.min(1, 1.7 * h * clamp(g.s / sp.vs, 0.3, 1)); g.yaw -= Math.sin(g.roll) * 0.72 * clamp(1.25 - g.s / 170, 0.5, 1) * h; }
+  else { g.roll -= g.roll * Math.min(1, 6 * h); g.yaw -= c.sx * 0.5 * clamp(g.s / 4, 0, 1) * clamp(1.7 - g.s / 45, 0.25, 1) * h; }
+  const vh = g.s * Math.cos(g.pitch), f = fwdOf(g.yaw); g.vx = f[0] * vh; g.vz = f[1] * vh;
+  g.p[0] += g.vx * h; g.p[1] += g.vy * h; g.p[2] += g.vz * h; g.vf = vh; g.propA += (g.th * 60 + g.s * 0.8) * h;
+  gy = W.ground(g.p[0], g.p[2]); alt = g.p[1] - gy; g.airT = alt > 3 ? g.airT + h : g.airT;
+  if (alt < 0.02) {
+    const n = W.groundN ? W.groundN(g.p[0], g.p[2]) : [0, 1, 0], vn = -(g.vx * n[0] + g.vy * n[1] + g.vz * n[2]);
+    if (!g.wasGnd && vn > 0.4) { g.hit = Math.max(g.hit, vn); g.touch = { vn, t: G.t, air: g.airT, x: g.p[0], z: g.p[2], roll: g.roll }; g.airT = 0; }
+    g.p[1] = gy; g.vy = Math.max(0, g.vy); g.wasGnd = true; g.onGround = true;
+  } else if (alt > 0.4) g.wasGnd = false;
+  if (g.stun > 0) g.stun = Math.max(0, g.stun - h);
+}
+function gPlaneCollide(g, W) {
+  const sp = g.spec, out = { imp: 0, wall: false }; if (g.hit > 0) { out.imp = g.hit; out.ground = true; g.hit = 0; }
+  const [r, u, b] = hdgBasis(g.yaw, g.pitch, g.roll), f = V.mul(b, -1);
+  for (let it = 0; it < 2; it++) for (const [lf, lr, lu, rad] of sp.sph) {
+    const pos = V.add(g.p, V.add(V.mul(f, lf), V.add(V.mul(r, lr), V.mul(u, lu)))); if (pos[1] - rad > 0 && it === 1 && !out.wall) continue;
+    const list = W.query(pos, rad + 4).slice(); for (const o of W.moving) { if (o.ped || Math.abs(pos[0] - o.c[0]) > 40 || Math.abs(pos[2] - o.c[2]) > 40) continue; list.push(o); }
+    for (const o of list) {
+      const hh = o.type === 'box' ? hitBox(o, pos, rad) : hitPoly(o, pos, rad); if (!hh) continue; const n = hh.n; g.p[0] += n[0] * hh.pen; g.p[1] += n[1] * hh.pen; g.p[2] += n[2] * hh.pen; pos[0] += n[0] * hh.pen; pos[1] += n[1] * hh.pen; pos[2] += n[2] * hh.pen;
+      const v = [g.vx, g.vy, g.vz], vn = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]; if (vn < 0) { out.imp = Math.max(out.imp, -vn); out.wall = true; g.s = Math.max(0, g.s * 0.7); g.vx *= 0.5; g.vz *= 0.5; if (g.vy < 0) g.vy *= 0.3; }
+    }
+  }
+  return out;
+}
+function gPlaneCrash(g, W, why) {
+  const p = g.p.slice(); p[1] += g.spec.h * 0.5; sparks(p, 70, 15, [1, 0.55, 0.15], 1.8, 1.1); sparks(p, 36, 9, [0.18, 0.18, 0.2], 2.6, 1.5); sfx('thud', 1); setTimeout(() => sfx('thud', 0.8), 140); rumble(1, 1, 600); G.dmg = 1; G.glitch = Math.max(G.glitch, 0.8);
+  CAREER.cash = Math.max(0, CAREER.cash - 250); saveCareer(); toast('AVION DÉTRUIT', 'crash', 2.8, why + ' · tu t’en sors indemne · −250 €'); JA.stop();
+  const s = g.slot, info = g.info;
+  if (s) { gParkAdd(W, s.kind, s.x, s.z, s.yaw, s.tint, false); g.slot = null; const sf = info.spawn.foot; gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: sf.x, z: sf.z, yaw: sf.yaw }); }
+  else gmReset(g, W);
+}
+function gPlaneAfter(g, W, dt, o) {
+  const sp = g.spec; g.alarmT -= dt;
+  if (o.imp > 0.5) {
+    const lim = o.wall ? sp.crashW : sp.crashG;
+    if (o.imp > lim || (o.ground && g.touch && Math.abs(g.touch.roll) > 0.42 && o.imp > 3)) { gPlaneCrash(g, W, o.wall ? 'collision' : g.touch && Math.abs(g.touch.roll) > 0.42 ? 'aile au sol' : 'atterrissage trop dur'); return; }
+    if (o.imp > 4.5) { const sev = clamp(o.imp / lim, 0.25, 1); sfx('thud', sev); rumble(sev, sev, 240); G.dmg = Math.max(G.dmg, sev * 0.6); g.stun = 0.8; toast(o.wall ? 'CHOC' : 'ATTERRISSAGE DUR', 'crash', 1.1, o.wall ? 'attention aux obstacles' : 'ralentis avant de toucher la piste'); }
+    else if (o.ground && g.touch) { sfx('land', clamp(o.imp / 3, 0.4, 1));
+      const t = g.touch, rwy = W.airport && Math.abs(t.z) < 22 && Math.abs(t.x) < 1100;
+      if (t.air > 6 && o.imp < 2.6 && Math.abs(t.roll) < 0.2) { const bonus = Math.round((rwy ? 160 : 60) + (2.6 - o.imp) * 40); CAREER.cash += bonus; saveCareer(); g.style = (g.style || 0) + (rwy ? 150 : 50); toast(rwy ? 'ATTERRISSAGE PARFAIT' : 'BELLE POSE', '', 1.8, '+' + bonus + ' €' + (rwy ? ' · sur la piste' : '')); sfx('quest'); sfx('cash'); }
+    }
+    g.touch = null;
+  }
+  if (g.stall && g.alarmT <= 0) { sfx('alarm_pull'); g.alarmT = 1.1; toast('DÉCROCHAGE', 'crash', 0.9, 'pousse le manche et remets des gaz'); }
+  else if (!g.onGround && g.vy < -14 && g.p[1] - W.ground(g.p[0], g.p[2]) < 90 && g.alarmT <= 0) { sfx('alt'); g.alarmT = 1.1; toast('TERRAIN !', 'crash', 0.8, 'tire sur le manche'); }
+  JA.update(S.sfx > 0, g.th, g.s, sp.prop, g.boostOn ? 1 : 0);
+}
+/* ---------- rendu & caméra ---------- */
+function gPlaneDraw(g, W, out) {
+  gm7Init(); const sp = g.spec, C = GM.cache, [r, u, b] = hdgBasis(g.yaw, g.pitch, g.roll);
+  out.push({ mesh: C[sp.mesh], model: M4.basisModel(g.p, r, u, b), tint: sp.tint });
+  if (sp.prop) { const a = g.propA, ca = Math.cos(a), sa = Math.sin(a), X = V.add(V.mul(r, ca), V.mul(u, sa)), Y = V.sub(V.mul(u, ca), V.mul(r, sa)), org = V.add(g.p, V.add(V.mul(b, -3.45), V.mul(u, 1.1))); out.push({ mesh: C.cessnaProp, model: M4.basisModel(org, X, Y, b), tint: [1, 1, 1] }); }
+}
+function gPlaneCamera(g, W, dt) {
+  const sp = g.spec, spd = g.s || 0; let pos, B, fov;
+  if (S.vcam === 'cockpit') {
+    B = hdgBasis(g.yaw + g.look, g.pitch + (g.lookY || 0) * 0.5, g.roll); const f0 = fwdOf(g.yaw), e = [g.p[0] - f0[0] * 0, g.p[1], g.p[2]]; const fb = V.mul(hdgBasis(g.yaw, g.pitch, g.roll)[2], -1), ub = hdgBasis(g.yaw, g.pitch, g.roll)[1];
+    pos = V.add(e, V.add(V.mul(fb, sp.eye[0]), V.mul(ub, sp.eye[1]))); fov = 76 + clamp(spd * 0.08, 0, 14) + g.bfov * 10; g.show = false; G.cam = { pos, basis: B, fov: fov * D2R, speed: spd }; return;
+  }
+  g.camYaw += wrapA(g.yaw + g.look - g.camYaw) * Math.min(1, 2.6 * dt); const cf = fwdOf(g.camYaw), dist = sp.cd + spd * 0.09 + g.bfov * sp.cd * 0.12, tg = [g.p[0], g.p[1] + sp.ch * 0.42, g.p[2]], el = 0.3 - g.pitch * 0.5 + (g.lookY || 0) * 0.6;
+  const want = [tg[0] - cf[0] * dist, tg[1] + dist * Math.sin(el) * 0.9 + sp.ch * 0.2, tg[2] - cf[1] * dist]; pos = camClear(W, tg, want, 0.25);
+  const aim = [tg[0] + cf[0] * sp.cd * 0.8, tg[1] + g.pitch * sp.cd * 0.5, tg[2] + cf[1] * sp.cd * 0.8]; B = rollBasis(lookAt(pos, aim), g.roll * 0.25); fov = 68 + clamp(spd * 0.1, 0, 14) + g.bfov * 10; g.show = true;
+  G.cam = { pos, basis: B, fov: fov * D2R, speed: spd };
+}
+/* parking d'avions : un passage sur chaque bretelle */
+function gSeedPlanes(W) { const L = W.gm && W.gm.planes; if (!L) return; for (const q of L) gParkAdd(W, q.kind, q.x, q.z, q.yaw, q.tint, false); }
+/* ============================ VOYAGE RAPIDE : points de saut (lieux de la carte + repères personnels) ============================ */
+const FT = { open: false, sel: 0, list: [], ly: 0, el: null, ls: 0 };
+const ftKey = (W) => G.bestKey || W.key || 'carte';
+function ftMarks(W) { try { return (JSON.parse(localStorage.getItem('voltige_marks') || '{}')[ftKey(W)]) || []; } catch (e) { return []; } }
+function ftSaveMarks(W, arr) { try { const o = JSON.parse(localStorage.getItem('voltige_marks') || '{}'); o[ftKey(W)] = arr.slice(0, 12); localStorage.setItem('voltige_marks', JSON.stringify(o)); } catch (e) { /* stockage indisponible */ } }
+function ftBuild(g, W) {
+  const foot = g.kind === 'foot', L = []; for (const q of (g.info.poi || [])) L.push({ n: q.n, x: foot ? q.fx : q.x, z: foot ? q.fz : q.z });
+  ftMarks(W).forEach((m, i) => L.push({ n: '📍 ' + m.n, x: m.x, z: m.z, yaw: m.yaw, mark: i })); for (const o of L) o.d = Math.hypot(o.x - g.p[0], o.z - g.p[2]); L.sort((a, b) => a.d - b.d); return L;
+}
+function ftEl() {
+  if (FT.el) return FT.el; const d = document.createElement('div'); d.id = 'ft'; (H.hud.parentNode || document.body).appendChild(d); FT.el = d; return d;
+}
+function ftRender() {
+  const el = ftEl(); if (!FT.open) { el.style.display = 'none'; return; }
+  const rows = FT.list.map((o, i) => '<div class="ftr' + (i === FT.sel ? ' on' : '') + '"><span>' + o.n + '</span><b>' + (o.d < 1000 ? Math.round(o.d) + ' m' : (o.d / 1000).toFixed(1) + ' km') + '</b></div>').join('');
+  el.innerHTML = '<div class="fth">⚡ VOYAGE RAPIDE</div><div class="ftl">' + (rows || '<div class="ftr"><span>Aucun lieu sur cette carte</span></div>') + '</div><div class="ftf">↑↓ choisir · Entrée / A : y aller · N / Y : poser un repère ici · Suppr / X : effacer le repère · Échap / B : fermer</div>'; el.style.display = 'block';
+  const on = el.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function ftClose() { FT.open = false; ftRender(); }
+function ftOpen(g, W) { FT.list = ftBuild(g, W); FT.sel = 0; FT.open = true; FT.ly = 0; sfx('open'); ftRender(); }
+function ftGo(g, W, o) {
+  const bird = g.kind === 'bird', gy = W.ground(o.x, o.z);
+  g.p = [o.x, gy, o.z]; if (o.yaw !== undefined) { g.yaw = o.yaw; g.camYaw = o.yaw; } g.vx = g.vz = 0; g.vy = 0; g.pp = [o.x, o.z]; g.camP = null; g.wxv = [0, 0, 0]; g.yh = null; g.hy = 0; g.hv = 0;
+  if (bird) { const pl = !!g.spec.plane; g.p[1] = gy + (pl ? 170 : 40); g.s = Math.max(g.s || 0, pl ? g.spec.vs * 2.1 : 16); if (pl) { g.th = Math.max(g.th || 0, 0.55); g.onGround = false; g.wasGnd = false; g.airT = 10; g.pitch = 0; g.roll = 0; } const f = fwdOf(g.yaw); g.vx = f[0] * g.s; g.vz = f[1] * g.s; }
+  if (g.q) { g.q = null; g.nextQ = 3; toast('MISSION ABANDONNÉE', '', 1.2, 'voyage rapide'); }
+  sfx('whoosh', 1); G.flash = 1; if (g.flash !== undefined) g.flash = 1; toast('VOYAGE RAPIDE', '', 1.6, o.n.replace('📍 ', ''));
+}
+/* appelé au début de chaque image au sol : renvoie vrai tant que le panneau est ouvert (le monde est figé) */
+function ftTick(g, W, c) {
+  if (!FT.open) { if (c.ft) { if (g.kind === 'train') { toast('DESCENDS DU TRAIN', '', 1.2, 'voyage rapide impossible en conduisant'); sfx('nope'); return false; } if (g.board) return false; ftOpen(g, W); return true; } return false; }
+  const up = keyEdge('ArrowUp') || keyEdge('KeyW') || padBtn(12), dn = keyEdge('ArrowDown') || keyEdge('KeyS') || padBtn(13), ly = Input.raw.ly; let mv = (dn ? 1 : 0) - (up ? 1 : 0);
+  if (ly > 0.6 && FT.ly <= 0.6) mv = 1; else if (ly < -0.6 && FT.ly >= -0.6) mv = -1; FT.ly = ly;
+  const n = FT.list.length;
+  if (mv && n) { FT.sel = (FT.sel + mv + n) % n; sfx('tick'); ftRender(); }
+  if (keyEdge('Escape') || keyEdge('KeyJ') || padBtn(1) || padBtn(11) || padBtn(9)) { ftClose(); sfx('back'); return true; }
+  if (keyEdge('KeyN') || padBtn(3)) { const m = ftMarks(W); if (m.length >= 12) { toast('TROP DE REPÈRES', 'crash', 1.2, 'efface-en un (Suppr / X)'); } else { m.push({ n: 'Repère ' + (m.length + 1), x: +g.p[0].toFixed(1), z: +g.p[2].toFixed(1), yaw: +g.yaw.toFixed(3) }); ftSaveMarks(W, m); FT.list = ftBuild(g, W); FT.sel = FT.list.findIndex((o) => o.mark === m.length - 1); toast('REPÈRE POSÉ', '', 1.1, m[m.length - 1].n); sfx('ding'); ftRender(); } return true; }
+  if ((keyEdge('Delete') || keyEdge('Backspace') || padBtn(2)) && n) { const o = FT.list[FT.sel]; if (o && o.mark !== undefined) { const m = ftMarks(W); m.splice(o.mark, 1); ftSaveMarks(W, m); FT.list = ftBuild(g, W); FT.sel = Math.min(FT.sel, Math.max(0, FT.list.length - 1)); toast('REPÈRE EFFACÉ', '', 1, o.n.replace('📍 ', '')); sfx('tick'); ftRender(); } else sfx('nope'); return true; }
+  if ((keyEdge('Enter') || keyEdge('Space') || keyEdge('KeyE') || keyEdge('KeyT') || padBtn(0)) && n) { const o = FT.list[FT.sel]; ftClose(); ftGo(g, W, o); return false; }
+  return true;
+}
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -4254,7 +4440,7 @@ const WX = {
     const act = (G.phase === 'fly' || G.phase === 'dead') && !G.auto;
     if (act && T) {
       if (g) {
-        const k = { bird: 1, foot: 0.3, car: 0.6, train: 0 }[g.kind] || 0.4; let d0 = 1e9;
+        const k = (g.kind === 'bird' && g.spec && g.spec.plane ? 0.3 : { bird: 1, foot: 0.3, car: 0.6, train: 0 }[g.kind]) || 0.4; let d0 = 1e9;
         if (g.kind === 'car') { const v = [g.vx || 0, 0, g.vz || 0]; d0 = this.pull(g.p, v, dt, k, false); g.vx = v[0]; g.vz = v[2]; }
         else if (g.kind !== 'train') { const v = g.wxv || (g.wxv = [0, 0, 0]); d0 = this.pull(g.p, v, dt, k, false); const dc = Math.exp(-0.9 * dt); v[0] *= dc; v[2] *= dc; g.p[0] += v[0] * dt; g.p[2] += v[2] * dt; if (g.kind === 'bird') g.p[1] += 18 * Math.pow(Math.max(0, 1 - d0 / 170), 2) * dt; }
         if (g.kind !== 'train' && g.kind !== 'bird' && d0 < this.torR(2) + 6 && this.tt > 0.2) { g.dmg = Math.min(100, (g.dmg || 0) + 55 * dt); g.vy = 8; if (g.kind === 'foot') { g.p[0] += (Math.random() - 0.5) * 0.6; } rumble(0.8, 1, 120, true); if (this.warnT <= 0) { toast('TORNADE !', 'crash', 1.2, 'éloigne-toi vite'); this.warnT = 2.5; } }
@@ -4633,7 +4819,7 @@ function toggleFS() { try { if (document.fullscreenElement) document.exitFullscr
 
 /* ============================ MENU ============================ */
 const OPT = {
-  move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
+  move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
   quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
