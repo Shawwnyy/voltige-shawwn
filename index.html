@@ -234,7 +234,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  keys: {}, move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -272,8 +272,9 @@ function pollPad() {
   }
 }
 const padBtn = (i) => !!Input.edge[i];
-window.addEventListener('keydown', (e) => { if (e.target && e.target.tagName === 'INPUT') return; Input.keys[e.code] = true; if (!e.repeat) { Input.keyEdge = Input.keyEdge || Object.create(null); Input.keyEdge[e.code] = true; } if (/^(Arrow|Space|Tab)/.test(e.code)) e.preventDefault(); });
-window.addEventListener('keyup', (e) => { Input.keys[e.code] = false; });
+const kmap = (c) => { const m = S.keys; return m && m[c] !== undefined ? m[c] : c; };
+window.addEventListener('keydown', (e) => { if (e.target && e.target.tagName === 'INPUT') return; const c = kmap(e.code); Input.keys[c] = true; if (!e.repeat) { Input.keyEdge = Input.keyEdge || Object.create(null); Input.keyEdge[c] = true; } if (/^(Arrow|Space|Tab)/.test(e.code) || /^(Arrow|Space|Tab)/.test(c)) e.preventDefault(); });
+window.addEventListener('keyup', (e) => { Input.keys[kmap(e.code)] = false; });
 window.addEventListener('blur', () => { Input.keys = Object.create(null); });
 const keyEdge = (c) => { const k = Input.keyEdge && Input.keyEdge[c]; return !!k; };
 
@@ -3848,7 +3849,7 @@ function gHud(g, dt) {
 function gmUpdate(dt) {
   const g = G.gm, W = G.world, c = gInput(g.kind), foot = g.kind === 'foot', bird = g.kind === 'bird'; g.lastThr = c.thr || 0;
   if (W.stream) W.stream(g.p[0], g.p[2], 2);
-  if (G.cbox) { gHud(g, dt); return; }
+  if (G.cbox) { if (keyEdge('Escape') || padBtn(1)) cboxClose(); gHud(g, dt); return; }
   if (G.ride) { mgRideTick(g, W, dt); gHud(g, dt); return; }
   if (G.scene) { sceneTick(g, W, dt); gHud(g, dt); return; }
   if (G.venue) { vnTick(g, W, dt); gHud(g, dt); return; }
@@ -4355,7 +4356,7 @@ function gInteract(g, W, c, dt) {
   const stopped = g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6; gHint(stopped && g.kind !== 'bird' ? '<span class="dim"><b>A</b> / <b>X</b> / <b>T</b> : descendre</span>' : '');
   if (c.use || ((c.padX || c.padA) && stopped)) gExit(g, W);
 }
-function gHint(t) { if (!HX.hint) return; const h = S.hud === 'oui' ? t : ''; setTxt(HX.hint, h); const o = h ? 1 : 0; if (HX.hint._o !== o) { HX.hint._o = o; HX.hint.style.opacity = o; } }
+function gHint(t) { if (!HX.hint) return; const h = S.hud === 'oui' ? kRel(t) : ''; setTxt(HX.hint, h); const o = h ? 1 : 0; if (HX.hint._o !== o) { HX.hint._o = o; HX.hint.style.opacity = o; } }
 
 /* ============================ CONDUITE D'UN TRAIN ============================ */
 const TRAIN_V = { tgvHead: 83, tgvMid: 83, tgvTail: 83, ter: 44, loco: 27, wagon: 25 };
@@ -5274,6 +5275,7 @@ function aiReply(g, W, raw, who) {
   const t = nrm(raw).trim(), wx = (WXT[WX.kind] && WXT[WX.kind].label) || '', hh = Math.floor(CLK.h), nm = CAREER.pname, pretty = who.kind === 'paul', R = (a) => a[(Math.random() * a.length) | 0], N = nm ? ', ' + nm : '';
   const per = clkPeriod(), tmsg = `Il est ${hourWords()}. ${hh >= 21 || hh < 5 ? 'La nuit est bien avancée' : hh < 8 ? 'Le jour se lève à peine' : hh < 12 ? 'La matinée bat son plein' : hh < 14 ? 'C’est l’heure du déjeuner' : hh < 18 ? 'L’après-midi suit son cours' : 'La soirée commence'}. Ici, une minute réelle fait dix minutes de jeu.`;
   let m;
+  if (G.gps && t.length < 24 && /^(allons[ -]?s?y|on y va|vas[ -]?y|go|c est parti|d accord|ok|oui|ouais|merci)\b/.test(t)) return R([`C’est parti${N} ! Je te guide vers ${G.gps.n}. Suis la flèche sur la mini-carte ou ouvre la grande carte avec ${kbName(KB.phys('KeyM'))}.`, `Allons-y ! Direction ${G.gps.n}. Je te préviens à l’arrivée.`, `Super${N}, je suis avec toi : ${G.gps.n}, c’est par là.`]);
   if ((m = t.match(/(?:je m appelle|moi c est|mon nom est|appelle moi|mon prenom est)\s+([a-z]+)/))) { const w = m[1][0].toUpperCase() + m[1].slice(1); CAREER.pname = w; saveCareer(); return `Enchanté ${w} ! ${pretty ? 'Je m’en souviendrai.' : 'Moi, c’est ' + who.name + '.'} Qu’est-ce qui t’amène en ville ?`; }
   { const r = aiSetTime(t); if (r) return r; }
   if (/(quelle heure|l heure|heure est|heure il|horloge|montre)/.test(t)) return tmsg;
@@ -5312,7 +5314,7 @@ function aiReply(g, W, raw, who) {
 /* ---------- boîte de discussion ---------- */
 function cboxEl() {
   if (PAUL.el) return PAUL.el; const d = document.createElement('div'); d.id = 'cbox'; d.innerHTML = '<div class="cbh"></div><div class="cbl"></div><div class="cbi"><input id="cbin" type="text" maxlength="160" autocomplete="off" placeholder="Écris à voix haute… (Entrée : envoyer · Échap : fermer)"><button id="cbsend">Envoyer</button></div>'; (H.hud.parentNode || document.body).appendChild(d); PAUL.el = d;
-  const inp = d.querySelector('#cbin'); const send = () => { const v = inp.value.trim(); if (!v) return; inp.value = ''; cboxSay(v); };
+  const inp = d.querySelector('#cbin'); const send = () => { const v = inp.value.trim(); if (!v) return; inp.value = ''; cboxSay(v); inp.focus(); };
   inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') send(); else if (e.key === 'Escape') cboxClose(); }); d.querySelector('#cbsend').onclick = send; return d;
 }
 function cboxRender() { const l = PAUL.el.querySelector('.cbl'); l.innerHTML = PAUL.log.slice(-7).map((m) => '<div class="cbm ' + (m.me ? 'me' : 'ai') + '"><b>' + m.n + '</b> ' + m.t + '</div>').join(''); l.scrollTop = 1e6; }
@@ -5581,6 +5583,57 @@ function tripTick(g, W, dt) {
     } else if (G.pax.D && G.pax.D.open && G.pax.D.cur && G.pax.D.cur.sn.id === p.B.id && !T.warned) { T.warned = 1; toast('🚋 DESCENDS ICI', '', 3, p.B.name + ' · T / X'); VO.say('C’est ton arrêt : ' + p.B.name + '. Descends ici.', 'trip', 1, true, true); }
   }
 }
+/* ============================ TOUCHES CONFIGURABLES : chaque touche du clavier peut être réaffectée (onglet « Touches » des réglages) ============================ */
+const KB_ACT = [
+  ['sep', 'Se déplacer'],
+  ['KeyW', 'Avancer / gaz'], ['KeyS', 'Reculer / frein'], ['KeyA', 'Aller à gauche'], ['KeyD', 'Aller à droite'],
+  ['ArrowUp', 'Regarder / piquer vers le haut'], ['ArrowDown', 'Regarder / piquer vers le bas'], ['ArrowLeft', 'Tourner à gauche'], ['ArrowRight', 'Tourner à droite'],
+  ['Space', 'Sauter · bouton A · s’asseoir (tram, banc)'], ['ShiftLeft', 'Courir · bouton B · boost'], ['ShiftRight', 'Boost (2e touche)'],
+  ['sep', 'Agir'],
+  ['KeyT', 'Interagir : monter, descendre, entrer, s’asseoir'], ['KeyX', 'Dash · clignotant droit'], ['KeyZ', 'Glisser · clignotant gauche'], ['KeyE', 'Klaxon · onglet suivant'], ['KeyQ', 'Mission · onglet précédent'],
+  ['KeyG', 'Feux de détresse · demander à conduire (tram)'], ['KeyL', 'Phares'], ['KeyK', 'Patins à roulettes'], ['KeyC', 'Changer de caméra'], ['KeyR', 'Retour au départ'],
+  ['sep', 'Cartes, Paul, heure'],
+  ['KeyM', 'Grande carte'], ['KeyI', 'Parler à Paul (dialogue)'], ['KeyJ', 'Quitter un lieu · voyager (carte)'], ['Enter', 'Valider · GPS · attendre le tram'], ['Backspace', 'Retour'],
+  ['BracketRight', 'Avancer l’heure de jeu'], ['BracketLeft', 'Reculer l’heure de jeu'],
+  ['sep', 'Jeu'],
+  ['Escape', 'Pause · fermer (dialogue, carte)'], ['KeyP', 'Pause (2e touche)'], ['KeyN', 'Musique suivante'], ['KeyV', 'Vibrations'], ['KeyH', 'Afficher / cacher l’OSD'], ['KeyF', 'Plein écran'],
+];
+const KB_NAMES = { Space: 'Espace', Enter: 'Entrée', Escape: 'Échap', Backspace: '⌫ Retour', Tab: 'Tab', ShiftLeft: 'Maj gauche', ShiftRight: 'Maj droite', ControlLeft: 'Ctrl gauche', ControlRight: 'Ctrl droit', AltLeft: 'Alt gauche', AltRight: 'Alt droit', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', BracketLeft: '[', BracketRight: ']', Delete: 'Suppr', Comma: ',', Period: '.', Semicolon: ';', Slash: '/', Minus: '-', Equal: '=', Quote: '\'', Backquote: '`', Backslash: '\\', CapsLock: 'Verr. maj' };
+const kbName = (c) => KB_NAMES[c] || (/^Key/.test(c) ? c.slice(3) : /^Digit/.test(c) ? c.slice(5) : /^Numpad/.test(c) ? 'Pavé ' + c.slice(6) : c);
+/* touche physique actuellement affectée à une action (la table est une permutation : jamais deux actions sur la même touche) */
+const KB = {
+  wait: null,
+  map: (c) => { const m = S.keys; return m && m[c] !== undefined ? m[c] : c; },
+  phys(g) { const m = S.keys; for (const p in m) if (m[p] === g) return p; return g; },
+  start(g) { KB.wait = g; renderMenu(); },
+  bind(p) {
+    const g = KB.wait; KB.wait = null; if (!g || p === 'Escape') { renderMenu(); return; }
+    const m = { ...S.keys }, cur = KB.phys(g), gB = m[p] !== undefined ? m[p] : p;
+    if (gB !== g) { m[p] = g; m[cur] = gB; for (const k in m) if (m[k] === k) delete m[k]; S.keys = m; saveS(); KB._c = null; sfx('ok'); }
+    renderMenu();
+  },
+  reset() { S.keys = {}; KB._c = null; saveS(); sfx('ok'); renderMenu(); },
+};
+/* réécrit les touches annoncées à l'écran (« <b>T</b> : monter ») d'après les réglages */
+function kRel(s) {
+  const m = S.keys; if (!s) return s; let any = false; for (const _k in m) { any = true; break; } if (!any) return s;
+  const sig = JSON.stringify(m); if (KB._c !== sig) { KB._c = sig; KB._t = {}; for (const a of KB_ACT) { if (a[0] === 'sep') continue; const p = KB.phys(a[0]); if (p !== a[0]) { const d = kbName(a[0]); if (!/^[ABXY]$/.test(d)) KB._t[d] = kbName(p); } } }
+  return s.replace(/<b>([^<]{1,14})<\/b>/g, (m0, l) => KB._t[l] ? '<b>' + KB._t[l] + '</b>' : m0);
+}
+function kbItems() {
+  const it = [{ sep: 'Touches du clavier — clique une ligne (ou Entrée), puis appuie sur la nouvelle touche. Les deux actions qui se partagent une touche sont échangées. Échap : annuler.' }];
+  for (const a of KB_ACT) {
+    if (a[0] === 'sep') { it.push({ sep: a[1] }); continue; }
+    const waiting = KB.wait === a[0], ph = KB.phys(a[0]), ch = ph !== a[0];
+    it.push({ k: 'kb-' + a[0], btn: waiting ? '⌨ ' + a[1] + ' — appuie sur la nouvelle touche…' : a[1] + '   ▸   ' + kbName(ph) + (ch ? '  (défaut : ' + kbName(a[0]) + ')' : ''), cls: waiting ? 'go' : '', act: () => KB.start(a[0]) });
+  }
+  it.push({ sep: 'Remise à zéro' }, { k: 'kb-reset', btn: '↺ Remettre toutes les touches par défaut', cls: '', act: () => KB.reset() });
+  return it;
+}
+/* capture : pendant l'attente d'une touche, tout est intercepté avant le jeu */
+window.addEventListener('keydown', (e) => { if (!KB.wait) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; KB.bind(e.code); }, true);
+/* Échap ferme le dialogue de Paul même si le champ n'a plus le focus (ou si Échap est réaffectée) */
+document.addEventListener('keydown', (e) => { if (e.code === 'Escape' && typeof PAUL !== 'undefined' && PAUL.open && !KB.wait) { e.stopImmediatePropagation(); e.preventDefault(); cboxClose(); } }, true);
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -6067,7 +6120,7 @@ const OPT = {
   vibon: [['oui', 'Activées'], ['non', 'Désactivées']],
   vib: [[0, 'Aucune'], [0.5, 'Légère'], [1, 'Normale'], [1.6, 'Forte']], vibm: [['oui', 'Oui (bourdonnement selon les gaz)'], ['non', 'Non (chocs seulement)']], sfx: [[0, 'Muet'], [0.5, 'Discrets'], [1, 'Normaux'], [1.5, 'Forts']], ambv: [[0.5, 'Discret'], [1, 'Normal'], [1.7, 'Fort'], [2.6, 'Très fort']], amb: [['oui', 'Oui (nature, eau, ville, trains, avions…)'], ['non', 'Non']], alarm: [['oui', 'Oui (batterie, sol, altimètre)'], ['non', 'Non']], uis: [['oui', 'Oui'], ['non', 'Non']],
 };
-const TABS = [['jeu', 'Vol'], ['monde', 'Monde'], ['image', 'Image'], ['pilotage', 'Pilotage'], ['son', 'Son']];
+const TABS = [['jeu', 'Vol'], ['monde', 'Monde'], ['image', 'Image'], ['pilotage', 'Pilotage'], ['touches', 'Touches'], ['son', 'Son']];
 function landHint(id) { const pl = placeOf(id); if (pl && pl[5] && pl[5].land && S.race !== 'atterro') { S.race = 'atterro'; saveS(); renderMenu(); setMsg('Mode Atterrissage activé pour ce lieu (tu peux le changer dans « Mode »).'); } }
 function randomPlace() {
   const p = PLACES[(Math.random() * PLACES.length) | 0]; S.cat = p[4]; S.place = p[0]; saveS(); renderMenu(); landHint(p[0]); setMsg('🎲 ' + p[1] + ' — ' + (CATS.find((c) => c[0] === p[4]) || ['', ''])[1] + '. Appuie sur ' + goLbl()[0] + '.');
@@ -6102,6 +6155,8 @@ function menuItems() {
     it.push({ sep: 'Commandes' }, sel('thr', 'Gaz'), sel('layout', 'Manette'), sel('invp', 'Stick droit : haut / bas'), sel('invt', 'Stick gauche : haut / bas (gaz)'));
     it.push({ sep: 'Confort' }, sel('shake', 'Secousses caméra'), sel('hud', 'Affichage OSD'));
     it.push({ sep: 'Vibrations de la manette (touche V en vol)' }, sel('vibon', 'Vibrations'), sel('vib', 'Intensité'), sel('vibm', 'Vibration moteur continue'), { k: 'vibtest', btn: '📳 Tester la vibration', cls: '', act: () => Fx.vibTest() });
+  } else if (G.tab === 'touches') {
+    it.push(...kbItems());
   } else {
     it.push({ sep: 'Volume' }, sel('mvol', 'Volume musique'), sel('vol', 'Volume général (moteur, vent, effets)'), sel('shuffle', 'Changer de style tout seul'));
     it.push({ sep: 'Bruitages' }, sel('sfx', 'Bruitages'), sel('amb', 'Ambiances du lieu'), sel('ambv', 'Volume des ambiances'), sel('alarm', 'Alarmes'), sel('uis', 'Sons des menus'), { k: 'sfxdemo', btn: '🔊 Écouter les bruitages', cls: '', act: () => Fx.demo() }, { k: 'natdemo', btn: '🌿 Écouter les ambiances & frôlements (arbres, trains, ponts…)', cls: '', act: () => Fx.demoNature() });
