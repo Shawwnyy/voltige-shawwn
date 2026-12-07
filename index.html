@@ -34,6 +34,8 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
 #vo{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);max-width:72vw;padding:8px 16px;border-radius:10px;background:rgba(8,12,22,.74);color:#fff;font-size:clamp(13px,2.2vh,19px);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
 #mm{position:absolute;right:16px;top:92px;width:min(230px,34vw);height:min(230px,34vw);border-radius:50%;border:2px solid rgba(255,255,255,.4);box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:5;pointer-events:auto;cursor:pointer;display:none}
+#clk{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:6;display:none;pointer-events:none;background:rgba(10,14,28,.62);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 14px;font-size:14px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}#clk span{color:#b9c4e6;font-size:12px}
+#venue .vnclk{display:block;font-size:12px;font-weight:400;color:#c9c0e6;margin-top:2px}#venue .vnmu{color:var(--va,#ffb347);font-size:13px}#venue .vntabs{display:flex;gap:8px}#venue .vntabs span{padding:4px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font-size:13px;opacity:.55}#venue .vntabs span.on{opacity:1;border-color:var(--va,#ffb347);color:var(--va,#ffb347)}#venue .vnhe{color:#ff6b9e}#venue .vnb,#venue .vnp{border-color:var(--va,#6a5a8a)}#venue .vnd.on{border-color:var(--va,#ffb347)}#venue .vnt{text-align:center}
 #venue{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,8,16,.86);z-index:9;color:#f2ecff;padding:2vh 3vw}#venue .vnt{font-size:20px;font-weight:700;letter-spacing:.04em}#venue .vnw{display:flex;gap:20px;align-items:stretch;width:min(900px,94vw)}#venue .vnb{position:relative;width:240px;border:2px solid #6a5a8a;border-radius:10px;background:#141126;overflow:hidden;flex:none}#venue .vnf{height:64px;box-sizing:border-box;padding:8px 10px 8px 56px;border-bottom:1px solid #2c2547;display:flex;flex-direction:column;justify-content:center;font-size:14px;opacity:.5}#venue .vnf small{color:var(--mut);font-size:11px}#venue .vnf.on{opacity:1;background:rgba(255,200,120,.13)}#venue .vnm{position:absolute;left:12px;font-size:30px;top:14px}#venue .vnp{flex:1;background:rgba(20,17,38,.95);border:1px solid #6a5a8a;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}#venue .vnh2{font-size:18px;font-weight:700}#venue .vna{color:#c9c0e6;font-size:14px}#venue .vnd{display:flex;justify-content:space-between;padding:7px 12px;border-radius:8px;border:1px solid transparent;font-size:15px}#venue .vnd.on{background:rgba(255,200,120,.16);border-color:rgba(255,200,120,.55)}#venue .vns{min-height:48px;font-size:15px;line-height:1.4}#venue .vnc{color:var(--mut);font-size:13px}#venue .vnf2{color:var(--mut);font-size:13px}
 #bm{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,16,.82);z-index:8;padding:2vh 3vw}#bm .bmh{width:min(1100px,94vw);display:flex;justify-content:space-between;color:#cfe;font-size:15px}#bm .bmh span{color:var(--mut)}#bmc{width:min(1100px,94vw);height:min(600px,68vh);border:1px solid rgba(120,200,255,.45);border-radius:12px;cursor:grab;background:#0a101e}#bm .bmi{width:min(1100px,94vw);min-height:42px;background:rgba(10,16,30,.9);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:8px 14px;font-size:15px}#bm .bmf{width:min(1100px,94vw);color:var(--mut);font-size:12.5px}
 .ftw{display:flex;gap:12px;align-items:flex-start}.ftw .ftl{flex:1;min-width:0}#ftm{width:170px;height:170px;border-radius:10px;border:1px solid rgba(120,200,255,.35);flex:none}
@@ -148,7 +150,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
       <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
-      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Tram à la RATP</b> · annonces avec carillon (prochain arrêt, correspondance métro, fermeture des portes, direction) · <b>écrans d’arrêt</b> : approche d’un arrêt de tram, l’écran affiche les prochains passages (minutes) et les perturbations météo · <b>passants</b> : après quelques échanges (<kbd>T</kbd>) l’IA peut t’inviter <b>au café</b>, puis <b>chez elle</b>, puis te proposer <b>un taff</b> (livraison payée) — <kbd>T</kbd> pour accepter, ignore pour refuser<br><b>Cafés &amp; bars</b> · approche-toi d’un café / bar (<kbd>T</kbd> / <kbd>X</kbd> pour entrer) ou accepte l’invitation d’un passant : <kbd>↑</kbd> monter / <kbd>↓</kbd> descendre (cave, rez-de-chaussée, salon, rooftop), <kbd>←→</kbd> + <kbd>Entrée</kbd> commander · l’alcool interdit le volant<br><b>Grande carte</b> · <kbd>M</kbd> ou clic sur la mini-carte : carte plein écran (glisser, molette), choisis un lieu (clic ou <kbd>E</kbd>/<kbd>Q</kbd>) puis <kbd>Entrée</kbd> = GPS (trait rose sur la mini-carte + annonce vocale) ou <kbd>T</kbd> = y aller tout de suite<br><b>Mini-carte</b> · coin de l’écran, le haut = ton cap · <kbd>N</kbd> change le zoom (140 / 320 / 720 m) puis la masque · bleu = tram · violet « M » = métro · cyan = objectif · le panneau de voyage rapide a aussi sa carte<br><b>À pied, aller plus vite</b> · <kbd>Maj</kbd> (B) courir : l’<b>élan</b> monte, au-delà de 55 % c’est le <b>sprint</b> (~35 km/h, saut plus long) · <kbd>Z</kbd> / <kbd>Ctrl</kbd> (LT, ← croix) <b>glissade</b> · <kbd>X</kbd> (RT, → croix) <b>dash</b> (2 s de recharge) · <kbd>K</kbd> (croix ↑) <b>patins à roulettes</b><br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
+      <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus d’un train ou d’un <b>avion</b> (aéroport) : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>A</kbd> / <kbd>X</kbd> / <kbd>T</kbd> pour descendre à l’arrêt · permis requis pour le train et l’avion<br><b>Avion</b> · <kbd>W</kbd>/<kbd>S</kbd> (RT/LT) gaz + / − (freins au sol) · flèches ou stick : cabrer / virer · décolle après ~160 km/h · <kbd>B</kbd> postcombustion · <kbd>C</kbd> cockpit<br><b>Voyage rapide</b> · <kbd>J</kbd> (manette <b>R3</b>) : choisis un lieu de la carte ou un repère à toi (<kbd>N</kbd> / Y pour en poser un) et t’y voilà · <b>Passants</b> : <kbd>T</kbd> pour saluer et discuter avec l’IA<br><b>Tram à la RATP</b> · annonces avec carillon (prochain arrêt, correspondance métro, fermeture des portes, direction) · <b>écrans d’arrêt</b> : approche d’un arrêt de tram, l’écran affiche les prochains passages (minutes) et les perturbations météo · <b>passants</b> : après quelques échanges (<kbd>T</kbd>) l’IA peut t’inviter <b>au café</b>, puis <b>chez elle</b>, puis te proposer <b>un taff</b> (livraison payée) — <kbd>T</kbd> pour accepter, ignore pour refuser<br><b>Heure du jeu</b> · 1 min réelle = 10 min dans le jeu (affichée en haut) · option Ambiance « Cycle jour / nuit » : aube, jour, crépuscule et nuit suivent l’horloge · cafés ouverts 6 h–23 h 30, bars 17 h–4 h (enseignes allumées quand c’est ouvert)<br><b>Cafés &amp; bars</b> · approche-toi d’un café / bar (<kbd>T</kbd> / <kbd>X</kbd> pour entrer) ou accepte l’invitation d’un passant : <kbd>↑</kbd> monter / <kbd>↓</kbd> descendre (cave, rez-de-chaussée, salon, rooftop), <kbd>←→</kbd> + <kbd>Entrée</kbd> commander · <kbd>C</kbd> discuter (6 sujets qui s’approfondissent, affinité, secrets, bons plans) · ambiance sonore et visuelle par étage · l’alcool interdit le volant<br><b>Grande carte</b> · <kbd>M</kbd> ou clic sur la mini-carte : carte plein écran (glisser, molette), choisis un lieu (clic ou <kbd>E</kbd>/<kbd>Q</kbd>) puis <kbd>Entrée</kbd> = GPS (trait rose sur la mini-carte + annonce vocale) ou <kbd>T</kbd> = y aller tout de suite<br><b>Mini-carte</b> · coin de l’écran, le haut = ton cap · <kbd>N</kbd> change le zoom (140 / 320 / 720 m) puis la masque · bleu = tram · violet « M » = métro · cyan = objectif · le panneau de voyage rapide a aussi sa carte<br><b>À pied, aller plus vite</b> · <kbd>Maj</kbd> (B) courir : l’<b>élan</b> monte, au-delà de 55 % c’est le <b>sprint</b> (~35 km/h, saut plus long) · <kbd>Z</kbd> / <kbd>Ctrl</kbd> (LT, ← croix) <b>glissade</b> · <kbd>X</kbd> (RT, → croix) <b>dash</b> (2 s de recharge) · <kbd>K</kbd> (croix ↑) <b>patins à roulettes</b><br><b>Mégapole infinie</b> (menu « Carte ») · la ville se génère sans fin devant toi · <b>tram</b> : avenues à rails, monte dans la rame avec <kbd>T</kbd> et respecte les arrêts · <b>passages à niveau</b> : barrières + feux + cloche, ne traverse pas quand un train arrive · <b>voix off</b> : annonces d’arrêts (tram, bus, métro), passages à niveau et piétons (menu « Voix off ») · <b>métro</b> : kiosque rouge « M », <kbd>T</kbd> / <kbd>X</kbd> pour choisir une station (ticket 2 €)</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
     </div>
@@ -228,7 +230,7 @@ const mtv3 = (R, v) => [R[0] * v[0] + R[3] * v[1] + R[6] * v[2], R[1] * v[0] + R
 /* ============================ RÉGLAGES ============================ */
 const DEFAULTS = {
   invp: 'oui', invt: 'non', vibon: 'oui', country: '', ambv: 1, vib: 1, vibm: 'oui', sfx: 1, amb: 'oui', alarm: 'oui', uis: 'oui',
-  map: 'gare', race: 'course', time: 'dore', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
+  map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
   move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
@@ -2006,9 +2008,9 @@ function mapVille(R, ctx) {
   }
   W.city = { P, RW, N }; W.sig = (i, j, ax) => sigAt(i, j, ax, G.t)[0]; W.sigInfo = (i, j, ax) => sigAt(i, j, ax, G.t);
   const spots = [[0, -3, 'n'], [-3, -2, 'e'], [2, -1, 'w'], [-1, 0, 's'], [1, 1, 'n'], [-2, 1, 'e'], [0, 2, 'w'], [-3, 2, 's'], [2, 2, 'n'], [1, -2, 's'], [-1, -3, 'e'], [2, -3, 'w'], [-2, -1, 'n'], [0, -1, 'e'], [1, 0, 'w'], [-1, 2, 's']];
-  const names = ['Gare centrale', 'Hôtel de ville', 'Banque nationale', 'Musée d’art moderne', 'Cinéma Odéon', 'Boulangerie Dupont', 'Pharmacie du Centre', 'Hôpital Saint-Louis', 'Université', 'Stade municipal', 'Théâtre des Arts', 'Bibliothèque', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bureau de poste'];
+  const names = ['Gare centrale', 'Hôtel de ville', 'Banque nationale', 'Musée d’art moderne', 'Cinéma Odéon', 'Boulangerie Dupont', 'Bar à cocktails', 'Hôpital Saint-Louis', 'Université', 'Pub O’Malley', 'Théâtre des Arts', 'Brasserie du Coin', 'Commissariat', 'Hôtel Excelsior', 'Bar Le Zinc', 'Café de la Place'];
   W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: () => 50,
-    poi: spots.map(([bi, bj, sd], k) => { const cx = (bi + 0.5) * P, cz = (bj + 0.5) * P; let x, z, fx, fz; if (sd === 'n') { x = fx = cx; z = bj * P + 9; fz = bj * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (bj + 1) * P - 9; fz = (bj + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = bi * P + 9; fx = bi * P + 14.6; } else { z = fz = cz; x = (bi + 1) * P - 9; fx = (bi + 1) * P - 14.6; } return { n: names[k], x, z, fx, fz, r: 9, rf: 3.2 }; }),
+    poi: spots.map(([bi, bj, sd], k) => { const cx = (bi + 0.5) * P, cz = (bj + 0.5) * P; let x, z, fx, fz; if (sd === 'n') { x = fx = cx; z = bj * P + 9; fz = bj * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (bj + 1) * P - 9; fz = (bj + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = bi * P + 9; fx = bi * P + 14.6; } else { z = fz = cz; x = (bi + 1) * P - 9; fx = (bi + 1) * P - 14.6; } return { n: names[k], x, z, fx, fz, r: 9, rf: 3.2, sd }; }),
     side: (x, z, vx, vz) => { const i = Math.round(x / P), j = Math.round(z / P), ox = x - i * P, oz = z - j * P, inX = Math.abs(ox) < RW / 2, inZ = Math.abs(oz) < RW / 2; if (inX && inZ) return null; if (inX) return vz < -3 ? ox < -1.5 : vz > 3 ? ox > 1.5 : null; if (inZ) return vx > 3 ? oz < -1.5 : vx < -3 ? oz > 1.5 : null; return null; },
     zone: (x, z) => { const i = Math.round(x / P), j = Math.round(z / P); if (Math.abs(i) > N || Math.abs(j) > N) return null; const ax = Math.abs(x - i * P), az = Math.abs(z - j * P), H = RW / 2, inX = ax < H, inZ = az < H; if (!inX && !inZ) return null; if (inX && inZ) return { inter: [i, j] }; if (inX) return { road: 'ns', i, j, cw: az > 15.6 && az < 18.4 ? 'ns' : null }; return { road: 'ew', i, j, cw: ax > 15.6 && ax < 18.4 ? 'ew' : null }; } };
   W.ground = () => 0; W.groundN = () => [0, 1, 0]; finishWorld(W, R, b);
@@ -2347,7 +2349,7 @@ function zebraSet(b, cx, cz) {
     }
   }
 }
-const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Brasserie du Coin', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
+const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Brasserie du Coin', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
 const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
 const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
 /* station de métro à l'intersection (i,j) : 1 intersection sur 7, déterministe */
@@ -2358,7 +2360,7 @@ function mgStation(i, j) {
 function mgPoi(i, j) {
   if (mgH(i, j, 3) > 0.6) return null; const { P } = MG, sd = 'nesw'[(mgH(i, j, 4) * 4) | 0], cx = (i + 0.5) * P, cz = (j + 0.5) * P; let x, z, fx, fz;
   if (sd === 'n') { x = fx = cx; z = j * P + 9; fz = j * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (j + 1) * P - 9; fz = (j + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = i * P + 9; fx = i * P + 14.6; } else { z = fz = cz; x = (i + 1) * P - 9; fx = (i + 1) * P - 14.6; }
-  return { n: MG_NAMES[(mgH(i, j, 5) * MG_NAMES.length) | 0], x, z, fx, fz, r: 9, rf: 3.4 };
+  return { n: MG_NAMES[(mgH(i, j, 5) * MG_NAMES.length) | 0], x, z, fx, fz, r: 9, rf: 3.4, sd };
 }
 const mgDensity = (i, j) => { const d = Math.hypot(i, j), core = Math.exp(-d * d / 60); return clamp(0.25 + 0.95 * mgNoise(i / 6, j / 6, 21) + 0.5 * core, 0.25, 1.5); };
 
@@ -3172,7 +3174,7 @@ const Nat = {
   update(dt, k) {
     const c = Aud.ctx, t = c.currentTime, W = k.W, vm = S.ambv || 1, live = k.live, on = live ? vm : 0, set = (o, v) => o.g.gain.setTargetAtTime(on * v, t, 0.6);
     const relief = !!W.relief, green = relief && !W.sea && (W.nature || k.n < 180), alpine = (W.e0 || 0) > 1100, wf = { aucun: 0.8, leger: 1.25, fort: 2.1 }[S.wind] || 0.8;
-    const night = S.time === 'nuit', dusk = S.time === 'dore', day = S.time === 'jour', lat = Math.abs(W.lat === undefined ? 45 : W.lat);
+    const night = clkIs('nuit'), dusk = clkIs('dore'), day = clkIs('jour'), lat = Math.abs(W.lat === undefined ? 45 : W.lat);
     set(this.leaves, green ? 0.2 * wf * (0.6 + clamp(k.hs / 25, 0, 1)) * clamp(1 - k.agl / 50, 0, 1) * (1 + 1.8 * this.nearT) : 0);
     set(this.howl, 0.4 * wf * clamp((k.agl - 15) / 110, 0, 1) * (alpine ? 1.3 : relief ? 0.7 : 0.5) * (0.5 + clamp(k.sp / 30, 0, 1)) * (this.under ? 0.3 : 1));
     const sea = W.sea ? (k.ow > 0 ? 1 : 0.4) * clamp(1 - k.agl / 140, 0.1, 1) : 0; set(this.surf, 0.32 * sea); set(this.hiss, 0.12 * sea);
@@ -4124,7 +4126,7 @@ function gSpecFor(kind, tint) {
 const gCarMesh = (key) => GM.cache[key] || (GM.cache[key] = R.upload(carBuilder(key, CAR[key][0])));
 
 /* ============================ CLIGNOTANTS & PHARES ============================ */
-const gSigNew = () => ({ l: false, r: false, hz: false, lt: S.time === 'nuit', y0: 0, turned: false, t0: 0, last: { l: -99, r: -99 }, ph: 0, vis: false });
+const gSigNew = () => ({ l: false, r: false, hz: false, lt: clkIs('nuit'), y0: 0, turned: false, t0: 0, last: { l: -99, r: -99 }, ph: 0, vis: false });
 function gSigUpdate(g, c, dt) {
   const s = g.sig || (g.sig = gSigNew()); if (!(g.kind === 'car')) { s.l = s.r = s.hz = false; s.vis = false; return; }
   if (c.sl) { s.l = !s.l; s.r = false; s.y0 = g.yaw; s.turned = false; s.t0 = G.t; s.ph = 0; sfx(s.l ? 'blinkOn' : 'blinkOff'); }
@@ -4204,7 +4206,7 @@ function gParkedDraws(W, cam, out) {
 
 /* feux des voitures du trafic : clignotants dans les virages (voies courbes), phares la nuit */
 function gTrafficLamps(W, cam, out) {
-  if (!GM.ready) gmInit(); const night = S.time === 'nuit', cx = cam.pos[0], cz = cam.pos[2];
+  if (!GM.ready) gmInit(); const night = clkIs('nuit'), cx = cam.pos[0], cz = cam.pos[2];
   for (const t of W.trains) {
     if (!t.road || t.cars.length !== 1) continue; const c = t.cars[0], b = c.box; if (!b) continue; const dx = b.c[0] - cx, dz = b.c[2] - cz; if (dx * dx + dz * dz > 14000) continue;
     const a = t.sample(t.s), a2 = t.sample(t.s - 6), n = t.sample(Math.min(t.s + 28, t.L + 100)), hd = Math.atan2(a[0] - a2[0], a[1] - a2[1]), nd = Math.atan2(n[0] - a[0], n[1] - a[1]), turn = wrapA(nd - hd);
@@ -4242,7 +4244,7 @@ const aiPick = (a) => a[(Math.random() * a.length) | 0];
 function gAiTraits(t) { let h = (t.id || 1) * 2654435761 >>> 0; const r = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; }; return { kind: r(), wary: r() }; }
 /* décision : renvoie { ok, text, hint } ; deterministe pour les règles dures, aléatoire pondéré sinon */
 function gAiDecide(g, tg, offer) {
-  const k = tg.vk, tr = gAiTraits(tg), cost = AI_COST[k] || 60, night = S.time === 'nuit';
+  const k = tg.vk, tr = gAiTraits(tg), cost = AI_COST[k] || 60, night = clkIs('nuit');
   if ((k === 'avion' && CAREER.pts < 8) || (k === 'cessna' && CAREER.pts < 5)) return { ok: false, text: aiPick(AI_NO.pilot), hard: true };
   if (tg.speed > 2.5) return { ok: false, text: aiPick(AI_NO.moving), hard: true };
   if (k === 'tram' && CAREER.pts < 4) return { ok: false, text: 'Il me faut un permis avec au moins 4 points (tu en as ' + Math.max(0, CAREER.pts) + ').', hard: true };
@@ -4325,7 +4327,7 @@ function gInteract(g, W, c, dt) {
   if (g.kind === 'foot') {
     if (W.parked) for (let i = W.parked.length - 1; i >= 0; i--) { const p = W.parked[i]; if (p.tmp && gOnLane(W, p.x, p.z) && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 60) gParkRemove(W, p); }
     const tg = gFindTarget(g, W), ms = W.mg ? mgStationNear(W, g.p[0], g.p[2]) : null;
-    const vq = gVenueNear(g, W); if (vq && (!tg || tg.d > 3) && !(ms && Math.hypot(ms.x - g.p[0], ms.z - g.p[2]) < 6)) { gHint('<b>T</b> / <b>X</b> : entrer — <b>' + vq.n + '</b> <span class="dim">(monter, descendre, commander)</span>'); if (c.use) gVenue(g, W, { name: vq.n, kind: /^Bar |Pub/.test(vq.n) ? 'bar' : 'cafe' }); return; }
+    const vq = gVenueNear(g, W); if (vq && (!tg || tg.d > 3) && !(ms && Math.hypot(ms.x - g.p[0], ms.z - g.p[2]) < 6)) { gHint(vnOpenNow(vnKindOf(vq.n)) ? '<b>T</b> / <b>X</b> : entrer — <b>' + vq.n + '</b> <span class="dim">(monter, descendre, commander, discuter)</span>' : '<span class="warn">' + vq.n + ' — fermé</span> <span class="dim">(' + vnHours(vnKindOf(vq.n)) + ')</span>'); if (c.use) { const kd = vnKindOf(vq.n); if (!vnOpenNow(kd)) { toast('FERMÉ', '', 1.6, vq.n + ' · ' + vnHours(kd)); sfx('nope'); } else gVenue(g, W, { name: vq.n, kind: kd }); } return; }
     if (ms && (!tg || tg.d > 3)) { gHint('<b>T</b> / <b>X</b> : prendre le métro — <b>' + ms.name + '</b> <span class="dim">(ligne ' + ms.line + ' · 2 €)</span>'); if (c.use) mgMetroOpen(g, W, ms); return; }
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
     if (tg.src === 'ped') { gHint('<b>X</b> / <b>T</b> : saluer ' + tg.name + (g.chat && g.chat.ref === tg.ref && G.t - g.chat.t < 9 ? '<br><span class="warn">encore : continuer la conversation</span>' : '')); if (c.use) gTalk(g, W, tg); return; }
@@ -4892,8 +4894,9 @@ function gChatOffer(g, W, p, tr) {
   const f = gFriend(p), friendly = tr.kind > 0.55, wary = tr.wary > 0.62, name = gPedName(p); if (wary && f === 0) return null; if (f === 0 && Math.random() > (friendly ? 0.85 : 0.5)) return null;
   const work = p.work || (p.work = cpick(SOC_JOBS));
   if (f >= 1 && Math.random() < 0.45) return { kind: 'job', text: 'Mon patron cherche quelqu’un de fiable pour des livraisons, je travaille ' + work + '. C’est un vrai taff, bien payé. Ça t’intéresse ?', me: 'T : accepter le taff 💼  ·  (ignore pour refuser)' };
-  if (f >= 1 && Math.random() < 0.35) return { kind: 'bar', text: 'On se prend un verre dans un bar ? Il y a une cave super et un rooftop avec une vue incroyable, juste à côté.', me: 'T : aller au bar 🍸  ·  (ignore pour refuser)' };
-  if (f === 0) return Math.random() < 0.5 ? { kind: 'cafe', text: 'Dis… tu as un moment ? Je t’invite prendre un café, juste à côté. On pourra monter à l’étage.', me: 'T : accepter le café ☕  ·  (ignore pour refuser)' } : { kind: 'bar', text: 'Dis… tu as un moment ? On boit un verre au bar d’à côté ? Il y a une cave et même un rooftop.', me: 'T : aller au bar 🍸  ·  (ignore pour refuser)' };
+  const ob = vnOpenNow('bar'), oc = vnOpenNow('cafe'), pk = ob && (!oc || Math.random() < 0.65) ? 'bar' : oc ? 'cafe' : null, tm = 'Il est ' + clkStr() + '. ';
+  if (f >= 1 && ob && Math.random() < 0.35) return { kind: 'bar', text: tm + 'On se prend un verre dans un bar ? Il y a une cave super et un rooftop avec une vue incroyable, juste à côté.', me: 'T : aller au bar 🍸  ·  (ignore pour refuser)' };
+  if (f === 0) return pk === 'bar' ? { kind: 'bar', text: tm + 'Dis… tu as un moment ? On boit un verre au bar d’à côté ? Il y a une cave et même un rooftop.', me: 'T : aller au bar 🍸  ·  (ignore pour refuser)' } : pk === 'cafe' ? { kind: 'cafe', text: tm + 'Dis… tu as un moment ? Je t’invite prendre un café, juste à côté. On pourra monter à l’étage.', me: 'T : accepter le café ☕  ·  (ignore pour refuser)' } : null;
   if (f === 1) return { kind: 'home', text: 'On se connaît un peu maintenant ! Passe boire un thé chez moi, j’habite à deux pas.', me: 'T : aller chez ' + name + ' 🏠  ·  (ignore pour refuser)' };
   return { kind: 'job', text: 'Mon patron cherche quelqu’un de fiable pour des livraisons, je travaille ' + work + '. Ça t’intéresse ?', me: 'T : accepter le taff 💼  ·  (ignore pour refuser)' };
 }
@@ -4911,7 +4914,7 @@ function gSocial(g, W, p, of) {
   const name = gPedName(p), f = gFriend(p), work = p.work || (p.work = cpick(SOC_JOBS)), wx = gWeatherChat(), poi = (g.info && g.info.poi || []).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).filter((o) => o.d > 25).sort((a, b) => a.d - b.d)[(Math.random() * 4) | 0];
   const cafe = ((g.info && g.info.poi) || []).find((q) => /Caf/.test(q.n)), befriend = (msg) => { CAREER.friends = CAREER.friends || {}; CAREER.friends[name] = f + 1; saveCareer(); toast('NOUVEL AMI : ' + name.toUpperCase(), '', 2.4, msg); sfx('quest'); p.chatT = 3; };
   if (of.kind === 'cafe' || of.kind === 'bar') {
-    gVenue(g, W, { name: gVenueFor(g, of.kind), kind: of.kind, friend: { name, p }, onLeave: (n) => { g.bst = 1; befriend('amitié niveau ' + (f + 1) + (n ? ' · ' + n + ' commande' + (n > 1 ? 's' : '') : ' · à une prochaine fois') + ' · endurance pleine'); } });
+    gVenue(g, W, { name: gVenueFor(g, of.kind), kind: of.kind, friend: { name, p }, onLeave: (n, aff) => { g.bst = 1; if (aff >= 6) { CAREER.friends[name] = f + 2; CAREER.cash += 15; saveCareer(); toast('VRAIE COMPLICITÉ', '', 2, name + ' t’a offert la tournée · +15 €'); } befriend('amitié niveau ' + (CAREER.friends[name] || f + 1) + (n ? ' · ' + n + ' commande' + (n > 1 ? 's' : '') : ' · à une prochaine fois') + ' · discussions : ' + aff + ' ♥'); } });
   } else if (of.kind === 'home') {
     gScene('Chez ' + name, '🏠', [
       { text: 'Tu montes au troisième étage. ' + name + ' ouvre la porte : « Entre, fais comme chez toi ! »' },
@@ -5019,81 +5022,179 @@ function bmTick(g, W, c, dt) {
   if (BM.dirty || o) { BM.dirty = false; const r = mapPaint(BM.c, BM.cv.width, BM.cv.height, BM.cx, BM.cz, BM.R, 0, g, W, true, BM.list, o || null); BM.tr = r.tr; document.getElementById('bmt').textContent = Math.round(BM.R * 2) + ' m de large' + (G.gps ? ' · GPS : ' + G.gps.n : ''); bmInfo(g, W); }
   return true;
 }
-/* ============================ CAFÉS & BARS : monter / descendre les étages ============================ */
+/* ============================ CAFÉS & BARS : étages, ambiances, vraies discussions ============================ */
 const VN_FL = [
   { lv: -1, n: 'Cave', ico: '🍸', amb: 'Voûtes de pierre, jazz en sourdine, lumière ambrée : le bar caché sous la rue.', menu: [['Cocktail maison', 9, 1], ['Verre de vin rouge', 6, 1], ['Jus pressé', 4, 0]] },
   { lv: 0, n: 'Rez-de-chaussée', ico: '☕', amb: 'Le comptoir en zinc, la machine à café qui siffle, la rue derrière la vitre.', menu: [['Café crème', 3, 0], ['Expresso', 2, 0], ['Croissant + jus', 5, 0]] },
   { lv: 1, n: 'Étage — salon', ico: '🛋', amb: 'Canapés, livres, tables basses : on y parle tranquillement.', menu: [['Chocolat chaud', 4, 0], ['Thé', 3, 0], ['Bière pression', 5, 1]] },
   { lv: 2, n: 'Rooftop', ico: '🌆', amb: 'Toit-terrasse : la ville s’étend à tes pieds, les trams brillent entre les avenues.', menu: [['Spritz', 8, 1], ['Mojito', 9, 1], ['Limonade', 4, 0]] },
 ];
-const VN_RE = /Caf|^Bar |Pub|Brasserie/;
+const VN_RE = /Caf|^Bar |Pub|Brasserie|Karaok/;
+const VN_STY = {
+  jazz: { va: '#ffb347', bg: 'radial-gradient(ellipse at 50% 30%,#3a1d0a 0%,#0d0603 80%)', lab: '♪ Jazz — contrebasse, piano et murmures' },
+  pub: { va: '#62d96e', bg: 'radial-gradient(ellipse at 50% 30%,#12341a 0%,#050d07 80%)', lab: '♪ Folk-rock de pub, chopes qui s’entrechoquent' },
+  lounge: { va: '#c06bff', bg: 'radial-gradient(ellipse at 50% 30%,#2c0f4d 0%,#07030f 80%)', lab: '♪ Lounge électro doux, néons violets' },
+  cafe: { va: '#ffb870', bg: 'radial-gradient(ellipse at 50% 30%,#3a2412 0%,#0d0805 80%)', lab: '♪ Radio, tasses et conversations' },
+  roof: { va: '#4dc8ff', bg: 'radial-gradient(ellipse at 50% 20%,#0c2e5c 0%,#030812 85%)', lab: '♪ Vent léger, basses lointaines, la ville en bas' },
+};
+function vnStyleOf(v) { const n = v.name; if (v.cur === 3) return 'roof'; if (v.cur === 0) return 'jazz'; if (/Pub/.test(n)) return 'pub'; if (/cocktails|vins|Karaok/.test(n)) return 'lounge'; if (/^Bar /.test(n)) return 'jazz'; return 'cafe'; }
 function gVenueNear(g, W) {
   if (g.kind !== 'foot') return null; let best = null, bd = 1e9;
   for (const q of ((g.info && g.info.poi) || [])) { if (!VN_RE.test(q.n)) continue; const d = Math.hypot(q.fx - g.p[0], q.fz - g.p[2]); if (d < Math.max(7, (q.rf || 3.4) + 4) && d < bd) { bd = d; best = q; } }
   return best;
 }
-function gVenueFor(g, kind) { const L = ((g.info && g.info.poi) || []).filter((q) => (kind === 'bar' ? /^Bar |Pub/ : /Caf|Brasserie/).test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2])); return L[0] ? L[0].n : (kind === 'bar' ? 'Le bar du coin' : 'Le café du coin'); }
-function vnEl() {
-  let el = document.getElementById('venue'); if (el) return el; el = document.createElement('div'); el.id = 'venue'; (H.hud.parentNode || document.body).appendChild(el); return el;
+const vnKindOf = (n) => (/^Bar |Pub|Karaok/.test(n) ? 'bar' : 'cafe');
+function gVenueFor(g, kind) { const L = ((g.info && g.info.poi) || []).filter((q) => vnKindOf(q.n) === kind && VN_RE.test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2])); return L[0] ? L[0].n : (kind === 'bar' ? 'Le bar du coin' : 'Le café du coin'); }
+function vnEl() { let el = document.getElementById('venue'); if (el) return el; el = document.createElement('div'); el.id = 'venue'; (H.hud.parentNode || document.body).appendChild(el); return el; }
+/* ---------- ambiance sonore synthétisée : murmure + musique générative selon le style ---------- */
+const VA = { t: null, nodes: [], g: null, style: null, step: 0 };
+const vaHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+function vaNote(m, dur, type, vol, when) { const c = Aud.ctx; if (!c || !VA.g) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (when || 0); o.type = type; o.frequency.value = vaHz(m); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(VA.g); o.start(t); o.stop(t + dur + 0.05); }
+function vaStop() { clearInterval(VA.t); VA.t = null; for (const n of VA.nodes) { try { n.stop(); } catch (e) { /* déjà arrêté */ } } VA.nodes = []; const g = VA.g; VA.g = null; VA.style = null; if (g && Aud.ctx) { try { g.gain.cancelScheduledValues(Aud.ctx.currentTime); g.gain.linearRampToValueAtTime(0, Aud.ctx.currentTime + 0.5); setTimeout(() => { try { g.disconnect(); } catch (e) { /* ok */ } }, 700); } catch (e) { /* ok */ } } }
+function vaStart(style) {
+  if (VA.style === style) return; vaStop(); if (!S.sfx) return; Aud.init(); const c = Aud.ctx; if (!c || !Aud.master || !Aud.noiseBuf) return;
+  VA.g = c.createGain(); VA.g.gain.value = 0; VA.g.gain.linearRampToValueAtTime(0.9, c.currentTime + 1.2); VA.g.connect(Aud.master);
+  const n = c.createBufferSource(); n.buffer = Aud.noiseBuf; n.loop = true; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = style === 'roof' ? 300 : 520; bp.Q.value = 0.7; const ng = c.createGain(); ng.gain.value = style === 'roof' ? 0.035 : 0.075; n.connect(bp); bp.connect(ng); ng.connect(VA.g); n.start(); VA.nodes.push(n);
+  VA.style = style; VA.step = 0; VA.t = setInterval(vaStep, 430);
 }
+function vaStep() {
+  const s = VA.step++, st = VA.style, r = Math.random; if (!VA.g) return;
+  if (st === 'jazz') { const ch = [[50, 53, 57, 60], [43, 47, 50, 53], [48, 52, 55, 59], [45, 48, 52, 55]][(s >> 3) & 3]; vaNote(ch[s & 3] - 12, 0.55, 'triangle', 0.16); if (s % 4 === 0) ch.forEach((m, i) => vaNote(m + 12, 1.6, 'sine', 0.035, i * 0.03)); if (r() < 0.5) vaNote(ch[(r() * 4) | 0] + 24, 0.7, 'triangle', 0.04, r() * 0.2); }
+  else if (st === 'pub') { const ch = [[55, 59, 62], [50, 54, 57], [52, 55, 59], [48, 52, 55]][(s >> 2) & 3]; if (s % 2 === 0) ch.forEach((m, i) => vaNote(m, 0.8, 'triangle', 0.06, i * 0.045)); if (r() < 0.35) vaNote(ch[(r() * 3) | 0] + 12, 0.4, 'triangle', 0.05); if (r() < 0.1) sfx('coffee'); }
+  else if (st === 'lounge') { const ch = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]][(s >> 3) & 3]; if (s % 8 === 0) ch.forEach((m) => vaNote(m, 3.4, 'sine', 0.05)); vaNote(ch[s % 3] + 12, 0.3, 'sine', 0.04); if (s % 2 === 0) vaNote(ch[0] - 24, 0.4, 'sine', 0.1); }
+  else if (st === 'roof') { if (s % 8 === 0) [57, 64, 69].forEach((m) => vaNote(m, 4, 'sine', 0.04)); if (r() < 0.18) vaNote(81 + ((r() * 3) | 0) * 2, 1.2, 'sine', 0.03); }
+  else { if (r() < 0.4) vaNote([60, 62, 64, 67, 69, 72][(r() * 6) | 0], 0.9, 'triangle', 0.05); if (r() < 0.12) sfx('coffee'); }
+}
+/* ---------- ouverture ---------- */
 function gVenue(g, W, o) {
-  const el = vnEl(), start = 1;
-  G.venue = { name: o.name, kind: o.kind, fr: o.friend || null, onLeave: o.onLeave, cur: start, fy: start + 1, mv: 0, sel: 0, orders: 0, drunk: 0, line: '', el, ly: 0, dirty: true, seen: {}, t: 0 };
+  const el = vnEl(), kind = o.kind || vnKindOf(o.name);
+  G.venue = { name: o.name, kind, fr: o.friend || null, onLeave: o.onLeave, cur: 1, fy: 2, mv: 0, sel: 0, orders: 0, drunk: 0, line: '', el, ly: 0, dirty: true, seen: {}, t: 0, mode: 'menu', tsel: 0, dep: {}, aff: 0, secret: false, bar: { name: cpick(['Marco', 'Salomé', 'Jules', 'Inès', 'Noé']) } };
   el.style.display = 'flex'; sfx('open'); vnArrive(g, true);
 }
 function vnLines(v, i) {
-  const who = v.fr ? v.fr.name : 'Le serveur', f = v.fr;
+  const f = v.fr, who = f ? f.name : v.bar.name + ', le serveur', h = CLK.h, soir = h >= 18 || h < 5;
   const L = [
-    f ? 'Ici, c’est la cave : plus calme, et le jazz est excellent. Qu’est-ce que je te commande ?' : 'Bienvenue à la cave ! Le cocktail maison est la spécialité.',
-    f ? 'On commence au comptoir ? Tu peux monter à l’étage ou descendre à la cave quand tu veux.' : 'Bienvenue ! Installez-vous où vous voulez : la cave, l’étage ou le rooftop.',
-    f ? 'À l’étage on est tranquilles, parfait pour discuter. Tu prends quoi ?' : 'Voilà le salon, prenez votre temps.',
-    f ? 'Regarde cette vue ! On voit toute la ville, jusqu’aux tramways. Je te l’avais dit !' : 'Le rooftop : la plus belle vue du quartier.',
+    f ? 'Ici, c’est la cave : plus calme, et le jazz est excellent. Il est ' + clkStr() + ', on a toute la nuit.' : 'Bienvenue à la cave ! Il est ' + clkStr() + ', c’est le bon moment pour un cocktail maison.',
+    f ? (soir ? 'On commence au comptoir ? Tu peux monter ou descendre quand tu veux.' : 'On commence au comptoir ? Il est ' + clkStr() + ', parfait pour un café.') : (soir ? 'Bonsoir ! Installez-vous où vous voulez : la cave, l’étage ou le rooftop.' : 'Bonjour ! Installez-vous où vous voulez, la cuisine sert encore du frais.'),
+    f ? 'À l’étage on est tranquilles, parfait pour discuter. Tu prends quoi ?' : 'Voilà le salon, prenez votre temps. Si vous voulez discuter, je suis là.',
+    f ? (soir ? 'Regarde cette vue ! Toute la ville allumée, jusqu’aux tramways.' : 'Regarde cette vue ! On voit toute la ville, jusqu’aux tramways.') : 'Le rooftop : la plus belle vue du quartier.',
   ];
   return { who, text: L[i] };
 }
 function vnArrive(g, first) {
   const v = G.venue, l = vnLines(v, v.cur); v.line = '<b>' + l.who + '</b> « ' + l.text + ' »'; v.dirty = true; if (!v.seen[v.cur]) { v.seen[v.cur] = 1; VO.say(l.text, 'vn' + v.cur, 0.3); }
-  if (!first) sfx('tick');
+  vaStart(vnStyleOf(v)); if (!first) sfx('tick');
+}
+/* ---------- discussions : sujets, profondeur croissante, affinité, secrets ---------- */
+const VN_TOPICS = [['vie', '💼', 'Sa vie, son travail'], ['ville', '🏙', 'La ville, le quartier'], ['idees', '💭', 'Idées & grands débats'], ['moi', '🧍', 'Parler de toi'], ['secret', '🤫', 'Un secret, un bon plan'], ['humeur', '🙂', 'Comment ça va ?']];
+function vnTalk(g, W, v, id) {
+  const f = v.fr, p = f && f.p, tr = gAiTraits({ id: (p && p.id) || 7 }), work = f ? ((p && p.work) || 'dans un bureau près de la gare') : 'derrière ce comptoir depuis douze ans', d = v.dep[id] || 0, kind = tr.kind > 0.55, hh = Math.floor(CLK.h), N = (x) => x;
+  const friends = Object.keys(CAREER.friends || {}).length, near = ((g.info && g.info.poi) || []).filter((q) => !VN_RE.test(q.n) && !/^Métro/.test(q.n)).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).sort((a, b) => a.d - b.d)[1 + ((Math.random() * 3) | 0)];
+  let text = '', aff = 0;
+  if (id === 'vie') {
+    text = f ? [`Moi, je travaille ${work}. Et honnêtement, j’aime bien… sauf les lundis.`, 'Petit(e), je rêvais de voyager. Maintenant je fais le tour de la ville en tram, et c’est déjà pas mal.', 'Je vais te dire un truc : j’ai peur de faire toujours la même chose. Parler avec toi, ça me change les idées.'][Math.min(d, 2)] : ['Barman depuis douze ans : j’ai entendu toutes les histoires de cette ville.', 'Mon rêve : ouvrir un bar sur un toit, avec une vue sur les rails et un piano.', 'Ce métier use, mais voir deux inconnus se parler ici, c’est ma plus belle récompense.'][Math.min(d, 2)];
+  } else if (id === 'ville') {
+    text = [near ? `Le quartier ? Va voir ${near.q.n} : c’est ${gDirWord(g, near.q.fx, near.q.fz)}, à ${Math.round(near.d / 10) * 10} mètres. Et prends le tram, c’est plus beau que le métro.` : 'Le quartier ? Le tram passe toutes les cinq minutes, et les rues ne dorment jamais.', `La ville change selon l’heure : à ${hh} h, ${hh >= 21 || hh < 5 ? 'les néons prennent le pouvoir et les trams sont presque vides' : hh < 9 ? 'ça sent le pain chaud et tout le monde court' : 'les terrasses se remplissent et ça bourdonne'}.`, hh >= 22 || hh < 4 ? 'On raconte qu’à l’intersection des deux grandes avenues, un tram fantôme passe vers trois heures du matin. Il est ' + clkStr() + '… tu as encore le temps d’aller vérifier.' : 'On raconte qu’il y a un tram fantôme qui passe à trois heures du matin, à l’intersection des deux grandes avenues. Reviens cette nuit !'][Math.min(d, 2)];
+  } else if (id === 'idees') {
+    text = ['Question : faut-il interdire les voitures en centre-ville ? Pour le bruit, oui… mais j’adore conduire. Contradictoire, non ?', 'Les tramways, c’est un bon compromis : silencieux, rapides, propres. Mais ça coûte cher et ça ne va pas partout. Tu vois d’autres solutions ?', kind ? 'À force d’aller vite, on oublie de regarder autour. Toi qui voles, roules et marches, tu choisis quoi : la vitesse ou la promenade ?' : 'Franchement, je pense que chacun va trop vite. Mais je dis ça et je prends le tram pour gagner dix minutes. On est tous un peu hypocrites !'][Math.min(d, 2)];
+  } else if (id === 'moi') {
+    text = [`Toi alors ? ${friends} ami${friends > 1 ? 's' : ''} dans cette ville, ${Math.round(CAREER.cash)} € en poche : tu t’en sors bien !`, 'Tu bouges beaucoup : drone, vélo, voiture, à pied… une vraie vie de nomade !', 'Tu sais, tu es quelqu’un de rare : tu écoutes vraiment. Ça se perd.'][Math.min(d, 2)];
+  } else if (id === 'secret') {
+    if (v.secret) text = 'Je t’en ai déjà dit assez pour ce soir !';
+    else if (v.aff < 3) text = 'Un secret ? On se connaît à peine… parle-moi d’abord de la ville, de la vie, de toi. Après, on verra.';
+    else { v.secret = true; aff = 1; const r = Math.random(); if (r < 0.4) { CAREER.cash += 30; saveCareer(); text = 'Tiens, un coup de main : ' + (f ? 'j’ai touché une prime, je te file 30 €.' : 'un client m’a laissé trop de pourboire, prends 30 €.'); toast('+30 €', '', 1.4, 'un petit cadeau'); } else if (near) { G.gps = { x: g.kind === 'foot' ? near.q.fx : near.q.x, z: g.kind === 'foot' ? near.q.fz : near.q.z, n: near.q.n }; text = `Mon coin préféré, c’est ${near.q.n}. Je t’ai mis l’itinéraire dans ton GPS. Dis que tu viens de ma part !`; toast('GPS ACTIVÉ', '', 1.6, near.q.n); } else text = 'Mon meilleur conseil : monte au rooftop à la tombée de la nuit. Personne n’y pense, et la vue est folle.'; }
+  } else {
+    const wx = gWeatherChat(); text = [cpick(wx), `Il est ${clkStr()}, déjà ! Le temps file quand on discute.`, 'Franchement, ça fait du bien de parler comme ça. Merci de m’avoir écouté(e).'][Math.min(d, 2)];
+  }
+  if (v.drunk >= 2 && Math.random() < 0.6) text += ' (tu as les joues toutes rouges, au fait !)';
+  const key = id + d; if (!v.seen[key]) { v.seen[key] = 1; aff = Math.max(aff, 1); } if (id !== 'secret') v.dep[id] = d + 1;
+  v.aff += aff; return text;
 }
 function vnRender(g) {
-  const v = G.venue, fl = VN_FL[v.cur], rows = VN_FL.slice().reverse().map((f) => '<div class="vnf' + (f.lv === fl.lv ? ' on' : '') + '"><b>' + f.ico + ' ' + f.n + '</b><small>niveau ' + (f.lv > 0 ? '+' + f.lv : f.lv) + '</small></div>').join('');
-  const menu = fl.menu.map((m, i) => '<div class="vnd' + (i === v.sel ? ' on' : '') + '"><span>' + m[0] + (m[2] ? ' <em>🍷</em>' : '') + '</span><b>' + m[1] + ' €</b></div>').join('');
-  v.el.innerHTML = '<div class="vnt">' + (v.kind === 'bar' ? '🍸' : '☕') + ' ' + v.name + (v.fr ? ' · avec ' + v.fr.name : '') + '</div><div class="vnw"><div class="vnb">' + rows + '<div class="vnm">🧍</div></div><div class="vnp"><div class="vnh2">' + fl.ico + ' ' + fl.n + '</div><div class="vna">' + fl.amb + '</div><div class="vnl">' + menu + '</div><div class="vns">' + v.line + '</div><div class="vnc">Solde : <b>' + Math.round(CAREER.cash) + ' €</b> · commandes : ' + v.orders + (g.tipsy > 0 ? ' · <span class="warn">tu as bu : pas de volant !</span>' : '') + '</div></div></div><div class="vnf2"><b>↑</b> monter · <b>↓</b> descendre · <b>←→</b> choisir · <b>Entrée</b> commander · <b>Échap</b> sortir</div>';
+  const v = G.venue, fl = VN_FL[v.cur], sty = VN_STY[vnStyleOf(v)], talk = v.mode === 'talk', open = vnOpenNow(v.kind);
+  v.el.style.setProperty('--va', sty.va); v.el.style.background = sty.bg;
+  const rows = VN_FL.slice().reverse().map((f) => '<div class="vnf' + (f.lv === fl.lv ? ' on' : '') + '"><b>' + f.ico + ' ' + f.n + '</b><small>niveau ' + (f.lv > 0 ? '+' + f.lv : f.lv) + '</small></div>').join('');
+  const menu = fl.menu.map((m, i) => '<div class="vnd' + (!talk && i === v.sel ? ' on' : '') + '"><span>' + m[0] + (m[2] ? ' <em>🍷</em>' : '') + '</span><b>' + m[1] + ' €</b></div>').join('');
+  const tops = VN_TOPICS.map((t, i) => { const d = Math.min(3, v.dep[t[0]] || 0); return '<div class="vnd' + (talk && i === v.tsel ? ' on' : '') + '"><span>' + t[1] + ' ' + t[2] + '</span><b>' + '●'.repeat(d) + '○'.repeat(3 - d) + '</b></div>'; }).join('');
+  const hearts = '♥'.repeat(Math.min(5, v.aff)) + '♡'.repeat(Math.max(0, 5 - v.aff));
+  v.el.innerHTML = '<div class="vnt">' + (v.kind === 'bar' ? '🍸' : '☕') + ' ' + v.name + (v.fr ? ' · avec ' + v.fr.name : '') + '<span class="vnclk">🕒 ' + clkStr() + ' · ' + vnHours(v.kind) + '</span></div><div class="vnw"><div class="vnb">' + rows + '<div class="vnm">🧍</div></div><div class="vnp"><div class="vnh2">' + fl.ico + ' ' + fl.n + '</div><div class="vna">' + fl.amb + '</div><div class="vnmu">' + sty.lab + '</div><div class="vntabs"><span class="' + (talk ? '' : 'on') + '">🍽 Commander</span><span class="' + (talk ? 'on' : '') + '">💬 Discuter</span></div><div class="vnl">' + (talk ? tops : menu) + '</div><div class="vns">' + v.line + '</div><div class="vnc">Solde : <b>' + Math.round(CAREER.cash) + ' €</b> · commandes : ' + v.orders + ' · affinité <span class="vnhe">' + hearts + '</span>' + (g.tipsy > 0 ? ' · <span class="warn">tu as bu : pas de volant !</span>' : '') + '</div></div></div><div class="vnf2"><b>↑</b> monter · <b>↓</b> descendre · <b>←→</b> choisir · <b>Entrée</b> ' + (talk ? 'parler' : 'commander') + ' · <b>C</b> ' + (talk ? 'commander' : 'discuter') + ' · <b>Échap</b> sortir</div>';
   v.mk = v.el.querySelector('.vnm'); v.dirty = false;
 }
 function vnClose(g, silent) {
-  const v = G.venue; if (!v) return; G.venue = null; v.el.style.display = 'none'; if (silent) return; sfx('back');
-  if (v.onLeave) v.onLeave(v.orders); else toast('À BIENTÔT', '', 1.4, v.name);
+  const v = G.venue; if (!v) return; G.venue = null; v.el.style.display = 'none'; vaStop(); if (silent) return; sfx('back');
+  if (v.onLeave) v.onLeave(v.orders, v.aff); else toast('À BIENTÔT', '', 1.4, v.name);
 }
 function vnTick(g, W, dt) {
-  const v = G.venue; v.t += dt; const ly = Input.raw.ly, rx = Input.raw.lx;
+  const v = G.venue; v.t += dt; const ly = Input.raw.ly;
   let mv = (keyEdge('ArrowDown') || keyEdge('KeyS') || padBtn(13) ? -1 : 0) + (keyEdge('ArrowUp') || keyEdge('KeyW') || padBtn(12) ? 1 : 0);
   if (ly < -0.6 && v.ly >= -0.6) mv = 1; else if (ly > 0.6 && v.ly <= 0.6) mv = -1; v.ly = ly;
   const sx = (keyEdge('ArrowRight') || keyEdge('KeyD') || padBtn(15) ? 1 : 0) - (keyEdge('ArrowLeft') || keyEdge('KeyA') || padBtn(14) ? 1 : 0);
   if (keyEdge('Escape') || keyEdge('Backspace') || padBtn(1) || keyEdge('KeyJ')) { vnClose(g); return; }
+  if (keyEdge('KeyC') || keyEdge('Tab') || padBtn(3)) { v.mode = v.mode === 'talk' ? 'menu' : 'talk'; v.dirty = true; sfx('tick'); }
   if (v.mv > 0) v.mv -= dt;
-  else if (mv) { const n = clamp(v.cur + mv, 0, 3); if (n !== v.cur) { v.cur = n; v.sel = 0; v.mv = 0.85; sfx('slide'); toast(mv > 0 ? 'TU MONTES' : 'TU DESCENDS', '', 0.8, VN_FL[n].n); v.line = '<span class="dim">' + (mv > 0 ? 'Tu montes l’escalier…' : 'Tu descends l’escalier…') + '</span>'; v.dirty = true; v.arr = true; } else { sfx('nope'); } }
+  else if (mv) { const n = clamp(v.cur + mv, 0, 3); if (n !== v.cur) { v.cur = n; v.sel = 0; v.mv = 0.85; sfx('slide'); toast(mv > 0 ? 'TU MONTES' : 'TU DESCENDS', '', 0.8, VN_FL[n].n); v.line = '<span class="dim">' + (mv > 0 ? 'Tu montes l’escalier…' : 'Tu descends l’escalier…') + '</span>'; v.dirty = true; v.arr = true; } else sfx('nope'); }
   if (v.mv <= 0 && v.arr) { v.arr = false; vnArrive(g); }
-  if (sx && v.mv <= 0) { const m = VN_FL[v.cur].menu; v.sel = (v.sel + sx + m.length) % m.length; v.dirty = true; sfx('tick'); }
+  if (sx && v.mv <= 0) { if (v.mode === 'talk') v.tsel = (v.tsel + sx + VN_TOPICS.length) % VN_TOPICS.length; else { const m = VN_FL[v.cur].menu; v.sel = (v.sel + sx + m.length) % m.length; } v.dirty = true; sfx('tick'); }
   if (v.mv <= 0 && (keyEdge('Enter') || keyEdge('Space') || padBtn(0))) {
-    const it = VN_FL[v.cur].menu[v.sel];
-    if (CAREER.cash < it[1]) { toast('PAS ASSEZ D’ARGENT', '', 1.2, it[0] + ' · ' + it[1] + ' €'); sfx('nope'); }
-    else {
-      CAREER.cash -= it[1]; v.orders++; saveCareer(); sfx('coffee');
-      if (it[2]) { g.tipsy = (g.tipsy || 0) + 30; v.drunk++; } else g.bst = 1;
-      const who = v.fr ? v.fr.name : 'Le serveur', say = it[2] ? (v.fr ? 'À ta santé ! Mais ne prends pas le volant après, d’accord ?' : 'À votre santé ! Et pas de volant après, hein.') : (v.fr ? 'Excellent choix, ' + it[0].toLowerCase() + ' ! Ça fait du bien.' : 'Et un ' + it[0].toLowerCase() + ', voilà !');
-      v.line = '<b>' + who + '</b> « ' + say + ' »'; v.dirty = true; VO.say(say, 'vno', 0.2); toast(it[0].toUpperCase(), '', 1.2, '−' + it[1] + ' € · ' + (it[2] ? 'attention à l’alcool' : 'endurance pleine'));
+    if (v.mode === 'talk') {
+      const t = VN_TOPICS[v.tsel], text = vnTalk(g, W, v, t[0]), who = v.fr ? v.fr.name : v.bar.name + ', le serveur'; v.line = '<b>' + who + '</b> « ' + text + ' »'; v.dirty = true; VO.say(text, 'vnt', 0.1); sfx('tick');
+    } else {
+      const it = VN_FL[v.cur].menu[v.sel];
+      if (CAREER.cash < it[1]) { toast('PAS ASSEZ D’ARGENT', '', 1.2, it[0] + ' · ' + it[1] + ' €'); sfx('nope'); }
+      else {
+        CAREER.cash -= it[1]; v.orders++; saveCareer(); sfx('coffee'); if (it[2]) { g.tipsy = (g.tipsy || 0) + 30; v.drunk++; } else g.bst = 1;
+        const who = v.fr ? v.fr.name : v.bar.name + ', le serveur', say = it[2] ? (v.fr ? 'À ta santé ! Mais ne prends pas le volant après, d’accord ?' : 'À votre santé ! Et pas de volant après, hein.') : (v.fr ? 'Excellent choix, ' + it[0].toLowerCase() + ' ! Ça fait du bien.' : 'Et un ' + it[0].toLowerCase() + ', voilà !');
+        v.line = '<b>' + who + '</b> « ' + say + ' »'; v.dirty = true; VO.say(say, 'vno', 0.2); toast(it[0].toUpperCase(), '', 1.2, '−' + it[1] + ' € · ' + (it[2] ? 'attention à l’alcool' : 'endurance pleine'));
+      }
     }
   }
+  /* fermeture du bar : le serveur te met dehors poliment */
+  if (!vnOpenNow(v.kind)) { toast('ON FERME', '', 2, v.name); VO.say('Désolé, nous fermons. À demain !', 'vnc', 1); vnClose(g); return; }
   if (v.dirty) vnRender(g);
-  v.fy += (v.cur - v.fy) * Math.min(1, dt * 6);
-  if (v.mk) v.mk.style.top = ((3 - v.fy) * 64 + 14) + 'px';
+  v.fy += (v.cur - v.fy) * Math.min(1, dt * 6); if (v.mk) v.mk.style.top = ((3 - v.fy) * 64 + 14) + 'px';
 }
-/* conduite sous alcool + léger tangage de la caméra tant que dure l'effet */
 function vnDrunk(g, W, dt) {
   if (!(g.tipsy > 0)) return; g.tipsy = Math.max(0, g.tipsy - dt); const k = Math.min(1, g.tipsy / 10);
   if (g.kind === 'foot') g.yaw += Math.sin(G.t * 1.9) * 0.22 * dt * k; else if (g.kind === 'car' && Math.hypot(g.vx || 0, g.vz || 0) > 7) { g.yaw += Math.sin(G.t * 1.6) * 0.18 * dt * k; if (g.tipsy > 1) gInfr(g, 'alcool', 'Conduite sous l’emprise de l’alcool', 300, 6, 'tu as bu au bar', 25); }
   if (g.tipsy <= 0) toast('TU AS DESSAOÛLÉ', '', 1.4, 'tu peux reprendre le volant');
+}
+/* ============================ HORLOGE DU JEU (1 min réelle = 10 min de jeu) · cycle jour/nuit · enseignes ============================ */
+const CLK = { h: 12, day: 1, el: null, last: '' };
+const CLK_KEYS = [[0, 'nuit'], [5, 'nuit'], [7, 'dore'], [9, 'jour'], [17, 'jour'], [19, 'dore'], [21, 'nuit'], [24, 'nuit']];
+function clkReset() {
+  const d = new Date(); CLK.day = 1; CLK.h = S.time === 'cycle' ? d.getHours() + d.getMinutes() / 60 : ({ dore: 18.6, jour: 12.5, nuit: 23.2 }[S.time] || 12);
+}
+function clkTick(dt) { CLK.h += dt * 10 / 3600; if (CLK.h >= 24) { CLK.h -= 24; CLK.day++; } clkUI(true); }
+const clkStr = () => { const m = Math.floor(CLK.h * 60), hh = Math.floor(m / 60) % 24, mm = m % 60; return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
+const clkPeriod = () => { const h = CLK.h; return h < 5 ? 'nuit' : h < 8 ? 'aube' : h < 12 ? 'matin' : h < 14 ? 'midi' : h < 18 ? 'après-midi' : h < 21 ? 'soirée' : 'nuit'; };
+function clkIs(p) { if (S.time !== 'cycle') return S.time === p; const h = CLK.h; return p === 'nuit' ? (h < 6 || h >= 20.5) : p === 'dore' ? ((h >= 6 && h < 8.5) || (h >= 18 && h < 20.5)) : (h >= 8.5 && h < 18); }
+function clkUI(show) {
+  let el = CLK.el; if (!el) { el = CLK.el = document.createElement('div'); el.id = 'clk'; (H.hud.parentNode || document.body).appendChild(el); }
+  if (!show) { el.style.display = 'none'; return; } const s = clkStr() + '|' + CLK.day + '|' + S.time; el.style.display = 'block'; if (s === CLK.last) return; CLK.last = s;
+  const h = Math.floor(CLK.h), ic = h < 6 || h >= 21 ? '🌙' : h < 8 || h >= 18 ? '🌇' : '☀️'; el.innerHTML = ic + ' <b>' + clkStr() + '</b> <span>' + clkPeriod() + ' · jour ' + CLK.day + (S.time === 'cycle' ? '' : ' · ambiance fixe') + '</span>';
+}
+const clkLerp = (a, b, t) => (Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : typeof a === 'number' ? a + (b - a) * t : a);
+function clkLight() {
+  if (S.time !== 'cycle') return LIGHTS[S.time] || LIGHTS.dore;
+  const h = CLK.h; let i = 0; while (i < CLK_KEYS.length - 2 && h >= CLK_KEYS[i + 1][0]) i++;
+  const [h0, n0] = CLK_KEYS[i], [h1, n1] = CLK_KEYS[i + 1], u = clamp((h - h0) / (h1 - h0), 0, 1), t = u * u * (3 - 2 * u), A = LIGHTS[n0], B = LIGHTS[n1], o = {};
+  for (const k in A) o[k] = k === 'name' ? (t < 0.5 ? A.name : B.name) : clkLerp(A[k], B[k], t); o.sunDir = V.norm(o.sunDir); return o;
+}
+/* ouvert ? café 6 h → 23 h 30, bar 17 h → 4 h */
+function vnOpenNow(kind) { const h = CLK.h; return kind === 'bar' ? (h >= 17 || h < 4) : (h >= 6 && h < 23.5); }
+const vnHours = (kind) => (kind === 'bar' ? 'ouvert de 17 h à 4 h' : 'ouvert de 6 h à 23 h 30');
+/* enseignes lumineuses des cafés et bars (éteintes quand c'est fermé) */
+function vnDraws(W, cam, out) {
+  const L = W.gm && W.gm.poi; if (!L) return; if (!GM.ready) gmInit();
+  for (const q of L) {
+    if (!VN_RE.test(q.n)) continue; if (Math.hypot(q.fx - cam.pos[0], q.fz - cam.pos[2]) > 230) continue;
+    const bar = /^Bar |Pub|Karaok/.test(q.n), open = vnOpenNow(bar ? 'bar' : 'cafe'), tint = bar ? [1, 0.18, 0.62] : [1, 0.62, 0.2], sd = q.sd || 'n', ns = sd === 'n' || sd === 's', dir = sd === 'n' || sd === 'w' ? -1 : 1, gl = open ? 3.4 : 0.15;
+    const x = ns ? q.fx : q.fx + dir * 0.9, z = ns ? q.fz + dir * 0.9 : q.fz, y = 3.7;
+    out.push({ mesh: GM.cube, model: M4.basisModel([x, y, z], [ns ? 0.09 : 1.3, 0, 0], [0, 0.7, 0], [0, 0, ns ? 1.3 : 0.09]), tint: open ? tint : [0.25, 0.22, 0.22], glowK: gl });
+    out.push({ mesh: GM.cube, model: M4.basisModel([x, y + 0.95, z], [ns ? 0.06 : 0.9, 0, 0], [0, 0.1, 0], [0, 0, ns ? 0.9 : 0.06]), tint: open ? [1, 1, 0.9] : [0.2, 0.2, 0.2], glowK: open ? 2.2 : 0 });
+    out.push({ mesh: GM.cube, model: M4.basisModel([ns ? q.fx : q.fx + dir * 0.45, 3.2, ns ? q.fz + dir * 0.45 : q.fz], [ns ? 1.7 : 0.06, 0, 0], [0, 0.42, 0], [0, 0, ns ? 0.06 : 1.7]), tint: open ? tint : [0.22, 0.2, 0.2], glowK: open ? 2.6 : 0.1 });
+    out.push({ mesh: GM.cube, model: M4.basisModel([ns ? q.fx : q.fx + dir * 0.3, 2.45, ns ? q.fz + dir * 0.3 : q.fz], [ns ? 2.4 : 0.5, 0, 0], [0, 0.07, 0], [0, 0, ns ? 0.5 : 2.4]), tint: open ? [tint[0] * 0.8, tint[1] * 0.8, tint[2] * 0.8] : [0.2, 0.18, 0.18], glowK: open ? 1.1 : 0 });
+  }
 }
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
@@ -5296,6 +5397,7 @@ function respawn(manual) {
 
 /* ---------- départ d'une partie ---------- */
 async function launch() {
+  clkReset();
   if (G.loading) return; G.loading = true; Aud.init(); if (!Music.timer && !(Music.el && !Music.el.paused)) Music.start(); saveS(); setMsg('');
   H.load.style.display = 'flex'; H.loadtxt.textContent = S.map === 'reel' ? 'Connexion à OpenStreetMap…' : 'Construction du monde…'; $('#loadcancel').style.display = S.map === 'reel' ? '' : 'none'; G.abort = new AbortController(); await nextFrame(); await nextFrame();
   let w, fb = '';
@@ -5456,6 +5558,7 @@ const GO_LBL = { drone: ['Décoller', '🚁', 'Décoller ici'], oiseau: ['Prendr
 const goLbl = () => GO_LBL[S.move] || GO_LBL.drone;
 function toggleMode() { if (G.auto) { setAuto(false, 'COMMANDE MANUELLE'); return; } S.mode = S.mode === 'acro' ? 'angle' : 'acro'; if (S.mode === 'angle') { const f = Q.rot(D.q, [0, 0, -1]); if (Math.hypot(f[0], f[2]) > 0.2) D.psi = Math.atan2(-f[0], -f[2]); } saveS(); toast(S.mode === 'acro' ? 'ACRO' : 'ANGLE', '', 0.7); }
 function updateGame(dt) {
+  clkTick(dt);
   if (G.gm) { gmUpdate(dt); return; }
   const W = G.world; let c = readControls(dt);
   G.obs = []; trafficTick(W, dt); for (const t of W.trains) t.update(dt); if (W.rc) rcTick(W, dt);
@@ -5511,11 +5614,11 @@ function updateCamera(dt) {
 /* ---------- rendu ---------- */
 function renderFrame(cam, fxExtra) {
   WX.frame(cam);
-  const W = G.world, L0 = LIGHTS[S.time] || LIGHTS.dore, fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk })), aspect = R.W / R.H;
+  const W = G.world, L0 = clkLight(), fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk })), aspect = R.W / R.H;
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
   if (W.stream) W.stream(cam.pos[0], cam.pos[2], 2);
   const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) for (const d of t.draws) draws.push(d); WX.draws(draws);
-  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
+  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
   if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
     for (let i = G.gi; i < Math.min(W.gates.length, G.gi + 4); i++) {
       const g = W.gates[i], right = V.norm(V.cross([0, 1, 0], g.n)), up = V.cross(g.n, right), r = g.r, k = i - G.gi;
@@ -5566,7 +5669,7 @@ const OPT = {
   boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['tlong', 'Très long (10 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
   boostm: [['maintenir', 'Maintenir le bouton B'], ['bascule', 'Appuyer pour activer / couper']], boostfx: [['oui', 'Oui (flammes, traits de vitesse)'], ['non', 'Non']],
   map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['reel', 'Lieu réel — OpenStreetMap']],
-  race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['dore', 'Heure dorée'], ['jour', 'Plein jour'], ['nuit', 'Nuit néon']],
+  race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['cycle', 'Cycle jour / nuit (1 min = 10 min)'], ['dore', 'Heure dorée (fixe)'], ['jour', 'Plein jour (fixe)'], ['nuit', 'Nuit néon (fixe)']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
   fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
   auto: [['oui', 'Oui'], ['non', 'Non']], aa: [['oui', 'Oui (MSAA ×4)'], ['non', 'Non']], bloom: [[0, 'Aucun'], [0.3, 'Doux'], [0.55, 'Normal'], [0.9, 'Fort'], [1.4, 'Intense']],
@@ -5704,6 +5807,7 @@ function loop(now) {
   if (G.loading && G.abort && (padBtn(1) || keyEdge('Escape'))) G.abort.abort();
   try {
     if (G.phase === 'menu' || G.phase === 'pause') {
+      clkUI(false);
       if (WM.open) { WM.update(dt); WM.draw(now); } else updateMenu(dt); Aud.update(0, 0, false); Amb.silence(); if (G.gm) Eng.stop(); Music.update(dt, 0, 'menu', false); if (G.phase === 'menu') { if (G.gm) gmStop(); G.obs = []; trafficTick(G.world, dt); for (const t of G.world.trains) t.update(dt); }
       if (G.phase === 'menu') { const mc = G.world.menuCam(G.t); renderFrame({ pos: mc.pos, basis: lookAt(mc.pos, mc.target), fov: 78 * D2R, speed: 20 }, { fish: 0.2 }); }
       else if (G.cam) renderFrame(G.cam);
