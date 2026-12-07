@@ -137,7 +137,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Manette</b> · stick gauche : gaz + lacet<br>stick droit : tangage + roulis · <b>A</b> figure · <b>B</b> boost · <b>Y</b> atterrissage auto · <b>Retour</b> ANGLE ⇄ ACRO</div>
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
-      <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
+      <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>A</b> ou <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
       <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus ou d’un train : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>T</kbd> pour descendre · permis requis pour le train</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
@@ -220,7 +220,7 @@ const DEFAULTS = {
   invp: 'oui', invt: 'non', vibon: 'oui', country: '', ambv: 1, vib: 1, vibm: 'oui', sfx: 1, amb: 'oui', alarm: 'oui', uis: 'oui',
   map: 'gare', race: 'course', time: 'dore', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
-  cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
+  cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
   move: 'drone', dcam: 'fpv', quest: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
@@ -3234,6 +3234,12 @@ function sigDraws(W, cam, out) {
         const px = i * P + sx * (RW / 2 + 0.8), pz = j * P + sz * (RW / 2 + 0.8), x = ax === 'ns' ? px : px + sx * 0.27, z = ax === 'ns' ? pz + sz * 0.235 : pz, sxs = ax === 'ns' ? 0.3 : 0.07, szs = ax === 'ns' ? 0.07 : 0.3;
         out.push({ mesh: GM.cube, model: M4.basisModel([x, 6.4 + dy, z], [sxs, 0, 0], [0, 0.3, 0], [0, 0, szs]), tint: col, glowK: 3.2 });
       }
+      /* feux piétons : « bonhomme » vert les 12 premières secondes du vert, clignotant ensuite, rouge sinon */
+      { const inf = W.sigInfo(i, j, ax), ps = inf[0] === 'g' ? (inf[1] < 12 || ((G.t * 3) | 0) % 2 ? 'g' : 'o') : 'r';
+        if (ps !== 'o') for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+          const px = i * P + sx * (RW / 2 + 0.8), pz = j * P + sz * (RW / 2 + 0.8), x = ax === 'ns' ? px - sx * 0.22 : px, z = ax === 'ns' ? pz : pz - sz * 0.22, yy = ps === 'r' ? 2.95 : 2.6;
+          out.push({ mesh: GM.cube, model: M4.basisModel([x, yy, z], [ax === 'ns' ? 0.05 : 0.18, 0, 0], [0, 0.22, 0], [0, 0, ax === 'ns' ? 0.18 : 0.05]), tint: ps === 'g' ? GM.SG.g : GM.SG.r, glowK: 3 });
+        } }
     }
   }
 }
@@ -3290,6 +3296,7 @@ function pedsTick(W, dt) {
   if (!W.peds) return; const { P, N } = W.city; G.crossObs = [];
   for (const p of W.peds) {
     if (p.st === 'down') { p.dn -= dt; if (p.dn <= 0) { p.st = 'walk'; p.t = 0; } pedPlace(W, p, 0); continue; }
+    if (p.chatT > 0) { p.chatT -= dt; p.vx = p.vz = 0; p.box.v = [0, 0, 0]; pedPlace(W, p, 0); if (p.face !== undefined) p.yaw = p.face; if (p.chatT <= 0) p.face = undefined; continue; }
     if (p.st === 'wait') { if (pedAllowed(W, p)) p.st = 'walk'; else { pedPlace(W, p, 0); p.vx = p.vz = 0; p.box.v = [0, 0, 0]; continue; } }
     const A = pedPos(p.a, P), B = pedPos(p.b, P), L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; p.t += p.spd * (p.kind === 'cross' ? 1.28 : 1) * dt / L; p.ph += p.spd * dt * 4.2;
     if (p.t >= 1) { const prev = p.a; p.a = p.b; const nx = pedNext(p.a, N, p.rand, prev); p.b = nx[0]; p.kind = nx[2]; p.t = 0; if (!pedAllowed(W, p)) p.st = 'wait'; }
@@ -3332,7 +3339,7 @@ function gInput(kind) {
   if (kind === 'bird') { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.py = clamp((r.ly + kd('ArrowDown') - kd('ArrowUp')) * inv, -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW')), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS')), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
   else if (kind === 'foot') { c.mx = clamp(r.lx + kd('KeyD') - kd('KeyA'), -1, 1); c.my = clamp(-r.ly + kd('KeyW') - kd('KeyS'), -1, 1); c.lx = clamp(r.rx + kd('ArrowRight') - kd('ArrowLeft'), -1, 1); c.ly = clamp((-r.ry + kd('ArrowUp') - kd('ArrowDown')) * inv, -1, 1); }
   else { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW', 'ArrowUp'), Math.max(0, -r.ly)), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS', 'ArrowDown'), Math.max(0, r.ly)), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
-  c.padX = padBtn(2); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || padBtn(11) || keyEdge('KeyC');
+  c.padX = padBtn(2); c.padA = padBtn(0); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || padBtn(11) || keyEdge('KeyC');
   c.sl = padBtn(14) || keyEdge('KeyZ'); c.sr = padBtn(15) || keyEdge('KeyX'); c.hz = padBtn(13) || keyEdge('KeyG'); c.lt = padBtn(12) || keyEdge('KeyL'); c.use = padBtn(10) || keyEdge('KeyT') || (kind === 'foot' && padBtn(2));
   return c;
 }
@@ -3340,7 +3347,7 @@ function gInput(kind) {
 /* ---------- démarrage ---------- */
 function gmStart(w) {
   gmInit(); const info = w.gm || (w.gm = gGeneric(w)), mode = GSPEC[S.move] ? S.move : 'voiture', sp = GSPEC[mode], foot = sp.kind === 'foot', s0 = foot ? info.spawn.foot : info.spawn.veh;
-  if (w.city && !w.peds) makePeds(w, 80);
+  if (w.city && !w.peds) makePeds(w, 80); if (!w.city && !w.talkers) gSeedTalkers(w, info);
   const g = G.gm = { mode, spec: sp, kind: sp.kind, p: [s0.x, 0, s0.z], yaw: s0.yaw, vx: 0, vz: 0, vy: 0, steer: 0, pitch: 0, look: 0, camYaw: s0.yaw, onGround: true, jumps: 0, salto: 0, walkD: 0, stepD: 0, bob: 0, bst: 1, boostOn: false, boostTog: false, bstDelay: 0, bfov: 0, dmg: 0, spd: 0, slip: 0, drift: 0, driftT: 0, spawn: s0, info, q: null, nextQ: 1.5, speedT: 0, wrongT: 0, roadT: 0, cool: {}, infr: 0, brake: 0, pp: null, flash: 0, lastRoll: 0, camP: null, trip: 0 };
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
@@ -3388,8 +3395,8 @@ function gCarStep(g, W, h, c) {
   if (c.thr > 0.02) { if (vf < -0.5) a = sp.brake * c.thr; else a = (sp.acc + (g.boostOn ? BOOST_ACC() * (sp.cyc ? 0.06 : 0.2) : 0)) * c.thr * clamp(1 - Math.pow(Math.max(0, vf) / vmax, 2.2), 0, 1); }
   if (c.brk > 0.02) { if (vf > 0.6) a -= sp.brake * c.brk; else if (c.thr < 0.02) a = -sp.rev * c.brk * clamp(1 - Math.pow(-vf / 10, 2), 0, 1); }
   if (c.thr < 0.02 && c.brk < 0.02) a -= Math.sign(vf) * Math.min(Math.abs(vf) / h, 1.5 + Math.abs(vf) * 0.03);
-  a -= 0.0009 * vf * Math.abs(vf); vf += a * h; g.brake = c.brk > 0.1 && vf > 0.3 ? 1 : 0;
-  const hb = c.hb && S.abtn !== 'off' && !sp.cyc; if (hb) vf *= Math.exp(-0.4 * h); vs *= Math.exp(-(hb ? 1.5 : 8.5) * h);
+  a -= 0.0009 * vf * Math.abs(vf); if (WX.wet < 1) a *= 0.55 + 0.45 * WX.wet; vf += a * h; g.brake = c.brk > 0.1 && vf > 0.3 ? 1 : 0;
+  const hb = c.hb && S.abtn !== 'off' && !sp.cyc; if (hb) vf *= Math.exp(-0.4 * h); vs *= Math.exp(-(hb ? 1.5 : 8.5 * WX.wet) * h);
   const lim = sp.steer / (1 + Math.pow(Math.abs(vf) / sp.ls, 2)); g.steer += (c.sx * lim - g.steer) * Math.min(1, 9 * h);
   let om = (vf / (sp.len * 0.62)) * Math.tan(g.steer); if (hb && Math.abs(vf) > 5) om *= 1.55; om = clamp(om, -2.4, 2.4);
   g.vx = f[0] * vf + r[0] * vs; g.vz = f[1] * vf + r[1] * vs; g.yaw -= om * h; g.p[0] += g.vx * h; g.p[2] += g.vz * h; g.p[1] = W.ground(g.p[0], g.p[2]); g.slip = Math.abs(vs) + (hb && Math.abs(vf) > 6 ? 4 : 0); g.vf = vf;
@@ -3430,7 +3437,7 @@ function gCamera(g, W, dt) {
 
 /* ---------- dessin : joueur, balises de quête, lanternes, piétons ---------- */
 function gmDraws(W, cam, out) {
-  const g = G.gm; pedDraws(W, cam, out); if (!g) return; gParkedDraws(W, cam, out); gTrafficLamps(W, cam, out);
+  const g = G.gm; pedDraws(W, cam, out); gTalkDraws(W, cam, out); if (!g) return; gParkedDraws(W, cam, out); gTrafficLamps(W, cam, out);
   if (g.kind === 'car') gLampsDraw(g, W, out);
   if (g.kind === 'train') return;
   if (g.kind === 'bird') { if (g.show) gBirdDraw(g, W, out); }
@@ -3605,7 +3612,7 @@ function gmUpdate(dt) {
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
-  trafficTick(W, dt); pedsTick(W, dt);
+  trafficTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
   for (let i = 0; i < n; i++) { let o; if (bird) { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
@@ -4000,6 +4007,7 @@ function gFindTarget(g, W) {
   let best = null, bd = 1e9; const px = g.p[0], pz = g.p[2];
   const offer = (d, t) => { if (d < bd) { bd = d; best = t; } };
   if (W.parked) for (const p of W.parked) { const d = Math.hypot(p.x - px, p.z - pz); if (d < 3.6) offer(d, { src: 'parked', ref: p, vk: p.kind, id: p.id, speed: 0, x: p.x, z: p.z, name: VWORD[p.kind], d }); }
+  gPedTargets(W, px, pz, offer);
   for (const t of W.trains) {
     if (t.owned || t.plane) continue;
     if (t.road && t.cars.length === 1) { const b = t.cars[0].box; if (!b) continue; const d = Math.hypot(b.c[0] - px, b.c[2] - pz); if (d < 5.2) offer(d, { src: 'traffic', ref: t, vk: t.cars[0].kind || 'car', id: ((t.s * 10) | 0) + 1000, speed: Math.abs(t.speed), x: b.c[0], z: b.c[2], name: VWORD[t.cars[0].kind || 'car'], d }); }
@@ -4062,12 +4070,13 @@ function gInteract(g, W, c, dt) {
     if (W.parked) for (let i = W.parked.length - 1; i >= 0; i--) { const p = W.parked[i]; if (p.tmp && gOnLane(W, p.x, p.z) && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 60) gParkRemove(W, p); }
     const tg = gFindTarget(g, W);
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
+    if (tg.src === 'ped') { gHint('<b>X</b> / <b>T</b> : saluer ' + tg.name + (g.chat && g.chat.ref === tg.ref && G.t - g.chat.t < 9 ? '<br><span class="warn">encore : continuer la conversation</span>' : '')); if (c.use) gTalk(g, W, tg); return; }
     const stopped = tg.speed <= 2.5; gHint('<b>T</b> / <b>X</b> : demander à conduire ' + tg.name + (stopped ? '' : ' <span class="dim">(en mouvement)</span>') + (g.ask && g.ask.offer && G.t - g.ask.t < 6 ? '<br><span class="warn">encore une fois : proposer de payer</span>' : ''));
     if (c.use) { const again = g.ask && g.ask.offer && g.ask.tg.ref === tg.ref && G.t - g.ask.t < 6.5; gAsk(g, W, tg, !!again); }
     return;
   }
-  const stopped = g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6; gHint(stopped && g.kind !== 'bird' ? '<span class="dim"><b>X</b> / <b>T</b> / <b>L3</b> : descendre</span>' : '');
-  if (c.use || (c.padX && stopped)) gExit(g, W);
+  const stopped = g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6; gHint(stopped && g.kind !== 'bird' ? '<span class="dim"><b>A</b> / <b>X</b> / <b>T</b> : descendre</span>' : '');
+  if (c.use || ((c.padX || c.padA) && stopped)) gExit(g, W);
 }
 function gHint(t) { if (!HX.hint) return; const h = S.hud === 'oui' ? t : ''; setTxt(HX.hint, h); const o = h ? 1 : 0; if (HX.hint._o !== o) { HX.hint._o = o; HX.hint.style.opacity = o; } }
 
@@ -4099,6 +4108,192 @@ function gTrainCamera(g, W, dt) {
   else { g.camYaw += wrapA(g.yaw + g.look - g.camYaw) * Math.min(1, 3 * dt); const cf = fwdOf(g.camYaw), dist = sp.cd + spd * 0.06; pos = [g.p[0] - cf[0] * dist, g.p[1] + sp.ch + 1.5, g.p[2] - cf[1] * dist]; aim = [g.p[0] + cf[0] * 14, g.p[1] + 2.4, g.p[2] + cf[1] * 14]; fov = 68 + clamp(spd * 0.2, 0, 14); g.show = true; }
   G.cam = { pos, basis: lookAt(pos, aim), fov: fov * D2R, speed: spd };
 }
+/* ============================ VIE EN VILLE : passants, saluer, dialoguer avec l'IA ============================ */
+const CHAT_NAMES = ['Léa', 'Hugo', 'Inès', 'Karim', 'Camille', 'Noah', 'Sofia', 'Mathis', 'Yasmine', 'Lucas', 'Chloé', 'Théo', 'Anaïs', 'Malik', 'Jade', 'Rayan', 'Manon', 'Elias', 'Nora', 'Tom'];
+let g_pedId = 0;
+const cpick = (a) => a[(Math.random() * a.length) | 0];
+function gPedName(p) { if (!p.id) p.id = ++g_pedId * 97 + 13; return p.name || (p.name = CHAT_NAMES[p.id % CHAT_NAMES.length]); }
+
+/* passants « décor » sur les cartes sans grille urbaine : ils flânent près des lieux d'intérêt */
+function gSeedTalkers(W, info) {
+  W.talkers = []; const poi = (info && info.poi) || [], rnd = rng(2024);
+  for (let k = 0; k < Math.min(10, poi.length * 2); k++) {
+    const q = poi[k % poi.length], a = rnd() * TAU, r = 2.2 + rnd() * 3.5, x = q.fx + Math.cos(a) * r, z = q.fz + Math.sin(a) * r; if (!gFree(W, x, z, 0.9)) continue;
+    const box = { type: 'box', c: [x, W.ground(x, z) + 0.9, z], h: [0.3, 0.9, 0.3], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], v: [0, 0, 0], ped: null };
+    const p = { kind: 'talker', x, z, hx: x, hz: z, vx: 0, vz: 0, yaw: rnd() * TAU, ph: rnd() * 6, st: 'walk', dn: 0, tint: PEDTINT[(rnd() * PEDTINT.length) | 0], box, w: rnd() * TAU, sp: 0.35 + rnd() * 0.3, chatT: 0 }; box.ped = p; W.moving.push(box); W.talkers.push(p);
+  }
+}
+function gTalkTick(W, dt) {
+  if (!W.talkers) return;
+  for (const p of W.talkers) {
+    if (p.st === 'down') { p.dn -= dt; p.box.c = [p.x, -80, p.z]; if (p.dn <= 0) { p.st = 'walk'; p.box.c = [p.x, W.ground(p.x, p.z) + 0.9, p.z]; } continue; }
+    if (p.chatT > 0) { p.chatT -= dt; p.vx = p.vz = 0; p.box.v = [0, 0, 0]; if (p.face !== undefined) p.yaw = p.face; if (p.chatT <= 0) p.face = undefined; continue; }
+    p.w += dt * p.sp * 0.5; const x = p.hx + Math.cos(p.w) * 1.8, z = p.hz + Math.sin(p.w * 1.3) * 1.4, dx = x - p.x, dz = z - p.z; p.vx = dt > 0 ? dx / dt : 0; p.vz = dt > 0 ? dz / dt : 0; p.x = x; p.z = z;
+    if (Math.hypot(dx, dz) > 1e-4) p.yaw = Math.atan2(-dx, -dz); p.ph += dt * 3; p.box.c = [x, W.ground(x, z) + 0.9, z]; p.box.v = [p.vx, 0, p.vz];
+  }
+}
+function gTalkDraws(W, cam, out) {
+  if (!W.talkers) return; if (!GM.ready) gmInit(); const cx = cam.pos[0], cz = cam.pos[2];
+  for (const p of W.talkers) {
+    const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 22000) continue; const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), moving = Math.hypot(p.vx, p.vz) > 0.1, bob = moving ? Math.abs(Math.sin(p.ph)) * 0.04 : 0;
+    if (p.st === 'down') out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.16, p.z], [r[0], 0, r[1]], [f[0], 0, f[1]], [0, 1, 0]), tint: p.tint });
+    else out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.1 + bob, p.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: p.tint });
+  }
+}
+/* proposés à gFindTarget : passants de la grille (W.peds) et flâneurs (W.talkers) */
+function gPedTargets(W, px, pz, offer) {
+  for (const L of [W.peds, W.talkers]) if (L) for (const p of L) {
+    if (p.st === 'down') continue; const d = Math.hypot(p.x - px, p.z - pz); if (d < 3.2) offer(d + 0.6, { src: 'ped', ref: p, vk: 'ped', id: (p.id || (p.id = ++g_pedId * 97 + 13)), speed: 0, x: p.x, z: p.z, name: gPedName(p), d });
+  }
+}
+/* ----- dialogue ----- */
+const DIRW = ['tout droit', 'à ta droite', 'derrière toi', 'à ta gauche'];
+function gDirWord(g, x, z) { const dx = x - g.p[0], dz = z - g.p[2], f = fwdOf(g.yaw), r = rgtOf(g.yaw), a = dx * f[0] + dz * f[1], b = dx * r[0] + dz * r[1]; return Math.abs(a) > Math.abs(b) ? (a > 0 ? DIRW[0] : DIRW[2]) : (b > 0 ? DIRW[1] : DIRW[3]); }
+function gWeatherChat() {
+  const k = WX.kind; return { pluie: ['Avec cette pluie, j’ai oublié mon parapluie…', 'Il pleut, mais j’aime bien cette odeur de trottoir mouillé.'], orage: ['Cet orage me fait sursauter à chaque éclair !'], neige: ['Il neige ! J’adore ça, même si on glisse partout.', 'La neige, c’est joli… sauf pour conduire.'], brume: ['On n’y voit pas à vingt mètres, ce brouillard…'], tempete: ['Quel vent ! Accroche-toi à ton chapeau.'], tornade: ['Une tornade ! Fuis, ce n’est pas un jeu !', 'Tu as vu l’entonnoir ? Éloigne-toi vite !'], nuageux: ['Le ciel est bien gris aujourd’hui.'] }[k] || (S.time === 'nuit' ? ['Il se fait tard, tu ne rentres pas ?'] : ['Belle journée, non ?', 'Le temps est parfait pour une balade.']);
+}
+function gChatLine(g, W, p, tr, stage) {
+  const friendly = tr.kind > 0.55, wary = tr.wary > 0.62, name = gPedName(p);
+  if (stage === 1) {
+    const hi = friendly ? ['Bonjour ! Ça fait plaisir de croiser un sourire.', 'Salut toi ! Tu te promènes ?', 'Hé, bonjour ! Moi c’est ' + name + '.'] : wary ? ['Euh… bonjour. Je suis un peu pressé(e).', 'Oui ? Qu’est-ce que vous voulez ?'] : ['Bonjour.', 'Salut. Je peux t’aider ?'];
+    return { me: 'Toi : « Bonjour ! »', text: cpick(hi) + ' ' + cpick(gWeatherChat()) };
+  }
+  if (stage === 2) {
+    const poi = (g.info && g.info.poi || []).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).filter((o) => o.d > 25).sort((a, b) => a.d - b.d)[(Math.random() * 3) | 0];
+    if (!poi) return { me: 'Toi : « Tu connais le coin ? »', text: 'Désolé(e), je ne suis pas d’ici.' };
+    const d = Math.round(poi.d / 10) * 10; return { me: 'Toi : « Tu connais un endroit à voir ? »', text: (wary ? 'Hmm… ' : friendly ? 'Bien sûr ! ' : '') + poi.q.n + ' ? C’est ' + gDirWord(g, poi.q.fx, poi.q.fz) + ', à environ ' + d + ' m.' };
+  }
+  if (stage === 3) return { me: 'Toi : « Un conseil ? »', text: cpick(['Respecte les feux : les piétons passent au vert, les voitures freinent… en théorie.', 'Pour conduire un véhicule, demande poliment : certains te le prêtent, d’autres veulent un peu d’argent.', 'Un clignotant mis à temps, ça évite bien des amendes !', 'Par temps de pluie ou de neige, freine plus tôt : on glisse.', 'Les bus et les trams ont leurs arrêts. Et si tu as ton permis, tu peux demander à les conduire.', 'Si tu entends le tonnerre, rentre. Et si tu vois une tornade, cours dans l’autre sens !', 'On dit que l’aéroport laisse parfois piloter ses avions… à ceux qui ont de bons papiers.']) };
+  return { me: 'Toi : « Bonne journée ! »', text: cpick(friendly ? ['À la prochaine, ' + (CAREER.pts >= 10 ? 'bon conducteur' : 'bonne route') + ' !', 'Merci pour la discussion ! 👋'] : ['Oui, bonne journée.', 'Allez, j’y vais.']), end: true };
+}
+function gTalk(g, W, tg) {
+  const p = tg.ref, name = gPedName(p), tr = gAiTraits({ id: p.id });
+  if (p.kind === 'cross' && p.st !== 'wait' && p.t > 0.02 && p.t < 0.98) { gDialog('🤖 IA · ' + name, '« Pas le temps, je traverse ! »', '…', 'no', 2.2); sfx('nope'); return; }
+  const same = g.chat && g.chat.ref === p && G.t - g.chat.t < 9, ch = same ? g.chat : (g.chat = { ref: p, stage: 0, t: G.t }); ch.stage++; ch.t = G.t;
+  const ln = gChatLine(g, W, p, tr, ch.stage > 4 ? 4 : ch.stage); p.chatT = ln.end ? 1.5 : 10; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); if (p.st === 'wait') p.st = 'wait';
+  gDialog('🤖 IA · ' + name, '« ' + ln.text + ' »', ln.me, 'yes', 6.5); sfx('open'); if (ln.end) { g.chat = null; CAREER.chats = (CAREER.chats || 0) + 1; }
+}
+/* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
+const WXT = {
+  clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
+  pluie: { rain: 0.7, cloud: 0.8, fog: 1.7, wet: 0.82, label: '🌧 PLUIE' },
+  orage: { rain: 1, cloud: 1, fog: 2, wind: 1.4, bolt: 1, wet: 0.78, label: '⛈ ORAGE' },
+  neige: { snow: 0.85, cloud: 0.7, fog: 1.9, wet: 0.6, label: '❄ NEIGE' },
+  brume: { cloud: 0.35, fog: 3.4, label: '🌫 BROUILLARD' },
+  tempete: { rain: 0.4, cloud: 0.9, fog: 1.4, wind: 2.2, wet: 0.85, label: '💨 TEMPÊTE' },
+  tornade: { rain: 0.25, cloud: 1, fog: 1.7, wind: 1.3, bolt: 0.35, torn: 1, wet: 0.9, label: '🌪 TORNADE' },
+};
+const WX = {
+  world: null, kind: 'clair', cfg: WXT.clair, wet: 1, cv: null, cx: null, info: null, drops: [], flakes: [], flash: 0, boltT: 9, thunder: [], wdir: 0, last: 0, tor: null, tmesh: null, au: null, tt: 0, warnT: 0,
+  setup(w) {
+    this.world = w; let k = S.meteo || 'clair'; if (k === 'alea') k = ['clair', 'nuageux', 'pluie', 'orage', 'neige', 'brume', 'tempete', 'tornade'][(Math.random() * 8) | 0];
+    this.kind = WXT[k] ? k : 'clair'; this.cfg = WXT[this.kind]; this.wet = this.cfg.wet || 1; this.flash = 0; this.boltT = 5 + Math.random() * 9; this.thunder = []; this.wdir = Math.random() * TAU; this.tor = null; this.warnT = 0;
+    this.drops = []; this.flakes = [];
+    for (let i = 0; i < 320; i++) this.drops.push({ x: Math.random(), y: Math.random(), v: 1.5 + Math.random() * 1.1, l: 0.025 + Math.random() * 0.045 });
+    for (let i = 0; i < 260; i++) this.flakes.push({ x: Math.random(), y: Math.random(), v: 0.08 + Math.random() * 0.2, r: 0.8 + Math.random() * 2.4, ph: Math.random() * TAU });
+    if (this.cfg.torn && w && w.spawn) {
+      const sp = w.spawn.p, a = Math.random() * TAU, B = (w.bounds || 1500) * 0.8; let x = sp[0] + Math.cos(a) * 320, z = sp[2] + Math.sin(a) * 320; x = clamp(x, -B, B); z = clamp(z, -B, B);
+      this.tor = { x, z, vx: 0, vz: 0, ang: a, t: 0 };
+    }
+    this.ui();
+  },
+  ui() {
+    if (!this.cv) {
+      const cv = this.cv = document.createElement('canvas'); cv.id = 'wx'; cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1'; const gl = document.getElementById('gl'); gl.parentNode.insertBefore(cv, gl.nextSibling); this.cx = cv.getContext('2d');
+      const hud = document.getElementById('hud'); const d = this.info = document.createElement('div'); d.id = 'wxi'; d.style.cssText = 'position:absolute;left:50%;top:2.4vh;transform:translateX(-50%);font-size:clamp(11px,1.9vh,20px);opacity:.92;white-space:nowrap'; hud.appendChild(d);
+    }
+    this.cv.style.display = this.cfg.rain || this.cfg.snow || this.cfg.bolt ? 'block' : 'none';
+  },
+  /* ----- éclairage : ciel couvert, soleil voilé, brouillard plus dense ----- */
+  light(L) {
+    const c = this.cfg.cloud || 0, fg = this.cfg.fog || 1; if (!c && fg === 1) return L;
+    const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), gray = L.night ? [0.035, 0.04, 0.06] : this.cfg.snow ? [0.62, 0.65, 0.7] : [0.42, 0.46, 0.52], sn = this.cfg.snow || 0;
+    return Object.assign({}, L, { skyTop: mix(L.skyTop, gray.map((v) => v * 0.75), c * 0.85), skyHor: mix(L.skyHor, gray, c * 0.9), fog: mix(L.fog, gray, c * 0.92), sunCol: L.sunCol.map((v) => v * (1 - 0.74 * c)), ambA: mix(L.ambA.map((v) => v * (1 + 0.2 * c)), [0.62, 0.65, 0.72], sn * 0.5), ambG: mix(L.ambG, [0.55, 0.58, 0.62], sn * 0.7), fogD: L.fogD * fg, glow: L.glow });
+  },
+  /* ----- vent (m/s²) : direction fixe qui tourne lentement, rafales ----- */
+  wind(t) { const w = this.cfg.wind || 0; if (!w) return [0, 0]; const a = this.wdir + Math.sin(t * 0.05) * 0.6, g = 0.7 + 0.3 * Math.sin(t * 0.7) + 0.25 * Math.sin(t * 2.3 + 1); return [Math.cos(a) * w * 2.6 * g, Math.sin(a) * w * 2.6 * g]; },
+  wk() { return (this.cfg.wind || 0) * 1.5; },
+  /* ----- tornade : entonnoir ----- */
+  torR(y) { return 5 + 0.253 * Math.max(0, y); },
+  buildMesh() {
+    if (this.tmesh) return; const b = new Builder(), N = 16;
+    for (let i = 0; i < N; i++) { const y = i * 7.5, r = 5 + i * 1.9, c = 0.2 - i * 0.006; b.cyl(0, y, 0, r, 7.7, 14, [c, c + 0.02, c + 0.05], 0, { solid: false }); for (let k = 0; k < 3; k++) { const a = k * 2.094 + i * 0.7; b.box(Math.cos(a) * (r + 0.1), y + 3.8, Math.sin(a) * (r + 0.1), 2.6, 7.7, 1.2, [0.12, 0.12, 0.14], 0, { solid: false, yaw: -a }); } }
+    b.cyl(0, 118, 0, 62, 12, 18, [0.12, 0.13, 0.16], 0, { solid: false });
+    for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, y = Math.random() * 100, r = this.torR(y) + 2 + Math.random() * 6; b.box(Math.cos(a) * r, y, Math.sin(a) * r, 1.2 + Math.random() * 2, 0.5 + Math.random(), 1.2 + Math.random() * 2, [0.2 + Math.random() * 0.15, 0.17, 0.12], 0, { solid: false }); }
+    this.tmesh = R.upload(b);
+  },
+  draws(out) { if (!this.tor || G.world !== this.world) return; this.buildMesh(); out.push({ mesh: this.tmesh, model: M4.model([this.tor.x, 0, this.tor.z], G.t * 1.6), tint: [1, 1, 1] }); },
+  pull(p, v, dt, k, lift) { /* aspire (p) ; v = vitesse modifiée (tableau [x,y,z]) ; renvoie la distance à l'axe */
+    const T = this.tor; if (!T) return 1e9; const dx = T.x - p[0], dz = T.z - p[2], d = Math.hypot(dx, dz) || 1; if (d > 170) return d;
+    const s = Math.pow(1 - d / 170, 2) * k, ux = dx / d, uz = dz / d; v[0] += (ux * 40 - uz * 32) * s * dt; v[2] += (uz * 40 + ux * 32) * s * dt; if (lift && v[1] !== undefined) v[1] += 26 * s * dt; return d;
+  },
+  hit(p) { const T = this.tor; if (!T) return false; const d = Math.hypot(T.x - p[0], T.z - p[2]); return d < this.torR(p[1]) + 1.5 && p[1] < 135; },
+  /* ----- son (synthèse) ----- */
+  audio() {
+    if (this.au || !Aud.ok) return; const c = Aud.ctx, mk = (type, f, q) => { const n = c.createBufferSource(); n.buffer = Aud.noiseBuf; n.loop = true; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = c.createGain(); g.gain.value = 0; n.connect(fl); fl.connect(g); g.connect(Aud.master); n.start(); return { g, fl }; };
+    this.au = { rain: mk('bandpass', 2300, 0.45), hiss: mk('highpass', 5200, 0.3), howl: mk('bandpass', 520, 2.2), roar: mk('lowpass', 150, 0.8) };
+  },
+  boom(delay, big) {
+    this.thunder.push({ t: delay, big });
+  },
+  playThunder(big) {
+    if (!Aud.ok) return; const c = Aud.ctx, t = c.currentTime, n = c.createBufferSource(); n.buffer = Aud.noiseBuf; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(big ? 420 : 260, t); lp.frequency.exponentialRampToValueAtTime(45, t + 2.4); const g = c.createGain(); const v = big ? 1 : 0.55;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.06); g.gain.exponentialRampToValueAtTime(v * 0.35, t + 0.5); g.gain.exponentialRampToValueAtTime(0.001, t + 3.2); n.connect(lp); lp.connect(g); g.connect(Aud.master); n.start(t); n.stop(t + 3.4);
+  },
+  /* ----- boucle (une fois par image) ----- */
+  frame(cam) {
+    if (G.world !== this.world) this.setup(G.world);
+    const now = performance.now(), dt = clamp((now - this.last) / 1000, 0, 0.1); this.last = now; if (!dt) return; const cfg = this.cfg, W = this.world, playing = G.phase === 'fly' || G.phase === 'countdown' && false, g = G.gm, pos = cam.pos;
+    this.tt += dt; const spd = cam.speed || 0;
+    /* tornade : se déplace, errant, attirée vers le joueur */
+    const T = this.tor; if (T) {
+      T.t += dt; T.ang += (Math.sin(T.t * 0.11) * 0.4 + Math.sin(T.t * 0.27 + 2) * 0.3) * dt; const px = (g ? g.p[0] : D.p[0]), pz = (g ? g.p[2] : D.p[2]), dx = px - T.x, dz = pz - T.z, d = Math.hypot(dx, dz) || 1, att = d > 120 ? 0.45 : 0.12, tx = Math.cos(T.ang) * (1 - att) + dx / d * att, tz = Math.sin(T.ang) * (1 - att) + dz / d * att, sp = 8 + 3 * Math.sin(T.t * 0.3);
+      T.x += tx * sp * dt; T.z += tz * sp * dt; const B = (W && W.bounds || 1500) * 0.9; if (Math.abs(T.x) > B) { T.x = clamp(T.x, -B, B); T.ang = Math.PI - T.ang; } if (Math.abs(T.z) > B) { T.z = clamp(T.z, -B, B); T.ang = -T.ang; }
+      if (d < 380 && Math.random() < dt * 9) sparks([T.x + (Math.random() - 0.5) * 14, 1 + Math.random() * 24, T.z + (Math.random() - 0.5) * 14], 2, 16, [0.5, 0.44, 0.36], 1.4, 0.55);
+    }
+    const act = (G.phase === 'fly' || G.phase === 'dead') && !G.auto;
+    if (act && T) {
+      if (g) {
+        const k = { bird: 1, foot: 0.3, car: 0.6, train: 0 }[g.kind] || 0.4; let d0 = 1e9;
+        if (g.kind === 'car') { const v = [g.vx || 0, 0, g.vz || 0]; d0 = this.pull(g.p, v, dt, k, false); g.vx = v[0]; g.vz = v[2]; }
+        else if (g.kind !== 'train') { const v = g.wxv || (g.wxv = [0, 0, 0]); d0 = this.pull(g.p, v, dt, k, false); const dc = Math.exp(-0.9 * dt); v[0] *= dc; v[2] *= dc; g.p[0] += v[0] * dt; g.p[2] += v[2] * dt; if (g.kind === 'bird') g.p[1] += 18 * Math.pow(Math.max(0, 1 - d0 / 170), 2) * dt; }
+        if (g.kind !== 'train' && g.kind !== 'bird' && d0 < this.torR(2) + 6 && this.tt > 0.2) { g.dmg = Math.min(100, (g.dmg || 0) + 55 * dt); g.vy = 8; if (g.kind === 'foot') { g.p[0] += (Math.random() - 0.5) * 0.6; } rumble(0.8, 1, 120, true); if (this.warnT <= 0) { toast('TORNADE !', 'crash', 1.2, 'éloigne-toi vite'); this.warnT = 2.5; } }
+        if (g.kind === 'bird' && this.hit(g.p)) { g.p[1] += 25 * dt; g.s = Math.max(10, g.s * (1 - dt)); if (this.warnT <= 0) { toast('TORNADE !', 'crash', 1.2, 'l’oiseau est aspiré'); this.warnT = 2.5; } }
+      } else if (G.phase === 'fly' && D.state === 'fly') {
+        this.pull(D.p, D.v, dt, 1.25, true); if (this.hit(D.p)) { crash(V.len(D.v)); }
+      }
+      this.warnT -= dt;
+    }
+    /* vent : pousse l'oiseau et les véhicules rapides */
+    if (act && g && cfg.wind) { const w = this.wind(G.t); if (g.kind === 'bird') { g.p[0] += w[0] * dt * 1.1; g.p[2] += w[1] * dt * 1.1; } else if (g.kind === 'car' && Math.hypot(g.vx, g.vz) > 12) { g.vx += w[0] * dt * 0.12; g.vz += w[1] * dt * 0.12; } }
+    /* éclairs & tonnerre */
+    if (cfg.bolt) { this.boltT -= dt; if (this.boltT <= 0) { this.boltT = (cfg.bolt >= 1 ? 6 : 16) + Math.random() * (cfg.bolt >= 1 ? 14 : 22); this.flash = 1; const dly = 0.25 + Math.random() * 2.6; this.boom(dly, dly < 1); } }
+    for (let i = this.thunder.length - 1; i >= 0; i--) { const th = this.thunder[i]; th.t -= dt; if (th.t <= 0) { this.playThunder(th.big); this.thunder.splice(i, 1); if (th.big) rumble(0.6, 0.9, 400); } }
+    this.flash = Math.max(0, this.flash - dt * 2.8);
+    /* ----- overlay 2D ----- */
+    const cv = this.cv, cx = this.cx; if (cv && cv.style.display !== 'none') {
+      const w = Math.max(2, Math.round(innerWidth / 2)), h = Math.max(2, Math.round(innerHeight / 2)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      cx.clearRect(0, 0, w, h); const wd = this.wind(this.tt), slant = clamp(wd[0] * 0.05 + (cfg.wind || 0) * 0.08 + spd * 0.0012, -0.6, 0.6);
+      if (cfg.rain) {
+        const n = Math.round(this.drops.length * Math.min(1, cfg.rain)), sp = 1 + Math.min(spd, 80) * 0.012; cx.strokeStyle = 'rgba(205,220,240,' + (0.22 + cfg.rain * 0.22).toFixed(2) + ')'; cx.lineWidth = 1; cx.beginPath();
+        for (let i = 0; i < n; i++) { const d = this.drops[i]; d.y += d.v * sp * dt * 0.9; d.x += slant * d.v * dt * 0.7; if (d.y > 1.05) { d.y = -0.06; d.x = Math.random() * 1.2 - 0.1; } if (d.x > 1.1) d.x = -0.05; if (d.x < -0.1) d.x = 1.05; const x = d.x * w, y = d.y * h, L = d.l * h * (0.8 + spd * 0.004); cx.moveTo(x, y); cx.lineTo(x + slant * L, y + L); }
+        cx.stroke();
+      }
+      if (cfg.snow) {
+        const n = Math.round(this.flakes.length * Math.min(1, cfg.snow + 0.2)); cx.fillStyle = 'rgba(255,255,255,0.88)';
+        for (let i = 0; i < n; i++) { const f = this.flakes[i]; f.y += f.v * dt * (1 + spd * 0.01); f.ph += dt * 1.3; f.x += (Math.sin(f.ph) * 0.03 + slant * 0.4) * dt; if (f.y > 1.04) { f.y = -0.04; f.x = Math.random(); } if (f.x > 1.05) f.x = -0.03; if (f.x < -0.05) f.x = 1.03; cx.beginPath(); cx.arc(f.x * w, f.y * h, f.r, 0, TAU); cx.fill(); }
+      }
+      if (this.flash > 0.02) { cx.fillStyle = 'rgba(235,242,255,' + (this.flash * this.flash * 0.62).toFixed(2) + ')'; cx.fillRect(0, 0, w, h); }
+    }
+    /* ----- sons ----- */
+    this.audio(); const au = this.au; if (au && Aud.ok) {
+      const t = Aud.ctx.currentTime, vis = G.phase === 'menu' ? 0.35 : G.phase === 'pause' ? 0.15 : 1, rn = cfg.rain || 0, sn = cfg.snow || 0, wi = cfg.wind || 0; let tp = 0; if (T) { const px = (g ? g.p[0] : D.p[0]), pz = (g ? g.p[2] : D.p[2]); tp = Math.pow(clamp(1 - Math.hypot(T.x - px, T.z - pz) / 420, 0, 1), 1.6); }
+      au.rain.g.gain.setTargetAtTime(rn * 0.2 * vis, t, 0.3); au.hiss.g.gain.setTargetAtTime(rn * 0.07 * vis, t, 0.3); au.howl.g.gain.setTargetAtTime((wi * 0.07 * (0.5 + 0.5 * Math.sin(this.tt * 0.9)) + sn * 0.03) * vis, t, 0.4); au.howl.fl.frequency.setTargetAtTime(380 + 260 * (0.5 + 0.5 * Math.sin(this.tt * 0.6)), t, 0.3); au.roar.g.gain.setTargetAtTime(tp * 0.8 * vis, t, 0.3);
+    }
+    /* ----- étiquette ----- */
+    const inf = this.info; if (inf) { let txt = cfg.label || ''; if (T && txt) { const px = (g ? g.p[0] : D.p[0]), pz = (g ? g.p[2] : D.p[2]), d = Math.hypot(T.x - px, T.z - pz); txt += ' · ' + (d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km'); } if (inf._t !== txt) { inf._t = txt; inf.textContent = txt; } }
+  },
+};
 /* ============================ JEU ============================ */
 const canvas = $('#gl');
 let R;
@@ -4251,7 +4446,7 @@ function stepPhysics(h, c) {
   }
   const up = Q.rot(D.q, [0, 1, 0]); D.up = up; const ti = throttleInfo(c); D.thr = ti.t;
   const acc = acro ? curTWR() * GRAV * ti.t : clamp((GRAV + ti.a) / Math.max(up[1], 0.4), 0, curTWR() * GRAV);
-  const v = D.v, k = 0.1 + 0.008 * Math.hypot(v[0], v[1], v[2]), wk = { leger: 1.2, fort: 3.4 }[S.wind] || 0;
+  const v = D.v, k = 0.1 + 0.008 * Math.hypot(v[0], v[1], v[2]), wk = ({ leger: 1.2, fort: 3.4 }[S.wind] || 0) + WX.wk();
   if (wk) { const tt = G.t; v[0] += wk * (Math.sin(tt * 0.37) + 0.6 * Math.sin(tt * 1.3 + 1)) * h; v[2] += wk * (Math.cos(tt * 0.29) + 0.5 * Math.sin(tt * 1.7)) * h; v[1] += wk * 0.3 * Math.sin(tt * 0.9) * h; }
   let bx = 0, by = 0, bz = 0; if (D.boostOn) { const bf = Q.rot(D.q, [0, 0, -1]), ba = BOOST_ACC(); bx = bf[0] * ba; by = bf[1] * ba; bz = bf[2] * ba; }
   v[0] += (up[0] * acc + bx - v[0] * k) * h; v[1] += (up[1] * acc + by - GRAV - v[1] * k) * h; v[2] += (up[2] * acc + bz - v[2] * k) * h;
@@ -4390,9 +4585,10 @@ function updateCamera(dt) {
 
 /* ---------- rendu ---------- */
 function renderFrame(cam, fxExtra) {
-  const W = G.world, L0 = LIGHTS[S.time] || LIGHTS.dore, fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk }), aspect = R.W / R.H;
+  WX.frame(cam);
+  const W = G.world, L0 = LIGHTS[S.time] || LIGHTS.dore, fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk })), aspect = R.W / R.H;
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
-  const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) for (const d of t.draws) draws.push(d);
+  const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) for (const d of t.draws) draws.push(d); WX.draws(draws);
   if (W.sigInfo) sigDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
   if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
     for (let i = G.gi; i < Math.min(W.gates.length, G.gi + 4); i++) {
@@ -4446,7 +4642,7 @@ const OPT = {
   map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['dore', 'Heure dorée'], ['jour', 'Plein jour'], ['nuit', 'Nuit néon']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
-  fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
+  fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
   auto: [['oui', 'Oui'], ['non', 'Non']], aa: [['oui', 'Oui (MSAA ×4)'], ['non', 'Non']], bloom: [[0, 'Aucun'], [0.3, 'Doux'], [0.55, 'Normal'], [0.9, 'Fort'], [1.4, 'Intense']],
   fish: [[0, 'Aucun'], [0.25, 'Léger'], [0.45, 'FPV'], [0.7, 'Fort']], grain: [[0, 'Aucun'], [0.35, 'Léger'], [0.7, 'Fort']], fov: [[80, '80°'], [90, '90°'], [100, '100°'], [110, '110°'], [120, '120°']],
   music: [['off', 'Coupée'], ...['ch_lofi', 'ch_jazz', 'ch_bossa', 'ch_piano', 'ch_mist', 'sr_midnight', 'ts_808', 'ci_piano'].map((x) => [x, STYLES[x].name]), ['perso', 'Mes musiques (fichiers)']], mvol: [[0, 'Muet'], [0.2, '20 %'], [0.45, '45 %'], [0.7, '70 %'], [1, '100 %']], shuffle: [['non', 'Non'], ['oui', 'Oui']],
@@ -4472,7 +4668,6 @@ function menuItems() {
   if (G.tab === 'jeu') {
     if (G.phase === 'pause') it.push({ btn: 'Reprendre', cls: 'go', act: resume });
     it.push({ btn: G.phase === 'pause' ? 'Recommencer' : 'Décoller', cls: G.phase === 'pause' ? '' : 'go', act: () => { launch(); } });
-    it.push({ k: 'wmap', btn: '🗺  Carte du monde : choisir un lieu (touche M / bouton Y)', cls: 'map', act: () => WM.show() });
     it.push({ sep: 'Terrain' }, sel('map', 'Terrain'));
     if (S.map === 'reel') { it.push({ k: 'cat', label: 'Catégorie', opts: CATS }); if (S.cat === 'perso') it.push({ search: true }); else { const inC = PLACES.filter((p) => p[4] === S.cat), cs = [...new Set(inC.map(countryOf))].sort((a, b) => (a === 'XO') - (b === 'XO') || countryName(a).localeCompare(countryName(b), 'fr')); if (S.country && !cs.includes(S.country)) S.country = ''; const lst = S.country ? inC.filter((p) => countryOf(p) === S.country) : inC; it.push({ k: 'country', label: 'Pays', opts: [['', 'Tous les pays (' + inC.length + ')'], ...cs.map((cc) => [cc, countryName(cc) + ' (' + inC.filter((p) => countryOf(p) === cc).length + ')'])] }, { k: 'place', label: 'Lieu (' + lst.length + ')', opts: lst.map((p) => [p[0], p[1]]) }); } it.push({ btn: '🎲 Lieu au hasard (' + PLACES.length + ' lieux)', cls: '', act: randomPlace }, { btn: '📍 Autour de moi', cls: '', act: geoHere }); }
     it.push(sel('race', 'Mode'), sel('time', 'Ambiance'));
@@ -4482,7 +4677,7 @@ function menuItems() {
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
     else if (['ville', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'));
-    it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
+    it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
     it.push({ sep: 'Règles' }, sel('race', 'Mode'), sel('gsize', 'Taille des portiques'), sel('crash', 'Collisions'));
   } else if (G.tab === 'image') {
     it.push({ sep: 'Image' }, sel('res', 'Résolution'), sel('auto', 'Résolution dynamique'), sel('aa', 'Anticrénelage'), sel('bloom', 'Lueur (bloom)'), sel('fish', 'Objectif fish-eye'), sel('grain', 'Grain caméra'), sel('fov', 'Champ de vision'));
@@ -4555,7 +4750,6 @@ function stickDir(dt) {
 }
 function updateMenu(dt) {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-  if (keyEdge('KeyM') || padBtn(3)) { WM.show(); return; }
   const s = stickDir(dt);
   const dy = s.y || (padBtn(13) || keyEdge('ArrowDown') ? 1 : 0) - (padBtn(12) || keyEdge('ArrowUp') ? 1 : 0), dx = s.x || (padBtn(15) || keyEdge('ArrowRight') ? 1 : 0) - (padBtn(14) || keyEdge('ArrowLeft') ? 1 : 0);
   if (dy) { G.focus = (G.focus + dy + G.rows.length) % G.rows.length; paintFocus(); sfx('move'); }
@@ -4604,7 +4798,7 @@ if (!PLACES.some((p) => p[0] === S.place && p[4] === S.cat) && S.cat !== 'perso'
 G.world = buildWorld(S.map === 'reel' ? 'gare' : S.map in MAPS ? S.map : 'gare');
 renderMenu();
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => Aud.init(), { once: true, passive: true });
-window.__fpv = { MS, gmStart, gmUpdate, gmReset, gNewQuest, gInfr, GSPEC, CAREER, trafficTick, pedsTick, makePeds, sigAt, gFree, gGeneric, Eng, GM, H, Input, validateRoute, Q, M4, V, stepPhysics, hitBox, hitPoly, Nat, WM, PLACES, countryOf, renderMenu, pollPad, setAuto, surfaceAt, findPad, sfx, SFX, Fx, Amb, rumble, Rum, placeDrone, respawn, Aud, Music, STYLES, startStunt, G, D, S, R, LIGHTS, MAPS, buildWorld, launch, validate: () => validateRoute(G.world), validateAll: () => { const out = {}; for (const k in MAPS) { const w = buildWorld(k); out[k] = validateRoute(w); disposeWorld(w); } return out; }, mapReal, rng, updateGame, pause, resume, toast, parseCoords, resolveQuery, PLACES, CATS, fetchTerrain };
+window.__fpv = { WX, MS, gmStart, gmUpdate, gmReset, gNewQuest, gInfr, GSPEC, CAREER, trafficTick, pedsTick, makePeds, sigAt, gFree, gGeneric, Eng, GM, H, Input, validateRoute, Q, M4, V, stepPhysics, hitBox, hitPoly, Nat, WM, PLACES, countryOf, renderMenu, pollPad, setAuto, surfaceAt, findPad, sfx, SFX, Fx, Amb, rumble, Rum, placeDrone, respawn, Aud, Music, STYLES, startStunt, G, D, S, R, LIGHTS, MAPS, buildWorld, launch, validate: () => validateRoute(G.world), validateAll: () => { const out = {}; for (const k in MAPS) { const w = buildWorld(k); out[k] = validateRoute(w); disposeWorld(w); } return out; }, mapReal, rng, updateGame, pause, resume, toast, parseCoords, resolveQuery, PLACES, CATS, fetchTerrain };
 requestAnimationFrame(loop);
 </script>
 </body>
