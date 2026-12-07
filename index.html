@@ -3320,7 +3320,7 @@ const WM = {
     const s = this.sel; if (!s) return; S.map = 'reel';
     if (s.kind === 'place') { S.cat = s.p[4]; S.place = s.p[0]; S.country = ''; saveS(); landHint(s.p[0]); }
     else { S.cat = 'perso'; S.lat = String(+s.lat.toFixed(5)); S.lon = String(+s.lon.toFixed(5)); S.plabel = 'Lieu ' + s.lat.toFixed(4) + ', ' + s.lon.toFixed(4); S.q = ''; G.resolvedQ = null; G.qstat = '📍 ' + S.plabel; saveS(); }
-    this.hide(); G.rows = []; renderMenu(); setMsg('📍 ' + (s.kind === 'place' ? s.p[1] : S.plabel) + (go ? '' : ' — appuie sur Décoller.')); if (go) launch();
+    this.hide(); G.rows = []; renderMenu(); setMsg('📍 ' + (s.kind === 'place' ? s.p[1] : S.plabel) + (go ? '' : ' — appuie sur ' + goLbl()[0] + '.')); if (go) launch();
   },
   async searchGo() {
     const q = this.q; if (!q) return; const nq = wmNorm(q), cc = this.countryCodes().find((c) => wmNorm(countryName(c)) === nq || (wmNorm(countryName(c)).startsWith(nq) && nq.length > 3)); if (cc && !PLACES.some((p) => wmNorm(p[1]).startsWith(nq))) { this.setCountry(cc, true); return; }
@@ -5451,6 +5451,9 @@ function finish() {
 }
 
 /* ---------- mise à jour du jeu ---------- */
+/* libellé du bouton de départ selon le moyen de déplacement : on ne « décolle » pas en voiture */
+const GO_LBL = { drone: ['Décoller', '🚁', 'Décoller ici'], oiseau: ['Prendre son envol', '🕊', 'Voler ici'], avion: ['Décoller', '✈', 'Décoller ici'], cessna: ['Décoller', '🛩', 'Décoller ici'], pied: ['Marcher', '🚶', 'Marcher ici'], velo: ['Pédaler', '🚲', 'Pédaler ici'], trottinette: ['Rouler', '🛴', 'Rouler ici'], voiture: ['Conduire', '🚗', 'Conduire ici'], taxi: ['Conduire le taxi', '🚕', 'Conduire ici'], autocar: ['Conduire le bus', '🚌', 'Conduire ici'] };
+const goLbl = () => GO_LBL[S.move] || GO_LBL.drone;
 function toggleMode() { if (G.auto) { setAuto(false, 'COMMANDE MANUELLE'); return; } S.mode = S.mode === 'acro' ? 'angle' : 'acro'; if (S.mode === 'angle') { const f = Q.rot(D.q, [0, 0, -1]); if (Math.hypot(f[0], f[2]) > 0.2) D.psi = Math.atan2(-f[0], -f[2]); } saveS(); toast(S.mode === 'acro' ? 'ACRO' : 'ANGLE', '', 0.7); }
 function updateGame(dt) {
   if (G.gm) { gmUpdate(dt); return; }
@@ -5579,18 +5582,18 @@ const OPT = {
 const TABS = [['jeu', 'Vol'], ['monde', 'Monde'], ['image', 'Image'], ['pilotage', 'Pilotage'], ['son', 'Son']];
 function landHint(id) { const pl = placeOf(id); if (pl && pl[5] && pl[5].land && S.race !== 'atterro') { S.race = 'atterro'; saveS(); renderMenu(); setMsg('Mode Atterrissage activé pour ce lieu (tu peux le changer dans « Mode »).'); } }
 function randomPlace() {
-  const p = PLACES[(Math.random() * PLACES.length) | 0]; S.cat = p[4]; S.place = p[0]; saveS(); renderMenu(); landHint(p[0]); setMsg('🎲 ' + p[1] + ' — ' + (CATS.find((c) => c[0] === p[4]) || ['', ''])[1] + '. Appuie sur Décoller.');
+  const p = PLACES[(Math.random() * PLACES.length) | 0]; S.cat = p[4]; S.place = p[0]; saveS(); renderMenu(); landHint(p[0]); setMsg('🎲 ' + p[1] + ' — ' + (CATS.find((c) => c[0] === p[4]) || ['', ''])[1] + '. Appuie sur ' + goLbl()[0] + '.');
 }
 function geoHere() {
   if (!navigator.geolocation) { setMsg('Géolocalisation indisponible sur ce navigateur.', true); return; }
-  setMsg('Localisation en cours…'); navigator.geolocation.getCurrentPosition((r) => { S.cat = 'perso'; S.lat = String(r.coords.latitude); S.lon = String(r.coords.longitude); S.plabel = 'Ma position'; S.q = ''; G.resolvedQ = null; G.qstat = '📍 Ma position (' + r.coords.latitude.toFixed(4) + ', ' + r.coords.longitude.toFixed(4) + ')'; saveS(); renderMenu(); setMsg('Position trouvée. Appuie sur Décoller.'); },
+  setMsg('Localisation en cours…'); navigator.geolocation.getCurrentPosition((r) => { S.cat = 'perso'; S.lat = String(r.coords.latitude); S.lon = String(r.coords.longitude); S.plabel = 'Ma position'; S.q = ''; G.resolvedQ = null; G.qstat = '📍 Ma position (' + r.coords.latitude.toFixed(4) + ', ' + r.coords.longitude.toFixed(4) + ')'; saveS(); renderMenu(); setMsg('Position trouvée. Appuie sur ' + goLbl()[0] + '.'); },
     () => setMsg('Position refusée ou introuvable : autorise la localisation, ou tape un nom de lieu.', true), { timeout: 12000, maximumAge: 600000 });
 }
 function menuItems() {
   const it = [], sel = (k, label) => ({ k, label, opts: OPT[k] });
   if (G.tab === 'jeu') {
     if (G.phase === 'pause') it.push({ btn: 'Reprendre', cls: 'go', act: resume });
-    it.push({ btn: G.phase === 'pause' ? 'Recommencer' : 'Décoller', cls: G.phase === 'pause' ? '' : 'go', act: () => { launch(); } });
+    it.push({ btn: G.phase === 'pause' ? 'Recommencer' : goLbl()[0], cls: G.phase === 'pause' ? '' : 'go', act: () => { launch(); } });
     it.push({ sep: 'Terrain' }, sel('map', 'Terrain'));
     if (S.map === 'reel') { it.push({ k: 'cat', label: 'Catégorie', opts: CATS }); if (S.cat === 'perso') it.push({ search: true }); else { const inC = PLACES.filter((p) => p[4] === S.cat), cs = [...new Set(inC.map(countryOf))].sort((a, b) => (a === 'XO') - (b === 'XO') || countryName(a).localeCompare(countryName(b), 'fr')); if (S.country && !cs.includes(S.country)) S.country = ''; const lst = S.country ? inC.filter((p) => countryOf(p) === S.country) : inC; it.push({ k: 'country', label: 'Pays', opts: [['', 'Tous les pays (' + inC.length + ')'], ...cs.map((cc) => [cc, countryName(cc) + ' (' + inC.filter((p) => countryOf(p) === cc).length + ')'])] }, { k: 'place', label: 'Lieu (' + lst.length + ')', opts: lst.map((p) => [p[0], p[1]]) }); } it.push({ btn: '🎲 Lieu au hasard (' + PLACES.length + ' lieux)', cls: '', act: randomPlace }, { btn: '📍 Autour de moi', cls: '', act: geoHere }); }
     it.push(sel('race', 'Mode'), sel('time', 'Ambiance'));
@@ -5645,6 +5648,7 @@ async function resolveQuery(txt) {
 }
 function setMsg(t, bad) { H.msg.textContent = t || ''; H.msg.style.color = bad ? '#ff8a8a' : ''; }
 function renderMenu() {
+  { const wg = document.getElementById('wm-go'); if (wg) wg.textContent = goLbl()[1] + ' ' + goLbl()[2]; }
   const items = menuItems(), keep = G.rows[G.focus] && G.rows[G.focus].key; H.list.innerHTML = ''; G.rows = [];
   const tabs = $('#tabs'); tabs.innerHTML = ''; for (const [id, lab] of TABS) { const t = document.createElement('button'); t.className = 'tab' + (G.tab === id ? ' on' : ''); t.textContent = lab; t.onclick = () => { G.tab = id; G.rows = []; sfx('tab'); renderMenu(); }; tabs.appendChild(t); }
   for (const item of items) {
