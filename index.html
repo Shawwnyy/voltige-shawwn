@@ -2057,7 +2057,7 @@ function mapParc(R, ctx) {
   }
   treeIndex(W, T);
   /* lampadaires & bancs le long du grand chemin */
-  const ring = paths[0]; for (let i = 0; i < ring.length - 1; i += 2) { const p = ring[i]; if (nearPoly(rp, p[0], p[1], 7)) continue; lampPost(b, p[0] + 3.4, p[1], 4.6, [1, 0.88, 0.62]); b.box(p[0] - 3, 0.4, p[1], 0.6, 0.8, 1.8, [0.45, 0.28, 0.16], 0, { solid: false }); }
+  const ring = paths[0]; for (let i = 0; i < ring.length - 1; i += 2) { const p = ring[i]; if (nearPoly(rp, p[0], p[1], 7)) continue; lampPost(b, p[0] + 3.4, p[1], 4.6, [1, 0.88, 0.62]); b.box(p[0] - 3, 0.4, p[1], 0.6, 0.8, 1.8, [0.45, 0.28, 0.16], 0, { solid: false }); (W.benches || (W.benches = [])).push({ x: p[0] - 3, z: p[1], yaw: -Math.PI / 2, y0: 0.05 }); }
   /* horizon : immeubles autour du parc */
   cityBlocks(b, rand, { layers: 2, x0: 270, dx: 50, z0: -520, z1: 520, hMin: 30, hMax: 110 });
   for (let k = -8; k <= 8; k++) for (const sz of [-1, 1]) { const h = 40 + rand() * 80, w = 30 + rand() * 16; b.box(k * 48 + rand() * 10, h / 2, sz * (310 + rand() * 30), w, h, w, TPAL[(rand() * TPAL.length) | 0], 1, { top: [0.2, 0.2, 0.22] }); }
@@ -3585,7 +3585,7 @@ function gmStart(w) {
   g.p[1] = w.ground(g.p[0], g.p[2]); g.pp = [g.p[0], g.p[2]]; if (sp.kind === 'bird') gBirdStart(g, w); g.sig = gSigNew(); if (!w.parked) gSeedParked(w, s0); G.crossObs = []; G.obs = []; D.state = 'fly'; D.boostOn = false;
   H.hud.classList.add('gm'); toast(sp.name.toUpperCase(), '', 2.2, sp.plane ? 'RT/W : gaz + · LT/S : gaz − (freins au sol) · Stick G : rouler / virer · tire le manche après décollage (vitesse de rotation) · B : postcombustion · C : caméra' : sp.kind === 'bird' ? 'Stick G : virer / monter-descendre · RT : battre des ailes · LT : freiner · A : tonneau · B : piqué · X : chant · C : caméra' : foot ? 'Stick G : marcher · Stick D : regarder · A : sauter · B : courir · C : caméra' : sp.cyc ? 'RT : pédaler · LT : freiner · A : saut · B : sprint · X : sonnette · C : caméra' : 'RT : accélérer · LT : freiner · A : frein à main · B : nitro · X : klaxon · C : caméra');
 }
-function gmStop() { VO.stop(); G.pax = null; if (G._paxEl) G._paxEl.style.display = 'none'; if (G.cbox && typeof cboxClose === 'function') cboxClose(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
+function gmStop() { VO.stop(); G.pax = null; G.sit = null; if (G._paxEl) G._paxEl.style.display = 'none'; if (G.cbox && typeof cboxClose === 'function') cboxClose(); if (typeof vnClose === 'function' && G.venue) vnClose(G.gm, true); if (G.gm) G.gm.tipsy = 0; if (typeof bmClose === 'function') bmClose(); G.gps = null; if (typeof MM !== 'undefined' && MM.el) MM.el.style.display = 'none'; if (typeof FT !== 'undefined' && FT.open) ftClose(); if (typeof JA !== 'undefined') JA.stop(); if (HX.sg) { HX.sg.style.display = 'none'; HX.dlg.style.opacity = 0; HX.hint.style.opacity = 0; } if (G.gm) { Eng.stop(); H.hud.classList.remove('gm'); H.gm.style.display = 'none'; H.spd.style.opacity = 0; } G.gm = null; }
 function gmReset(g, W, cost) { const s = g.spawn; if (g.kind === 'train') { const t = g.tr; if (t) { t.owned = false; t.loop = t.loop0 !== undefined ? t.loop0 : true; t.speed = 0; } gSwitch(g, W, 'pied', Object.assign({}, GSPEC.pied), { x: s.x, z: s.z, yaw: s.yaw }); return; } g.p[0] = s.x; g.p[2] = s.z; g.p[1] = W.ground(s.x, s.z); g.yaw = s.yaw; g.camYaw = s.yaw; g.vx = g.vz = g.vy = 0; g.steer = 0; g.dmg = 0; g.pp = [s.x, s.z]; g.boostOn = false; g.bst = 1; g.camP = null; g.hy = 0; g.hv = 0; if (g.kind === 'bird') gBirdStart(g, W); }
 
 /* ---------- nitro / course (mêmes réglages que le boost du drone) ---------- */
@@ -3861,6 +3861,7 @@ function gmUpdate(dt) {
   if (keyEdge('KeyV')) { S.vibon = S.vibon === 'oui' ? 'non' : 'oui'; saveS(); toast(S.vibon === 'oui' ? 'VIBRATIONS ACTIVÉES' : 'VIBRATIONS DÉSACTIVÉES', '', 1); if (S.vibon === 'oui') rumble(0.6, 0.6, 200); }
   if (keyEdge('KeyH')) { S.hud = S.hud === 'oui' ? 'non' : 'oui'; H.hud.classList.toggle('off', S.hud !== 'oui'); saveS(); }
   if (keyEdge('KeyF')) toggleFS();
+  if (G.sit) { if (benchTick(g, W, c, dt)) { gHud(g, dt); return; } gCamera(g, W, dt); gHud(g, dt); return; }
   if (G.pax) { if (paxTick(g, W, c, dt)) { gHud(g, dt); return; } gCamera(g, W, dt); gHud(g, dt); return; }
   if (c.cam) { S.vcam = S.vcam === 'cockpit' ? 'poursuite' : 'cockpit'; saveS(); toast(S.vcam === 'cockpit' ? (foot ? 'VUE SUBJECTIVE' : bird ? 'VUE DE L’OISEAU' : 'VUE COCKPIT') : 'VUE 3E PERSONNE', '', 0.7); }
   if (c.reset) { gmReset(g, W); toast('RETOUR AU DÉPART', '', 0.8); }
@@ -3873,7 +3874,7 @@ function gmUpdate(dt) {
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
-  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt);
+  trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt);
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, worst = { imp: 0, ped: null, car: false }; g.pp = [g.p[0], g.p[2]]; g.dmgHit = false;
   for (let i = 0; i < n; i++) { let o; if (bird) { if (g.spec.plane) { gPlaneStep(g, W, h, c); o = gPlaneCollide(g, W); } else { gBirdStep(g, W, h, c); o = gBirdCollide(g, W); } } else if (g.kind === 'train') { gTrainStep(g, W, h, c); o = { imp: 0, n: null, ped: null, car: false }; } else { if (foot) gFootStep(g, W, h, c); else { gCarStep(g, W, h, c); if (g.spec.cyc) gCycHop(g, h, c); } o = gCollide(g, W, h); } if (o.imp > worst.imp) { worst.imp = o.imp; worst.car = o.car; worst.ground = o.ground; worst.wall = o.wall; } if (o.ped) worst.ped = o.ped; }
   if (worst.imp > 3.2) g.dmgHit = true; g.spd = bird ? g.s : Math.hypot(g.vx, g.vz);
@@ -4338,6 +4339,7 @@ function gInteract(g, W, c, dt) {
     const tg = gFindTarget(g, W), ms = W.mg ? mgStationNear(W, g.p[0], g.p[2]) : null;
     const vq = gVenueNear(g, W); if (vq && (!tg || tg.d > 3) && !(ms && Math.hypot(ms.x - g.p[0], ms.z - g.p[2]) < 6)) { gHint(vnOpenNow(vnKindOf(vq.n)) ? '<b>T</b> / <b>X</b> : entrer — <b>' + vq.n + '</b> <span class="dim">(monter, descendre, commander, discuter)</span>' : '<span class="warn">' + vq.n + ' — fermé</span> <span class="dim">(' + vnHours(vnKindOf(vq.n)) + ')</span>'); if (c.use) { const kd = vnKindOf(vq.n); if (!vnOpenNow(kd)) { toast('FERMÉ', '', 1.6, vq.n + ' · ' + vnHours(kd)); sfx('nope'); } else gVenue(g, W, { name: vq.n, kind: kd }); } return; }
     if (ms && (!tg || tg.d > 3)) { gHint('<b>T</b> / <b>X</b> : prendre le métro — <b>' + ms.name + '</b> <span class="dim">(ligne ' + ms.line + ' · 2 €)</span>'); if (c.use) mgMetroOpen(g, W, ms); return; }
+    const bn = benchNear(g, W, 2.4); if (bn && (!tg || tg.d > 3 || (tg.vk === 'tram' && tg.speed > 0.8))) { gHint('<b>T</b> / <b>X</b> : s’asseoir sur le banc' + (bn.st ? ' <span class="dim">(attendre le tram)</span>' : '')); if (c.use) benchStart(g, W, bn); return; }
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
     if (tg.src === 'ped') { gHint('<b>X</b> / <b>T</b> : saluer ' + tg.name + (g.chat && g.chat.ref === tg.ref && G.t - g.chat.t < 9 ? '<br><span class="warn">encore : continuer la conversation</span>' : '')); if (c.use) gTalk(g, W, tg); return; }
     if (tg.vk === 'tram' && tg.ref.lane && !tg.ref.owned) {
@@ -4806,7 +4808,7 @@ function mmTick(g, W, dt) {
   if (!MM.el) mmInit();
   if (keyEdge('KeyN') && !FT.open) { MM.zoom = (MM.zoom + 1) % 4; if (MM.zoom === 3) { S.minimap = 'non'; toast('MINI-CARTE MASQUÉE', '', 0.8, 'N pour la réafficher'); } else { S.minimap = 'oui'; toast('MINI-CARTE', '', 0.8, MM_R[MM.zoom] + ' m · N pour changer'); } saveS(); }
   if (S.minimap === 'non' && MM.zoom !== 3) MM.zoom = 3; else if (S.minimap !== 'non' && MM.zoom === 3) MM.zoom = 0;
-  if (G.gps && Math.hypot(G.gps.x - g.p[0], G.gps.z - g.p[2]) < (g.kind === 'foot' ? 11 : 20)) { toast('ARRIVÉ À DESTINATION', '', 2, G.gps.n); VO.say('Vous êtes arrivé à destination : ' + G.gps.n.replace(/^Métro /, 'station ') + '.', 'gpsa', 1, true, true); sfx('quest'); G.gps = null; }
+  if (G.gps && !G.gps.mid && Math.hypot(G.gps.x - g.p[0], G.gps.z - g.p[2]) < (g.kind === 'foot' ? 11 : 20)) { toast('ARRIVÉ À DESTINATION', '', 2, G.gps.n); VO.say('Vous êtes arrivé à destination : ' + G.gps.n.replace(/^Métro /, 'station ') + '.', 'gpsa', 1, true, true); sfx('quest'); G.gps = null; }
   const hide = S.minimap === 'non' || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.phase === 'menu' || FT.open; const dsp = hide ? 'none' : 'block'; if (MM.el.style.display !== dsp) MM.el.style.display = dsp; if (hide) return;
   MM.acc += dt; if (MM.acc > 0.07) { MM.acc = 0; mmDraw(g, W); }
 }
@@ -4893,7 +4895,7 @@ function tpEta(W, stop) {
 const tpFmt = (e) => e.here ? 'À quai' : e.eta < 9 ? 'Imminent' : Math.max(1, Math.round(e.eta / 6)) + ' min · ' + fmtMin(CLK.h * 60 + e.eta / 6);
 function tpTick(g, W, dt) {
   const el = document.getElementById('tpid') || (() => { const e = document.createElement('div'); e.id = 'tpid'; (H.hud.parentNode || document.body).appendChild(e); return e; })();
-  if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || G.pax || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  if (!W.mg || S.hud !== 'oui' || H.hud.classList.contains('off') || G.ride || G.scene || G.pax || G.sit || (g.kind === 'bird') || (g.kind === 'train' && g.tr && g.tr.tram)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   const stop = tpStopNear(g.p); if (!stop) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
   el.acc = (el.acc || 0) + dt; if (el.acc < 0.25 && el.style.display === 'block') return; el.acc = 0;
   const list = tpEta(W, stop), wx = wxRail(), nm = mgTramName(stop.axis, stop.k, stop.id);
@@ -5042,7 +5044,7 @@ function bmTick(g, W, c, dt) {
   const n = BM.list.length, nx = keyEdge('KeyE') || padBtn(5), pv = keyEdge('KeyQ') || padBtn(4);
   if ((nx || pv) && n) { const ord = BM.list.map((o) => ({ o, d: Math.hypot(o.x - BM.cx, o.z - BM.cz) })).sort((a, b) => a.d - b.d); let k = ord.findIndex((e) => bmKey(e.o) === BM.selK); k = k < 0 ? 0 : (k + (nx ? 1 : -1) + n) % n; const o = ord[k].o; BM.selK = bmKey(o); BM.cx += (o.x - BM.cx) * 0.4; BM.cz += (o.z - BM.cz) * 0.4; sfx('tick'); BM.dirty = true; }
   const o = bmSel();
-  if (o && (keyEdge('Enter') || padBtn(0))) { G.gps = { x: o.gx, z: o.gz, n: o.n.replace(/^📍 /, '') }; toast('GPS ACTIVÉ', '', 1.8, o.n + ' · ' + Math.round(Math.hypot(o.gx - g.p[0], o.gz - g.p[2])) + ' m'); VO.say('Itinéraire vers ' + o.n.replace(/^Métro /, 'la station ').replace(/^📍 /, '') + '. Distance : ' + Math.round(Math.hypot(o.gx - g.p[0], o.gz - g.p[2])) + ' mètres.', 'gps', 1, true, true); sfx('quest'); bmClose(); return false; }
+  if (o && (keyEdge('Enter') || padBtn(0))) { G.gps = { x: o.gx, z: o.gz, n: o.n.replace(/^📍 /, '') }; if (!tripOffer(g, W, true)) { toast('GPS ACTIVÉ', '', 1.8, o.n + ' · ' + Math.round(Math.hypot(o.gx - g.p[0], o.gz - g.p[2])) + ' m'); VO.say('Itinéraire vers ' + o.n.replace(/^Métro /, 'la station ').replace(/^📍 /, '') + '. Distance : ' + Math.round(Math.hypot(o.gx - g.p[0], o.gz - g.p[2])) + ' mètres.', 'gps', 1, true, true); sfx('quest'); } bmClose(); return false; }
   if (o && (keyEdge('KeyT') || keyEdge('KeyJ') || padBtn(3))) { if (g.kind === 'train') { toast('DESCENDS DU TRAIN', '', 1.2, 'voyage impossible en conduisant'); sfx('nope'); } else { bmClose(); ftGo(g, W, { n: o.n, x: o.gx, z: o.gz, yaw: undefined }); G.gps = null; return false; } }
   if (BM.dirty || o) { BM.dirty = false; const r = mapPaint(BM.c, BM.cv.width, BM.cv.height, BM.cx, BM.cz, BM.R, 0, g, W, true, BM.list, o || null); BM.tr = r.tr; document.getElementById('bmt').textContent = '🕒 ' + clkStr() + ' · ' + Math.round(BM.R * 2) + ' m de large' + (G.gps ? ' · GPS : ' + G.gps.n : ''); bmInfo(g, W); }
   return true;
@@ -5257,7 +5259,7 @@ function voPick() {
 /* ---------- moteur de réponses : comprend l'heure, la météo, les trams, les lieux… ---------- */
 const AI_CAT = [['bar|pub|verre|boire|cocktail', /^Bar |Pub|Karaok/], ['cafe|brasserie|croissant|petit dej', /Caf|Brasserie/], ['metro', /^Métro/], ['hotel de ville|mairie', /Hôtel de ville/], ['hotel', /Hôtel Excelsior/], ['musee|expo', /Musée|Galerie/], ['cinema|film', /Cinéma/], ['gare', /Gare/], ['pharmacie', /Pharmacie/], ['boulangerie|pain', /Boulangerie/], ['hopital|urgence', /Hôpital/], ['poste', /poste/], ['banque|argent liquide', /Banque/], ['bibliotheque|livre', /Biblio/], ['theatre|spectacle', /Théâtre/], ['universite|fac', /Univers/], ['stade|sport', /Stade/], ['marche', /Marché/], ['piscine|nager', /Piscine/], ['commissariat|police', /Commissariat/], ['centre commercial|shopping', /Centre commercial/], ['opera', /Opéra/]];
 function aiPois(g, W, re) { const foot = g.kind === 'foot'; return ((g.info && g.info.poi) || []).filter((q) => re.test(q.n)).map((q) => ({ q, x: foot && q.fx !== undefined ? q.fx : q.x, z: foot && q.fz !== undefined ? q.fz : q.z, d: Math.hypot(q.x - g.p[0], q.z - g.p[2]) })).sort((a, b) => a.d - b.d); }
-function aiGo(g, W, x, z, n) { G.gps = { x, z, n }; sfx('quest'); toast('GPS ACTIVÉ', '', 1.6, n); }
+function aiGo(g, W, x, z, n) { G.gps = { x, z, n }; if (!tripOffer(g, W, false)) { sfx('quest'); toast('GPS ACTIVÉ', '', 1.6, n); } }
 function aiSetTime(t) {
   let m, h = null; const NUM = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, douze: 12 };
   if ((m = t.match(/(avance|recule)\w* (?:de |d )?(un|une|deux|trois|quatre|cinq|six|sept|huit|douze|\d+) ?(heure|h)/))) { const n = NUM[m[2]] || +m[2]; clkSet(CLK.h + (m[1] === 'avance' ? n : -n), true); return `C’est fait : il est maintenant ${clkStr()} (${clkPeriod()}).`; }
@@ -5386,7 +5388,7 @@ function paxHud(t, D) {
   const eta = nx ? nx.d / Math.max(3.5, Math.abs(t.speed)) : 0, stopped = D.cur && Math.abs(t.speed) < 0.5;
   const html = '<div class="pl"><span class="ln" style="background:' + col + '">' + line + '</span><span>→ ' + term + '</span><span class="dr ' + (D.open ? 'o' : 'c') + '">' + (D.open ? '🚪 portes ouvertes' : '🚪 portes fermées') + '</span></div>'
     + '<div class="nx">' + (stopped ? 'À l’arrêt : <b>' + D.cur.nm + '</b>' : nx ? 'Prochain arrêt : <b>' + nx.nm + '</b> — ' + Math.round(nx.d) + ' m · ' + fmtMin(CLK.h * 60 + eta / 6) : '') + '</div>'
-    + '<div class="rt">' + D.list.slice(1).map((e) => e.nm).join(' › ') + (D.list.length > 1 ? ' · ' : '') + '🕒 ' + clkStr() + '</div>';
+    + (G.trip && G.trip.stage === 'ride' ? '<div class="nx">🎯 Descends à <b>' + G.trip.p.B.name + '</b></div>' : '') + '<div class="rt">' + D.list.slice(1).map((e) => e.nm).join(' › ') + (D.list.length > 1 ? ' · ' : '') + '🕒 ' + clkStr() + '</div>';
   if (el._h !== html) { el._h = html; el.innerHTML = html; } if (el.style.display !== 'block') el.style.display = 'block';
 }
 /* ---------- annonces comme dans un vrai tram ---------- */
@@ -5432,7 +5434,7 @@ function paxTick(g, W, c, dt) {
   const pos = [wx, floor + eye, wz], cp = Math.cos(g.pitch), f2 = fwdOf(g.yaw), aim = [pos[0] + f2[0] * cp, pos[1] + Math.sin(g.pitch), pos[2] + f2[1] * cp];
   G.cam = { pos, basis: lookAt(pos, aim), fov: (S.vcam === 'poursuite' ? 78 : 74) * D2R, speed: Math.abs(t.speed) };
   /* monde & sons */
-  G.obs = (G.crossObs || []).slice(); trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt);
+  G.obs = (G.crossObs || []).slice(); trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt);
   paxHud(t, D);
   Aud.update(0, 0, false); Eng.update(true, Math.abs(t.speed) * 1.2, 0.25, 0, 'train'); Music.update(dt, 3, 'fly', false);
   Fx.update(dt); Amb.update(dt); updateParts(dt); G.dmg = Math.max(0, G.dmg - dt * 1.6); G.glitch = Math.max(0, G.glitch - dt * 1.1);
@@ -5473,6 +5475,112 @@ function paxDraws(W, cam, out) {
   t.cars.forEach((c, k) => { for (let j = 0; j < 3; j++) { const id = 400 + k * 5 + j; if (paxHash(t.pid, id) >= paxDens() * 0.6) continue; const u = (t.cars.slice(0, k).reduce((s, o) => s + o.len, 0)) + c.len * [0.37, 0.5, 0.63][j] + paxHash(t.pid, id + 50) * 0.8, v = (paxHash(t.pid, id + 99) - 0.5) * 0.9; if (Math.abs(u - P.u) < 1.1 && Math.abs(v - P.v) < 0.7) continue; if (Math.abs(u - P.u) > 44) continue; ped(u, v, fl, [Math.cos(id), Math.sin(id)], 1, PAX_TINTS[(paxHash(t.pid, id + 7) * PAX_TINTS.length) | 0]); } });
 }
 const PAX_TINTS = [[0.55, 0.2, 0.2], [0.2, 0.35, 0.6], [0.25, 0.5, 0.3], [0.7, 0.55, 0.2], [0.35, 0.3, 0.45], [0.5, 0.5, 0.52], [0.7, 0.35, 0.5], [0.18, 0.2, 0.25]];
+
+/* ============================ BANCS : s'asseoir, regarder passer la ville, attendre le tram ============================ */
+const BN_WOOD = [0.56, 0.37, 0.2], BN_IRON = [0.14, 0.15, 0.17];
+function benchesNear(W, x, z, R) {
+  const C = benchesNear.c || (benchesNear.c = {}), ck = Math.round(x / 14) + ',' + Math.round(z / 14) + ':' + R; if (C.k === ck && C.W === W) return C.v;
+  const out = [];
+  if (W.benches) for (const b of W.benches) if (Math.hypot(b.x - x, b.z - z) < R + 20) out.push(b);
+  if (W.mg) {
+    const P = MG.P, pi = Math.round(x / P), pj = Math.round(z / P);
+    const stop = (cx, cz, ns) => {                                                         /* quai central d'une station : bancs dos à dos, de part et d'autre */
+      out.push({ x: ns ? cx : cx - 3, z: ns ? cz - 3 : cz, dual: ns ? 'x' : 'z', y0: 0.24, st: true });                      /* banc déjà modélisé sous l'abri */
+      for (const a of [9, -11, 21, -23]) for (const sd of [-1, 1]) { const px = ns ? cx + sd * 0.55 : cx + a, pz = ns ? cz + a : cz + sd * 0.55; out.push({ x: px, z: pz, yaw: ns ? (sd > 0 ? -Math.PI / 2 : Math.PI / 2) : (sd > 0 ? Math.PI : 0), y0: 0.24, draw: true, st: true }); }
+    };
+    for (let i = pi - 2; i <= pi + 2; i++) if (mgTramX(i)) for (let q = Math.floor((z - R) / P / 2) * 2; q * P <= z + R; q += 2) stop(i * P, (q + 0.5) * P, true);
+    for (let j = pj - 2; j <= pj + 2; j++) if (mgTramZ(j)) for (let q = Math.floor((x - R) / P / 2) * 2; q * P <= x + R; q += 2) stop((q + 0.5) * P, j * P, false);
+    /* bancs de trottoir, au bord des îlots, face à la rue */
+    for (let ci = Math.floor((x - R) / P); ci <= Math.floor((x + R) / P); ci++) for (let cj = Math.floor((z - R) / P); cj <= Math.floor((z + R) / P); cj++) {
+      const h = paxHash(ci * 131 + 7, cj * 71 + 3); if (h > 0.6) continue; const cx = ci * P + P / 2, cz = cj * P + P / 2, sd = (h * 1000 | 0) % 4, a = (paxHash(ci, cj * 5 + 1) - 0.5) * 36, e = 35.5 - 1.3;
+      const pos = sd === 0 ? [cx + a, cz - e, 0] : sd === 1 ? [cx + a, cz + e, Math.PI] : sd === 2 ? [cx - e, cz + a, Math.PI / 2] : [cx + e, cz + a, -Math.PI / 2];
+      out.push({ x: pos[0], z: pos[1], yaw: pos[2], y0: 0.2, draw: true });
+    }
+  }
+  C.k = ck; C.W = W; C.v = out; return out;
+}
+function benchNear(g, W, r) { let best = null, bd = r; for (const b of benchesNear(W, g.p[0], g.p[2], 40)) { const d = Math.hypot(b.x - g.p[0], b.z - g.p[2]); if (d < bd) { bd = d; best = b; } } return best; }
+function benchDraws(W, cam, out) {
+  if (!W.mg && !W.benches) return; if (!GM.ready) gmInit(); const cx = cam.pos[0], cz = cam.pos[2];
+  for (const b of benchesNear(W, cx, cz, 140)) {
+    if (!b.draw || Math.hypot(b.x - cx, b.z - cz) > 120) continue; const f = fwdOf(b.yaw), r = rgtOf(b.yaw), y0 = b.y0;
+    const cb = (lr, lf, y, sr, sy, sf, col) => out.push({ mesh: GM.cube, model: M4.basisModel([b.x + r[0] * lr + f[0] * lf, y0 + y, b.z + r[1] * lr + f[1] * lf], [r[0] * sr, 0, r[1] * sr], [0, sy, 0], [-f[0] * sf, 0, -f[1] * sf]), tint: col, glowK: 0 });
+    cb(0, 0, 0.45, 1.8, 0.07, 0.45, BN_WOOD); cb(0, -0.22, 0.74, 1.8, 0.38, 0.05, BN_WOOD); for (const s of [-0.8, 0.8]) cb(s, -0.05, 0.22, 0.07, 0.44, 0.42, BN_IRON);
+  }
+}
+function benchStart(g, W, b) {
+  let yaw = b.yaw; if (b.dual) { const sd = (b.dual === 'x' ? g.p[0] - b.x : g.p[2] - b.z) >= 0 ? 1 : -1; yaw = b.dual === 'x' ? (sd > 0 ? -Math.PI / 2 : Math.PI / 2) : (sd > 0 ? Math.PI : 0); }
+  const sx = b.x + (b.dual === 'x' ? 0.3 * Math.sign(-Math.sin(yaw)) : 0), sz = b.z + (b.dual === 'z' ? 0.3 * Math.sign(-Math.cos(yaw)) : 0);
+  G.sit = { b, x: sx, z: sz, y: b.y0 + 0.45, yaw, st: !!b.st, t0: G.t }; g.yaw = yaw; g.camYaw = yaw; g.pitch = 0; g.show = false; g.vx = g.vz = g.vy = 0; g.p = [sx, G.sit.y, sz]; g.pp = [sx, sz]; sfx('tick');
+  toast('ASSIS', '', 1.6, b.st ? 'Entrée / Y : attendre le prochain tram · Espace : se lever' : 'Espace : se lever · regarde autour de toi');
+}
+function benchLeave(g, W) {
+  const S0 = G.sit; if (!S0) return; G.sit = null; g.show = true; const f = fwdOf(S0.yaw), x = S0.x + f[0] * 0.95, z = S0.z + f[1] * 0.95;
+  g.p = [x, W.ground(x, z), z]; g.pp = [x, z]; g.vx = g.vz = g.vy = 0; g.onGround = true; g.pitch = 0; g.camP = null; g.yh = null; g.hy = 0; g.hv = 0;
+}
+/* « attendre » : la rame suivante (sens le plus proche) arrive à ~130 m de la station, l'horloge avance d'autant */
+function benchWait(g, W) {
+  const stop = tpStopNear(g.p); if (!stop || !W.mg) { toast('PAS DE TRAM ICI', '', 1.2, 'les stations de tram ont des écrans d’affichage'); return; }
+  const L = (W.mg.lanes.get(stop.axis + stop.k) || []).filter((l) => l.tram); let best = null, bd = 1e9;
+  for (const ln of L) { const sn = (ln.stn || []).find((s) => s.id === stop.id); if (!sn) continue; for (const tr of ln.cars) { if (tr.owned) continue; const d = sn.s - (tr.s - tr.len / 2); if (d > 0 && d < bd && !(d < 130)) { bd = d; best = tr; } else if (d >= -2 && d <= 130) { toast('UN TRAM ARRIVE', '', 1.4, 'il est déjà tout près'); return; } } }
+  if (!best) { toast('PAS DE TRAM EN VUE', '', 1.2, ''); return; }
+  const shift = bd - 130; best.s += shift; best.served = null; best.dwell = 0; const gm = shift / 9 / 6; clkSet(CLK.h + gm / 60, true); toast('TU ATTENDS…', '', 2, Math.round(gm) + ' min plus tard · ' + clkStr()); sfx('tick');
+}
+function benchTick(g, W, c, dt) {
+  const B = G.sit; for (const o of W.trains) o.update(dt);
+  const mv = Math.hypot(c.mx || 0, c.my || 0); if (keyEdge('Space') || padBtn(0) || c.use || mv > 0.5 || c.reset) { benchLeave(g, W); if (c.reset) { gmReset(g, W); toast('RETOUR AU DÉPART', '', 0.8); } return false; }
+  if (B.st && (keyEdge('Enter') || padBtn(3))) benchWait(g, W);
+  g.yaw -= c.lx * 2.6 * dt; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt, -1.3, 1.3);
+  gHint('<span class="dim"><b>Espace</b> / <b>A</b> : se lever' + (B.st ? ' · <b>Entrée</b> / <b>Y</b> : attendre le prochain tram' : '') + '</span>');
+  g.p = [B.x, B.y, B.z]; g.pp = [B.x, B.z]; g.vx = g.vz = 0; g.onGround = true; g.spd = 0; g.show = false;
+  const pos = [B.x, B.y + 0.74 + Math.sin(G.t * 1.1) * 0.003, B.z], cp = Math.cos(g.pitch), f2 = fwdOf(g.yaw), aim = [pos[0] + f2[0] * cp, pos[1] + Math.sin(g.pitch), pos[2] + f2[1] * cp];
+  G.cam = { pos, basis: lookAt(pos, aim), fov: 72 * D2R, speed: 0 };
+  G.obs = (G.crossObs || []).slice(); trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt);
+  Aud.update(0, 0, false); Eng.update(false, 0, 0, 0, 'car'); Music.update(dt, 1, 'fly', false); Fx.update(dt); Amb.update(dt); updateParts(dt); G.dmg = Math.max(0, G.dmg - dt * 1.6); G.glitch = Math.max(0, G.glitch - dt * 1.1);
+  if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) { H.toast.style.opacity = 0; H.sub.textContent = ''; } }
+  return true;
+}
+
+/* ============================ DÉPLACEMENTS : le tram proposé dès que la destination est loin ============================ */
+const TR_WALK = 3.2;
+function tripPlan(g, W, d) {
+  if (!W.mg || g.kind !== 'foot') return null; const P = MG.P, px = g.p[0], pz = g.p[2], dist = Math.hypot(d.x - px, d.z - pz); if (dist < 600) return null;
+  const lines = [], k0 = Math.round(Math.min(px, d.x) / P) - 3, k1 = Math.round(Math.max(px, d.x) / P) + 3, j0 = Math.round(Math.min(pz, d.z) / P) - 3, j1 = Math.round(Math.max(pz, d.z) / P) + 3;
+  for (let k = k0; k <= k1; k++) if (mgTramX(k)) lines.push(['ns', k]); for (let k = j0; k <= j1; k++) if (mgTramZ(k)) lines.push(['ew', k]);
+  let best = null;
+  for (const [axis, k] of lines) {
+    const ns = axis === 'ns', c = k * P, stopAt = (x, z) => { const al = ns ? z : x, id = 2 * Math.round((al / P - 0.5) / 2); return { id, x: ns ? c : (id + 0.5) * P, z: ns ? (id + 0.5) * P : c, axis, k, name: mgTramName(axis, k, id) }; };
+    const A = stopAt(px, pz), B = stopAt(d.x, d.z); if (A.id === B.id) continue;
+    const wA = Math.hypot(A.x - px, A.z - pz), wB = Math.hypot(B.x - d.x, B.z - d.z), ride = Math.abs(ns ? B.z - A.z : B.x - A.x), t = (wA + wB) / TR_WALK + 20 + Math.round(ride / (2 * P)) * 55;
+    if (!best || t < best.t) { const dir = Math.sign(ns ? B.z - A.z : B.x - A.x), tid = dir > 0 ? Math.ceil((A.id + 1) / 12) * 12 : Math.floor((A.id - 1) / 12) * 12; best = { A, B, wA, wB, ride, t, line: tramLineOf(axis, k), axis, k, dir, term: mgTramName(axis, k, tid) }; }
+  }
+  if (!best) return null; const tw = dist / TR_WALK; if (best.t > tw * 1.3 || best.wA > 800) return null; best.tw = tw; best.n = Math.max(1, Math.round(best.ride / (2 * P))); best.dest = d; return best;
+}
+/* appelé juste après que G.gps a reçu la destination : renvoie vrai si un trajet en tram est proposé (le GPS guide alors vers la station) */
+function tripOffer(g, W, urgent) {
+  G.trip = null; const dest = G.gps; if (!dest || /^Station |^Tram |^Descendre /.test(dest.n || '')) return false; const p = tripPlan(g, W, dest); if (!p) return false;
+  const mn = (s) => Math.max(1, Math.round(s / 60)), nm = dest.n;
+  G.trip = { p, stage: 'walk1', dest: { x: dest.x, z: dest.z, n: nm } }; G.gps = { x: p.A.x, z: p.A.z, n: 'Tram ' + p.line + ' · ' + p.A.name, mid: true }; G.trip.ref = G.gps;
+  toast(p.t < p.tw ? '🚋 PLUS RAPIDE EN TRAM' : '🚋 PRENDS LE TRAM', '', 3.6, 'ligne ' + p.line + ' direction ' + p.term + ' : ' + p.A.name + ' → ' + p.B.name + ' · ~' + mn(p.t) + ' min (' + mn(p.tw) + ' à pied)'); sfx('quest');
+  VO.say('Pour aller à ' + nm.replace(/^📍 /, '').replace(/^Métro /, 'la station ') + ', prends le tram. Ligne ' + p.line + ', direction ' + p.term + ', station ' + p.A.name + ', à ' + Math.round(p.wA) + ' mètres. Descends à ' + p.B.name + ', dans ' + p.n + ' arrêt' + (p.n > 1 ? 's' : '') + '. Environ ' + mn(p.t) + ' minutes, contre ' + mn(p.tw) + ' à pied, et tu es assis.', 'trip', 1, true, !!urgent);
+  return true;
+}
+function tripTick(g, W, dt) {
+  const T = G.trip; if (!T) return; const p = T.p;
+  if (!G.gps || G.gps !== T.ref) { G.trip = null; return; }
+  const onLine = G.pax && G.pax.tr.lane && G.pax.tr.lane.axis === p.axis && G.pax.tr.lane.k === p.k;
+  if (T.stage === 'walk1') {
+    if (onLine && G.pax.tr.lane.dir !== p.dir) { if (!T.wrong) { T.wrong = 1; toast('MAUVAIS SENS', 'crash', 3, 'ce tram va vers ' + tramTerm(G.pax.tr.lane, p.A.id) + ' · descends et prends le sens ' + p.term); VO.say('Attention, ce tram ne va pas dans la bonne direction. Descends au prochain arrêt et prends la direction ' + p.term + '.', 'trip', 1, true, true); } }
+    else if (onLine) { T.stage = 'ride'; G.gps = { x: p.B.x, z: p.B.z, n: 'Descendre à ' + p.B.name, mid: true }; T.ref = G.gps; toast('🚋 DESCENDS À ' + p.B.name.toUpperCase(), '', 3, p.n + ' arrêt' + (p.n > 1 ? 's' : '') + ' · puis ' + Math.round(p.wB) + ' m à pied'); VO.say('Direction ' + p.B.name + '. Tu descends dans ' + p.n + ' arrêt' + (p.n > 1 ? 's' : '') + '.', 'trip', 1, true); }
+    else if (!G.pax && (T.wrong = 0, !T.near) && Math.hypot(p.A.x - g.p[0], p.A.z - g.p[2]) < 30) { T.near = 1; toast('STATION ' + p.A.name.toUpperCase(), '', 2.4, 'attends le tram ' + p.line + ' direction ' + p.term + ' · banc : T · monter : T / X à l’arrêt'); }
+  } else if (T.stage === 'ride') {
+    if (!G.pax) {
+      const d = { x: T.dest.x, z: T.dest.z, n: T.dest.n }, near = Math.hypot(g.p[0] - p.B.x, g.p[2] - p.B.z) < 70; G.gps = d; T.ref = G.gps;
+      if (near) { T.stage = 'walk2'; toast('STATION ' + p.B.name.toUpperCase(), '', 2.6, 'ta destination est à ' + Math.round(Math.hypot(d.x - g.p[0], d.z - g.p[2])) + ' m'); VO.say('Tu es à la station ' + p.B.name + '. Ta destination est à ' + Math.round(Math.hypot(d.x - g.p[0], d.z - g.p[2])) + ' mètres.', 'trip', 1, true); }
+      else { G.trip = null; toast('GPS RECALCULÉ', '', 1.6, d.n); }
+    } else if (G.pax.D && G.pax.D.open && G.pax.D.cur && G.pax.D.cur.sn.id === p.B.id && !T.warned) { T.warned = 1; toast('🚋 DESCENDS ICI', '', 3, p.B.name + ' · T / X'); VO.say('C’est ton arrêt : ' + p.B.name + '. Descends ici.', 'trip', 1, true, true); }
+  }
+}
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -5895,7 +6003,7 @@ function renderFrame(cam, fxExtra) {
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
   if (W.stream) W.stream(cam.pos[0], cam.pos[2], 2);
   const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) { if (G.pax && G.pax.tr === t) continue; for (const d of t.draws) draws.push(d); } WX.draws(draws);
-  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.pax && G.gm) paxDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
+  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.pax && G.gm) paxDraws(W, cam, draws); if (G.gm) benchDraws(W, cam, draws); if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
   if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
     for (let i = G.gi; i < Math.min(W.gates.length, G.gi + 4); i++) {
       const g = W.gates[i], right = V.norm(V.cross([0, 1, 0], g.n)), up = V.cross(g.n, right), r = g.r, k = i - G.gi;
