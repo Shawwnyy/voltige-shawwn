@@ -137,7 +137,7 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
       <div><b>Manette</b> · stick gauche : gaz + lacet<br>stick droit : tangage + roulis · <b>A</b> figure · <b>B</b> boost · <b>Y</b> atterrissage auto · <b>Retour</b> ANGLE ⇄ ACRO</div>
       <div><b>Figures</b> · <b>LB</b> looping · <b>LT</b> inversé · <b>RB</b> tonneau<br><b>← →</b> musique · <b>X</b> portique · <b>Start</b> pause</div>
       <div><b>Clavier</b> · <kbd>W</kbd><kbd>S</kbd> gaz · <kbd>A</kbd><kbd>D</kbd> lacet · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> roulis/tangage</div>
-      <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
+      <div><b>Au sol</b> (voiture · taxi · autocar) · <b>RT</b> accélérer · <b>LT</b> freiner/reculer · stick gauche : volant · <b>A</b> frein à main · <b>B</b> nitro · <b>X</b> klaxon (à l’arrêt : <b>X</b> = descendre) · <b>Y</b> nouvelle mission<br><b>Vélo · trottinette</b> · <b>RT</b> pédaler/pousser · <b>LT</b> freiner · stick gauche : guidon · <b>A</b> saut (style) · <b>B</b> sprint · <b>X</b> sonnette<br><b>À pied</b> · stick gauche : marcher · stick droit : regarder · <b>A</b> saut (×2 : salto) · <b>B</b> courir</div>
       <div><b>Clignotants</b> · <kbd>Z</kbd> gauche · <kbd>X</kbd> droite · <kbd>G</kbd> warning · <kbd>L</kbd> phares (manette : croix ← → ↓ ↑) — à mettre avant de tourner et à couper après, sinon amende<br><b>Conduire tout</b> · à pied, près d’un vélo, d’une trottinette, d’une voiture, d’un taxi, d’un bus ou d’un train : <kbd>T</kbd> (manette <b>L3</b>) pour demander — une IA répond OUI ou NON (pas de vol) ; redemande pour proposer de l’argent · <kbd>T</kbd> pour descendre · permis requis pour le train</div>
       <div><b>Oiseau</b> · stick gauche : virer + monter/descendre · <b>RT</b> battre des ailes · <b>LT</b> freiner · <b>A</b> tonneau · <b>B</b> piqué · <b>X</b> chant<br><b>Caméra</b> · <b>LB/RB</b> ou <b>clic stick droit</b> (<kbd>C</kbd>) : 3e personne ⇄ subjective, au sol, en oiseau et en drone · <kbd>E</kbd> klaxon · <kbd>Q</kbd> mission · <kbd>R</kbd> départ</div>
       <div><kbd>Espace</kbd> figure · <kbd>Maj</kbd> boost · <kbd>U</kbd> looping · <kbd>J</kbd> inversé · <kbd>I</kbd><kbd>O</kbd> tonneau · <kbd>N</kbd> musique · <kbd>R</kbd> retour · <kbd>L</kbd> atterrissage auto · <kbd>M</kbd> ANGLE/ACRO · <kbd>V</kbd> vibrations on/off · <kbd>Échap</kbd> pause</div>
@@ -221,10 +221,10 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'dore', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  move: 'drone', dcam: 'fpv', quest: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'normale', boostd: 'moyen', boostr: 'normale', boostm: 'maintenir', boostfx: 'oui',
+  move: 'drone', dcam: 'fpv', quest: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
-try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
+try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
 const saveS = () => { try { localStorage.setItem('fpvrail.v1', JSON.stringify(S)); } catch (e) { /* ignoré */ } };
 let BEST = {};
 try { BEST = JSON.parse(localStorage.getItem('fpvrail.best') || '{}'); } catch (e) { BEST = {}; }
@@ -3332,7 +3332,7 @@ function gInput(kind) {
   if (kind === 'bird') { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.py = clamp((r.ly + kd('ArrowDown') - kd('ArrowUp')) * inv, -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW')), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS')), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
   else if (kind === 'foot') { c.mx = clamp(r.lx + kd('KeyD') - kd('KeyA'), -1, 1); c.my = clamp(-r.ly + kd('KeyW') - kd('KeyS'), -1, 1); c.lx = clamp(r.rx + kd('ArrowRight') - kd('ArrowLeft'), -1, 1); c.ly = clamp((-r.ry + kd('ArrowUp') - kd('ArrowDown')) * inv, -1, 1); }
   else { c.sx = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1); c.thr = clamp(Math.max(r.rt, kd('KeyW', 'ArrowUp'), Math.max(0, -r.ly)), 0, 1); c.brk = clamp(Math.max(r.lt, kd('KeyS', 'ArrowDown'), Math.max(0, r.ly)), 0, 1); c.lx = r.rx; c.ly = -r.ry * inv; }
-  c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || padBtn(11) || keyEdge('KeyC');
+  c.padX = padBtn(2); c.horn = padBtn(2) || keyEdge('KeyE'); c.quest = padBtn(3) || keyEdge('KeyQ'); c.reset = padBtn(8) || keyEdge('KeyR'); c.cam = padBtn(4) || padBtn(5) || padBtn(11) || keyEdge('KeyC');
   c.sl = padBtn(14) || keyEdge('KeyZ'); c.sr = padBtn(15) || keyEdge('KeyX'); c.hz = padBtn(13) || keyEdge('KeyG'); c.lt = padBtn(12) || keyEdge('KeyL'); c.use = padBtn(10) || keyEdge('KeyT') || (kind === 'foot' && padBtn(2));
   return c;
 }
@@ -3384,8 +3384,8 @@ function gCollide(g, W, h) {
 /* ---------- voiture / taxi / autocar ---------- */
 function gCarStep(g, W, h, c) {
   const sp = g.spec, f = fwdOf(g.yaw), r = rgtOf(g.yaw); let vf = g.vx * f[0] + g.vz * f[1], vs = g.vx * r[0] + g.vz * r[1];
-  const vmax = sp.vmax * (g.boostOn ? (sp.cyc ? 1.45 : 1.4) : 1); let a = 0;
-  if (c.thr > 0.02) { if (vf < -0.5) a = sp.brake * c.thr; else a = (sp.acc + (g.boostOn ? BOOST_ACC() * (sp.cyc ? 0.05 : 0.16) : 0)) * c.thr * clamp(1 - Math.pow(Math.max(0, vf) / vmax, 2.2), 0, 1); }
+  const vmax = sp.vmax * (g.boostOn ? (sp.cyc ? 1.55 : 1.5) : 1); let a = 0;
+  if (c.thr > 0.02) { if (vf < -0.5) a = sp.brake * c.thr; else a = (sp.acc + (g.boostOn ? BOOST_ACC() * (sp.cyc ? 0.06 : 0.2) : 0)) * c.thr * clamp(1 - Math.pow(Math.max(0, vf) / vmax, 2.2), 0, 1); }
   if (c.brk > 0.02) { if (vf > 0.6) a -= sp.brake * c.brk; else if (c.thr < 0.02) a = -sp.rev * c.brk * clamp(1 - Math.pow(-vf / 10, 2), 0, 1); }
   if (c.thr < 0.02 && c.brk < 0.02) a -= Math.sign(vf) * Math.min(Math.abs(vf) / h, 1.5 + Math.abs(vf) * 0.03);
   a -= 0.0009 * vf * Math.abs(vf); vf += a * h; g.brake = c.brk > 0.1 && vf > 0.3 ? 1 : 0;
@@ -3600,7 +3600,8 @@ function gmUpdate(dt) {
   if (c.quest && S.quest === 'oui') { if (g.q) { g.q = null; toast('MISSION ABANDONNÉE', '', 1); g.nextQ = 1.2; } else g.nextQ = 0.01; }
   if (foot) { g.yaw -= c.lx * 2.6 * dt; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt, -1.35, 1.35); } else { g.look += (-c.lx * 1.7 - g.look) * Math.min(1, 6 * dt); g.lookY = (g.lookY || 0) + (clamp(c.ly, -1, 1) - (g.lookY || 0)) * Math.min(1, 6 * dt); }
   if (g.salto > 0) { g.salto += dt / 0.75; if (g.salto >= 1) g.salto = 0; }
-  if (c.horn && !foot) { sfx(bird ? 'tweet' : g.kind === 'train' ? 'trainhorn' : g.spec.cyc ? 'bell' : 'honk', 1); rumble(0.15, 0.3, 120, true); }
+  const xExit = c.padX && !foot && !bird && (g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6);
+  if (c.horn && !foot && !xExit) { sfx(bird ? 'tweet' : g.kind === 'train' ? 'trainhorn' : g.spec.cyc ? 'bell' : 'honk', 1); rumble(0.15, 0.3, 120, true); }
   gBoost(g, dt, c.bh, c.bp); gSigUpdate(g, c, dt); const k0 = g.kind; gInteract(g, W, c, dt); if (g.kind !== k0) { gCamera(g, W, dt); gHud(g, dt); return; }
   for (const t of W.trains) t.update(dt);
   G.obs = (G.crossObs || []).slice(); if (!bird) G.obs.push({ x: g.p[0], z: g.p[2], vx: g.vx, vz: g.vz, r: foot ? 0.5 : g.spec.len / 2 + 0.2, hw: foot ? 0.5 : g.spec.w / 2 });
@@ -3764,7 +3765,7 @@ function gBirdStep(g, W, h, c) {
   g.yaw -= Math.sin(g.roll) * 1.55 * clamp(g.s / 14, 0.55, 1.5) * h;
   g.pitch += c.py * k * 1.35 * h; if (Math.abs(c.py) < 0.1) g.pitch += (-0.05 - g.pitch) * 0.55 * h; g.pitch = clamp(g.pitch, -1.3, 1.2);
   const boost = g.boostOn, ex = g.s - 14, drag = ex > 0 ? 0.14 * ex + 0.004 * ex * ex : 0.3 * ex;
-  let a = thr * 9 * clamp(1 - g.s / 50, 0, 1) * (g.stun > 0 ? 0.5 : 1) + (boost ? 15 * clamp(1 - g.s / 70, 0, 1) : 0) - 9.8 * Math.sin(g.pitch) * 0.85 - drag - brk * (4 + g.s * 0.45);
+  let a = thr * 9 * clamp(1 - g.s / 50, 0, 1) * (g.stun > 0 ? 0.5 : 1) + (boost ? 19 * clamp(1 - g.s / 78, 0, 1) : 0) - 9.8 * Math.sin(g.pitch) * 0.85 - drag - brk * (4 + g.s * 0.45);
   g.s = clamp(g.s + a * h, 2, 75);
   if (g.s < 8) { g.pitch -= (8 - g.s) * 0.28 * h; }
   const vh = g.s * Math.cos(g.pitch), f = fwdOf(g.yaw); let vy = g.s * Math.sin(g.pitch) - 0.7 - Math.max(0, 9 - g.s) * 0.9 + thr * 1.3 * k;
@@ -4065,8 +4066,8 @@ function gInteract(g, W, c, dt) {
     if (c.use) { const again = g.ask && g.ask.offer && g.ask.tg.ref === tg.ref && G.t - g.ask.t < 6.5; gAsk(g, W, tg, !!again); }
     return;
   }
-  const stopped = g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6; gHint(stopped && g.kind !== 'bird' ? '<span class="dim"><b>T</b> / <b>L3</b> : descendre</span>' : '');
-  if (c.use) gExit(g, W);
+  const stopped = g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6; gHint(stopped && g.kind !== 'bird' ? '<span class="dim"><b>X</b> / <b>T</b> / <b>L3</b> : descendre</span>' : '');
+  if (c.use || (c.padX && stopped)) gExit(g, W);
 }
 function gHint(t) { if (!HX.hint) return; const h = S.hud === 'oui' ? t : ''; setTxt(HX.hint, h); const o = h ? 1 : 0; if (HX.hint._o !== o) { HX.hint._o = o; HX.hint.style.opacity = o; } }
 
@@ -4113,7 +4114,7 @@ const setTxt = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML 
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
 const GRAV = 9.81, curTWR = () => ({ doux: 3.2, normal: 4.5, sport: 6.5, course: 8.5, extreme: 12 }[S.power] || 4.5), AMAX = () => ({ course: 38, extreme: 58 }[S.power] || 16), RATE_K = { doux: 0.7, normal: 1, rapide: 1.35 }, ANG = { doux: 40, normal: 55, rapide: 65 };
-const BOOST_ACC = () => ({ faible: 30, normale: 55, forte: 90, turbo: 140, extreme: 220 }[S.boostp] || 55), BOOST_DUR = () => ({ court: 1.5, moyen: 3, long: 6, infini: 1e9 }[S.boostd] || 3), BOOST_REC = () => ({ rapide: 3, normale: 7, lente: 14, portiques: 0 }[S.boostr] ?? 7);
+const BOOST_ACC = () => ({ faible: 30, normale: 55, forte: 90, turbo: 140, extreme: 220 }[S.boostp] || 55), BOOST_DUR = () => ({ court: 1.5, moyen: 3, long: 6, tlong: 10, infini: 1e9 }[S.boostd] || 3), BOOST_REC = () => ({ rapide: 3, normale: 7, lente: 14, portiques: 0 }[S.boostr] ?? 7);
 const rateP = (x) => Math.sign(x) * (200 * Math.abs(x) + 500 * Math.abs(x) ** 3) * (RATE_K[S.rates] || 1);
 const rateY = (x) => Math.sign(x) * (150 * Math.abs(x) + 250 * Math.abs(x) ** 3) * (RATE_K[S.rates] || 1);
 
@@ -4440,7 +4441,7 @@ const OPT = {
   quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
-  boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
+  boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['tlong', 'Très long (10 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
   boostm: [['maintenir', 'Maintenir le bouton B'], ['bascule', 'Appuyer pour activer / couper']], boostfx: [['oui', 'Oui (flammes, traits de vitesse)'], ['non', 'Non']],
   map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['dore', 'Heure dorée'], ['jour', 'Plein jour'], ['nuit', 'Nuit néon']],
