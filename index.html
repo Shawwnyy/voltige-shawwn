@@ -8007,7 +8007,7 @@ function cstTowerDraw(out, u, t, mJib, mTr, mHk) {
   const bl = (t * 1.1 + u.ph) % 1 < 0.45 ? 1 : 0.15, rc = [1 * bl, 0.08 * bl, 0.05 * bl];
   gLamp(out, [u.x + fw[0] * (CRL(u) + 1), top + 3.1, u.z + fw[1] * (CRL(u) + 1)], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], rc, 6 * bl + 0.2);
   gLamp(out, [u.x, top + 7.9, u.z], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], rc, 6 * bl + 0.2);
-  u.hook = [hx, hy, hz]; u.base = ty - 0.3;
+  u.hook = [hx, hy, hz]; u.base = ty - 0.3; cstSelMark(out, u, t, { tur: [u.x, top + 3.4, u.z], mid: [tx, ty + 0.9, tz] });
 }
 const CGA = [0, 2.1, 0.8];       /* axe de la tourelle du camion-grue (repère du camion) */
 function cstMobParts() { const T = [1, 1, 1], GL = [1, 1, 1]; return [[0, 0.2, 0, 2.3, 0.4, 2.5, T, 6], [-0.65, 0.85, -1.0, 1.0, 1.1, 1.3, T, 6], [-0.65, 0.95, -1.66, 0.9, 0.7, 0.05, GL, 7], [-1.16, 0.95, -1.0, 0.05, 0.7, 1.0, GL, 7], [0, 0.8, 0.95, 2.0, 1.0, 0.8, [0.4, 0.4, 0.43], 0], [0, 0.9, -0.2, 0.8, 1.3, 0.8, T, 6]]; }
@@ -8026,7 +8026,7 @@ function cstMobDraw(out, u, t, withBody) {
   out.push({ mesh: cstMesh('hk', cstHookParts()), model: bmodel([hx, hy - 0.2, hz], g.Rb), tint: CST_AT });
   if (u.held) cstHeldDraw(out, u, [hx, hy, hz], t); else cstLoadDraw(out, u.li, [hx, hy - 1.7, hz], u.yaw + u.psi);
   const bp = mv3(g.Ru, [-0.65, 1.75, -1.0]); cstBeacon(out, [g.A[0] + bp[0], g.A[1] + bp[1], g.A[2] + bp[2]], (u.ph || 0), 1.2);
-  u.hook = [hx, hy, hz]; u.g = g; u.base = tp[1] - 0.6;
+  u.hook = [hx, hy, hz]; u.g = g; u.base = tp[1] - 0.6; cstSelMark(out, u, t, { tur: [g.A[0], g.A[1] + 2.4, g.A[2]], mid: [g.P[0] + (tp[0] - g.P[0]) * 0.18, g.P[1] + (tp[1] - g.P[1]) * 0.18 + 0.9, g.P[2] + (tp[2] - g.P[2]) * 0.18], arm: [g.P[0] + (tp[0] - g.P[0]) * 0.8, g.P[1] + (tp[1] - g.P[1]) * 0.8 + 0.9, g.P[2] + (tp[2] - g.P[2]) * 0.8] });
 }
 /* ---------- cargaisons au sol, objets qui tombent ---------- */
 function cstCargoAdd(W, kind, x, z, yaw, home) { const d = CST_CARGO[kind], o = { kind, x, z, y: W.ground(x, z) + d.oy, yaw: yaw === undefined ? (d.yaw0 || 0) : yaw, home }; (W.cargo || (W.cargo = [])).push(o); if (W.cargo.length > 70) { const i = W.cargo.findIndex((q) => q.moved); if (i >= 0) W.cargo.splice(i, 1); } return o; }
@@ -8079,12 +8079,37 @@ gmDraws = function (W, cam, out) { _gmDraws32b(W, cam, out); if (!GM.ready) gmIn
 
 /* ---------- le mode « cabine de grue » ---------- */
 const cstWrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
+/* les parties de la grue qu’on peut choisir (flèches du clavier) */
+const CR_PARTS = {
+  mob: [{ k: 'tur', ic: '🔄', n: 'Tourelle', d: '← → pivoter' }, { k: 'fle', ic: '📐', n: 'Flèche', d: '↑ lever · ↓ baisser' }, { k: 'bra', ic: '↔️', n: 'Bras télescopique', d: '↑ sortir · ↓ rentrer' }, { k: 'cro', ic: '⚓', n: 'Câble & crochet', d: '↑ monter · ↓ descendre' }, { k: 'chg', ic: '🔃', n: 'Charge', d: '↑ ↓ tourner' }],
+  tower: [{ k: 'tur', ic: '🔄', n: 'Flèche tournante', d: '← → pivoter' }, { k: 'cha', ic: '🛒', n: 'Chariot', d: '↑ avancer · ↓ reculer' }, { k: 'cro', ic: '⚓', n: 'Câble & crochet', d: '↑ monter · ↓ descendre' }, { k: 'chg', ic: '🔃', n: 'Charge', d: '↑ ↓ tourner' }],
+};
+const craneParts = (u) => CR_PARTS[u.kind === 'tower' ? 'tower' : 'mob'];
+let CR_PANEL = null, CR_PKEY = '';
+function cranePanel(C, u) {
+  const parts = craneParts(u);
+  if (!CR_PANEL) {
+    CR_PANEL = document.createElement('div'); CR_PANEL.id = 'cranepanel';
+    CR_PANEL.style.cssText = 'position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:30;background:rgba(10,14,22,.74);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px;color:#eef3ff;font:13px/1.25 system-ui,sans-serif;min-width:210px;user-select:none';
+    CR_PANEL.addEventListener('mousedown', (e) => e.stopPropagation()); CR_PANEL.addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r && G.crane) { G.crane.sel = +r.dataset.i; sfx('tick', 0.5); } });
+    document.body.appendChild(CR_PANEL);
+  }
+  const key = C.sel + '|' + (u.held ? 1 : 0) + '|' + (C.near ? 1 : 0) + '|' + u.kind; CR_PANEL.style.display = 'block'; if (key === CR_PKEY) return; CR_PKEY = key;
+  CR_PANEL.innerHTML = '<div style="opacity:.6;font-size:11px;padding:2px 6px 6px;letter-spacing:.06em">CHOISIR LA PARTIE · Maj + ← → ou Tab</div>' + parts.map((q, i) => { const on = i === C.sel, dis = q.k === 'chg' && !u.held; return '<div data-i="' + i + '" style="display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer;margin-top:2px;opacity:' + (dis ? 0.45 : 1) + ';background:' + (on ? 'rgba(255,200,40,.92)' : 'rgba(255,255,255,.06)') + ';color:' + (on ? '#1a1300' : '#eef3ff') + '"><span style="width:20px;text-align:center">' + q.ic + '</span><span style="flex:1"><b>' + (i + 1) + ' · ' + q.n + '</b><br><span style="font-size:11px;opacity:.8">' + q.d + '</span></span></div>'; }).join('');
+}
+function cranePanelHide() { if (CR_PANEL) CR_PANEL.style.display = 'none'; CR_PKEY = ''; }
+/* repère lumineux sur la partie choisie */
+function cstSelMark(out, u, t, a) {
+  const C = G.crane; if (!C || C.u !== u || !u.hook) return; const k = craneParts(u)[C.sel]; if (!k) return; let p;
+  if (k.k === 'tur') p = a.tur; else if (k.k === 'fle' || k.k === 'cha') p = a.mid; else if (k.k === 'bra') p = a.arm; else if (k.k === 'cro') p = u.hook; else p = [u.hook[0], u.hook[1] - 1.8, u.hook[2]]; if (!p) return;
+  const pu = 0.55 + 0.45 * Math.sin(t * 7); gLamp(out, p, [0.55, 0, 0], [0, 0.55, 0], [0, 0, 0.55], [1 * pu, 0.8 * pu, 0.1 * pu], 5 + 5 * pu);
+}
 function craneEnter(g, W, u, veh, extra) {
-  G.crane = Object.assign({ u, veh: !!veh, look: 0, pit: -0.3, back: { p: g.p.slice(), yaw: g.yaw, show: g.show, pitch: g.pitch }, t: 0, near: null }, extra || {}); u.manual = true; u.li = 3; u.held = null; g.show = false; g.vx = g.vz = 0; sfx('open', 0.6);
-  toast(veh ? '🚛 CAMION-GRUE' : '🏗 GRUE À TOUR', '', 4, veh ? '← → pivoter · ↑ ↓ flèche · Z/X bras · W/S crochet · Entrée : attraper' : '← → pivoter · ↑ ↓ chariot · W/S crochet · Entrée : attraper');
+  G.crane = Object.assign({ u, veh: !!veh, look: 0, pit: -0.3, sel: 1, back: { p: g.p.slice(), yaw: g.yaw, show: g.show, pitch: g.pitch }, t: 0, near: null }, extra || {}); u.manual = true; u.li = 3; u.held = null; g.show = false; g.vx = g.vz = 0; sfx('open', 0.6);
+  toast(veh ? '🚛 CAMION-GRUE' : '🏗 GRUE À TOUR', '', 4, '← → pivoter · ↑ ↓ bouger la partie choisie · Maj+← → ou Tab : choisir (flèche, bras, crochet…) · Entrée : attraper');
 }
 function craneLeave(g, W) {
-  const C = G.crane; if (!C) return; cstDrop(W, C.u); C.u.manual = false; C.u.tpsi = undefined; C.u.li = (Math.random() * 3) | 0; g.show = C.back.show !== false; g.p = C.back.p.slice(); g.yaw = C.back.yaw; g.pitch = C.back.pitch || 0; g.vx = g.vz = 0; G.crane = null; sfx('door'); toast(C.veh ? 'FLÈCHE RENTRÉE' : 'TU REDESCENDS DE LA CABINE', '', 1.6);
+  const C = G.crane; if (!C) return; cranePanelHide(); cstDrop(W, C.u); C.u.manual = false; C.u.tpsi = undefined; C.u.li = (Math.random() * 3) | 0; g.show = C.back.show !== false; g.p = C.back.p.slice(); g.yaw = C.back.yaw; g.pitch = C.back.pitch || 0; g.vx = g.vz = 0; G.crane = null; sfx('door'); toast(C.veh ? 'FLÈCHE RENTRÉE' : 'TU REDESCENDS DE LA CABINE', '', 1.6);
 }
 /* tout ce qui peut être soulevé près du crochet */
 function craneFind(W, u) {
@@ -8104,7 +8129,13 @@ function craneTick(g, W, dt) {
   const C = G.crane, u = C.u, K = Input.keys, r = Input.raw, kd = (a, b) => (K[a] || (b && K[b]) ? 1 : 0); C.t += dt;
   for (const o of W.trains) o.update(dt); cstFallStep(W, dt);
   if (C.t > 0.4 && (keyEdge('Space') || keyEdge('KeyT') || keyEdge('Escape') || padBtn(0) || padBtn(1))) { craneLeave(g, W); return false; }
-  const tw = u.kind === 'tower', rot = clamp(r.lx + kd('ArrowRight', 'KeyD') - kd('ArrowLeft', 'KeyA'), -1, 1), rea = clamp(-r.ly + kd('ArrowUp') - kd('ArrowDown'), -1, 1), tel = kd('KeyX') - kd('KeyZ'), hk = clamp((r.rt || 0) - (r.lt || 0) + kd('KeyS') - kd('KeyW'), -1, 1), spin = kd('KeyE') - kd('KeyQ');
+  const tw = u.kind === 'tower', parts = craneParts(u), np = parts.length, sh = K.ShiftLeft || K.ShiftRight;
+  /* choisir la partie : Maj + ← →, Tab, 1…5, gâchettes d’épaule */
+  let ds = (keyEdge('Tab') ? (sh ? -1 : 1) : 0) + (padBtn(5) ? 1 : 0) - (padBtn(4) ? 1 : 0); if (sh) ds += (keyEdge('ArrowRight') ? 1 : 0) - (keyEdge('ArrowLeft') ? 1 : 0);
+  for (let i = 0; i < np; i++) if (keyEdge('Digit' + (i + 1)) || keyEdge('Numpad' + (i + 1))) { C.sel = i; sfx('tick', 0.5); }
+  if (ds) { C.sel = (C.sel + ds + np) % np; sfx('tick', 0.5); } C.sel = clamp(C.sel | 0, 0, np - 1);
+  const ky = parts[C.sel].k, vert = clamp(-r.ly + kd('ArrowUp') - kd('ArrowDown'), -1, 1);
+  const rot = clamp(r.lx + (sh ? 0 : kd('ArrowRight') - kd('ArrowLeft')) + kd('KeyD') - kd('KeyA'), -1, 1), rea = (ky === 'fle' || ky === 'cha') ? vert : 0, tel = kd('KeyX') - kd('KeyZ') + (ky === 'bra' ? vert : 0), hk = clamp((r.rt || 0) - (r.lt || 0) + kd('KeyS') - kd('KeyW') - (ky === 'cro' ? vert : 0), -1, 1), spin = kd('KeyE') - kd('KeyQ') + (ky === 'chg' && u.held ? vert : 0);
   u.psi += -rot * (tw ? 0.26 : 0.34) * dt;
   if (tw) u.tz = clamp(u.tz + rea * 3.4 * dt, 4, CRL(u) - 3); else { u.el = clamp(u.el + rea * 0.4 * dt, 0.05, 1.42); u.r = clamp(u.r + tel * 0.28 * dt, 0, 1); }
   let hp = cstHookPos(u); const gy = W.ground(hp.p[0], hp.p[2]), lim = Math.max(2, hp.base - (u.held ? u.held.drop : 1.1) - gy); u.lc = Math.max(1.2, u.lc + hk * (tw ? 3.8 : 2.4) * dt); if (u.lc > lim) u.lc = Math.max(lim, u.lc - 3.5 * dt); u.hook = hp.p; u.base = hp.base; hp = cstHookPos(u); u.hook = hp.p;
@@ -8118,7 +8149,7 @@ function craneTick(g, W, dt) {
   else { const gm = cstMobGeom(u), cb = mv3(gm.Ru, [-0.65, 1.3, -1.95]); pos = [gm.A[0] + cb[0], gm.A[1] + cb[1], gm.A[2] + cb[2]]; base0 = u.yaw + u.psi; }
   const yw = base0 + C.look, f = fwdOf(yw), cp = Math.cos(C.pit); let aim = [pos[0] + f[0] * cp, pos[1] + Math.sin(C.pit), pos[2] + f[1] * cp]; if (C.dbg) { pos = C.dbg.pos; aim = C.dbg.aim; }
   G.cam = { pos, basis: lookAt(pos, aim), fov: 74 * D2R, speed: 0 }; g.p = C.back.p.slice(); g.vx = g.vz = 0; g.spd = 0; g.show = false;
-  gHint('<span class="dim"><b>←</b> <b>→</b> pivoter · <b>↑</b> <b>↓</b> ' + (tw ? 'chariot' : 'lever / baisser la flèche') + (tw ? '' : ' · <b>Z</b>/<b>X</b> rentrer / sortir le bras') + ' · <b>W</b> monte / <b>S</b> descend le crochet · <b>Entrée</b> ' + (u.held ? 'lâcher' : C.near ? 'attraper <b>' + craneName(C.near) + '</b>' : 'attraper') + (u.held ? ' · <b>Q</b>/<b>E</b> tourner la charge' : '') + ' · <b>Espace</b> sortir</span>');
+cranePanel(C, u); gHint('<span class="dim"><b>←</b> <b>→</b> pivoter · <b>↑</b> <b>↓</b> bouger : <b>' + parts[C.sel].n + '</b> · <b>Maj+←→</b>/<b>Tab</b> changer de partie · <b>Entrée</b> ' + (u.held ? 'lâcher' : C.near ? 'attraper <b>' + craneName(C.near) + '</b>' : 'attraper') + ' · <b>Espace</b> sortir</span>');
   G.obs = (G.crossObs || []).slice(); trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt);
   Aud.update(0, 0, false); Eng.update(false, 0, 0, 0, 'car'); Music.update(dt, 1, 'fly', false); Fx.update(dt); Amb.update(dt); updateParts(dt); G.dmg = Math.max(0, G.dmg - dt * 1.6); G.glitch = Math.max(0, G.glitch - dt * 1.1);
   if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) { H.toast.style.opacity = 0; H.sub.textContent = ''; } }
