@@ -279,6 +279,8 @@ const padBtn = (i) => !!Input.edge[i];
 const kmap = (c) => { const m = S.keys; return m && m[c] !== undefined ? m[c] : c; };
 window.addEventListener('keydown', (e) => { if (e.target && e.target.tagName === 'INPUT') return; const c = kmap(e.code); Input.keys[c] = true; if (!e.repeat) { Input.keyEdge = Input.keyEdge || Object.create(null); Input.keyEdge[c] = true; } if (/^(Arrow|Space|Tab)/.test(e.code) || /^(Arrow|Space|Tab)/.test(c)) e.preventDefault(); });
 window.addEventListener('keyup', (e) => { Input.keys[kmap(e.code)] = false; });
+/* glisser la souris sur la scène : tourner la caméra */
+(() => { const cv = document.getElementById('gl'); let d = null; if (!cv) return; cv.addEventListener('mousedown', (e) => { if (e.button === 0) d = { x: e.clientX, y: e.clientY }; }); window.addEventListener('mouseup', () => { d = null; }); window.addEventListener('mousemove', (e) => { if (!d) return; Input.mdx = (Input.mdx || 0) + (e.clientX - d.x); Input.mdy = (Input.mdy || 0) + (e.clientY - d.y); d.x = e.clientX; d.y = e.clientY; }); })();
 window.addEventListener('blur', () => { Input.keys = Object.create(null); });
 const keyEdge = (c) => { const k = Input.keyEdge && Input.keyEdge[c]; return !!k; };
 
@@ -4137,7 +4139,13 @@ function gmUpdate(dt) {
   if (c.reset) { gmReset(g, W); toast('RETOUR AU DÉPART', '', 0.8); }
   if (c.quest && (S.quest === 'oui' || G.shift)) { if (g.q) { g.q = null; toast('MISSION ABANDONNÉE', '', 1); g.nextQ = 1.2; } else g.nextQ = 0.01; }
   if (foot && c.skate) { g.skate = !g.skate; toast(g.skate ? 'PATINS À ROULETTES' : 'PATINS ENLEVÉS', '', 1.2, g.skate ? 'vitesse de pointe 38 km/h · B pour pousser · glisse un peu dans les virages' : ''); sfx('tick'); }
-  if (foot) { g.yaw -= c.lx * 2.6 * dt; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt, -1.35, 1.35); } else { g.look += (-c.lx * 1.7 - g.look) * Math.min(1, 6 * dt); g.lookY = (g.lookY || 0) + (clamp(c.ly, -1, 1) - (g.lookY || 0)) * Math.min(1, 6 * dt); }
+  const mdx = Input.mdx || 0, mdy = Input.mdy || 0; Input.mdx = Input.mdy = 0;
+  if (foot) { g.yaw -= c.lx * 2.6 * dt + mdx * 0.0065; g.pitch = clamp(g.pitch + c.ly * 1.8 * dt - mdy * 0.005, -1.35, 1.35); } else {
+    /* caméra libre à 360° : le stick droit / , . / glisser la souris fait tourner la vue sans butée ; elle se recentre toute seule après un moment */
+    const ox = clamp(c.lx + (Input.keys.Period ? 1 : 0) - (Input.keys.Comma ? 1 : 0), -1.6, 1.6);
+    if (Math.abs(ox) > 0.04 || mdx) { g.look = wrapA(g.look - ox * 3.6 * dt - mdx * 0.0065); g.lkT = 0; }
+    else { g.lkT = (g.lkT || 0) + dt; if (g.lkT > 2.4 && Math.abs(g.look) > 0.004) g.look = wrapA(g.look - g.look * Math.min(1, 1.7 * dt)); }
+    g.lookY = (g.lookY || 0) + (clamp(c.ly, -1, 1) - (g.lookY || 0)) * Math.min(1, 6 * dt); }
   if (g.salto > 0) { g.salto += dt / 0.75; if (g.salto >= 1) g.salto = 0; }
   const xExit = c.padX && !foot && (bird ? !!(g.spec.plane && g.onGround && g.s < 1.6) : g.kind === 'train' ? Math.abs(g.tr ? g.tr.speed : 0) < 0.6 : g.spd < 1.6);
   if (c.horn && !foot && !xExit) { sfx(bird ? (g.spec.plane ? 'honk' : 'tweet') : g.kind === 'train' ? 'trainhorn' : g.spec.cyc ? 'bell' : 'honk', 1); rumble(0.15, 0.3, 120, true); }
@@ -5883,7 +5891,7 @@ const KB_ACT = [
   ['Space', 'Sauter · bouton A · s’asseoir (tram, banc)'], ['ShiftLeft', 'Courir · bouton B · boost'], ['ShiftRight', 'Boost (2e touche)'],
   ['sep', 'Agir'],
   ['KeyT', 'Interagir : monter, descendre, entrer, s’asseoir'], ['KeyX', 'Dash · clignotant droit'], ['KeyZ', 'Glisser · clignotant gauche'], ['KeyE', 'Klaxon · onglet suivant'], ['KeyQ', 'Mission · onglet précédent'],
-  ['KeyG', 'Feux de détresse · demander à conduire (tram)'], ['KeyL', 'Phares'], ['KeyO', 'Ralenti (bullet time) · tonneau (drone)'], ['KeyU', 'Feux d’artifice · boucle (drone)'], ['KeyK', 'Patins à roulettes'], ['KeyY', 'Sirène (urgences) · parapluie · figure en l’air'], ['KeyC', 'Changer de caméra'], ['KeyR', 'Retour au départ'],
+  ['KeyG', 'Feux de détresse · demander à conduire (tram)'], ['KeyL', 'Phares'], ['KeyO', 'Ralenti (bullet time) · tonneau (drone)'], ['KeyU', 'Feux d’artifice · boucle (drone)'], ['KeyK', 'Patins à roulettes'], ['KeyY', 'Sirène (urgences) · parapluie · figure en l’air'], ['KeyC', 'Changer de caméra'], ['Comma', 'Caméra : tourner à gauche (360°, véhicules)'], ['Period', 'Caméra : tourner à droite (360°, véhicules)'], ['KeyR', 'Retour au départ'],
   ['sep', 'Cartes, Paul, heure'],
   ['KeyM', 'Grande carte'], ['KeyI', 'Parler à Paul (dialogue)'], ['KeyB', 'Emploi : prendre / finir son service'], ['KeyJ', 'Quitter un lieu · voyager (carte)'], ['Enter', 'Valider · GPS · attendre le tram'], ['Backspace', 'Retour'],
   ['BracketRight', 'Avancer l’heure de jeu'], ['BracketLeft', 'Reculer l’heure de jeu'],
