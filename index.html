@@ -14,6 +14,10 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 .osd{position:absolute;font-size:clamp(12px,1.7vh,20px);line-height:1.45;white-space:pre}
 #osdTL{left:3.2vw;top:3.6vh}#osdTR{right:3.2vw;top:3.6vh;text-align:right}
 #osdBL{left:3.2vw;bottom:4.2vh}#osdBR{right:3.2vw;bottom:4.2vh;text-align:right}
+/* les textes du HUD passent à la ligne au lieu de se chevaucher (horloge au centre, feux, compteur) */
+#osdTL,#osdTR{white-space:pre-wrap;overflow-wrap:anywhere;max-width:calc(50vw - 172px)}
+#osdBL{white-space:pre-wrap;overflow-wrap:anywhere;max-width:calc(50vw - 118px)}
+#osdBR{white-space:pre-wrap;overflow-wrap:anywhere;max-width:calc(50vw - 118px)}
 #osdBL b,#osdBR b,#osdTR b,#osdTL b{font-size:1.25em;color:#fff}
 .dim{opacity:.62}.warn{color:var(--warn)}.bad{color:#ff5a6e}.good{color:var(--ok)}
 #cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:.85}
@@ -32,7 +36,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #sigs b{color:#1c3a24;opacity:.5;transition:none}#sigs b.on{color:#3dff6b;opacity:1;text-shadow:0 0 12px #3dff6b}#sigs #sgh{font-size:.8em;color:#3b2a10}#sigs #sgh.hz{color:#ffb020;opacity:1;text-shadow:0 0 12px #ff9000}#sigs #sgp{font-size:.62em;color:#233}#sigs #sgp.lt{color:#9fd4ff;opacity:1;text-shadow:0 0 10px #6bf}
 #hint{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);text-align:center;opacity:0;font-size:clamp(13px,2.3vh,20px);background:rgba(8,14,26,.62);border:1px solid rgba(120,200,255,.35);border-radius:10px;padding:7px 14px;pointer-events:none;white-space:nowrap}
 #ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);display:none;background:rgba(8,14,26,.9);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:12px 14px;pointer-events:none;text-align:left;z-index:6}.fth{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:#9fe3ff}.ftl{max-height:46vh;overflow:hidden auto}.ftr{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px;font-size:clamp(13px,2.2vh,18px)}.ftr.on{background:rgba(70,160,255,.28);color:#fff}.ftr b{color:#9fe3ff}.ftf{margin-top:9px;font-size:11px;color:var(--mut);line-height:1.4}
-#vo{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);max-width:72vw;padding:8px 16px;border-radius:10px;background:rgba(8,12,22,.74);color:#fff;font-size:clamp(13px,2.2vh,19px);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
+#vo{position:absolute;left:50%;bottom:max(96px,calc(13vh + 50px));transform:translateX(-50%);max-width:72vw;padding:8px 16px;border-radius:10px;background:rgba(8,12,22,.74);color:#fff;font-size:clamp(13px,2.2vh,19px);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
 #mm{position:absolute;right:16px;top:92px;width:min(230px,34vw);height:min(230px,34vw);border-radius:50%;border:2px solid rgba(255,255,255,.4);box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:5;pointer-events:auto;cursor:pointer;display:none}
 #cbox{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);width:min(760px,94vw);display:none;flex-direction:column;gap:6px;background:rgba(10,14,28,.94);border:1px solid rgba(120,200,255,.5);border-radius:14px;padding:10px 14px;z-index:12;color:#eef}#cbox .cbh{font-weight:700}#cbox .cbh span{color:#9fb;font-weight:400;margin-left:8px}#cbox .cbl{max-height:32vh;overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:15px;line-height:1.4}#cbox .cbm.me{color:#ffd88a}#cbox .cbm.ai b{color:#7fe3ff}#cbox .cbi{display:flex;gap:8px}#cbox input{flex:1;background:#0b1020;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;font-size:15px}#cbox button{background:#2a6;color:#fff;border:0;border-radius:8px;padding:0 14px;cursor:pointer}
 #clk{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:6;display:none;pointer-events:auto;cursor:pointer;background:rgba(10,14,28,.66);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:4px 16px;font-size:20px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}#clk span{color:#b9c4e6;font-size:12px}
@@ -2342,12 +2346,13 @@ function mapAeroport(R, ctx) {
   return W;
 }
 /* ============================ MÉGAPOLE INFINIE : ville générée par morceaux, tram, stations de métro ============================ */
-const MG = { P: 96, RW: 26, RAD: 4, UNL: 5 };
+const MG = { P: 96, RW: 26, RAD: 4, UNL: 5, st: null };
+const mgSt = () => MG.st || MGSTY.mega;
 const mgMod = (a, n) => ((a % n) + n) % n;
 function mgH(a, b, c = 0) { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177) + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 16), 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
 function mgNoise(x, z, c = 0) { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz), a = mgH(ix, iz, c), b = mgH(ix + 1, iz, c), d = mgH(ix, iz + 1, c), e = mgH(ix + 1, iz + 1, c); return a + (b - a) * u + (d - a) * v + (a - b - d + e) * u * v; }
-const mgTramX = (i) => mgMod(i, 4) === 2, mgTramZ = (j) => mgMod(j, 4) === 2;
-const MG_RAIL = (j) => mgMod(j, 8) === 3;
+const mgTramX = (i) => mgSt().tram && mgMod(i, 4) === 2, mgTramZ = (j) => mgSt().tram && mgMod(j, 4) === 2;
+const MG_RAIL = (j) => mgSt().rail && mgMod(j, 8) === 3;
 /* passage piéton réaliste : rayures longitudinales de 0,55 m, ligne d'arrêt côté véhicules, panneaux bleus sur le trottoir */
 function zebraSet(b, cx, cz) {
   const H = 13, WH = [0.92, 0.92, 0.9], BL = [0.1, 0.32, 0.75], ns = { solid: false };
@@ -2363,20 +2368,20 @@ function zebraSet(b, cx, cz) {
     }
   }
 }
-const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Restaurant Chez Marcel', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Aéroport Charles-de-Gaulle', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Pizzeria Napoli'];
+const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare du Nord', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Restaurant Chez Marcel', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Aéroport Charles-de-Gaulle', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Pizzeria Napoli'];
 const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
 const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
 /* station de métro à l'intersection (i,j) : 1 intersection sur 7, déterministe */
 function mgStation(i, j) {
-  if (mgH(i, j, 7) >= 0.14) return null; const { P, RW } = MG, h = mgH(i, j, 8);
+  if (mgH(i, j, 7) >= mgSt().stn) return null; const { P, RW } = MG, h = mgH(i, j, 8);
   return { i, j, name: MG_STN[(mgH(i, j, 9) * MG_STN.length) | 0], line: 1 + ((h * 9) | 0), x: i * P + RW / 2 + 8, z: j * P + RW / 2 + 8 };
 }
 function mgPoi(i, j) {
-  if (mgH(i, j, 3) > 0.6) return null; const { P } = MG, sd = 'nesw'[(mgH(i, j, 4) * 4) | 0], cx = (i + 0.5) * P, cz = (j + 0.5) * P; let x, z, fx, fz;
+  const SS = mgSt(); if (mgH(i, j, 3) > SS.poi) return null; const { P } = MG, sd = 'nesw'[(mgH(i, j, 4) * 4) | 0], cx = (i + 0.5) * P, cz = (j + 0.5) * P; let x, z, fx, fz;
   if (sd === 'n') { x = fx = cx; z = j * P + 9; fz = j * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (j + 1) * P - 9; fz = (j + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = i * P + 9; fx = i * P + 14.6; } else { z = fz = cz; x = (i + 1) * P - 9; fx = (i + 1) * P - 14.6; }
-  return { n: MG_NAMES[(mgH(i, j, 5) * MG_NAMES.length) | 0], x, z, fx, fz, r: 9, rf: 3.4, sd };
+  return { n: SS.names[(mgH(i, j, 5) * SS.names.length) | 0], x, z, fx, fz, r: 9, rf: 3.4, sd };
 }
-const mgDensity = (i, j) => { const d = Math.hypot(i, j), core = Math.exp(-d * d / 60); return clamp(0.25 + 0.95 * mgNoise(i / 6, j / 6, 21) + 0.5 * core, 0.25, 1.5); };
+const mgDensity = (i, j) => { const d = Math.hypot(i, j), core = Math.exp(-d * d / 60); return clamp((0.25 + 0.95 * mgNoise(i / 6, j / 6, 21) + 0.5 * core) * mgSt().dens, 0.2, 1.7); };
 
 /* ---------- un morceau = un bloc + la rue au nord + la rue à l'ouest + le carrefour nord-ouest ---------- */
 function mgChunkBuild(W, ci, cj) {
@@ -2400,17 +2405,18 @@ function mgChunkBuild(W, ci, cj) {
   };
   if (tx) tramSeg(true); if (tz) tramSeg(false);
   /* bloc */
-  const cx = X + P / 2, cz = Z + P / 2, kind = st ? 0 : rand() * (fh > 1 ? 0.8 : 1.15), small = 0.13 + (fh < 0.6 ? 0.2 : 0), rail = MG_RAIL(cj);
+  const cx = X + P / 2, cz = Z + P / 2, SS = mgSt(), kind = st ? 0 : rand() * (fh > 1 ? 0.8 : 1.15), small = SS.park + (fh < 0.6 ? 0.2 : 0), rail = MG_RAIL(cj);
   b.box(cx, 0.1, cz, 71, 0.2, 71, [0.4, 0.4, 0.42], 0, { top: [0.5, 0.5, 0.52] });
   if (rail) { mgRailBlock(b, X, Z, rand, pal); mgCrossing(b, X, cz); }
+  else if (SS.block && !st && SS.block(b, cx, cz, rand, pal, fh, X, Z)) { /* bloc de style (maisons, port, parc) déjà construit */ }
   else if (kind < small) {
     b.box(cx, 0.22, cz, 60, 0.04, 60, [0.16, 0.32, 0.12], 0, { solid: false });
     for (let k = 0; k < 8; k++) { const x = cx + (rand() - 0.5) * 50, z = cz + (rand() - 0.5) * 50, s = 0.8 + rand() * 0.6; if (st && Math.hypot(x - st.x, z - st.z) < 9) continue; b.cyl(x, 0.2, z, 0.4 * s, 4 * s, 6, [0.28, 0.2, 0.12], 0); b.cone(x, 0.2 + 3 * s, z, 2.6 * s, 7 * s, 7, [0.1, 0.3, 0.12], 0); }
     b.box(cx + 4, 1.2, cz + 4, 6, 2.4, 6, [0.7, 0.7, 0.72], 0);
-  } else if (kind < 0.35 || fh < 0.55) {
+  } else if (kind < SS.low || fh < SS.lowFh) {
     for (const [ox, oz] of [[-17, -17], [17, -17], [-17, 17], [17, 17]]) { if (rand() < 0.15) continue; const w = 24 + rand() * 6, h = (14 + rand() * 40) * Math.min(1.2, fh + 0.2), c = TPAL[(pal + ((rand() * 3) | 0)) % TPAL.length]; b.box(cx + ox, h / 2, cz + oz, w, h, w, c, 1, { top: [0.2, 0.2, 0.22] }); if (rand() < 0.5) b.box(cx + ox, h + 1.5, cz + oz, 1, 3, 1, COL.steel, 0, { solid: false }); }
   } else {
-    const w = 36 + rand() * 14, h = (70 + rand() * 120) * fh, c = TPAL[(pal + ((rand() * 3) | 0)) % TPAL.length], bh = 14 + rand() * 12;
+    const w = 36 + rand() * 14, h = (70 + rand() * 120) * fh * SS.hMul, c = TPAL[(pal + ((rand() * 3) | 0)) % TPAL.length], bh = 14 + rand() * 12;
     b.box(cx, bh / 2, cz, 62, bh, 62, [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8], 1, { top: [0.2, 0.2, 0.22] });
     if (rand() < 0.5) { b.box(cx, bh + (h - bh) / 2, cz, w, h - bh, w, c, 1, { top: [0.2, 0.2, 0.22] }); b.box(cx, h + 12, cz, 1.4, 24, 1.4, COL.steel, 0, { solid: false }); b.box(cx, h + 24.4, cz, 1.1, 1.1, 1.1, COL.red, 2, { solid: false }); }
     else { const w2 = w * 0.7; b.box(cx, bh + (h - bh) / 2, cz, w, h - bh, w, c, 1, { top: [0.2, 0.2, 0.22] }); b.box(cx, h + 6, cz, w2, 12, w2, [c[0] * 0.9, c[1] * 0.9, c[2] * 0.95], 1); b.box(cx, h + 14, cz, 1.2, 16, 1.2, COL.steel, 0, { solid: false }); b.box(cx, h + 22.5, cz, 1.1, 1.1, 1.1, COL.red, 2, { solid: false }); }
@@ -2472,8 +2478,8 @@ function mgStream(W, R, x, z, budget) {
   for (const [i, j] of m.need) { if (n >= budget) break; if (!m.chunks.has(i + ',' + j)) { mgLoad(W, R, i, j); n++; } }
   if (m.dirty) { m.dirty = false; W.statics = [...m.chunks.values()].map((c) => c.draw); }
 }
-function mapMegapole(R, ctx) {
-  const W = new World(); W.name = 'Mégapole infinie — tram, métro & rues sans fin'; W.bounds = 1e9; W.nBuildings = 900;
+function mapMegapole(R, ctx, style) {
+  MG.st = MGSTY[style || 'mega'] || MGSTY.mega; const W = new World(); W.name = MG.st.name; W.bounds = 1e9; W.nBuildings = 900;
   const { P, RW } = MG; W.mg = { chunks: new Map(), ci: 1e9, cj: 1e9, need: [], dirty: true, lanes: new Map(), pc: [1e9, 1e9], R, ctx };
   W.ground = () => 0; W.groundN = () => [0, 1, 0]; W.statics = [];
   W.city = { P, RW, N: 1e9, inf: true }; W.sig = (i, j, ax) => sigAt(i, j, ax, G.t)[0]; W.sigInfo = (i, j, ax) => sigAt(i, j, ax, G.t);
@@ -2481,7 +2487,7 @@ function mapMegapole(R, ctx) {
   W.stream = (x, z, budget = 2) => { mgStream(W, R, x, z, budget); mgTraffic(W, R, ctx, x, z); mgRails(W, R, ctx, x, z); };
   mgStream(W, R, 0, 0, 999);
   const poiCache = { k: '', v: [] };
-  W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: () => 50,
+  W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: (x, z) => mgLimit(x, z),
     get poi() {
       const g = G.gm, x = g ? g.p[0] : 0, z = g ? g.p[2] : 0, bi = Math.floor(x / P), bj = Math.floor(z / P), k = bi + ',' + bj; if (poiCache.k === k) return poiCache.v;
       const L = []; for (let i = bi - 5; i <= bi + 5; i++) for (let j = bj - 5; j <= bj + 5; j++) { const q = mgPoi(i, j); if (q) L.push(q); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, fx: s.x - 2.5, fz: s.z - 5.5, r: 9, rf: 3.4 }); }
@@ -2532,7 +2538,7 @@ function mgTraffic(W, R, ctx, x, z) {
     for (const key of [...m.lanes.keys()]) { const axis = key.slice(0, 2), k = +key.slice(2), c = axis === 'ns' ? pi : pj; if (Math.abs(k - c) > MG.UNL) { for (const ln of m.lanes.get(key)) mgLaneDrop(W, ln); m.lanes.delete(key); } }
     for (const key of want) if (!m.lanes.has(key)) {
       const axis = key.slice(0, 2), k = +key.slice(2), tram = axis === 'ns' ? mgTramX(k) : mgTramZ(k), o1 = tram ? 5.8 : 3.6, o2 = tram ? 9.4 : 7.6, L = [];
-      for (const [off, dir, v] of [[o1, axis === 'ns' ? -1 : 1, 13.5], [o2, axis === 'ns' ? -1 : 1, 11], [-o1, axis === 'ns' ? 1 : -1, 13], [-o2, axis === 'ns' ? 1 : -1, 10.5]]) L.push(mgLaneMake(W, R, ctx, axis, k, off, dir, v, false));
+      for (const [off, dir, v] of [[o1, axis === 'ns' ? -1 : 1, 13.5 * mgSt().tv], [o2, axis === 'ns' ? -1 : 1, 11 * mgSt().tv], [-o1, axis === 'ns' ? 1 : -1, 13 * mgSt().tv], [-o2, axis === 'ns' ? 1 : -1, 10.5 * mgSt().tv]]) L.push(mgLaneMake(W, R, ctx, axis, k, off, dir, v, false));
       if (tram) for (const [off, dir] of [[2.8, axis === 'ns' ? -1 : 1], [-2.8, axis === 'ns' ? 1 : -1]]) L.push(mgLaneMake(W, R, ctx, axis, k, off, dir, 11, true));
       m.lanes.set(key, L); for (const ln of L) mgFill(W, R, ctx, ln, x, z);
     }
@@ -2551,6 +2557,9 @@ function mgTraffic(W, R, ctx, x, z) {
     }
   }
 }
+
+/* limite de vitesse : plus rapide sur les grandes avenues (tram), selon le style de ville */
+function mgLimit(x, z) { const SS = mgSt(), P = MG.P, i = Math.round(x / P), j = Math.round(z / P), ax = Math.abs(x - i * P), az = Math.abs(z - j * P), H = MG.RW / 2; let l = SS.lim; if ((ax < H && mgMod(i, 8) === 0) || (az < H && mgMod(j, 8) === 0)) l = Math.round(l * 1.85 / 10) * 10; else if ((ax < H && mgTramX(i)) || (az < H && mgTramZ(j))) l = Math.round(l * 1.3 / 10) * 10; else if ((ax < H && mgMod(i, 8) === 0) || (az < H && mgMod(j, 8) === 0)) l = Math.round(l * 1.85 / 10) * 10; return l; }
 /* ============================ CARTES 11–14 : ÎLE TROPICALE, VILLAGE ALPIN, CANYON, BASE LUNAIRE ============================ */
 /* poutre inclinée entre deux points (câbles, passerelles, antennes) */
 function beam(b, p0, p1, w, col, m = 0, o = {}) {
@@ -4393,7 +4402,7 @@ Object.assign(SFX, {
   nope: (c, o, t, v = 1) => { tn(c, o, t, 300, 0.12, 0.12 * v, 'square', 260); tn(c, o, t + 0.14, 210, 0.22, 0.12 * v, 'square', 180); },
 });
 Object.assign(GSPEC, { train: { kind: 'train', name: 'Train', mesh: 'train', len: 20, w: 3, h: 4.3, r: 1.5, cd: 26, ch: 8 } });
-GLIMIT.aeroport = 30; GLIMIT.megapole = 50;
+GLIMIT.aeroport = 30; GLIMIT.megapole = 70; GLIMIT.villeinf = 70; GLIMIT.quartier = 50; GLIMIT.portinf = 60; GLIMIT.parcinf = 50;
 
 /* ---------- véhicules pilotables (même table pour le trafic, les véhicules garés et les locations) ---------- */
 const VK = {
@@ -5492,7 +5501,9 @@ function clkReset() {
 }
 function clkTick(dt) {
   if (typeof keyEdge === 'function' && !G.cbox && (G.phase === 'fly')) { const sh = Input.keys.ShiftLeft || Input.keys.ShiftRight; if (keyEdge('BracketRight')) clkSet(CLK.h + (sh ? 1 / 6 : 1)); else if (keyEdge('BracketLeft')) clkSet(CLK.h - (sh ? 1 / 6 : 1)); }
-  CLK.h += dt * 10 / 3600; if (CLK.h >= 24) { CLK.h -= 24; CLK.day++; } clkUI(true); }
+  if (clkCyc()) clkAdd(dt * 10 / 3600); clkUI(true); }
+/* avance l’horloge (voyages, sommeil…) en gardant l’heure dans 0-24 h et le compteur de jours juste */
+function clkAdd(dh) { CLK.h += dh; while (CLK.h >= 24) { CLK.h -= 24; CLK.day++; } while (CLK.h < 0) { CLK.h += 24; } }
 const clkStr = () => { const m = Math.floor(CLK.h * 60), hh = Math.floor(m / 60) % 24, mm = m % 60; return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
 const clkPeriod = () => { const h = CLK.h; return h < 5 ? 'nuit' : h < 8 ? 'aube' : h < 12 ? 'matin' : h < 14 ? 'midi' : h < 18 ? 'après-midi' : h < 21 ? 'soirée' : 'nuit'; };
 function clkIs(p) { if (!clkCyc()) return S.time === p; const h = CLK.h; return p === 'nuit' ? (h < 6 || h >= 20.5) : p === 'dore' ? ((h >= 6 && h < 8.5) || (h >= 18 && h < 20.5)) : (h >= 8.5 && h < 18); }
@@ -6910,6 +6921,8 @@ const PROPS = [
   { id: 'dog', w: 0.9, ok: () => true, build: (g, W, p, n) => ({ text: 'Mon chien adore dire bonjour à tout le monde. Il s’appelle Biscotte. Vous voulez le caresser ?', opts: [{ t: '🐕 Caresser Biscotte', fn: () => { karmaAdd(1); g.bst = 1; p.rap = 2; toast('🐕 WOUF !', '', 1.6, 'endurance pleine'); chatAfter(g, W, p, 'Il est ravi ! Il ne fait ça qu’avec les gens bien. Bonne journée à vous deux !'); return 'keep'; } }, { t: '🙂 Un petit coucou de loin', fn: () => { } }] }) },
   { id: 'tourist', w: 1, ok: (g) => !!(g.info && g.info.poi && g.info.poi.length > 3), build: (g, W, p, n) => { const o = pickPoi(g, 100, 360); if (!o) return null; const d = Math.round(Math.hypot(o.fx - g.p[0], o.fz - g.p[2]) / 10) * 10; return { text: 'Hello ! We are… euh, nous sommes touristes. On cherche « ' + o.n + ' ». C’est loin ? Vous pourriez nous y conduire ?', opts: [{ t: '🧭 Je vous y conduis', sub: 'mission +30 €', fn: () => { karmaAdd(3); gqGoto(g, 'Guider des touristes', o, 30, 'Conduis les touristes à ' + o.n); } }, { t: '📍 C’est ' + gDirWord(g, o.fx, o.fz) + ', à ' + d + ' m', fn: () => { karmaAdd(1); G.gps = { x: o.fx, z: o.fz, n: o.n }; chatAfter(g, W, p, 'Merci ! Thank you very much ! Vous êtes très gentil.'); return 'keep'; } }, { t: '🤷 Désolé, je ne sais pas', fn: () => { } }] }; } },
 ];
+/* les propositions de la rue n’existent qu’en ville : dans le canyon ou sur la Lune personne ne t’aborde */
+const prCityOk = (g, W) => !!(W.city || W.mg || (g.info && g.info.poi && g.info.poi.length > 3));
 function prSpawn(g, W) {
   const f = fwdOf(g.yaw), r = rgtOf(g.yaw); for (let k = 0; k < 8; k++) {
     const a = (Math.random() - 0.5) * 1.5, d = 15 + Math.random() * 7, x = g.p[0] + (f[0] * Math.cos(a) + r[0] * Math.sin(a)) * d, z = g.p[2] + (f[1] * Math.cos(a) + r[1] * Math.sin(a)) * d; if (!gFree(W, x, z, 0.9) || (W.city && gOnRoad && gOnRoad(W, x, z))) continue;
@@ -6933,7 +6946,7 @@ function prTick(g, W, dt) {
   }
   if (g.kind !== 'foot' || G.venue || G.scene || G.sit || G.pax || G.ride || G.chc || G.cbox || G.shift && false) return; if (S.prop === 'non') return;
   PR.t -= dt * (Math.hypot(g.vx, g.vz) > 0.5 ? 1 : 0.4); if (PR.later && G.t > PR.later) { PR.later = 0; PR.t = Math.min(PR.t, 4); }
-  if (PR.t <= 0) { PR.t = 6; if (!g.q || Math.random() < 0.4) prSpawn(g, W) && (PR.t = 60); }
+  if (PR.t <= 0) { PR.t = 6; if (prCityOk(g, W) && (!g.q || Math.random() < 0.4)) prSpawn(g, W) && (PR.t = 60); }
 }
 const _gmDraws26 = gmDraws;
 gmDraws = function (W, cam, out) {
@@ -7310,6 +7323,10 @@ const AIRD = [
   { n: 'Tokyo — la mégapole', map: 'megapole', h: 11.7, p: 560, lab: 'Tokyo' },
   { n: 'Maldives — île tropicale', map: 'ile', h: 10.5, p: 480, lab: 'les Maldives', sea: true },
   { n: 'Colorado — grand canyon', map: 'canyon', h: 9.8, p: 450, lab: 'le Colorado' },
+  { n: 'New York — gratte-ciel & avenues', map: 'villeinf', h: 8.1, p: 520, lab: 'New York' },
+  { n: 'Annecy — quartier de maisons', map: 'quartier', h: 1.4, p: 110, lab: 'Annecy' },
+  { n: 'Rotterdam — port géant', map: 'portinf', h: 1.8, p: 140, lab: 'Rotterdam' },
+  { n: 'Londres — grands parcs', map: 'parcinf', h: 1.3, p: 100, lab: 'Londres' },
 ];
 const vyHM = (h) => { const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + (m % 60 < 10 ? '0' : '') + (m % 60); };
 const vyTints = () => VN3_TINTS[(Math.random() * VN3_TINTS.length) | 0];
@@ -7415,13 +7432,13 @@ function* airScript(g, W, v) {
   for (;;) {
     const opts = []; opts.push({ t: '🪟 Regarder par le hublot', v: 'win' }); if (!meal) opts.push({ t: '🥗 Prendre le repas', sub: cls > 1 ? 'menu gastronomique' : 'plateau repas', v: 'meal' }); opts.push({ t: '🥤 Demander une boisson', v: 'drink' }, { t: '💬 Parler à ' + nbName, sub: 'rapport ' + '♥'.repeat(Math.min(5, rap)) + '♡'.repeat(Math.max(0, 5 - rap)), v: 'chat' }, { t: '🎬 Regarder un film', v: 'film' }, { t: '😴 Dormir un peu', v: 'sleep' }, { t: '🛍 Duty-free de bord', v: 'shop' }, { t: '🚻 Aller aux toilettes', v: 'wc' }, { t: Y.prog >= 1 ? '⬇ Se préparer à atterrir' : '⏳ Laisser le temps passer…', v: Y.prog >= 1 ? 'land' : 'wait' });
     const a = yield vyPrompt('En vol · ' + flight, '✈', 'Altitude 10 000 m · il est ' + clkStr() + ' · arrivée dans ' + vyHM(Math.max(0, dest.h * (1 - Y.prog))) + ' environ.', opts, { cancel: Y.prog >= 1 ? 'land' : 'wait' });
-    if (a === 'land') break; acts++; Y.prog = Math.min(1, Y.prog + 0.17 + (a === 'wait' ? 0.1 : 0)); CLK.h += dest.h * 0.17;
+    if (a === 'land') break; acts++; Y.prog = Math.min(1, Y.prog + 0.17 + (a === 'wait' ? 0.1 : 0)); clkAdd(dest.h * 0.17);
     if (a === 'win') { Y.cam = 'win'; const lines = Y.seaBelow ? ['Sous l’aile, l’océan scintille comme du verre bleu.', 'Une longue traînée d’écume : un bateau minuscule, loin en bas.'] : ['Des nuages en coton, et plus bas des champs en damier.', 'Les montagnes enneigées défilent lentement sous l’aile.', 'Une ville illuminée apparaît au loin.']; yield vySay(v, null, cpick(lines), false, 4); yield vyWait(3); Y.cam = null; }
     else if (a === 'meal') { meal = true; hot.path = [{ x: 2.0, z: zm + 1.2 }]; yield vyWalk(hot); const ch = yield vyPrompt('Hôtesse', '🍽', 'Voulez-vous le poulet à la crème, les pâtes aux légumes ou le menu végétarien ?', [{ t: '🍗 Poulet à la crème', v: 'Poulet' }, { t: '🍝 Pâtes aux légumes', v: 'Pâtes' }, { t: '🥦 Menu végétarien', v: 'Végé' }]); sfx('coffee'); toast('🍽 ' + String(ch).toUpperCase(), '', 2, 'servi sur le plateau · bon appétit !'); g.bst = 1; yield vyWait(2.4); hot.path = [{ x: 2.0, z: 14 }]; }
     else if (a === 'drink') { const d = yield vyPrompt('Hôtesse', '🥤', 'Qu’est-ce que je vous sers ?', [{ t: '💧 Eau', v: 0 }, { t: '🧃 Jus d’orange', v: 0 }, { t: '☕ Café', v: 0 }, { t: '🍷 Verre de vin', v: 1 }]); sfx('coffee'); if (d) { g.tipsy = (g.tipsy || 0) + 20; toast('🍷 SANTÉ !', '', 1.6, 'attention en descendant'); } else toast('🥤 SERVI', '', 1.2, 'merci !'); yield vyWait(1.4); }
     else if (a === 'chat') { Y.cam = 'face'; const r = yield* vyChat(v, nb, nbName); rap += r; Y.cam = null; if (rap >= 3 && !(CAREER.friends || {})[nbName]) { CAREER.friends = CAREER.friends || {}; CAREER.friends[nbName] = 1; saveCareer(); toast('NOUVEL AMI : ' + nbName.toUpperCase(), '', 2.6, 'rencontré en vol'); sfx('quest'); } }
     else if (a === 'film') { toast('🎬 « LA VILLE NE DORT JAMAIS »', '', 3, 'le film passe sur l’écran du siège'); yield vyWait(3.4); }
-    else if (a === 'sleep') { yield vyFade(() => { CLK.h += 0.5; Y.prog = Math.min(1, Y.prog + 0.2); }); toast('😴 TU TE RÉVEILLES', '', 2.2, 'tu as bien dormi · il est ' + clkStr()); g.bst = 1; yield vyWait(0.6); }
+    else if (a === 'sleep') { yield vyFade(() => { clkAdd(0.5); Y.prog = Math.min(1, Y.prog + 0.2); }); toast('😴 TU TE RÉVEILLES', '', 2.2, 'tu as bien dormi · il est ' + clkStr()); g.bst = 1; yield vyWait(0.6); }
     else if (a === 'shop') { hot.path = [{ x: 2.0, z: zm + 1.2 }]; yield vyWalk(hot); yield* vyShop(v, bag, 'Hôtesse', hot); }
     else if (a === 'wc') { mep.pose = 'walk'; mep.path = [{ x: seatX, z: zm - 0.6 }, { x: 2, z: zm - 0.6 }, { x: 2, z: 0.8 }]; yield vyWalk(mep); yield vyWait(1.4); mep.path = [{ x: 2, z: zm - 0.6 }, { x: seatX, z: zm - 0.45 }, { x: seatX, z: zm, sit: true, h: 0.45, yaw: vn3Yaw(0, 1) }]; yield vyWalk(mep); toast('🚻 ÇA FAIT DU BIEN', '', 1.4); }
     else if (a === 'wait') { yield vyWait(1.6); }
@@ -7442,12 +7459,12 @@ function* airScript(g, W, v) {
   else if (Math.random() < 0.15) { const o = yield vyPrompt('Douane d’arrivée', '🛃', 'Contrôle aléatoire. Pouvez-vous ouvrir votre bagage ?', [{ t: '🧳 Bien sûr', v: 1 }]); toast('🧳 BAGAGE VÉRIFIÉ', '', 1.6, 'tout est en règle'); yield vyWait(1.2); }
   CAREER.flights = (CAREER.flights || 0) + 1; saveCareer(); karmaAdd(1);
   me2.path = [{ x: 0, z: 10 }, { x: 0, z: -1.5 }]; yield vyWalk(me2); toast('🚪 SORTIE', '', 1.6, 'bienvenue à ' + dest.lab);
-  return () => vyTravel(g, dest.map, H0 + dest.h + (dest.map === 'megapole' ? 8 : 0), '✈ BIENVENUE À ' + dest.lab.toUpperCase(), 'vol ' + flight + ' · ' + vyHM(dest.h) + ' · ' + (CAREER.flights) + ' vol' + (CAREER.flights > 1 ? 's' : '') + ' à ton actif');
+  return () => vyTravel(g, dest.map, CLK.h, '✈ BIENVENUE À ' + dest.lab.toUpperCase(), 'vol ' + flight + ' · ' + vyHM(dest.h) + ' · ' + (CAREER.flights) + ' vol' + (CAREER.flights > 1 ? 's' : '') + ' à ton actif');
 }
 /* ---------- on change de carte : le monde est reconstruit à l’arrivée ---------- */
 function vyTravel(g, map, hour, title, sub) {
-  const keep = G.moveWas || S.move; S.map = map; S.move = 'pied'; if (typeof saveS === 'function') saveS(); G.shift = null;
-  Promise.resolve(launch()).then(() => { CLK.h = ((hour % 24) + 24) % 24; CLK.day += hour >= 24 ? 1 : 0; toast(title, '', 3.6, sub); sfx('quest'); S.move = keep === 'drone' ? 'pied' : keep; }).catch((e) => console.warn('voyage', e));
+  const keep = G.moveWas || S.move, day0 = CLK.day; S.map = map; S.move = 'pied'; if (typeof saveS === 'function') saveS(); G.shift = null;
+  Promise.resolve(launch()).then(() => { CLK.h = ((hour % 24) + 24) % 24; CLK.day = day0 + (hour >= 24 ? 1 : 0); CLK.last = ''; toast(title, '', 3.6, sub); sfx('quest'); S.move = keep === 'drone' ? 'pied' : keep; }).catch((e) => console.warn('voyage', e));
 }
 /* ---------- extérieur des hublots : ciel, nuages, sol, aile, piste ---------- */
 function vyAirOutside(Y, v, out, tm) {
@@ -7474,6 +7491,10 @@ const TRD = [
   { n: 'La mégapole', map: 'megapole', h: 2.2, p: 36, lab: 'la mégapole' },
   { n: 'Le parc urbain', map: 'parc', h: 0.6, p: 12, lab: 'le parc' },
   { n: 'Gare centrale — grande halle', map: 'gare', h: 0.8, p: 15, lab: 'la Gare centrale' },
+  { n: 'Lyon — grandes avenues', map: 'villeinf', h: 2.0, p: 45, lab: 'Lyon' },
+  { n: 'Annecy — quartier de maisons', map: 'quartier', h: 3.2, p: 55, lab: 'Annecy' },
+  { n: 'Le Havre — le port', map: 'portinf', h: 2.4, p: 40, lab: 'Le Havre' },
+  { n: 'Les Buttes — grand parc', map: 'parcinf', h: 0.9, p: 14, lab: 'les Buttes' },
 ];
 /* ---------- script du voyage en train ---------- */
 function* trainScript(g, W, v) {
@@ -7522,13 +7543,13 @@ function* trainScript(g, W, v) {
   for (;;) {
     const opts = [{ t: '🪟 Regarder le paysage', v: 'win' }, { t: '📖 Lire un peu', v: 'read' }, { t: '🎧 Écouter de la musique', v: 'music' }]; if (!snack) opts.push({ t: '🍫 Snack du chariot (4 €)', dis: CAREER.cash < 4, v: 'snack' }); opts.push({ t: '💬 Parler à ' + nbName, sub: 'rapport ' + '♥'.repeat(Math.min(5, rap)) + '♡'.repeat(Math.max(0, 5 - rap)), v: 'chat' }, { t: '😴 Somnoler', v: 'sleep' }, { t: '🚻 Toilettes', v: 'wc' }, { t: Y.prog >= 1 ? '🚉 Se préparer à descendre' : '⏳ Laisser le temps passer…', v: Y.prog >= 1 ? 'end' : 'wait' });
     const a = yield vyPrompt('En train · ' + flight, '🚆', 'Il est ' + clkStr() + ' · arrivée à ' + dest.lab + ' dans ' + vyHM(Math.max(0, dest.h * (1 - Y.prog))) + ' environ.', opts, { cancel: Y.prog >= 1 ? 'end' : 'wait' });
-    if (a === 'end') break; acts++; Y.prog = Math.min(1, Y.prog + 0.2 + (a === 'wait' ? 0.1 : 0)); CLK.h += dest.h * 0.2;
+    if (a === 'end') break; acts++; Y.prog = Math.min(1, Y.prog + 0.2 + (a === 'wait' ? 0.1 : 0)); clkAdd(dest.h * 0.2);
     if (a === 'win') { Y.cam = 'win'; yield vySay(v, null, cpick(['Les champs défilent comme un tableau mouvant.', 'Une rivière, un clocher, des vaches immobiles…', 'Un tunnel, puis la lumière revient d’un coup.', 'Des villages minuscules, des toits rouges : la France en accéléré.']), false, 3.6); yield vyWait(2); Y.cam = null; }
     else if (a === 'read') { toast('📖 TU LIS', '', 2.4, 'quelques pages passent, doucement'); yield vyWait(2.2); }
     else if (a === 'music') { Music.next(1); toast('🎧 MUSIQUE', '', 2, 'nouvelle ambiance dans les écouteurs'); yield vyWait(1.8); }
     else if (a === 'snack') { snack = true; CAREER.cash -= 4; saveCareer(); sfx('coffee'); g.bst = 1; toast('🍫 SNACK', '', 1.6, '−4 € · le chariot passe'); yield vyWait(1.6); }
     else if (a === 'chat') { Y.cam = 'face'; const r = yield* vyChat(v, nb, nbName); rap += r; Y.cam = null; if (rap >= 3 && !(CAREER.friends || {})[nbName]) { CAREER.friends = CAREER.friends || {}; CAREER.friends[nbName] = 1; saveCareer(); toast('NOUVEL AMI : ' + nbName.toUpperCase(), '', 2.6, 'rencontré dans le train'); sfx('quest'); } }
-    else if (a === 'sleep') { yield vyFade(() => { CLK.h += 0.25; Y.prog = Math.min(1, Y.prog + 0.15); }); toast('😴 TU TE RÉVEILLES', '', 1.8, 'il est ' + clkStr()); g.bst = 1; yield vyWait(0.5); }
+    else if (a === 'sleep') { yield vyFade(() => { clkAdd(0.25); Y.prog = Math.min(1, Y.prog + 0.15); }); toast('😴 TU TE RÉVEILLES', '', 1.8, 'il est ' + clkStr()); g.bst = 1; yield vyWait(0.5); }
     else if (a === 'wc') { mep.path = [{ x: seatX, z: zm - 0.4 }, { x: 1.6, z: zm - 0.4 }, { x: 1.6, z: 1 }]; yield vyWalk(mep); yield vyWait(1.2); mep.path = [{ x: 1.6, z: zm - 0.4 }, { x: seatX, z: zm - 0.35 }, { x: seatX, z: zm, sit: true, h: 0.45, yaw: vn3Yaw(0, 1) }]; yield vyWalk(mep); }
     else if (a === 'wait') yield vyWait(1.5);
     /* ----- le contrôleur ----- */
@@ -7543,7 +7564,7 @@ function* trainScript(g, W, v) {
   Y.ph = 'stop'; sfx('brake'); VO.say('Mesdames et messieurs, nous arrivons en gare de ' + dest.lab + '. N’oubliez aucun objet personnel.', 'vte', 0, 'tram'); toast('🚉 ARRIVÉE', '', 3, dest.n); yield vyWait(3.4);
   nb.rbub = 3; yield vyQ(nbName, nbFem ? '👩' : '🧑', rap >= 3 ? 'C’était un plaisir de voyager avec vous ! À bientôt !' : 'Bonne journée !', [{ t: '👋 Au revoir !', v: 1 }], { fem: nbFem });
   CAREER.trains = (CAREER.trains || 0) + 1; saveCareer(); karmaAdd(1);
-  return () => vyTravel(g, dest.map, Math.max(H0 + dest.h, CLK.h), '🚆 BIENVENUE À ' + String(dest.lab).toUpperCase(), flight + ' · ' + vyHM(dest.h) + ' · ' + CAREER.trains + ' voyage' + (CAREER.trains > 1 ? 's' : '') + ' en train');
+  return () => vyTravel(g, dest.map, CLK.h, '🚆 BIENVENUE À ' + String(dest.lab).toUpperCase(), flight + ' · ' + vyHM(dest.h) + ' · ' + CAREER.trains + ' voyage' + (CAREER.trains > 1 ? 's' : '') + ' en train');
 }
 /* contrôle des billets : valide, non composté, sans billet */
 function* trainControl(v, tk, dest, cls) {
@@ -7598,6 +7619,70 @@ gVenue = function (g, W, o) {
   if (VOY_RE.test(o.name || '')) { const air = /Aéroport|Terminal/.test(o.name); if (!vnOpenNow('voy')) { toast('FERMÉ', '', 1.8, vnHours('voy')); return; } if (CHC.st) chcClose(); vyOpen(g, W, air ? 'air' : 'train', air ? airScript : trainScript).name = o.name; return; }
   return _gVenue30(g, W, o);
 };
+/* ============================ VILLES INFINIES : plusieurs styles qui se génèrent à l’infini (gratte-ciel, quartier de maisons, port, parc) ============================ */
+const MG_NAMES_TOUR = MG_NAMES.concat(['Restaurant Le Panorama', 'Brasserie Lipp', 'Café de Flore', 'Hôtel Ritz', 'Gare de Lyon', 'Bar du Sommet', 'Restaurant Chez Louis', 'Pizzeria Napoli']);
+const MG_NAMES_Q = ['Boulangerie du Coin', 'Café de la Place', 'Restaurant La Table Ronde', 'Pizzeria Napoli', 'École Jules-Ferry', 'Marché du dimanche', 'Bibliothèque', 'Pharmacie du Village', 'Bar Le Zinc', 'Café des Amis', 'Église Saint-Paul', 'Salon de thé', 'Crêperie Bretonne', 'Gare du Nord', 'Aéroport Charles-de-Gaulle', 'Bistro Chez Paulette', 'Piscine municipale', 'Fleuriste', 'Café du Square', 'Restaurant Le Jardin'];
+const MG_NAMES_PORT = ['Capitainerie', 'Criée aux poissons', 'Bar de la Marine', 'Restaurant Le Chalutier', 'Café du Port', 'Entrepôt n°4', 'Douane', 'Gare maritime', 'Phare', 'Bar Le Zinc', 'Pizzeria Napoli', 'Aéroport Charles-de-Gaulle', 'Bistro du Quai', 'Café des Marins', 'Restaurant La Bouillabaisse'];
+const MG_NAMES_PARC = ['Café du Kiosque', 'Salon de thé', 'Restaurant Le Pavillon', 'Orangerie', 'Bar du Lac', 'Théâtre de verdure', 'Glacier', 'Pizzeria Napoli', 'Aéroport Charles-de-Gaulle', 'Gare du Parc', 'Jardin botanique', 'Café des Arts', 'Bistro de la Roseraie'];
+const HPAL = [[0.93, 0.86, 0.74], [0.9, 0.72, 0.62], [0.78, 0.86, 0.9], [0.86, 0.9, 0.78], [0.95, 0.8, 0.8], [0.96, 0.93, 0.82], [0.8, 0.78, 0.9]];
+const HROOF = [[0.62, 0.24, 0.18], [0.38, 0.3, 0.28], [0.5, 0.22, 0.16], [0.25, 0.3, 0.4]];
+const LEAF = [[0.1, 0.3, 0.12], [0.14, 0.38, 0.14], [0.2, 0.42, 0.16], [0.3, 0.45, 0.14], [0.55, 0.3, 0.12]];
+/* toit en pyramide posé sur une maison (4 faces) */
+function mgRoof(b, cx, cy, cz, w, d, h, c) {
+  const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2, T = [cx, cy + h, cz];
+  b.tri([x1, cy, z1], [x0, cy, z1], T, [0, 0.6, 0.8], c, 0); b.tri([x0, cy, z1], [x0, cy, z0], T, [-0.8, 0.6, 0], c, 0);
+  b.tri([x0, cy, z0], [x1, cy, z0], T, [0, 0.6, -0.8], c, 0); b.tri([x1, cy, z0], [x1, cy, z1], T, [0.8, 0.6, 0], c, 0);
+}
+function mgTree(b, x, z, s, rand) { const lc = LEAF[(rand() * LEAF.length) | 0]; b.cyl(x, 0.2, z, 0.4 * s, 4 * s, 6, [0.28, 0.2, 0.12], 0); b.cone(x, 0.2 + 3 * s, z, 2.6 * s, 7 * s, 7, lc, 0); }
+/* parc : pelouse, étang, sentiers, bancs, kiosque */
+function mgParcBlock(b, cx, cz, rand) {
+  const ns = { solid: false }; b.box(cx, 0.23, cz, 63, 0.04, 63, [0.18, 0.46, 0.15], 0, ns);
+  const pond = rand() < 0.55, px = cx + (rand() - 0.5) * 14, pz = cz + (rand() - 0.5) * 14;
+  b.ribbon([[cx - 31, cz + (rand() - 0.5) * 6], [cx, cz + (rand() - 0.5) * 8], [cx + 31, cz + (rand() - 0.5) * 6]], 3.2, 0.26, [0.78, 0.7, 0.55], 0); b.ribbon([[cx + (rand() - 0.5) * 6, cz - 31], [cx + (rand() - 0.5) * 8, cz], [cx + (rand() - 0.5) * 6, cz + 31]], 3.2, 0.265, [0.78, 0.7, 0.55], 0);
+  if (pond) { b.box(px, 0.25, pz, 25, 0.04, 19, [0.8, 0.74, 0.55], 0, ns); b.quad([px - 11, 0.31, pz - 8], [px - 11, 0.31, pz + 8], [px + 11, 0.31, pz + 8], [px + 11, 0.31, pz - 8], [0, 1, 0], [0.1, 0.34, 0.5], 9); for (const s of [-1, 1]) b.box(px + s * 8, 0.45, pz - 11.5, 2.2, 0.5, 0.6, [0.5, 0.34, 0.2], 0, ns); }
+  const n = 12 + ((rand() * 8) | 0); for (let k = 0; k < n; k++) { const x = cx + (rand() - 0.5) * 54, z = cz + (rand() - 0.5) * 54; if (pond && Math.abs(x - px) < 15 && Math.abs(z - pz) < 12) continue; if (Math.abs(x - cx) < 3.2 || Math.abs(z - cz) < 3.2) continue; if (x < cx - 22 && z < cz - 10 && z > cz - 20) continue; mgTree(b, x, z, 0.8 + rand() * 0.7, rand); }
+  if (rand() < 0.5) { const kx = cx + 14, kz = cz + 14; for (const [ox, oz] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) b.cyl(kx + ox, 0.2, kz + oz, 0.15, 3.2, 6, [0.85, 0.85, 0.82], 0, ns); b.box(kx, 3.5, kz, 6, 0.3, 6, [0.6, 0.2, 0.18], 0, ns); b.box(kx, 3.95, kz, 3.2, 0.6, 3.2, [0.62, 0.22, 0.2], 0, ns); }
+  return true;
+}
+/* quartier : couronne de maisons avec jardins, fontaine au centre — ou petit parc */
+function mgHouses(b, cx, cz, rand, pal, fh) {
+  if (rand() < 0.2) return mgParcBlock(b, cx, cz, rand);
+  const ns = { solid: false }; b.box(cx, 0.23, cz, 62, 0.04, 62, [0.22, 0.44, 0.17], 0, ns);
+  for (const [ox, oz] of [[-21, -21], [0, -22], [21, -21], [22, 0], [21, 21], [0, 22], [-21, 21], [-22, 0]]) {
+    const x = cx + ox, z = cz + oz; if (rand() < 0.12) { mgTree(b, x, z, 1.1 + rand() * 0.5, rand); continue; }
+    const w = 9 + rand() * 4, d = 9 + rand() * 3, fl = rand() < 0.3 ? 3 : 2, h = fl * 3.1, c = HPAL[(rand() * HPAL.length) | 0], rc = HROOF[(rand() * HROOF.length) | 0];
+    b.box(x, h / 2, z, w, h, d, c, 1, { top: rc }); mgRoof(b, x, h, z, w + 1.2, d + 1.2, 2.8, rc); if (rand() < 0.6) b.box(x + w * 0.25, h + 2.2, z, 0.9, 2.4, 0.9, [0.45, 0.4, 0.38], 0, ns);
+    const fz = oz > 0 ? -1 : 1; if (Math.abs(oz) > 10) { b.box(x, 1.1, z + fz * (d / 2 + 0.03), 1.1, 2.2, 0.08, [0.3, 0.18, 0.1], 0, ns); b.ribbon([[x, z + fz * (d / 2 + 0.2)], [x, z + fz * (d / 2 + 4.5)]], 1.2, 0.26, [0.75, 0.7, 0.6], 0); }
+    if (rand() < 0.55) mgTree(b, x + (rand() < 0.5 ? -1 : 1) * (w / 2 + 3), z + (rand() - 0.5) * 6, 0.8 + rand() * 0.5, rand);
+  }
+  b.cyl(cx, 0.2, cz, 3.4, 0.7, 12, [0.72, 0.72, 0.74], 0); b.cyl(cx, 0.9, cz, 2.5, 0.15, 12, [0.2, 0.5, 0.7], 2, ns); b.cyl(cx, 0.2, cz, 0.35, 2.2, 6, [0.72, 0.72, 0.74], 0, ns);
+  for (const s of [-1, 1]) b.box(cx + s * 6.5, 0.45, cz, 0.6, 0.5, 2.2, [0.5, 0.34, 0.2], 0, ns);
+  return true;
+}
+/* port : cours de conteneurs, entrepôts, portiques */
+function mgPort(b, cx, cz, rand) {
+  const ns = { solid: false }; b.box(cx, 0.23, cz, 63, 0.05, 63, [0.3, 0.31, 0.33], 0, ns); const r = rand();
+  const CC = [[0.78, 0.2, 0.15], [0.15, 0.4, 0.75], [0.9, 0.6, 0.1], [0.2, 0.55, 0.3], [0.55, 0.56, 0.6], [0.88, 0.88, 0.82], [0.5, 0.25, 0.55]];
+  if (r < 0.55) {
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 2; col++) { const x = cx - 14 + col * 28, z = cz - 24 + row * 16, hh = 1 + ((rand() * 4) | 0), c = CC[(rand() * CC.length) | 0]; for (let k = 0; k < hh; k++) { const cc = rand() < 0.7 ? c : CC[(rand() * CC.length) | 0]; b.box(x, 1.35 + k * 2.65, z, 12.2, 2.55, 2.5, cc, 1, { top: [0.4, 0.4, 0.42] }); b.box(x + 0.0, 1.35 + k * 2.65, z + 2.7, 12.2, 2.55, 2.5, cc, 1); } }
+  } else if (r < 0.8) {
+    b.box(cx, 7, cz, 54, 14, 34, [0.56, 0.6, 0.64], 1, { top: [0.3, 0.32, 0.34] }); for (let k = 0; k < 5; k++) b.box(cx - 20 + k * 10, 3, cz + 17.1, 6, 6, 0.1, [0.3, 0.34, 0.4], 0, ns); b.box(cx, 14.5, cz, 54.6, 0.6, 34.6, [0.35, 0.4, 0.45], 0, ns);
+  } else {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box(cx + sx * 17, 14, cz + sz * 8, 1.6, 28, 1.6, [0.95, 0.55, 0.1], 0);
+    b.box(cx, 28.5, cz, 36, 1.8, 3.2, [0.95, 0.55, 0.1], 0, ns); b.box(cx + 12, 26.5, cz, 3, 2.4, 3, [0.2, 0.25, 0.3], 0, ns); for (let k = 0; k < 3; k++) b.box(cx - 8 + k * 8, 1.3, cz + (k % 2 ? 4 : -4), 12.2, 2.55, 2.5, CC[(rand() * CC.length) | 0], 1);
+  }
+  for (const [ox, oz] of [[-30, -30], [30, -30], [-30, 30], [30, 30]]) b.cyl(cx + ox, 0.2, cz + oz, 0.4, 0.9, 6, [0.9, 0.8, 0.1], 0, ns);
+  return true;
+}
+const MGSTY = {
+  mega: { name: 'Mégapole infinie — tram, métro & rues sans fin', tram: true, rail: true, dens: 1, hMul: 1, park: 0.13, low: 0.35, lowFh: 0.55, stn: 0.14, poi: 0.6, lim: 70, tv: 1.5, names: MG_NAMES },
+  tour: { name: 'Ville infinie — gratte-ciel & grandes avenues', tram: true, rail: false, dens: 1.4, hMul: 1.3, park: 0.05, low: 0.14, lowFh: 0.4, stn: 0.16, poi: 0.62, lim: 70, tv: 1.5, names: MG_NAMES_TOUR },
+  quartier: { name: 'Quartier infini — maisons, jardins & rues calmes', tram: false, rail: false, dens: 0.5, hMul: 0.5, park: 0.2, low: 1, lowFh: 1, stn: 0.05, poi: 0.5, lim: 50, tv: 1.1, names: MG_NAMES_Q, block: mgHouses },
+  portinf: { name: 'Port infini — conteneurs, grues & entrepôts', tram: false, rail: true, dens: 0.6, hMul: 0.5, park: 0.05, low: 1, lowFh: 1, stn: 0.06, poi: 0.5, lim: 60, tv: 1.3, names: MG_NAMES_PORT, block: mgPort },
+  parcinf: { name: 'Parc infini — pelouses, étangs & sentiers', tram: false, rail: false, dens: 0.4, hMul: 0.4, park: 0.1, low: 0.4, lowFh: 0.5, stn: 0.05, poi: 0.5, lim: 50, tv: 1.1, names: MG_NAMES_PARC, block: (b, cx, cz, rand) => (rand() < 0.78 ? mgParcBlock(b, cx, cz, rand) : false) },
+};
+/* les cartes infinies sont enregistrées dans MAPS (game.js) */
+const INF_MAPS = ['megapole', 'villeinf', 'quartier', 'portinf', 'parcinf'];
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -7749,7 +7834,7 @@ function applyRes() {
 window.addEventListener('resize', applyRes);
 
 /* ---------- mondes ---------- */
-const MAPS = { gare: mapGare, triage: mapTriage, viaduc: mapViaduc, ville: mapVille, parc: mapParc, autoroute: mapAutoroute, arene: mapArene, port: mapPort, aeroport: mapAeroport, megapole: mapMegapole, ile: mapIle, village: mapVillage, canyon: mapCanyon, lune: mapLune };
+const MAPS = { gare: mapGare, triage: mapTriage, viaduc: mapViaduc, ville: mapVille, parc: mapParc, autoroute: mapAutoroute, arene: mapArene, port: mapPort, aeroport: mapAeroport, megapole: mapMegapole, villeinf: (R, c) => mapMegapole(R, c, 'tour'), quartier: (R, c) => mapMegapole(R, c, 'quartier'), portinf: (R, c) => mapMegapole(R, c, 'portinf'), parcinf: (R, c) => mapMegapole(R, c, 'parcinf'), ile: mapIle, village: mapVillage, canyon: mapCanyon, lune: mapLune };
 function disposeWorld(w) { if (!w) return; for (const s of w.statics || []) R.free(s.mesh); if (w.ctx) for (const k in w.ctx.cache) R.free(w.ctx.cache[k]); }
 function menuCamFor(name, w) {
   if (name === 'gare' || name === 'triage') { const x0 = name === 'gare' ? 0 : -8; return (t) => { const z = 280 - ((t * 17) % 600), p = [x0 + 7 * Math.sin(t * 0.21), 5 + 2.5 * Math.sin(t * 0.37), z]; return { pos: p, target: [p[0] + 5 * Math.sin(t * 0.13), p[1] - 1 + Math.sin(t * 0.3), z - 40] }; }; }
@@ -8074,7 +8159,7 @@ const OPT = {
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
   boostd: [['court', 'Court (1,5 s)'], ['moyen', 'Moyen (3 s)'], ['long', 'Long (6 s)'], ['tlong', 'Très long (10 s)'], ['infini', 'Illimité']], boostr: [['rapide', 'Rapide (3 s)'], ['normale', 'Normale (7 s)'], ['lente', 'Lente (14 s)'], ['portiques', 'Portiques & figures seulement']],
   boostm: [['maintenir', 'Maintenir le bouton B'], ['bascule', 'Appuyer pour activer / couper']], boostfx: [['oui', 'Oui (flammes, traits de vitesse)'], ['non', 'Non']],
-  map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['ile', 'Île tropicale — lagon, volcan & phare'], ['village', 'Village alpin — chalets, neige & téléphérique'], ['canyon', 'Canyon — mesas, arche naturelle & train'], ['lune', 'Base lunaire — cratères, fusée & faible gravité'], ['reel', 'Lieu réel — OpenStreetMap']],
+  map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['villeinf', 'Ville infinie — gratte-ciel & grandes avenues'], ['quartier', 'Quartier infini — maisons, jardins & rues calmes'], ['portinf', 'Port infini — conteneurs, grues & entrepôts'], ['parcinf', 'Parc infini — pelouses, étangs & sentiers'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['ile', 'Île tropicale — lagon, volcan & phare'], ['village', 'Village alpin — chalets, neige & téléphérique'], ['canyon', 'Canyon — mesas, arche naturelle & train'], ['lune', 'Base lunaire — cratères, fusée & faible gravité'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['cycle', 'Cycle jour / nuit (1 min = 10 min)'], ['dore', 'Heure dorée (fixe)'], ['jour', 'Plein jour (fixe)'], ['nuit', 'Nuit néon (fixe)']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
   fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
@@ -8112,7 +8197,7 @@ function menuItems() {
     if (S.move !== 'drone') it.push({ sep: 'Trucs fous (au sol)' }, sel('grav', 'Gravité'), sel('jet', 'Jetpack'), { btn: '⏳ Ralenti (touche O) : ' + (CZ.bt ? 'activé' : 'désactivé'), act: () => { if (G.gm) { btToggle(); if (G.phase === 'pause') resume(); } else toast('RALENTI', '', 1.4, 'disponible au sol, une fois lancé'); } }, { btn: '🎆 Feux d’artifice (touche U)', act: () => { if (G.gm) { resume(); fwLaunch(G.gm); } else toast('FEUX D’ARTIFICE', '', 1.4, 'disponible au sol, une fois lancé'); } }, { sep: 'Missions et réglages au sol' }, sel('quest', 'Quêtes'), sel('voix', 'Voix off'), sel('voixnom', 'Voix de l’IA'), sel('bmap', 'Bouton B manette (au sol)'), sel('minimap', 'Mini-carte'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
-    else if (['ville', 'megapole', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'), sel('feux', 'Feux de circulation : durée du cycle'));
+    else if (['ville', 'megapole', 'villeinf', 'quartier', 'portinf', 'parcinf', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'), sel('feux', 'Feux de circulation : durée du cycle'));
     it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
     it.push({ sep: 'Règles' }, sel('race', 'Mode'), sel('gsize', 'Taille des portiques'), sel('crash', 'Collisions'));
   } else if (G.tab === 'image') {
