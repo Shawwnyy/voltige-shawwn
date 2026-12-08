@@ -119,6 +119,27 @@ kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;border:1px sol
 .row.btn.map{border-color:rgba(255,61,154,.55);background:linear-gradient(90deg,rgba(255,61,154,.16),rgba(46,242,255,.1))}
 @media (max-width:900px){#wm-hint{display:none}}
 @media (max-width:640px){.help{grid-template-columns:1fr}.row .val{min-width:7em}}
+/* ---- HUD de jeu : lisible sur tous les écrans (téléphone, tablette, portrait) ---- */
+.strn{z-index:4!important}
+#hint{white-space:normal!important;max-width:92vw;line-height:1.35;box-sizing:border-box}
+#toast{font-size:clamp(22px,min(7vh,8.2vw),84px);padding:0 4vw;box-sizing:border-box;line-height:1.1}
+#sub{padding:0 6vw;box-sizing:border-box;line-height:1.3}
+@media (max-width:900px){#mm{top:112px;right:8px;width:min(34vw,170px);height:min(34vw,170px)}}
+@media (max-width:900px) and (orientation:portrait){
+#fps{display:none}
+#mm{top:156px}
+#toast{top:38vh}#sub{top:46vh}
+#osdTR{left:3vw;right:3vw;top:6px;text-align:center;max-width:none;font-size:12px}
+#clk{top:94px;font-size:16px;padding:3px 12px;max-width:94vw}
+#stn{top:126px!important;max-width:94vw}
+#osdTL{top:162px;left:3vw;max-width:calc(100vw - min(34vw,170px) - 3vw - 18px);font-size:12px}
+#osdBL{left:3vw;max-width:48vw;font-size:11px}
+#osdBR{right:3vw;max-width:46vw;font-size:11px}
+#sigs{bottom:calc(4.2vh + 128px)}
+#hint{bottom:calc(4.2vh + 96px);font-size:12px}
+#vo{bottom:calc(4.2vh + 168px);max-width:92vw}
+#cbox,#chc{width:96vw!important}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -8215,7 +8236,7 @@ gmStart = function (w) {
 
 /* ============================ ÉCRAN « CHOISIS TON VÉHICULE » avant de lancer ============================ */
 const VPICK = [
-  { t: '✈ Dans les airs', c: [['drone', '🚁', 'Drone FPV', 'vol acrobatique'], ['oiseau', '🕊', 'Oiseau', 'vol libre'], ['avion', '✈', 'Avion de ligne', 'pilotage réel'], ['cessna', '🛩', 'Avion de tourisme', 'léger et maniable']] },
+  { t: '✈ Dans les airs', c: [['drone', '🛸', 'Drone FPV', 'vol acrobatique'], ['oiseau', '🕊', 'Oiseau', 'vol libre'], ['avion', '✈', 'Avion de ligne', 'pilotage réel'], ['cessna', '🛩', 'Avion de tourisme', 'léger et maniable'], ['heli', '🚁', 'Hélicoptère', 'décollage vertical']] },
   { t: '🚶 À pied & deux-roues', c: [['pied', '🚶', 'À pied', 'parkour, sauts, parapluie'], ['velo', '🚲', 'Vélo', ''], ['trottinette', '🛴', 'Trottinette', ''], ['v:moto', '🏍', 'Moto', '']] },
   { t: '🚗 Voitures & poids lourds', c: [['v:car', '🚗', 'Voiture', ''], ['v:suv', '🚙', 'SUV', ''], ['v:van', '🚐', 'Fourgon', ''], ['v:sport', '🏎', 'Voiture de sport', 'très rapide'], ['taxi', '🚕', 'Taxi', 'courses & clients'], ['autocar', '🚌', 'Autocar', 'ligne de bus'], ['v:truck', '🚛', 'Poids lourd', '']] },
   { t: '🚨 Secours', c: [['v:police', '🚓', 'Voiture de police', 'sirène + gyrophare'], ['v:motop', '🏍', 'Moto de police', 'sirène + gyrophare'], ['v:samu', '🚑', 'Ambulance SAMU', 'sirène + gyrophare'], ['v:pompier', '🚒', 'Camion de pompiers', 'sirène + gyrophare']] },
@@ -8478,6 +8499,245 @@ const _gmDraws34 = gmDraws;
 gmDraws = function (W, cam, out) { _gmDraws34(W, cam, out); lootDraws(W, cam, out); };
 const _gmUpdate34 = gmUpdate;
 gmUpdate = function (dt) { _gmUpdate34(dt); const g = G.gm; if (g && G.world && !G.crane) lootTick(g, G.world, dt); };
+/* ============================ SOL 35 : transports insolites — tracteur, camping-car, food truck, camion poubelle, dépanneuse, bolide, voiturette de golf, tuk-tuk, quad, bus à impériale, limousine, chasse-neige ============================ */
+const NV_KINDS = ['tracteur', 'campingcar', 'foodtruck', 'poubelle', 'depanneuse', 'bolide', 'golf', 'tuktuk', 'quad', 'imperial', 'limousine', 'chasseneige'];
+const NV_GL = [1, 1, 1], NV_CR = [0.97, 0.96, 0.92];
+const nvLamps = (P, z, y, x, zt, yt) => { for (const s of [-1, 1]) { P.push([s * x, y, z, 0.3, 0.2, 0.05, COL.wht, 2]); if (zt !== undefined) P.push([s * x, yt === undefined ? y : yt, zt, 0.3, 0.16, 0.05, COL.red, 2]); } };
+function nvTracteur() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) { cstWheel(P, s * 1.2, 0.95, 1.2, 0.95, 0.6); cstWheel(P, s * 0.9, 0.55, -1.7, 0.55, 0.32); }
+  P.push([0, 1.05, 0, 0.9, 0.5, 4.4, D, 0], [0, 1.55, -1.5, 1.05, 0.85, 2.2, T, 6], [0, 1.45, -2.62, 0.95, 0.7, 0.06, D, 0], [0, 2.0, -1.5, 0.5, 0.05, 2.0, [0.1, 0.1, 0.12], 0], [0, 0.8, -2.55, 0.8, 0.4, 0.22, [0.32, 0.32, 0.34], 3]);
+  for (const s of [-1, 1]) P.push([s * 1.2, 2.0, 1.2, 0.5, 0.1, 1.6, T, 6], [s * 0.9, 2.2, 0.1, 0.08, 1.9, 0.08, D, 0], [s * 0.9, 2.2, 1.8, 0.08, 1.9, 0.08, D, 0], [s * 0.92, 2.3, 0.95, 0.04, 1.5, 1.7, NV_GL, 7], [s * 0.6, 1.2, 2.2, 0.1, 0.1, 1.2, S, 3]);
+  P.push([0, 1.35, 0.95, 1.9, 0.12, 1.8, D, 0], [0, 3.2, 0.95, 2.0, 0.1, 2.0, T, 6], [0, 2.3, 0.08, 1.8, 1.5, 0.04, NV_GL, 7], [0, 2.3, 1.85, 1.8, 1.5, 0.04, NV_GL, 7], [0, 1.75, 1.3, 0.6, 0.7, 0.5, [0.12, 0.12, 0.14], 0], [0, 2.0, 0.45, 0.4, 0.05, 0.4, D, 0, { pitch: -0.9 }], [0.4, 2.4, -1.9, 0.12, 1.4, 0.12, S, 3], [0.4, 3.12, -1.9, 0.18, 0.08, 0.18, D, 0], [0, 0.9, 2.35, 0.4, 0.25, 0.5, S, 3]);
+  nvLamps(P, -2.66, 1.6, 0.4); return P;
+}
+function nvCamping() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) for (const z of [-2.3, 2.2]) cstWheel(P, s * 1.1, 0.5, z, 0.5, 0.36);
+  P.push([0, 0.95, 0, 2.1, 0.35, 7.2, D, 0]); cstCab(P, -2.75, 1.5, T);
+  P.push([0, 2.3, 0.95, 2.4, 2.3, 5.5, NV_CR, 0], [0, 3.15, -1.3, 2.4, 1.0, 2.6, NV_CR, 0], [0, 3.52, 1.4, 0.8, 0.14, 0.8, [0.8, 0.8, 0.82], 0], [0, 3.5, 2.8, 1.6, 0.04, 1.4, [0.1, 0.15, 0.35], 3], [0.9, 2.0, 3.72, 0.08, 1.8, 0.04, S, 3], [0, 0.9, 3.9, 1.8, 0.1, 0.4, S, 3]);
+  for (const s of [-1, 1]) P.push([s * 1.21, 1.75, 0.95, 0.04, 0.4, 5.5, T, 6], [s * 1.21, 2.35, 0.95, 0.04, 0.12, 5.5, T, 6], [s * 1.22, 2.7, 0.3, 0.04, 0.8, 1.5, NV_GL, 7], [s * 1.22, 2.7, 2.5, 0.04, 0.8, 1.0, NV_GL, 7], [s * 1.0, 1.2, 3.72, 0.3, 0.2, 0.05, COL.red, 2]);
+  P.push([1.23, 2.2, -0.9, 0.03, 1.7, 0.8, [0.92, 0.92, 0.88], 0], [1.25, 2.2, -0.65, 0.03, 0.1, 0.12, S, 3], [0, 3.2, -2.62, 2.0, 0.5, 0.04, NV_GL, 7]); return P;
+}
+function nvFood() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) for (const z of [-2.0, 2.1]) cstWheel(P, s * 1.1, 0.5, z, 0.5, 0.36);
+  P.push([0, 0.95, 0, 2.1, 0.35, 6.0, D, 0]); cstCab(P, -2.15, 1.5, T);
+  P.push([0, 2.2, 0.95, 2.4, 2.3, 4.3, T, 6], [0, 3.4, 0.95, 2.5, 0.08, 4.4, NV_CR, 0], [1.21, 2.4, 0.9, 0.05, 0.9, 2.0, [0.16, 0.12, 0.1], 0], [1.5, 1.85, 0.9, 0.5, 0.06, 2.2, [0.55, 0.4, 0.25], 0], [-1.21, 2.2, 0.9, 0.04, 1.2, 1.8, [0.1, 0.1, 0.12], 0], [-0.7, 3.7, 2.4, 0.35, 0.5, 0.35, S, 3]);
+  for (let k = 0; k < 6; k++) { P.push([1.55, 3.0 - 0.18, -0.2 + 0.4 * k - 0.0, 0.9, 0.06, 0.2, k % 2 ? [0.97, 0.97, 0.97] : [0.9, 0.2, 0.2], 0, { roll: -0.35 }]); P.push([1.98, 2.76, -0.2 + 0.4 * k, 0.1, 0.1, 0.1, k % 2 ? [1, 0.8, 0.3] : [1, 0.4, 0.55], 2]); }
+  P.push([0, 3.75, 0.2, 1.5, 0.5, 0.12, [1, 0.78, 0.2], 0], [0, 3.62, 0.1, 0.6, 0.12, 0.12, [0.6, 0.35, 0.15], 0], [0, 3.75, 0.1, 0.55, 0.1, 0.12, [0.25, 0.1, 0.08], 0], [0, 3.86, 0.1, 0.5, 0.1, 0.12, [0.3, 0.7, 0.25], 0], [0, 3.98, 0.1, 0.6, 0.14, 0.12, [0.75, 0.45, 0.2], 0]); return P;
+}
+function nvPoubelle() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) for (const z of [-2.6, 1.3, 2.7]) cstWheel(P, s * 1.12, 0.55, z, 0.55, 0.4);
+  P.push([0, 0.95, 0, 2.1, 0.35, 7.4, D, 0]); cstCab(P, -2.95, 1.9, T);
+  P.push([0, 2.3, 1.5, 2.4, 2.5, 4.8, T, 6], [0, 3.6, 1.5, 2.2, 0.15, 4.6, T, 6], [0, 1.6, 3.95, 2.2, 1.2, 0.7, [0.2, 0.2, 0.22], 3], [0, 2.35, 3.95, 2.3, 0.1, 0.8, CST_YEL, 0], [0.9, 2.6, 3.75, 0.18, 1.6, 0.18, S, 3], [1.3, 2.0, -0.3, 0.2, 0.2, 2.0, S, 3]);
+  for (const s of [-1, 1]) P.push([s * 1.21, 2.4, 1.5, 0.04, 0.5, 4.4, [0.92, 0.92, 0.92], 0], [s * 1.0, 1.35, 3.9, 0.3, 0.2, 0.05, COL.red, 2]);
+  for (let k = 0; k < 6; k++) P.push([-1.0 + 0.4 * k, 1.1, 3.93, 0.2, 0.3, 0.04, k % 2 ? CST_YEL : [0.05, 0.05, 0.06], 0]); return P;
+}
+function nvDepann() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) for (const z of [-2.5, 1.0, 2.5]) cstWheel(P, s * 1.12, 0.55, z, 0.55, 0.4);
+  P.push([0, 0.95, 0.2, 2.1, 0.35, 7.0, D, 0]); cstCab(P, -2.55, 1.8, T);
+  P.push([0, 1.35, 1.5, 2.4, 0.2, 4.4, CST_GR, 3], [0, 2.2, -0.65, 2.4, 1.5, 0.12, T, 6], [0, 2.95, -0.6, 2.0, 0.16, 0.16, [1, 0.55, 0.05], 2], [0, 1.2, 4.0, 2.2, 0.1, 0.9, CST_GR, 3, { pitch: -0.18 }], [0, 1.6, -0.4, 0.3, 0.3, 0.3, S, 3], [0, 2.0, 4.3, 0.15, 0.15, 1.2, S, 3]);
+  for (const s of [-1, 1]) P.push([s * 1.2, 1.6, 1.5, 0.1, 0.3, 4.4, S, 3], [s * 1.0, 1.35, 3.72, 0.3, 0.2, 0.05, COL.red, 2]);
+  P.push([0, 1.95, 1.6, 1.7, 0.6, 3.6, [0.5, 0.6, 0.82], 0], [0, 2.45, 1.7, 1.5, 0.5, 1.9, NV_GL, 7], [0, 1.65, 0.0, 1.7, 0.1, 0.1, D, 0], [0, 1.65, 3.2, 1.7, 0.1, 0.1, D, 0]); return P;
+}
+function nvBolide() {
+  const P = [], T = [1, 1, 1], D = CST_DK;
+  P.push([0, 0.15, 0.2, 1.7, 0.05, 3.6, D, 0], [0, 0.45, 0.2, 0.85, 0.4, 3.0, T, 6], [0, 0.32, -1.9, 0.55, 0.28, 1.6, T, 6, { pitch: -0.04 }], [0, 0.4, 0.5, 1.7, 0.35, 1.7, T, 6], [0, 0.72, 0.1, 0.55, 0.25, 0.9, D, 0], [0, 0.9, 0.15, 0.3, 0.28, 0.32, [1, 0.85, 0.1], 0], [0, 1.0, 0.85, 0.35, 0.5, 0.7, T, 6], [0, 0.7, 1.5, 0.55, 0.35, 1.4, T, 6],
+    [0, 0.85, 2.2, 0.15, 0.6, 0.15, D, 0], [0, 1.2, 2.25, 2.0, 0.08, 0.55, D, 0], [0, 0.12, -2.35, 2.1, 0.05, 0.5, D, 0], [0, 0.6, 2.38, 0.4, 0.1, 0.05, COL.red, 2], [0, 0.92, -0.35, 0.5, 0.05, 0.05, D, 0]);
+  for (const s of [-1, 1]) { P.push([s, 1.1, 2.25, 0.05, 0.4, 0.6, T, 6].map((v, i) => (i === 0 ? s * 1.0 : v))); P.push([s * 1.05, 0.2, -2.35, 0.05, 0.25, 0.5, T, 6]); cstWheel(P, s * 1.0, 0.34, -1.55, 0.34, 0.42); cstWheel(P, s * 1.0, 0.37, 1.55, 0.37, 0.55); P.push([s * 0.55, 0.35, -1.55, 0.9, 0.04, 0.05, D, 0], [s * 0.55, 0.38, 1.55, 0.9, 0.04, 0.05, D, 0]); }
+  return P;
+}
+function nvGolf() {
+  const P = [], T = [1, 1, 1], D = CST_DK;
+  for (const s of [-1, 1]) for (const z of [-0.9, 0.95]) cstWheel(P, s * 0.55, 0.26, z, 0.26, 0.22);
+  P.push([0, 0.5, 0.05, 1.2, 0.35, 2.7, T, 6], [0, 0.8, -0.95, 1.15, 0.5, 0.7, T, 6], [0, 0.8, 0.45, 1.1, 0.25, 0.9, [0.92, 0.92, 0.86], 0], [0, 1.15, 0.9, 1.1, 0.5, 0.12, [0.92, 0.92, 0.86], 0], [0, 1.95, 0.2, 1.3, 0.06, 2.0, [0.95, 0.95, 0.95], 0], [0, 1.45, -0.72, 1.15, 0.6, 0.03, NV_GL, 7], [0, 1.1, -0.45, 0.3, 0.04, 0.3, D, 0, { pitch: -0.8 }], [0, 0.8, 1.3, 1.1, 0.1, 0.6, [0.25, 0.25, 0.28], 0], [-0.3, 1.15, 1.35, 0.25, 0.7, 0.25, [0.1, 0.35, 0.15], 0], [-0.25, 1.62, 1.35, 0.04, 0.4, 0.04, COL.steel, 3], [-0.33, 1.62, 1.33, 0.04, 0.4, 0.04, COL.steel, 3]);
+  for (const s of [-1, 1]) for (const z of [-0.7, 0.9]) P.push([s * 0.6, 1.4, z, 0.05, 1.1, 0.05, D, 0]);
+  nvLamps(P, -1.32, 0.85, 0.4, 1.4, 0.7); return P;
+}
+function nvTuk() {
+  const P = [], T = [1, 1, 1], D = CST_DK;
+  cstWheel(P, 0, 0.3, -1.2, 0.3, 0.18); for (const s of [-1, 1]) cstWheel(P, s * 0.7, 0.3, 0.9, 0.3, 0.2);
+  P.push([0, 0.65, 0.3, 1.3, 0.6, 2.0, T, 6], [0, 0.85, -0.85, 0.8, 0.7, 0.8, T, 6], [0, 1.45, -0.55, 1.1, 0.7, 0.04, NV_GL, 7, { pitch: 0.25 }], [0, 2.0, 0.35, 1.5, 0.07, 2.0, [0.12, 0.12, 0.14], 0], [0, 2.05, 0.35, 1.5, 0.03, 0.4, T, 6], [0, 1.0, 0.6, 1.1, 0.25, 0.9, [0.38, 0.2, 0.15], 0], [0, 1.35, 1.05, 1.1, 0.5, 0.1, [0.38, 0.2, 0.15], 0], [0, 1.25, -1.1, 0.6, 0.05, 0.05, COL.steel, 3], [0, 0.95, -1.28, 0.25, 0.2, 0.1, COL.wht, 2]);
+  for (const s of [-1, 1]) P.push([s * 0.7, 1.4, -0.55, 0.05, 1.2, 0.05, D, 0], [s * 0.7, 1.4, 1.2, 0.05, 1.2, 0.05, D, 0], [s * 0.72, 1.7, 0.35, 0.04, 0.25, 1.9, [0.9, 0.7, 0.2], 0], [s * 0.45, 0.8, 1.33, 0.25, 0.12, 0.05, COL.red, 2]); return P;
+}
+function nvQuad() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) for (const z of [-0.75, 0.75]) cstWheel(P, s * 0.62, 0.36, z, 0.36, 0.32);
+  P.push([0, 0.55, 0, 0.6, 0.3, 1.6, D, 0], [0, 0.7, -0.3, 0.7, 0.35, 1.0, T, 6], [0, 0.92, 0.3, 0.45, 0.15, 0.9, D, 0], [0, 1.15, -0.4, 0.95, 0.06, 0.06, S, 3], [0, 0.95, -0.4, 0.06, 0.5, 0.06, S, 3], [0, 0.9, 0.95, 0.7, 0.06, 0.5, S, 3]);
+  for (const s of [-1, 1]) P.push([s * 0.62, 0.65, -0.75, 0.3, 0.06, 0.7, T, 6], [s * 0.62, 0.65, 0.7, 0.3, 0.06, 0.8, T, 6], [s * 0.2, 0.85, -0.82, 0.15, 0.12, 0.04, COL.wht, 2]); return P;
+}
+function nvImperial() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel;
+  for (const s of [-1, 1]) for (const z of [-3.7, 3.3]) cstWheel(P, s * 1.12, 0.55, z, 0.55, 0.4);
+  P.push([0, 0.7, 0, 2.2, 0.3, 10.4, D, 0], [0, 1.6, 0, 2.5, 1.8, 10.8, T, 6], [0, 3.3, 0, 2.5, 1.5, 10.8, T, 6], [0, 4.12, 0, 2.4, 0.1, 10.6, T, 6], [0, 2.55, 0, 2.52, 0.12, 10.8, [0.95, 0.9, 0.7], 0], [0, 1.95, -5.42, 2.2, 0.85, 0.04, NV_GL, 7], [0, 3.4, -5.42, 2.2, 0.95, 0.04, NV_GL, 7], [0, 3.95, -5.43, 1.4, 0.25, 0.04, [1, 0.65, 0.1], 2], [0, 0.95, -5.44, 1.0, 0.35, 0.04, D, 0], [1.0, 2.0, 5.4, 0.06, 1.8, 0.06, S, 3], [0, 3.4, 5.42, 2.2, 0.9, 0.04, NV_GL, 7]);
+  for (const s of [-1, 1]) P.push([s * 1.26, 1.9, 0.5, 0.04, 0.7, 7.6, NV_GL, 7], [s * 1.26, 3.4, 0, 0.04, 0.8, 9.6, NV_GL, 7], [s * 0.85, 1.0, -5.43, 0.4, 0.2, 0.04, COL.wht, 2], [s * 0.9, 1.0, 5.43, 0.4, 0.2, 0.04, COL.red, 2]); return P;
+}
+function nvLimo() {
+  const P = [], T = [1, 1, 1], D = CST_DK;
+  for (const s of [-1, 1]) for (const z of [-2.9, 1.3, 2.9]) cstWheel(P, s * 0.95, 0.36, z, 0.36, 0.22);
+  P.push([0, 0.62, 0, 2.0, 0.6, 8.2, T, 6], [0, 0.95, -2.9, 1.9, 0.2, 2.4, T, 6], [0, 1.52, 0.7, 1.9, 0.08, 5.2, T, 6], [0, 1.25, -1.75, 1.7, 0.45, 0.04, NV_GL, 7, { pitch: 0.6 }], [0, 1.25, 3.2, 1.7, 0.45, 0.04, NV_GL, 7, { pitch: -0.5 }], [0, 0.75, -4.12, 1.0, 0.3, 0.04, [0.8, 0.8, 0.85], 3], [0, 1.57, 1.0, 0.8, 0.02, 1.6, [0.1, 0.1, 0.15], 7], [0, 1.0, 3.3, 1.9, 0.18, 1.6, T, 6]);
+  for (const s of [-1, 1]) P.push([s * 0.94, 1.25, 0.7, 0.04, 0.42, 4.8, NV_GL, 7], [s * 0.7, 0.8, -4.12, 0.3, 0.15, 0.04, COL.wht, 2], [s * 0.75, 0.85, 4.12, 0.35, 0.15, 0.04, COL.red, 2], [s * 0.98, 0.3, 0, 0.04, 0.12, 6.0, D, 0]); return P;
+}
+function nvSnow() {
+  const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel, OR = [0.95, 0.55, 0.08];
+  for (const s of [-1, 1]) for (const z of [-2.6, 1.3, 2.7]) cstWheel(P, s * 1.12, 0.55, z, 0.55, 0.4);
+  P.push([0, 0.95, 0, 2.1, 0.35, 7.4, D, 0]); cstCab(P, -2.4, 1.9, T);
+  P.push([0, 1.9, 1.9, 2.4, 1.1, 3.6, T, 6], [0, 2.55, 1.9, 2.1, 0.2, 3.2, [0.85, 0.85, 0.88], 0], [0, 0.95, -3.95, 0.5, 0.4, 0.9, S, 3], [-0.85, 1.0, -4.5, 1.8, 1.3, 0.2, OR, 0, { yaw: 0.35 }], [0.85, 1.0, -4.5, 1.8, 1.3, 0.2, OR, 0, { yaw: -0.35 }], [0, 3.05, -2.4, 1.8, 0.15, 0.3, [1, 0.6, 0.1], 2], [0, 0.45, -5.0, 3.2, 0.12, 0.1, S, 3]);
+  for (let k = 0; k < 6; k++) P.push([-1.0 + 0.4 * k, 1.3, 3.75, 0.2, 0.3, 0.04, k % 2 ? CST_YEL : [0.05, 0.05, 0.06], 0]); return P;
+}
+const NV_B = { tracteur: nvTracteur, campingcar: nvCamping, foodtruck: nvFood, poubelle: nvPoubelle, depanneuse: nvDepann, bolide: nvBolide, golf: nvGolf, tuktuk: nvTuk, quad: nvQuad, imperial: nvImperial, limousine: nvLimo, chasseneige: nvSnow };
+function nvBuild(kind) {
+  const b = new Builder(); for (const q of NV_B[kind]()) { const o = q[8]; b.box(q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7] || 0, { rot: o ? rotMat(o.yaw || 0, o.pitch || 0, o.roll || 0) : CST_I3, solid: false }); } return b;
+}
+const _carBuilder2d = carBuilder2;
+carBuilder2 = function (kind, len) { return NV_B[kind] ? nvBuild(kind) : _carBuilder2d(kind, len); };
+for (const k of NV_KINDS) { CAR2K.add(k); ROADK.add(k); }
+Object.assign(CAR, { tracteur: [4.8, 2.5, 3.3], campingcar: [7.4, 2.4, 3.7], foodtruck: [6.2, 2.5, 3.9], poubelle: [7.8, 2.5, 3.7], depanneuse: [7.2, 2.5, 3.2], bolide: [5.0, 2.1, 1.2], golf: [2.9, 1.3, 2.0], tuktuk: [3.2, 1.5, 2.1], quad: [2.3, 1.3, 1.3], imperial: [10.8, 2.5, 4.4], limousine: [8.2, 2.0, 1.6], chasseneige: [8.2, 3.2, 3.4] });
+Object.assign(CPAINT, { tracteur: [[0.1, 0.55, 0.2], [0.85, 0.15, 0.1], [0.15, 0.3, 0.75]], campingcar: [[0.2, 0.5, 0.8], [0.85, 0.35, 0.1], [0.15, 0.6, 0.45]], foodtruck: [[0.95, 0.35, 0.3], [0.2, 0.7, 0.75], [0.95, 0.75, 0.15], [0.55, 0.3, 0.7]], poubelle: [[0.1, 0.55, 0.25], [0.15, 0.35, 0.7]], depanneuse: [[0.95, 0.75, 0.1], [0.9, 0.12, 0.1], [0.95, 0.95, 0.95]], bolide: [[0.9, 0.1, 0.1], [0.1, 0.35, 0.85], [0.95, 0.5, 0.05], [0.1, 0.1, 0.12]], golf: [[0.95, 0.95, 0.95], [0.2, 0.6, 0.3], [0.2, 0.4, 0.8]], tuktuk: [[0.95, 0.8, 0.1], [0.1, 0.55, 0.4], [0.9, 0.3, 0.25]], quad: [[0.9, 0.15, 0.1], [0.1, 0.4, 0.2], [0.95, 0.5, 0.05]], imperial: [[0.85, 0.08, 0.08], [0.1, 0.25, 0.65]], limousine: [[0.06, 0.06, 0.08], [0.95, 0.95, 0.95], [0.6, 0.55, 0.45]], chasseneige: [[0.95, 0.5, 0.08], [0.95, 0.8, 0.1]] });
+Object.assign(VK, {
+  tracteur: { mode: 'voiture', name: 'Tracteur', mesh: 'tracteur', len: 4.8, w: 2.5, h: 3.3, r: 1.25, acc: 2.8, vmax: 14, brake: 8, steer: 0.5, rev: 4, ls: 10, seat: [-0.2, 2.6, 0.3], cd: 9, ch: 4.4 },
+  campingcar: { mode: 'voiture', name: 'Camping-car', mesh: 'campingcar', len: 7.4, w: 2.4, h: 3.7, r: 1.2, acc: 3.6, vmax: 30, brake: 9, steer: 0.38, rev: 5, ls: 12, seat: [-0.55, 2.25, -2.9], cd: 12, ch: 5.0 },
+  foodtruck: { mode: 'voiture', name: 'Food truck', mesh: 'foodtruck', len: 6.2, w: 2.5, h: 3.9, r: 1.25, acc: 4.2, vmax: 30, brake: 10, steer: 0.4, rev: 5, ls: 12, seat: [-0.55, 2.25, -2.2], cd: 11, ch: 4.8 },
+  poubelle: { mode: 'voiture', name: 'Camion poubelle', mesh: 'poubelle', len: 7.8, w: 2.5, h: 3.7, r: 1.25, acc: 3.8, vmax: 26, brake: 9, steer: 0.34, rev: 4, ls: 11, seat: [-0.6, 2.5, -3.0], cd: 12, ch: 5.0 },
+  depanneuse: { mode: 'voiture', name: 'Dépanneuse', mesh: 'depanneuse', len: 7.2, w: 2.5, h: 3.2, r: 1.25, acc: 4.6, vmax: 36, brake: 11, steer: 0.38, rev: 5, ls: 12, seat: [-0.6, 2.5, -2.6], cd: 12, ch: 5.0 },
+  bolide: { mode: 'voiture', name: 'Bolide de course', mesh: 'bolide', len: 5.0, w: 2.1, h: 1.2, r: 1.0, acc: 14, vmax: 92, brake: 22, steer: 0.4, rev: 6, ls: 22, seat: [0, 1.0, 0.1], cd: 8, ch: 3.0 },
+  golf: { mode: 'voiture', name: 'Voiturette de golf', mesh: 'golf', len: 2.9, w: 1.3, h: 2.0, r: 0.7, acc: 3.2, vmax: 8, brake: 8, steer: 0.6, rev: 3, ls: 8, seat: [-0.3, 1.5, 0.2], cd: 6, ch: 3.0 },
+  tuktuk: { mode: 'voiture', name: 'Tuk-tuk', mesh: 'tuktuk', len: 3.2, w: 1.5, h: 2.1, r: 0.8, acc: 4.0, vmax: 13, brake: 9, steer: 0.58, rev: 3, ls: 9, seat: [-0.3, 1.45, 0.5], cd: 7, ch: 3.2 },
+  quad: { mode: 'voiture', name: 'Quad', mesh: 'quad', len: 2.3, w: 1.3, h: 1.3, r: 0.7, acc: 8, vmax: 22, brake: 12, steer: 0.55, rev: 5, ls: 12, seat: [0, 1.3, 0.3], cd: 6, ch: 2.8 },
+  imperial: { mode: 'voiture', name: 'Bus à impériale', mesh: 'imperial', len: 10.8, w: 2.5, h: 4.4, r: 1.25, acc: 3.0, vmax: 24, brake: 8, steer: 0.34, rev: 4, ls: 10, seat: [-0.6, 2.1, -4.5], cd: 15, ch: 6.6 },
+  limousine: { mode: 'voiture', name: 'Limousine', mesh: 'limousine', len: 8.2, w: 2.0, h: 1.6, r: 1.0, acc: 5.5, vmax: 40, brake: 12, steer: 0.38, rev: 5, ls: 13, seat: [-0.4, 1.2, -1.6], cd: 11, ch: 4.2 },
+  chasseneige: { mode: 'voiture', name: 'Chasse-neige', mesh: 'chasseneige', len: 8.2, w: 3.2, h: 3.4, r: 1.5, acc: 4.0, vmax: 22, brake: 9, steer: 0.33, rev: 4, ls: 11, seat: [-0.6, 2.5, -2.4], cd: 13, ch: 5.2 },
+});
+Object.assign(VWORD, { tracteur: 'le tracteur', campingcar: 'le camping-car', foodtruck: 'le food truck', poubelle: 'le camion poubelle', depanneuse: 'la dépanneuse', bolide: 'le bolide', golf: 'la voiturette de golf', tuktuk: 'le tuk-tuk', quad: 'le quad', imperial: 'le bus à impériale', limousine: 'la limousine', chasseneige: 'le chasse-neige' });
+Object.assign(AI_BASE, { tracteur: 0.3, campingcar: 0.25, foodtruck: 0.2, poubelle: 0.25, depanneuse: 0.25, bolide: 0.08, golf: 0.5, tuktuk: 0.4, quad: 0.35, imperial: 0.15, limousine: 0.12, chasseneige: 0.2 });
+Object.assign(AI_COST, { tracteur: 80, campingcar: 150, foodtruck: 140, poubelle: 120, depanneuse: 130, bolide: 500, golf: 30, tuktuk: 50, quad: 70, imperial: 200, limousine: 300, chasseneige: 120 });
+Object.assign(AI_YES, {
+  tracteur: ['Il est lent mais il passe partout. Fais attention aux voitures derrière !', 'Allez, un petit tour dans les champs… ou en ville.'], campingcar: ['Les placards sont fermés, mais prends les virages doucement.', 'La maison roulante ! Bonne route.'],
+  foodtruck: ['Les frites sont prêtes ! Ne renverse rien.', 'Il y a du monde au coin de la rue. Allez, vends-leur des sourires.'], poubelle: ['Il est lourd, il freine mal : anticipe !', 'Tournée du matin, bonne chance.'],
+  depanneuse: ['Une voiture est déjà chargée : ne freine pas trop fort.', 'Allez, direction le garage.'], bolide: ['C’est un vrai bolide : ne le pose pas dans un mur, hein ?', 'Pneus chauds, casque… vas-y.'],
+  golf: ['Elle fait 25 km/h max. Le 18e trou est de l’autre côté.', 'Silencieuse, tu vas adorer.'], tuktuk: ['Accroche-toi, ça secoue !', 'Trois roues, zéro stress.'], quad: ['Ça glisse partout, amuse-toi !', 'Casque, gants… et c’est parti.'],
+  imperial: ['Attention à la hauteur sous les ponts !', 'Sois patient : les passagers prennent des photos en haut.'], limousine: ['Elle est longue : prends les virages large.', 'Les clients arrivent dans cinq minutes. Reste classe.'], chasseneige: ['La lame est lourde : doucement sur les trottoirs.', 'Parfait, il y a de la neige à dégager.'],
+});
+Object.assign(BCN, { tracteur: [0.7, 3.45, 0.2], poubelle: [0, 3.15, -2.95], depanneuse: [0, 3.25, -2.55], chasseneige: [0, 3.25, -2.4] });
+TKINDS.push(['tracteur', 0.006], ['campingcar', 0.012], ['foodtruck', 0.006], ['poubelle', 0.012], ['depanneuse', 0.006], ['limousine', 0.006], ['tuktuk', 0.004], ['quad', 0.004], ['imperial', 0.01]);
+{ const tot = TKINDS.reduce((a, q) => a + q[1], 0); for (const q of TKINDS) q[1] /= tot; }
+VPICK.splice(VPICK.length - 1, 0, { t: '🛻 Insolites', c: [['v:tracteur', '🚜', 'Tracteur', 'lent, costaud, gyrophare orange'], ['v:campingcar', '🏕', 'Camping-car', 'la maison roulante'], ['v:foodtruck', '🍔', 'Food truck', 'avec auvent lumineux'], ['v:poubelle', '🗑', 'Camion poubelle', 'gyrophare orange'], ['v:depanneuse', '🛻', 'Dépanneuse', 'voiture chargée · gyrophare'], ['v:bolide', '🏁', 'Bolide de course', 'jusqu’à 330 km/h'], ['v:golf', '⛳', 'Voiturette de golf', 'cool & silencieuse'], ['v:tuktuk', '🛺', 'Tuk-tuk', 'trois roues'], ['v:quad', '🏍', 'Quad', 'tout-terrain'], ['v:imperial', '🚌', 'Bus à impériale', 'deux étages'], ['v:limousine', '🚘', 'Limousine', 'longue et classe'], ['v:chasseneige', '❄', 'Chasse-neige', 'lame + gyrophare orange']] });
+const NV_OPT = [['tracteur', 'Tracteur 🟠'], ['campingcar', 'Camping-car'], ['foodtruck', 'Food truck'], ['poubelle', 'Camion poubelle 🟠'], ['depanneuse', 'Dépanneuse 🟠'], ['bolide', 'Bolide de course'], ['golf', 'Voiturette de golf'], ['tuktuk', 'Tuk-tuk'], ['quad', 'Quad'], ['imperial', 'Bus à impériale'], ['limousine', 'Limousine'], ['chasseneige', 'Chasse-neige 🟠']];
+/* ============================ SOL 36 : hélicoptère — décollage vertical, vol stationnaire assisté, atterrissage n’importe où ============================ */
+Object.assign(GSPEC, {
+  heli: { kind: 'bird', plane: 'heli', heli: true, name: 'Hélicoptère', mesh: 'heli', tint: [0.9, 0.14, 0.1], len: 12, w: 3, h: 3.6, r: 2, cd: 17, ch: 5, vs: 0, vr: 0, th: 7, vmax: 52, crashG: 12, crashW: 10, eye: [1.9, 2.0], prop: true,
+    sph: [[2.3, 0, 1.3, 1.2], [0.2, 0, 1.4, 1.4], [-2.2, 0, 1.5, 1.0], [-5, 0, 2.1, 0.6], [-7.4, 0, 2.6, 0.6]] },
+});
+Object.assign(VK, { heli: { mode: 'heli', name: 'Hélicoptère', mesh: 'heli', plane: true } }); VWORD.heli = 'l’hélicoptère';
+AI_BASE.heli = 0.22; AI_COST.heli = 300; AI_YES.heli = ['Pleins faits : décolle à la verticale, doucement sur le palonnier.', 'Garde un œil sur les câbles et les immeubles !', 'Il est assuré. Mais pas contre les poteaux…'];
+function heliBody() {
+  const b = new Builder(), ns = { solid: false }, T = [1, 1, 1], D = [0.08, 0.08, 0.1], GL = [0.1, 0.16, 0.22], W = [0.95, 0.95, 0.97], S = COL.steel;
+  b.box(0, 1.5, -0.4, 1.8, 1.7, 3.8, T, 6, ns); b.box(0, 1.4, -2.55, 1.6, 1.5, 1.6, GL, 7, ns); b.box(0, 0.8, -1.2, 1.7, 0.2, 5.0, W, 0, ns);
+  for (const s of [-1, 1]) { b.box(s * 0.91, 1.7, -0.5, 0.04, 0.9, 2.2, GL, 7, ns); b.box(s * 0.91, 1.3, 1.1, 0.04, 0.6, 1.2, T, 6, ns); b.box(s * 0.95, 0.38, -0.5, 0.1, 0.1, 4.2, D, 0, ns); b.box(s * 0.85, 0.72, -1.6, 0.07, 0.8, 0.07, D, 0, ns); b.box(s * 0.85, 0.72, 0.8, 0.07, 0.8, 0.07, D, 0, ns); }
+  b.box(0, 2.0, 3.7, 0.55, 0.55, 5.2, T, 6, ns); b.box(0, 3.0, 6.1, 0.1, 1.5, 1.0, T, 6, ns); b.box(0, 2.2, 5.7, 1.9, 0.08, 0.55, T, 6, ns); b.box(0, 2.62, 0.5, 1.3, 0.6, 2.0, [0.26, 0.26, 0.3], 3, ns); b.box(0, 3.0, 0.2, 0.2, 0.6, 0.2, S, 3, ns);
+  b.box(0, 1.2, -3.35, 0.5, 0.2, 0.05, COL.wht, 2, ns); b.box(0, 0.65, 6.5, 0.1, 0.1, 0.1, COL.red, 2, ns); b.box(0, 3.4, 6.2, 0.1, 0.12, 0.12, COL.red, 2, ns); return b;
+}
+function heliRotorMain() { const b = new Builder(), ns = { solid: false }, D = [0.1, 0.1, 0.12]; b.box(0, 0, 0, 10.4, 0.05, 0.4, D, 0, ns); b.box(0, 0, 0, 0.4, 0.05, 10.4, D, 0, ns); b.box(0, 0.02, 0, 0.5, 0.18, 0.5, [0.4, 0.4, 0.45], 3, ns); return b; }
+function heliRotorTail() { const b = new Builder(), ns = { solid: false }, D = [0.1, 0.1, 0.12]; b.box(0, 0, 0, 0.05, 2.2, 0.16, D, 0, ns); b.box(0, 0, 0, 0.05, 0.16, 2.2, D, 0, ns); return b; }
+const _gm7Init36 = gm7Init;
+gm7Init = function () { _gm7Init36(); const C = GM.cache; if (!C.heli) { C.heli = R.upload(heliBody()); C.heliRotor = R.upload(heliRotorMain()); C.heliTail = R.upload(heliRotorTail()); } };
+const _gPlaneStart36 = gPlaneStart;
+gPlaneStart = function (g, W) { if (!g.spec.heli) return _gPlaneStart36(g, W); gPlaneInit(g, W); g.rotS = 0; g.rotA = 0; g.th = 0; g.s = 0; g.p[1] = W.ground(g.p[0], g.p[2]); };
+function heliStep(g, W, h, c) {
+  const sp = g.spec; let gy = W.ground(g.p[0], g.p[2]), alt = g.p[1] - gy; g.restT = Math.max(0, (g.restT || 0) - h); const gnd = (alt < 0.08 || g.restT > 0) && g.vy <= 0.3; g.onGround = gnd; if (g.rotS === undefined) { g.rotS = 0; g.rotA = 0; }
+  const up = clamp(c.thr - c.brk, -1, 1), want = (gnd && up <= 0 && Math.abs(g.s) < 0.2 && !g.heliOn) ? 0.28 : 1; if (up > 0.05) g.heliOn = true; if (gnd && up < -0.5 && Math.abs(g.s) < 0.5) g.heliOn = false;
+  g.rotS += ((g.heliOn || !gnd ? 1 : want) - g.rotS) * Math.min(1, h * (g.heliOn ? 0.5 : 0.8)); g.rotA += g.rotS * 32 * h;
+  const lift = clamp((g.rotS - 0.55) / 0.4, 0, 1), vyT = up > 0 ? up * 9 * lift : up < 0 ? Math.max(up * 6.2, -(1 + Math.max(0, alt) * 0.9)) : (gnd ? 0 : -0.3 * (1 - lift)); g.vy += (vyT - g.vy) * Math.min(1, h * 2.2);
+  g.th = clamp(0.2 + g.rotS * 0.45 + up * 0.3, 0, 1);
+  const fwdK = -c.py * (S.invp === 'oui' ? -1 : 1), sT = gnd ? 0 : clamp(fwdK, -0.35, 1) * sp.vmax * lift; g.s += (sT - g.s) * Math.min(1, h * (sT === 0 ? 1.4 : 0.7));
+  if (lift > 0.1 || !gnd) g.yaw -= c.sx * (gnd ? 0.9 : 1.15) * Math.max(0.35, lift) * h;
+  g.pitch += (-0.3 * (g.s / sp.vmax) - g.pitch) * Math.min(1, h * 3); g.roll += (c.sx * 0.4 * clamp(Math.abs(g.s) / 10, 0.15, 1) - g.roll) * Math.min(1, h * 3);
+  const f = fwdOf(g.yaw); g.vx = f[0] * g.s; g.vz = f[1] * g.s; g.p[0] += g.vx * h; g.p[1] += g.vy * h; g.p[2] += g.vz * h; g.vf = g.s; g.stall = false; g.propA += g.rotS * 30 * h;
+  gy = W.ground(g.p[0], g.p[2]); alt = g.p[1] - gy; g.airT = alt > 3 ? g.airT + h : g.airT;
+  if (alt < 0.02) {
+    const vn = -g.vy; if (!g.wasGnd && vn > 0.4) { g.hit = Math.max(g.hit, vn); g.touch = { vn, t: G.t, air: g.airT, x: g.p[0], z: g.p[2], roll: g.roll }; g.airT = 0; }
+    g.p[1] = gy; g.vy = Math.max(0, g.vy); g.wasGnd = true; g.onGround = true;
+  } else if (alt > 0.4) g.wasGnd = false;
+  if (g.stun > 0) g.stun = Math.max(0, g.stun - h);
+}
+const _gPlaneStep36 = gPlaneStep;
+gPlaneStep = function (g, W, h, c) { if (g.spec.heli) return heliStep(g, W, h, c); return _gPlaneStep36(g, W, h, c); };
+const _gPlaneDraw36 = gPlaneDraw;
+gPlaneDraw = function (g, W, out) {
+  if (!g.spec.heli) return _gPlaneDraw36(g, W, out); gm7Init(); const sp = g.spec, C = GM.cache, [r, u, b] = hdgBasis(g.yaw, g.pitch, g.roll), f = V.mul(b, -1);
+  out.push({ mesh: C.heli, model: M4.basisModel(g.p, r, u, b), tint: sp.tint });
+  const a = g.rotA || 0, ca = Math.cos(a), sa = Math.sin(a), o1 = V.add(g.p, V.add(V.mul(u, 3.32), V.mul(b, 0.2)));
+  const r1 = V.add(V.mul(r, ca), V.mul(f, sa)), f1 = V.sub(V.mul(f, ca), V.mul(r, sa));
+  out.push({ mesh: C.heliRotor, model: M4.basisModel(o1, r1, u, V.mul(f1, -1)), tint: [1, 1, 1] });
+  const a2 = a * 1.7, c2 = Math.cos(a2), s2 = Math.sin(a2), o2 = V.add(g.p, V.add(V.mul(r, 0.3), V.add(V.mul(u, 3.0), V.mul(b, 6.2)))), u2 = V.add(V.mul(u, c2), V.mul(b, s2)), b2 = V.sub(V.mul(b, c2), V.mul(u, s2));
+  out.push({ mesh: C.heliTail, model: M4.basisModel(o2, r, u2, b2), tint: [1, 1, 1] });
+};
+const _gPlaneCrash36 = gPlaneCrash;
+gPlaneCrash = function (g, W, why) { const heli = g.spec && g.spec.heli; _gPlaneCrash36(g, W, why); if (heli) toast('HÉLICOPTÈRE DÉTRUIT', 'crash', 2.8, why + ' · tu t’en sors indemne · −250 €'); };
+const _gPlaneCollide36 = gPlaneCollide;
+gPlaneCollide = function (g, W) { const y0 = g.p[1], o = _gPlaneCollide36(g, W); if (g.spec.heli && g.p[1] - y0 > 0.002 && g.vy <= 0.6) { g.restT = 0.25; g.vy = Math.max(g.vy, 0); g.wasGnd = true; } return o; };
+/* ============================ MODE PHOTO (F8) + CHANGEMENT DE VÉHICULE EN JEU (²) ============================ */
+const SW_OK = new Set(['pied', 'velo', 'trottinette', 'heli']);
+(() => {
+  const st = document.createElement('style');
+  st.textContent = '#shotFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .5s ease-out}#shotFlash.on{opacity:.85;transition:none}body.shot #hud,body.shot .strn,body.shot #mm,body.shot #clk,body.shot #stn{visibility:hidden!important}';
+  document.head.appendChild(st);
+  const fl = document.createElement('div'); fl.id = 'shotFlash'; document.body.appendChild(fl);
+})();
+const SWX = { sw: false, shot: 0, shots: 0, lastShot: 0 };
+function photoSnap() {
+  if (G.phase !== 'fly' && G.phase !== 'countdown') return;
+  SWX.shot = 1; document.body.classList.add('shot');
+}
+/* la capture se fait juste après le rendu de l'image, quand le tampon WebGL est encore lisible */
+const _renderFrameShot = renderFrame;
+renderFrame = function (cam, fx) {
+  _renderFrameShot(cam, fx);
+  if (SWX.shot) {
+    SWX.shot = 0;
+    try {
+      const url = canvas.toDataURL('image/png'), d = new Date(), p = (n) => String(n).padStart(2, '0');
+      const a = document.createElement('a'); a.href = url; a.download = 'voltige-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '.png';
+      document.body.appendChild(a); a.click(); a.remove(); SWX.shots++; SWX.lastShot = url.length;
+      const fl = document.getElementById('shotFlash'); fl.classList.add('on'); void fl.offsetWidth; fl.classList.remove('on');
+      sfx('tick'); setTimeout(() => { document.body.classList.remove('shot'); toast('PHOTO ENREGISTRÉE', '', 1.4, 'F8 : nouvelle photo · le fichier est dans tes téléchargements'); }, 450);
+    } catch (e) { document.body.classList.remove('shot'); toast('PHOTO IMPOSSIBLE', '', 1.2, String(e && e.message || e)); }
+  }
+};
+/* ---------- changement de véhicule sans repasser par le menu ---------- */
+function swOpen() {
+  const g = G.gm; if (!g || G.phase !== 'fly' || SWX.sw || G.loading || G.chc || G.venue || (G.cbox && G.cbox.open) || VP.open) return;
+  if (g.kind === 'train') { toast('CHANGER DE VÉHICULE', '', 1.2, 'descends d’abord du train (T, à l’arrêt)'); return; }
+  const keep = S.askveh; S.askveh = 'oui'; VP.sw = true; SWX.sw = true;
+  try { launchAsk(); } finally { S.askveh = keep; }
+  const el = VP.el; if (!el || !VP.open) { VP.sw = false; SWX.sw = false; return; }
+  for (const b of [...el.querySelectorAll('.vc')]) { const id = b.dataset.id; if (!(id.startsWith('v:') || SW_OK.has(id))) b.remove(); }
+  for (const gr of [...el.querySelectorAll('.vg')]) if (!gr.children.length) { const h = gr.previousElementSibling; if (h && h.tagName === 'H3') h.remove(); gr.remove(); }
+  for (const b of el.querySelectorAll('[data-a="cur"],[data-a="never"]')) b.remove();
+  const h2 = el.querySelector('h2'), vs = el.querySelector('.vs'); if (h2) h2.textContent = 'CHANGER DE VÉHICULE'; if (vs) vs.textContent = 'Ton véhicule actuel est remplacé sur place. Les avions, le drone, le tram et le train se choisissent depuis le menu.';
+  VP.items = [...el.querySelectorAll('.vc')]; VP.sel = 0; vpMark();
+}
+function swPick(id) {
+  const g = G.gm, W = G.world; let spec, mode;
+  if (id.startsWith('v:')) { const r = gSpecFor(id.slice(2), g.spec && g.spec.tint); mode = r.mode; spec = r.spec; }
+  else if (GSPEC[id]) { mode = id; spec = Object.assign({}, GSPEC[id]); }
+  _vpClose0(); VP.sw = false; SWX.sw = false; if (!spec || !g) return;
+  sfx('ok'); gSwitch(g, W, mode, spec, { x: g.p[0], z: g.p[2], yaw: g.yaw, tint: spec.tint });
+}
+const _vpGo0 = vpGo, _vpClose0 = vpClose;
+vpGo = function (id) { if (!VP.sw) return _vpGo0(id); swPick(id); };
+vpClose = function () { const was = VP.sw; _vpClose0(); if (was) { VP.sw = false; SWX.sw = false; } };
+const _updateGame37 = updateGame;
+updateGame = function (dt) {
+  if (SWX.sw) { try { Aud.update(0, 0, false); Amb.silence(); if (G.gm) Eng.stop(); } catch (e) { /* ignore */ } return; }
+  if (keyEdge('F8')) photoSnap();
+  if (G.gm && keyEdge('Backquote')) swOpen();
+  _updateGame37(dt);
+};
+KB_ACT.push(['F8', 'Photo (enregistre une image PNG)'], ['Backquote', 'Changer de véhicule en jeu (touche ²)']);
 /* ============================ JEU ============================ */
 const canvas = $('#gl');
 let R;
@@ -8715,7 +8975,7 @@ function finish() {
 
 /* ---------- mise à jour du jeu ---------- */
 /* libellé du bouton de départ selon le moyen de déplacement : on ne « décolle » pas en voiture */
-const GO_LBL = { drone: ['Décoller', '🚁', 'Décoller ici'], oiseau: ['Prendre son envol', '🕊', 'Voler ici'], avion: ['Décoller', '✈', 'Décoller ici'], cessna: ['Décoller', '🛩', 'Décoller ici'], pied: ['Marcher', '🚶', 'Marcher ici'], velo: ['Pédaler', '🚲', 'Pédaler ici'], trottinette: ['Rouler', '🛴', 'Rouler ici'], voiture: ['Conduire', '🚗', 'Conduire ici'], taxi: ['Conduire le taxi', '🚕', 'Conduire ici'], autocar: ['Conduire le bus', '🚌', 'Conduire ici'], tram: ['Conduire un tram', '🚋', 'Monter ici'], grue: ['Monter dans la grue', '🏗', 'Monter ici'], train: ['Conduire un train', '🚆', 'Monter ici'] };
+const GO_LBL = { drone: ['Décoller', '🛸', 'Décoller ici'], oiseau: ['Prendre son envol', '🕊', 'Voler ici'], avion: ['Décoller', '✈', 'Décoller ici'], cessna: ['Décoller', '🛩', 'Décoller ici'], heli: ['Décoller', '🚁', 'Décoller ici'], pied: ['Marcher', '🚶', 'Marcher ici'], velo: ['Pédaler', '🚲', 'Pédaler ici'], trottinette: ['Rouler', '🛴', 'Rouler ici'], voiture: ['Conduire', '🚗', 'Conduire ici'], taxi: ['Conduire le taxi', '🚕', 'Conduire ici'], autocar: ['Conduire le bus', '🚌', 'Conduire ici'], tram: ['Conduire un tram', '🚋', 'Monter ici'], grue: ['Monter dans la grue', '🏗', 'Monter ici'], train: ['Conduire un train', '🚆', 'Monter ici'] };
 const goLbl = () => GO_LBL[S.move] || GO_LBL.drone;
 function toggleMode() { if (G.auto) { setAuto(false, 'COMMANDE MANUELLE'); return; } S.mode = S.mode === 'acro' ? 'angle' : 'acro'; if (S.mode === 'angle') { const f = Q.rot(D.q, [0, 0, -1]); if (Math.hypot(f[0], f[2]) > 0.2) D.psi = Math.atan2(-f[0], -f[2]); } saveS(); toast(S.mode === 'acro' ? 'ACRO' : 'ANGLE', '', 0.7); }
 function updateGame(dt) {
@@ -8827,7 +9087,7 @@ function toggleFS() { try { if (document.fullscreenElement) document.exitFullscr
 const OPT = {
   grav: [['normale', 'Normale (ou celle de la carte)'], ['lune', 'Lunaire ×0,17'], ['mars', 'Martienne ×0,38'], ['jupiter', 'Jupiter ×2,4'], ['zero', 'Apesanteur ×0,04']], jet: [['oui', 'Activé : double saut puis maintiens'], ['non', 'Désactivé']],
   feux: [['court', 'Courts (cycle ≈ 26 s)'], ['normal', 'Normaux (cycle ≈ 46 s)'], ['long', 'Longs (cycle ≈ 70 s)'], ['tres', 'Très longs (cycle ≈ 110 s)']],
-  move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)'], ['tram', 'En tram (conduire la rame)'], ['train', 'En train (TER, TGV, fret)'], ['grue', 'Dans la cabine d’une grue à tour (villes infinies)']], askveh: [['oui', 'Oui : me proposer tous les véhicules avant de lancer'], ['non', 'Non : lancer directement avec mon choix']], veh: [['car', 'Voiture'], ['suv', 'SUV'], ['van', 'Fourgon'], ['sport', 'Voiture de sport'], ['moto', 'Moto'], ['police', 'Voiture de police 🚨'], ['motop', 'Moto de police 🚨'], ['samu', 'Ambulance SAMU 🚨'], ['pompier', 'Camion de pompiers 🚨'], ['truck', 'Camion (poids lourd)'], ['benne', 'Camion benne de chantier 🟠'], ['toupie', 'Camion toupie (béton) 🟠'], ['camgrue', 'Camion-grue 🟠 (Entrée : déployer la flèche)'], ['pelle', 'Pelleteuse 🟠']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
+  move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['heli', 'Hélicoptère (décollage vertical)'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)'], ['tram', 'En tram (conduire la rame)'], ['train', 'En train (TER, TGV, fret)'], ['grue', 'Dans la cabine d’une grue à tour (villes infinies)']], askveh: [['oui', 'Oui : me proposer tous les véhicules avant de lancer'], ['non', 'Non : lancer directement avec mon choix']], veh: [['car', 'Voiture'], ['suv', 'SUV'], ['van', 'Fourgon'], ['sport', 'Voiture de sport'], ['moto', 'Moto'], ['police', 'Voiture de police 🚨'], ['motop', 'Moto de police 🚨'], ['samu', 'Ambulance SAMU 🚨'], ['pompier', 'Camion de pompiers 🚨'], ['truck', 'Camion (poids lourd)'], ['benne', 'Camion benne de chantier 🟠'], ['toupie', 'Camion toupie (béton) 🟠'], ['camgrue', 'Camion-grue 🟠 (Entrée : déployer la flèche)'], ['pelle', 'Pelleteuse 🟠'], ...NV_OPT], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
   quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], voix: [['oui', 'Oui (annonces d’arrêts, passages à niveau, piétons)'], ['non', 'Non (silence)']], heure: [['reel', 'Heure réelle de ton ordinateur'], ['06:00', 'Aube · 06 h'], ['08:00', 'Matin · 08 h'], ['12:00', 'Midi · 12 h'], ['15:00', 'Après-midi · 15 h'], ['18:30', 'Crépuscule · 18 h 30'], ['20:00', 'Soirée · 20 h'], ['22:00', 'Nuit · 22 h'], ['00:00', 'Minuit · 00 h'], ['03:00', 'Petit matin · 03 h']], voixnom: [['paul', 'Paul (voix masculine française, si disponible)'], ['auto', 'Voix par défaut du navigateur']], bmap: [['oui', 'Grande carte (sprint / nitro sur RB)'], ['non', 'Sprint / nitro comme avant']], minimap: [['oui', 'Oui (coin de l’écran, touche N : zoom)'], ['non', 'Non']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
@@ -8924,8 +9184,8 @@ async function resolveQuery(txt) {
 function setMsg(t, bad) { H.msg.textContent = t || ''; H.msg.style.color = bad ? '#ff8a8a' : ''; }
 /* ---------- GARAGE : tout ce qu’on peut conduire, choisi avant de lancer (ou changé en pause) ---------- */
 const GARAGE = [
-  { g: 'Dans les airs', id: 'drone', ico: '🚁', name: 'Drone FPV', hint: 'vol libre acrobatique' }, { g: 'Dans les airs', id: 'oiseau', ico: '🕊', name: 'Oiseau', hint: 'plane au-dessus de la ville' },
-  { g: 'Dans les airs', id: 'avion', ico: '✈', name: 'Avion de ligne', hint: 'décollage, atterrissage' }, { g: 'Dans les airs', id: 'cessna', ico: '🛩', name: 'Avion de tourisme', hint: 'léger et maniable' },
+  { g: 'Dans les airs', id: 'drone', ico: '🛸', name: 'Drone FPV', hint: 'vol libre acrobatique' }, { g: 'Dans les airs', id: 'oiseau', ico: '🕊', name: 'Oiseau', hint: 'plane au-dessus de la ville' },
+  { g: 'Dans les airs', id: 'avion', ico: '✈', name: 'Avion de ligne', hint: 'décollage, atterrissage' }, { g: 'Dans les airs', id: 'cessna', ico: '🛩', name: 'Avion de tourisme', hint: 'léger et maniable' }, { g: 'Dans les airs', id: 'heli', ico: '🚁', name: 'Hélicoptère', hint: 'décollage vertical, vol stationnaire' },
   { g: 'Sans moteur', id: 'pied', ico: '🚶', name: 'À pied', hint: 'parkour, sauts, discussions' }, { g: 'Sans moteur', id: 'velo', ico: '🚲', name: 'Vélo', hint: 'tranquille, 360° caméra' }, { g: 'Sans moteur', id: 'trottinette', ico: '🛴', name: 'Trottinette', hint: 'pour slalomer' },
   { g: 'Sur la route', id: 'car', ico: '🚗', name: 'Voiture', hint: 'clignotants, radio, discussions' }, { g: 'Sur la route', id: 'suv', ico: '🚙', name: 'SUV', hint: 'confortable' }, { g: 'Sur la route', id: 'van', ico: '🚐', name: 'Fourgon', hint: 'costaud' },
   { g: 'Sur la route', id: 'sport', ico: '🏎', name: 'Voiture de sport', hint: 'très rapide' }, { g: 'Sur la route', id: 'moto', ico: '🏍', name: 'Moto', hint: 'souple et rapide' }, { g: 'Sur la route', id: 'taxi', ico: '🚕', name: 'Taxi', hint: 'courses et pourboires' },
