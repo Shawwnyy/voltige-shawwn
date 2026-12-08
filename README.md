@@ -19,6 +19,7 @@ Manette Xbox recommandée (clavier possible). Les touches sont rappelées dans l
 - **Engins de chantier aux flèches** : camion benne, pelleteuse, camion-grue — arrêté, les **flèches** commandent directement les bras, **W A S D** pour rouler. Tram / TER : ↑ traction, ↓ frein, ← → portes.
 - **Vie de la rue** : personnages loufoques à dialogues à choix (pigeons, trams, baguette scientifique, pirate à la retraite…), **SDF qui viennent te demander de l'argent**, 1 000 € en poche à chaque ouverture du jeu (réglable).
 - **Travaux sur les voies** (cônes, barrières, ouvriers, pelleteuse, 30 km/h, trafic ralenti) et **contrôles de gendarmerie** (papiers, alcootest, refus d'obtempérer, croissants offerts) dans les villes.
+- **Métiers** : 12 services jouables (coiffeur, libraire, boulanger, pompier, gendarme, médecin, livreur…) via la touche **F4** ou les boutiques de rue (salon, librairie, boulangerie) ; **personnage modifiable** (touche **F2** ou chez le coiffeur) ; les gendarmes arrêtent des conducteurs IA qui commettent des infractions.
 - Vibrations de manette, figures (looping, tonneau, inversé), boost, atterrissage auto, caméra 1re / 3e personne.
 
 ## Développement

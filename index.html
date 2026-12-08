@@ -9152,7 +9152,7 @@ trafficTick = function (W, dt) {
 };
 /* ---------- gendarmes : dialogue ---------- */
 const GD_JOKES = ['Savez-vous pourquoi les gendarmes vont toujours par deux ? Pour que l’un lise le procès-verbal à l’autre.', 'On m’a dit de contrôler les voitures rouges. Ça tombe bien : j’adore le rouge.', 'Ne vous inquiétez pas, on contrôle surtout ceux qui ont l’air tranquille. Vous avez l’air très tranquille.', 'Le plus dur dans ce métier, c’est de rester sérieux quand quelqu’un nous tend un croissant.', 'Mon collègue dit que le ciel est bleu pour la gendarmerie. Je n’ai pas encore vérifié.', 'Je fais ça depuis vingt ans : cinq cents contrôles, trois cents sourires, un seul chien perdu.'];
-function gendCtx(g, W, src) { const s = src.gend || src, p = src.gend ? src : s.tk[0] || {}; return { g, W, s, p, foot: g.kind === 'foot', name: p.name || 'Gendarme' }; }
+function gendCtx(g, W, src) { const s = src.gend || src, p = src.gend ? src : s.tk[0] || {}; return { g, W, s, p, foot: g.kind === 'foot' || !!s.arrest, name: p.name || 'Gendarme' }; }
 function gendEnd(c) { c.s.st = 'done'; c.s.tD = G.t; for (const q of c.s.tk) q.chatT = 2; }
 function gendSay(c, text, fx, ico) {
   chcOpen({ who: c.name, ico: ico || '👮', sub: 'gendarmerie nationale', text, opts: [{ t: '↩ Continuer', fn: () => { if (fx) fx(); gendMenu(c); return 'keep'; } }], onCancel: () => gendEnd(c) });
@@ -9165,11 +9165,16 @@ function gendMenu(c, text) {
     opts.push({ t: '🍺 Souffler dans le ballon', fn: () => { gendBreath(c); return 'keep'; } });
   }
   opts.push({ t: '🗣 Discuter avec le gendarme', fn: () => { gendChat(c); return 'keep'; } });
+  opts.push({ t: '❓ Poser une question', fn: () => { gendAsk(c); return 'keep'; } });
+  if (c.s.arrest) opts.push({ t: '🧾 Raconter ce que j’ai vu', fn: () => { gendSay(c, 'Merci pour votre témoignage, ça nous aide. Un vrai citoyen exemplaire.', () => karmaAdd(2)); return 'keep'; } });
+  opts.push({ t: '👮 Faire un service de gendarme', sub: '35–70 €', fn: () => { pjRun(PJOBS.find((j) => j.id === 'gendarme')); return 'keep'; } });
   opts.push({ t: '🥐 Offrir un croissant', sub: '2 €', dis: CAREER.cash < 2, fn: () => { CAREER.cash -= 2; saveCareer(); sfx('coffee'); gendSay(c, 'Un croissant ? Au beurre ? Bon, ce n’est pas réglementaire, mais je ne dirai rien à mon capitaine…', () => karmaAdd(2)); return 'keep'; } });
   if (!c.foot) opts.push({ t: '💨 Repartir sans attendre', fn: () => { gendEnd(c); gInfr(g, 'refus', 'Refus d’obtempérer', 135, 4, 'tu es parti en plein contrôle', 20); return null; } });
   opts.push({ t: '👋 Merci, bonne journée', fn: () => { gendEnd(c); toast('🚔 BONNE ROUTE', '', 1.8, 'les gendarmes te font signe de passer'); return null; } });
-  chcOpen({ who: c.name, ico: '👮', sub: 'gendarmerie nationale', text: text || 'Bonjour, contrôle de routine. ' + (c.foot ? 'Vous vous promenez par ici ?' : 'Vos papiers, s’il vous plaît. Et gardez le moteur au ralenti.'), opts, onCancel: () => gendEnd(c) });
+  chcOpen({ who: c.name, ico: '👮', sub: 'gendarmerie nationale', text: text || (c.s.arrest ? 'On vient d’arrêter ce conducteur pour ' + c.s.arrest.why + '. Amende : ' + c.s.arrest.fine + ' €. Vous avez vu quelque chose ?' : 'Bonjour, contrôle de routine. ' + (c.foot ? 'Vous vous promenez par ici ?' : 'Vos papiers, s’il vous plaît. Et gardez le moteur au ralenti.')), opts, onCancel: () => gendEnd(c) });
 }
+const GD_QA = [['Comment devient-on gendarme ?', 'Concours, école, et beaucoup de patience. Surtout de la patience.'], ['Pourquoi ce contrôle ?', 'Routine. Papiers, alcool, ceinture. Et parfois, simplement pour dire bonjour.'], ['Une astuce pour la route ?', 'Anticiper : regarder loin, pas seulement le pare-chocs devant. Et jamais de téléphone.'], ['Que risque-t-on sans ceinture ?', '135 € et 3 points, mais surtout des risques inutiles. Attachez-la.'], ['Quelle a été votre pire journée ?', 'Un troupeau de chèvres sur l’autoroute. Une chèvre est restée au poste trois jours.'], ['Vous avez un chien ?', 'Un berger allemand qui s’appelle Gaston. Il est meilleur que moi à ce métier.']];
+function gendAsk(c) { chcOpen({ who: c.name, ico: '👮', sub: 'posez vos questions', text: 'Je vous écoute, mais soyez bref, il y a la queue.', opts: GD_QA.map((q) => ({ t: '❓ ' + q[0], fn: () => { gendSay(c, q[1], () => karmaAdd(1)); return 'keep'; } })).concat([{ t: '↩ Retour', fn: () => { gendMenu(c); return 'keep'; } }]), onCancel: () => gendEnd(c) }); }
 function gendCheck(c) {
   const { g } = c, L = []; let bad = false;
   L.push('Permis : ' + Math.max(0, CAREER.pts) + ' points sur 12. ' + (CAREER.pts <= 3 ? 'Ça commence à être juste, soyez prudent.' : CAREER.pts >= 11 ? 'Impeccable.' : 'Correct.'));
@@ -9301,6 +9306,149 @@ sdfDraw = function (W, p, out) {
     return;
   }
   _sdfDraw40(W, p, out);
+};
+/* ============================ MÉTIERS · SALONS · LIBRAIRES · PERSONNAGE · ARRESTATIONS D'IA ============================ */
+/* ---------- personnage : coiffure, couleur, haut, lunettes, barbe ---------- */
+const LK_HAIR = [['Noir', [0.08, 0.06, 0.05]], ['Brun', [0.3, 0.18, 0.1]], ['Blond', [0.9, 0.78, 0.4]], ['Roux', [0.75, 0.3, 0.1]], ['Blanc', [0.92, 0.92, 0.95]], ['Bleu', [0.15, 0.4, 0.95]], ['Rose', [0.95, 0.4, 0.7]], ['Vert', [0.2, 0.8, 0.4]]];
+const LK_STYLE = [['court', '✂ Court'], ['long', '💇 Longs'], ['queue', '🎀 Queue de cheval'], ['crete', '🦔 Crête'], ['afro', '🌀 Afro'], ['chauve', '🥚 Chauve']];
+const LK_SHIRT = [['Bleu', [0.15, 0.45, 0.9]], ['Rouge', [0.85, 0.15, 0.15]], ['Vert', [0.2, 0.65, 0.3]], ['Jaune', [0.95, 0.8, 0.15]], ['Noir', [0.12, 0.12, 0.14]], ['Blanc', [0.92, 0.92, 0.95]], ['Rose', [0.95, 0.45, 0.7]], ['Orange', [0.95, 0.5, 0.1]]];
+const lkGet = () => CAREER.look || (CAREER.look = { h: 0, st: 0, sh: 0, gl: 0, be: 0 });
+function lkMenu(sub) {
+  const L = lkGet(), back = () => { lkMenu(); return 'keep'; }, list = (title, arr, key, lab) => chcOpen({ who: 'Miroir', ico: '🪞', sub: title, text: 'Choisis, ton personnage change tout de suite.', opts: arr.map((a, i) => ({ t: (L[key] === i ? '✔ ' : '') + (lab ? lab(a) : a[0] === undefined ? a : a[0]), fn: () => { L[key] = i; saveCareer(); sfx('tick'); return list(title, arr, key, lab) || 'keep'; } })).concat([{ t: '↩ Retour', fn: back }]), onCancel: () => { } });
+  if (sub === 'st') return list('Coiffure', LK_STYLE, 'st', (a) => a[1]); if (sub === 'h') return list('Couleur de cheveux', LK_HAIR, 'h'); if (sub === 'sh') return list('Couleur du haut', LK_SHIRT, 'sh');
+  chcOpen({ who: 'Miroir', ico: '🪞', sub: 'ton personnage', text: 'Comment tu te trouves ? Tu es à pied pour voir le résultat (vue de dos : repasse en caméra 3e personne).', opts: [
+    { t: '💇 Coiffure : ' + LK_STYLE[L.st][1], fn: () => { lkMenu('st'); return 'keep'; } }, { t: '🎨 Cheveux : ' + LK_HAIR[L.h][0], fn: () => { lkMenu('h'); return 'keep'; } }, { t: '👕 Haut : ' + LK_SHIRT[L.sh][0], fn: () => { lkMenu('sh'); return 'keep'; } },
+    { t: (L.gl ? '✔ ' : '') + '🕶 Lunettes de soleil', fn: () => { L.gl = L.gl ? 0 : 1; saveCareer(); return back(); } }, { t: (L.be ? '✔ ' : '') + '🧔 Barbe', fn: () => { L.be = L.be ? 0 : 1; saveCareer(); return back(); } }, { t: '✅ C’est parfait', fn: () => { toast('✨ NOUVEAU LOOK', '', 1.8, 'ça te va bien'); karmaAdd(1); } }], onCancel: () => { } });
+}
+const _gAvatarDraw41 = gAvatarDraw;
+gAvatarDraw = function (g, W, out) {
+  const n0 = out.length; _gAvatarDraw41(g, W, out); const L = lkGet(); for (let i = n0; i < out.length; i++) if (out[i].mesh === GM.cache.avBody && L.sh) out[i].tint = LK_SHIRT[L.sh][1];
+  if (g.salto > 0 || (g.slideK || 0) > 0.3) return; const f = fwdOf(g.yaw), r = rgtOf(g.yaw), hc = LK_HAIR[L.h][1], st = LK_STYLE[L.st][0], gy = g.p[1] + (g.onGround ? Math.abs(Math.sin(g.walkD * 3.1)) * 0.04 * clamp(Math.hypot(g.vx, g.vz) / 3, 0, 1.5) : 0);
+  const cb = (x, y, z, hx, hy, hz, col) => out.push({ mesh: GM.cube, model: M4.basisModel([g.p[0] + r[0] * x + f[0] * z, gy + y, g.p[2] + r[1] * x + f[1] * z], [r[0] * hx, 0, r[1] * hx], [0, hy, 0], [f[0] * hz, 0, f[1] * hz]), tint: col, glowK: 0 });
+  if (st === 'chauve') cb(0, 1.81, 0, 0.135, 0.05, 0.135, [0.86, 0.66, 0.52]);
+  else if (st === 'crete') { cb(0, 1.84, 0, 0.134, 0.04, 0.134, hc); cb(0, 1.96, 0, 0.03, 0.13, 0.14, hc); }
+  else if (st === 'afro') cb(0, 1.9, 0, 0.23, 0.17, 0.23, hc);
+  else { cb(0, 1.85, 0, 0.14, 0.045, 0.14, hc); cb(0, 1.72, -0.12, 0.14, 0.1, 0.025, hc); cb(-0.125, 1.74, 0, 0.018, 0.09, 0.12, hc); cb(0.125, 1.74, 0, 0.018, 0.09, 0.12, hc); if (st === 'long') cb(0, 1.52, -0.14, 0.145, 0.27, 0.03, hc); if (st === 'queue') cb(0, 1.62, -0.19, 0.04, 0.15, 0.04, hc); }
+  if (L.gl) cb(0, 1.69, 0.125, 0.125, 0.032, 0.012, [0.04, 0.04, 0.05]); if (L.be) cb(0, 1.56, 0.118, 0.115, 0.06, 0.02, hc);
+};
+/* ---------- métiers : quarts de travail à choix multiples ---------- */
+const JOBD = (id, n, ico, a, b, pro, steps) => ({ id, n, ico, a, b, pro, steps });
+const JOBQ = (q, o) => ({ q, o });
+const PJOBS = [
+  JOBD('coiffeur', 'Coiffeur·se', '💈', 25, 55, 'Salon de coiffure', [JOBQ('Un client : « Faites-moi quelque chose de discret mais qui se voie. »', [['✂ Un dégradé net, sobre et élégant', 2, 'Il se regarde longtemps : « Discret ET visible. Génie. »'], ['🎨 Un mohawk rose fluo', 0, 'Il part en courant. Son mariage est dans une heure.'], ['💬 Vous proposez de discuter d’abord', 1, 'Il aime l’écoute. Coupe correcte, pourboire moyen.']]), JOBQ('Une cliente arrive avec une photo de star : « Pareil, mais en mieux. »', [['📷 Vous reproduisez la photo fidèlement', 1, 'Pas mal, elle dit.'], ['✨ Vous adaptez à la forme de son visage', 2, 'Elle adore : elle sera votre cliente à vie.'], ['😬 « Mieux que la star ? Impossible »', 0, 'Elle claque la porte, sans pourboire.']])]),
+  JOBD('libraire', 'Libraire', '📚', 20, 45, 'Librairie', [JOBQ('Une cliente cherche « un livre qui rend heureux, mais pas bête ».', [['📖 Un roman lumineux et malin', 2, 'Elle repart avec trois livres et un grand sourire.'], ['📕 Un guide de comptabilité', 0, 'Elle reste immobile longtemps.'], ['❓ Vous lui posez trois questions', 1, 'Elle apprécie. Elle prend un livre.']]), JOBQ('Un enfant cherche « le livre avec le dragon qui a peur du noir ».', [['🐉 Vous le trouvez dans le rayon jeunesse', 2, 'L’enfant hurle de joie. Sa maman aussi.'], ['🤷 « Aucune idée »', 0, 'L’enfant pleure doucement dans les polars.'], ['🔎 Vous cherchez avec lui', 1, 'Vous trouvez un dragon, mais un peu enrhumé.']])]),
+  JOBD('boulanger', 'Boulanger·e', '🥖', 20, 40, 'Boulangerie', [JOBQ('4 h du matin : la pâte lève trop vite.', [['🌡 Vous baissez la température du fournil', 2, 'Les baguettes sortent dorées, parfaites.'], ['🛌 Vous attendez, ça ira', 0, 'La pâte a envahi le fournil.'], ['🧊 Vous la mettez au frais un moment', 1, 'Sauvé, mais en retard.']]), JOBQ('Un client veut « une baguette pas trop cuite, mais bien cuite ».', [['🥖 Une tradition bien dorée', 2, 'Il avoue que c’est exactement ça.'], ['🔥 La plus brûlée', 0, 'Il vous regarde avec méfiance.'], ['🙂 Vous lui laissez choisir', 1, 'Il hésite, puis prend deux croissants.']])]),
+  JOBD('livreur', 'Livreur·se', '📦', 25, 50, 'Plateforme de livraison', [JOBQ('Le colis est pour le 4e étage, sans ascenseur, avec un chat qui garde la porte.', [['🐈 Vous le séduisez avec une croquette', 2, 'Le chat s’écarte. Vous êtes un héros.'], ['📦 Vous laissez devant la porte', 1, 'Livré, mais le client râle un peu.'], ['🏃 Vous forcez le passage', 0, 'Le chat gagne. Vous aussi, mais avec une égratignure.']]), JOBQ('L’adresse est fausse.', [['📞 Vous appelez le client', 2, 'Il vous guide : colis livré, pourboire de 5 €.'], ['🔍 Vous cherchez au hasard', 0, 'Vous livrez chez un voisin qui n’a rien commandé.'], ['↩ Vous rapportez le colis', 1, 'Pas de pénalité, pas de prime.']])]),
+  JOBD('pompier', 'Pompier', '🚒', 35, 70, 'Caserne', [JOBQ('Alarme : un chat coincé dans un arbre (encore).', [['🪜 Échelle et gants de cuir', 2, 'Chat sauvé. Applaudissements de tout le quartier.'], ['🌳 Vous secouez l’arbre', 0, 'Le chat vous regarde, outré.'], ['🥫 Vous l’appâtez avec du thon', 1, 'Il descend… tout seul, en soupirant.']]), JOBQ('Un feu de poubelle en bas de la rue.', [['🧯 Extincteur adapté, calmement', 2, 'Éteint en dix secondes. Pro.'], ['💦 Vous noyez tout', 1, 'Éteint, mais la rue est inondée.'], ['🏃 Vous appelez des renforts', 0, 'Éteint par un passant avant votre arrivée.']])]),
+  JOBD('gendarme', 'Gendarme', '👮', 35, 70, 'Gendarmerie', [JOBQ('Un automobiliste roule à 92 km/h en zone 50. Vous l’arrêtez. Il dit : « Mon compteur est cassé. »', [['📋 Vous expliquez calmement le contrôle', 2, 'Il paye l’amende sans rien dire. Bravo.'], ['😠 Vous haussez le ton', 0, 'Un témoin filme. Ça fait la une.'], ['🤔 Vous le laissez partir', 0, 'Votre capitaine n’apprécie pas.']]), JOBQ('Un piéton traverse hors des clous et vous fait un clin d’œil.', [['🚶 Vous lui rappelez la règle avec le sourire', 2, 'Il traverse correctement la fois suivante.'], ['🚨 Vous sortez la sirène', 1, 'Il sursaute, mais comprend.'], ['😐 Vous ne dites rien', 0, 'Il recommence devant tout le monde.']])]),
+  JOBD('serveur', 'Serveur·se', '🍽', 20, 40, 'Café-restaurant', [JOBQ('Un client : « Je prends le plat du jour, sans le plat, avec la sauce. »', [['🙂 « Une assiette de sauce, parfait ! »', 2, 'Il adore votre humour. Pourboire !'], ['🧐 Vous demandez ce qu’il veut vraiment', 1, 'Il a juste faim. Un plat normal.'], ['😑 « Ce n’est pas possible »', 0, 'Il croise les bras.']]), JOBQ('Vous renversez un verre sur le client.', [['🙇 Excuses sincères et serviette', 1, 'Il rit, il rit même beaucoup.'], ['🍰 Dessert offert en geste commercial', 2, 'Il part ravi avec un gâteau.'], ['🏃 Vous disparaissez en cuisine', 0, 'Le patron vous voit, il hausse un sourcil.']])]),
+  JOBD('medecin', 'Médecin', '🩺', 40, 80, 'Cabinet médical', [JOBQ('Un patient : « Docteur, j’ai mal partout. Même quand je ne bouge pas. »', [['🩺 Vous l’auscultez, puis vous expliquez', 2, 'Diagnostic clair : repos et un peu d’eau. Merci docteur !'], ['💊 Un paquet de vitamines', 1, 'Le placebo a toujours un effet.'], ['🤷 « C’est dans la tête »', 0, 'Il part en colère.']]), JOBQ('Un enfant n’ose pas ouvrir la bouche.', [['🦁 Vous faites rugir un lion en peluche', 2, 'Il ouvre grand. Lion adopté !'], ['😐 « Ouvrez, c’est tout »', 0, 'Il ferme encore plus fort.'], ['🍭 Vous promettez une sucette', 1, 'Il ouvre à moitié. Suffisant.']])]),
+  JOBD('facteur', 'Facteur·rice', '✉', 20, 40, 'Bureau de poste', [JOBQ('Une lettre sans nom, juste « Pour la dame au chat ».', [['🐈 Vous trouvez la dame au chat', 2, 'Elle pleure de joie : c’était sa vieille amie.'], ['📮 Vous la mettez dans la première boîte', 0, 'La lettre ira à un monsieur sans chat.'], ['🔎 Vous demandez au quartier', 1, 'Vous trouvez après une heure, mais vous trouvez.']]), JOBQ('Un chien vous poursuit dans la rue.', [['🦴 Vous distrayez le chien avec un biscuit', 2, 'Vous devenez son meilleur ami.'], ['🏃 Vous courez', 0, 'Le chien est plus rapide que vous.'], ['🙂 Vous restez calme', 1, 'Il vous renifle, puis s’en va.']])]),
+  JOBD('jardinier', 'Jardinier·e', '🌳', 20, 40, 'Services des espaces verts', [JOBQ('Un parterre de fleurs est envahi de pissenlits.', [['🌼 Vous gardez les plus beaux, vous retirez le reste', 2, 'Le parterre est magnifique.'], ['🧨 Désherbant intensif', 0, 'Tout est mort. Y compris les roses.'], ['🪴 Vous arrachez tout et replantez', 1, 'Joli, mais un peu pauvre.']]), JOBQ('Un passant : « Pourquoi les arbres perdent leurs feuilles ? »', [['🍂 Vous expliquez la saison', 2, 'Il repart avec une feuille en souvenir.'], ['🤐 « Aucune idée »', 0, 'Il vous regarde étrangement.'], ['😅 « Par fatigue »', 1, 'Il rit, ça marche aussi.']])]),
+  JOBD('eboueur', 'Éboueur·se', '🗑', 20, 40, 'Voirie', [JOBQ('Une voiture est garée devant la poubelle.', [['📞 Vous sonnez chez le voisin', 2, 'Le conducteur déplace la voiture, désolé.'], ['🚛 Vous forcez le passage', 0, 'Vous rayez la voiture.'], ['🤷 Vous passez votre chemin', 1, 'La poubelle n’est pas ramassée.']]), JOBQ('Vous trouvez un trophée dans une poubelle.', [['🏆 Vous le rendez à la mairie', 2, 'Récompense : un vrai merci et 10 €.'], ['🎒 Vous le gardez', 0, 'Il appartient à un enfant du quartier.'], ['🔎 Vous cherchez le propriétaire', 1, 'Vous le retrouvez, il est ému.']])]),
+  JOBD('mecanicien', 'Mécanicien·ne', '🔧', 30, 60, 'Garage', [JOBQ('Un client : « Ma voiture fait un bruit bizarre. Un peu comme un hamster. »', [['🔧 Vous ouvrez le capot et écoutez', 2, 'Une vis desserrée : réparée en dix minutes.'], ['🐹 Vous cherchez le hamster', 0, 'Il n’y a pas de hamster. Vous perdez du temps.'], ['🧰 Vous proposez un changement complet', 1, 'Le client hésite, mais accepte à moitié.']]), JOBQ('Un pneu est plat, mais le client est pressé.', [['⏱ Vous réparez très vite et proprement', 2, 'Il part avec un grand merci.'], ['🛞 Vous changez la roue entière', 1, 'Fait, un peu plus cher.'], ['😬 « Revenez demain »', 0, 'Il ne reviendra pas.']])]),
+];
+function pjRun(j) {
+  const cd = (CAREER.jobT || (CAREER.jobT = {}))[j.id] || 0, now = Date.now();
+  if (now < cd) { toast('⏳ ' + j.n.toUpperCase(), '', 2, 'repasse dans ' + Math.ceil((cd - now) / 1000) + ' s'); return; }
+  let score = 0, i = 0; const run = () => { const st = j.steps[i];
+    chcOpen({ who: j.pro, ico: j.ico, sub: 'quart de travail · ' + j.n + ' · étape ' + (i + 1) + '/' + j.steps.length, text: st.q, opts: st.o.map((o) => ({ t: o[0], fn: () => { score += o[1]; chcOpen({ who: j.pro, ico: j.ico, sub: j.n, text: o[2], opts: [{ t: i + 1 < j.steps.length ? '▶ Client suivant' : '🧾 Fin du service', fn: () => { i++; if (i < j.steps.length) run(); else jobEnd(); return 'keep'; } }], onCancel: () => { } }); return 'keep'; } })), onCancel: () => { } }); };
+  const jobEnd = () => { const k = score / (2 * j.steps.length), pay = Math.round(j.a + (j.b - j.a) * k) * (k < 0.3 ? 0.3 : 1), p = Math.round(pay); CAREER.cash += p; CAREER.jobs = (CAREER.jobs || 0) + 1; CAREER.jobT[j.id] = Date.now() + 70000; saveCareer(); sfx('cash'); if (k >= 0.7) karmaAdd(2); chcClose(); toast(k >= 0.7 ? '⭐ EXCELLENT SERVICE' : k >= 0.3 ? '👍 SERVICE CORRECT' : '😬 SERVICE RATÉ', '', 3.2, j.n + ' · +' + p + ' € · ' + (CAREER.jobs || 0) + ' services au total'); };
+  run();
+}
+function pjMenu() {
+  chcOpen({ who: 'Agence d’emploi', ico: '💼', sub: 'choisis un métier · chaque service rapporte de l’argent', text: 'Que veux-tu faire aujourd’hui ? Les meilleurs choix te donnent un meilleur salaire.', opts: PJOBS.map((j) => { const cd = ((CAREER.jobT || {})[j.id] || 0) - Date.now(); return { t: j.ico + ' ' + j.n, sub: cd > 0 ? 'repos ' + Math.ceil(cd / 1000) + ' s' : j.a + '–' + j.b + ' €', dis: cd > 0, fn: () => { pjRun(j); return 'keep'; } }; }).concat([{ t: '👋 Pas maintenant', fn: () => { } }]), onCancel: () => { } });
+}
+/* ---------- boutiques de rue : salon de coiffure, librairie, boulangerie ---------- */
+const SHX = { at: null, t: 0, list: [] };
+const SH_KINDS = [
+  { id: 'coiffeur', n: 'Sandrine', sub: 'salon de coiffure', ico: '💈', fem: true, tint: [0.95, 0.5, 0.75] },
+  { id: 'libraire', n: 'Monsieur Pagnol', sub: 'librairie', ico: '📚', tint: [0.4, 0.28, 0.2] },
+  { id: 'boulanger', n: 'Mamadou', sub: 'boulangerie', ico: '🥖', tint: [0.95, 0.88, 0.7] },
+];
+const SH_BOOKS = ['« Le Pigeon qui voulait être un tram »', '« 20 000 lieues sous les routes »', '« Mémoires d’un feu rouge »', '« Le Chat, le Gendarme et la Baguette »', '« Comment parler aux lampadaires »', '« La Vie secrète des cônes de chantier »'];
+function shTalk(g, W, p) {
+  const d = p.shop; CHC.partner = p; p.chatT = 600; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); const job = PJOBS.find((j) => j.id === d.id), bye = () => { p.chatT = 2; };
+  const say = (t, fx) => chcOpen({ who: d.n, ico: d.ico, fem: !!d.fem, sub: d.sub, text: t, opts: [{ t: '↩ Continuer', fn: () => { if (fx) fx(); shTalk(g, W, p); return 'keep'; } }], onCancel: bye }), opts = [];
+  const pay = (c) => { CAREER.cash -= c; saveCareer(); sfx('cash'); };
+  if (d.id === 'coiffeur') { opts.push({ t: '💇 Changer de look', sub: '12 €', dis: CAREER.cash < 12, fn: () => { pay(12); lkMenu(); return 'keep'; } }); opts.push({ t: '🗣 Écouter les potins du salon', fn: () => { say(cpick(['Vous savez que Mme Hortense parle à son tram ? Il lui répond, paraît-il.', 'Hier, un pigeon est entré dans le salon. Il a demandé un brushing.', 'Le gendarme du coin vient tous les mardis. Il demande toujours « la même coupe ». Il est chauve.', 'Un client m’a demandé de lui couper les cheveux en forme de tram. Je l’ai fait. Il est ravi.']), () => karmaAdd(1)); return 'keep'; } }); }
+  else if (d.id === 'libraire') { opts.push({ t: '📖 Acheter un roman', sub: '9 €', dis: CAREER.cash < 9, fn: () => { pay(9); const b = cpick(SH_BOOKS); say('Excellent choix : ' + b + '. Vous allez adorer, ou pas du tout, mais c’est le principe.', () => { karmaAdd(2); toast('📖 NOUVEAU LIVRE', '', 2.4, b); }); return 'keep'; } }); opts.push({ t: '🤔 Demander un conseil de lecture', fn: () => { say('Je vous conseille ' + cpick(SH_BOOKS) + '. Mon préféré ? Celui qu’on n’a pas encore écrit.', () => karmaAdd(1)); return 'keep'; } }); }
+  else { opts.push({ t: '🥖 Acheter une baguette', sub: '1,20 €', dis: CAREER.cash < 2, fn: () => { pay(1.2); say('Tradition, croustillante à souhait ! Mangez-la tant qu’elle est chaude.', () => { g.bst = 1; sfx('boost'); toast('⚡ ÉNERGIE BAGUETTE', '', 2, 'boost rechargé'); karmaAdd(1); }); return 'keep'; } }); opts.push({ t: '🥐 Acheter un croissant', sub: '1,40 €', dis: CAREER.cash < 2, fn: () => { pay(1.4); say('Pur beurre ! Et celui-là, je l’ai fait ce matin à 4 h.', () => { karmaAdd(1); g.tipsy = 0; }); return 'keep'; } }); }
+  if (job) opts.push({ t: job.ico + ' Travailler ici', sub: job.a + '–' + job.b + ' €', fn: () => { pjRun(job); return 'keep'; } });
+  opts.push({ t: '💼 Autres métiers', fn: () => { pjMenu(); return 'keep'; } }); opts.push({ t: '👋 Au revoir', fn: bye });
+  chcOpen({ who: d.n, ico: d.ico, fem: !!d.fem, sub: d.sub, text: cpick(['Bonjour ! Bienvenue, entrez donc.', 'Salut ! Qu’est-ce qui vous ferait plaisir ?', 'Ah, un client ! Je vous écoute.']), opts, onCancel: bye });
+}
+function shSeed(g, W) {
+  if (!W.city) return; W.talkers = W.talkers || [];
+  for (const s of SHX.list.slice()) if (Math.hypot(s.x - g.p[0], s.z - g.p[2]) > 230) { tlkRemove(W, s.npc); SHX.list.splice(SHX.list.indexOf(s), 1); }
+  for (const kd of SH_KINDS) {
+    if (SHX.list.some((s) => s.kd === kd)) continue; const sp = tlkSpot(W, g, Math.random, 28, 120); if (!sp) continue; const P = W.city.P, dx = sp.x - Math.round(sp.x / P) * P, dz = sp.z - Math.round(sp.z / P) * P;
+    const face = Math.abs(dx) < Math.abs(dz) ? [-Math.sign(dx) || 1, 0] : [0, -Math.sign(dz) || 1], yaw = Math.atan2(-face[0], -face[1]);
+    const npc = tlkMake(W, sp, { kind: 'talker', fixed: true, shop: kd, name: kd.n, tint: kd.tint, yaw, sp: 0 }); SHX.list.push({ kd, x: sp.x, z: sp.z, face, yaw, npc });
+  }
+}
+function shDraw(W, out, s) {
+  const f = fwdOf(s.yaw), r = rgtOf(s.yaw), gy = W.ground(s.x, s.z), id = s.kd.id; const cb = (x, y, z, hx, hy, hz, col, gl) => out.push({ mesh: GM.cube, model: M4.basisModel([s.x + r[0] * x + f[0] * z, gy + y, s.z + r[1] * x + f[1] * z], [r[0] * hx, 0, r[1] * hx], [0, hy, 0], [f[0] * hz, 0, f[1] * hz]), tint: col, glowK: gl || 0 });
+  if (id === 'coiffeur') { for (let i = 0; i < 6; i++) cb(1.4, 0.3 + i * 0.28, 0.6, 0.06, 0.14, 0.06, i % 2 ? [0.95, 0.95, 0.97] : (i % 4 === 0 ? [0.1, 0.25, 0.9] : [0.9, 0.1, 0.1])); cb(-1.4, 0.35, 0.5, 0.35, 0.35, 0.3, [0.45, 0.08, 0.1]); cb(-1.4, 0.8, 0.82, 0.35, 0.3, 0.06, [0.5, 0.1, 0.12]); cb(-1.4, 1.6, 1.1, 0.5, 0.55, 0.04, [0.78, 0.9, 0.97], 0.25); cb(0, 2.7, 0.7, 1.7, 0.28, 0.05, [0.95, 0.45, 0.72], 0.1); }
+  else if (id === 'libraire') { for (const x of [-1.5, 1.5]) { cb(x, 1.0, 0.3, 0.75, 1.0, 0.22, [0.32, 0.2, 0.12]); for (let y = 0; y < 4; y++) for (let k = 0; k < 7; k++) cb(x - 0.62 + k * 0.2, 0.35 + y * 0.45, 0.55, 0.07, 0.18, 0.06, [[0.8, 0.15, 0.15], [0.15, 0.4, 0.8], [0.2, 0.65, 0.3], [0.9, 0.75, 0.15]][(k + y) % 4]); } cb(0, 2.7, 0.5, 1.7, 0.28, 0.05, [0.15, 0.5, 0.3], 0.1); }
+  else { cb(0, 0.5, 0.65, 1.6, 0.5, 0.35, [0.5, 0.35, 0.22]); for (let k = 0; k < 6; k++) cb(-1.2 + k * 0.48, 1.12, 0.65, 0.06, 0.05, 0.4, [0.88, 0.62, 0.25]); for (let k = 0; k < 8; k++) cb(-1.7 + k * 0.5, 2.45, 0.65, 0.25, 0.12, 0.65, k % 2 ? [0.95, 0.95, 0.95] : [0.85, 0.15, 0.15]); cb(-1.8, 1.25, 0.2, 0.04, 1.25, 0.04, [0.3, 0.3, 0.32]); cb(1.8, 1.25, 0.2, 0.04, 1.25, 0.04, [0.3, 0.3, 0.32]); }
+  const t = G.t; gLamp(out, [s.npc.x, gy + 2.55 + Math.sin(t * 3) * 0.07, s.npc.z], [0.2, 0, 0], [0, 0.2, 0], [0, 0, 0.2], [0.4, 0.9, 1], 1.6);
+}
+/* ---------- arrestations d'IA : le trafic commet des infractions, les gendarmes interviennent ---------- */
+const ARX = { next: 18, cur: null };
+const AR_WHY = [['un excès de vitesse (92 km/h en zone 50)', 135], ['un feu rouge grillé', 135], ['le téléphone au volant', 135], ['un défaut de ceinture', 135], ['une alcoolémie positive', 135], ['un défaut d’assurance', 750], ['un phare cassé', 68]];
+function arTramRoad(W, x, z) { if (!W.mg) return false; const P = W.city.P, ix = Math.round(x / P), iz = Math.round(z / P); return (Math.abs(x - ix * P) < 16 && mgTramX(ix)) || (Math.abs(z - iz * P) < 16 && (mgTramZ(iz) || MG_RAIL(iz))); }
+function arTick(g, W, dt) {
+  const A = ARX.cur;
+  if (A) {
+    A.t -= dt; const tr = A.tr;
+    if (A.stage === 'fast') { if (A.t <= 0) { A.stage = 'stop'; A.t = 24; arScene(g, W, A); } }
+    else if (A.stage === 'stop' && A.t <= 0) { arEnd(W, A); }
+    return;
+  }
+  ARX.next -= dt; if (ARX.next > 0 || !W.lanes || !W.city || G.venue || G.scene) return; ARX.next = 25 + Math.random() * 40;
+  const cand = []; for (const ln of W.lanes) { if (ln.tram) continue; for (const tr of ln.cars) { if (tr.owned) continue; const f = tr.sample(tr.s), d = Math.hypot(f[0] - g.p[0], f[1] - g.p[2]); if (d < 55 || d > 150 || arTramRoad(W, f[0], f[1])) continue; const P = W.city.P, ix = Math.round(f[0] / P), iz = Math.round(f[1] / P), nearX = Math.abs(f[0] - ix * P), nearZ = Math.abs(f[1] - iz * P), lat = nearX < nearZ ? nearX : nearZ; if (lat < 6.4 || lat > 9) continue; if (Math.min(Math.abs(nearX), Math.abs(nearZ)) > 12) continue; cand.push(tr); } }
+  if (!cand.length) return; const tr = cand[(Math.random() * cand.length) | 0], why = AR_WHY[(Math.random() * AR_WHY.length) | 0]; ARX.cur = { tr, stage: 'fast', t: 7, why: why[0], fine: why[1], pk: null, gd: [] }; tr.vbase = tr.vmax0 === undefined ? tr.vmax : tr.vmax0;
+}
+function arScene(g, W, A) {
+  const tr = A.tr, f = tr.sample(tr.s), f2 = tr.sample(tr.s - 4); let ux = f[0] - f2[0], uz = f[1] - f2[1]; const ul = Math.hypot(ux, uz) || 1; ux /= ul; uz /= ul; const P = W.city.P, ix = Math.round(f[0] / P), iz = Math.round(f[1] / P);
+  const alongZ = Math.abs(f[0] - ix * P) < Math.abs(f[1] - iz * P), lx = alongZ ? Math.sign(f[0] - ix * P) || 1 : 0, lz = alongZ ? 0 : Math.sign(f[1] - iz * P) || 1;
+  const lat = alongZ ? Math.abs(f[0] - ix * P) : Math.abs(f[1] - iz * P), out = 11.2 - lat; /* décalage vers le bord */
+  const px = f[0] - ux * 9 + lx * out, pz = f[1] - uz * 9 + lz * out, yaw = Math.atan2(-ux, -uz);
+  A.pk = gParkAdd(W, 'police', px, pz, yaw, CPAINT.police ? CPAINT.police[0] : undefined, true);
+  const gdp = [[f[0] - ux * 3 + lx * (11.2 - lat - 1.6), f[1] - uz * 3 + lz * (11.2 - lat - 1.6)], [f[0] - ux * 5.5 + lx * (11.2 - lat - 1.6), f[1] - uz * 5.5 + lz * (11.2 - lat - 1.6)]];
+  const s = { st: 'stand', tk: [], arrest: A, ax: 0 }; for (const p of gdp) { const q = tlkMake(W, { x: p[0], z: p[1] }, { kind: 'gend', fixed: true, gend: s, name: 'Gendarme ' + WK_GEND[(Math.random() * WK_GEND.length) | 0], tint: [0.08, 0.12, 0.36], yaw: Math.atan2(-(f[0] - p[0]), -(f[1] - p[1])), sp: 0 }); s.tk.push(q); A.gd.push(q); } A.s = s;
+  if (Math.hypot(f[0] - g.p[0], f[1] - g.p[2]) < 170) toast('🚔 ARRESTATION', '', 3.2, 'un conducteur est arrêté pour ' + A.why);
+}
+function arEnd(W, A) { if (A.pk) gParkRemove(W, A.pk); for (const q of A.gd) tlkRemove(W, q); A.tr.vmax0 = A.tr.vbase; ARX.cur = null; ARX.next = 30 + Math.random() * 40; }
+/* ---------- jeu : branchements ---------- */
+const _trafficTick41 = trafficTick;
+trafficTick = function (W, dt) {
+  const A = ARX.cur; if (A && A.tr) { const tr = A.tr; if (tr.vbase === undefined) tr.vbase = tr.vmax0 === undefined ? tr.vmax : tr.vmax0; tr.vmax0 = A.stage === 'stop' ? 0 : tr.vbase * 1.7; }
+  _trafficTick41(W, dt);
+};
+const _gTalk41 = gTalk;
+gTalk = function (g, W, tg) { const p = tg.ref; if (p && p.shop) return shTalk(g, W, p); return _gTalk41(g, W, tg); };
+const _crazyTick41 = crazyTick;
+crazyTick = function (g, W, dt) {
+  _crazyTick41(g, W, dt);
+  if (SHX.W !== W) { SHX.W = W; SHX.list = []; SHX.t = 0; ARX.cur = null; ARX.next = 18; }
+  if (G.chc || G.venue || G.scene) return;
+  SHX.t -= dt; if (SHX.t <= 0) { SHX.t = 2.5; if (S.crazy !== 'non') shSeed(g, W); }
+  if (S.checks !== 'non') arTick(g, W, dt);
+  if (keyEdge('F2')) lkMenu(); else if (keyEdge('F4')) pjMenu();
+};
+const _gmDraws41 = gmDraws;
+gmDraws = function (W, cam, out) {
+  _gmDraws41(W, cam, out); if (!GM.ready) return; const cx = cam.pos[0], cz = cam.pos[2];
+  for (const s of SHX.list) { const dx = s.x - cx, dz = s.z - cz; if (dx * dx + dz * dz < 16000) shDraw(W, out, s); }
+  const A = ARX.cur; if (A && A.pk && W.parked.includes(A.pk)) emgBulbs(out, [A.pk.x, W.ground(A.pk.x, A.pk.z), A.pk.z], A.pk.yaw, 'police', 1.3);
+};
+KB_ACT.push(['F2', 'Personnage : coiffure, couleur, lunettes'], ['F4', 'Métiers : travailler pour gagner de l’argent']);
+const _sdfDraw41 = sdfDraw;
+sdfDraw = function (W, p, out) {
+  if (p.shop) { const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z); out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.1, p.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: p.tint }); return; }
+  _sdfDraw41(W, p, out);
 };
 /* ============================ JEU ============================ */
 const canvas = $('#gl');
