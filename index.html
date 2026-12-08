@@ -240,7 +240,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  feux: 'normal', grav: 'normale', jet: 'oui', keys: {}, pads: {}, move: 'drone', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  feux: 'normal', grav: 'normale', jet: 'oui', keys: {}, pads: {}, move: 'drone', veh: 'car', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -8086,6 +8086,24 @@ crazyTick = function (g, W, dt) {
   if (g.kind !== 'foot' || G.chc || G.venue || G.scene || G.sit || G.pax || G.ride || G.cbox || S.prop === 'non') return;
   for (const c of W.mg.chunks.values()) { const s = c.site; if (!s || (s.fmCool || 0) > G.t) continue; if (Math.hypot(g.p[0] - s.fm.x, g.p[2] - s.fm.z) < 4.2) { foremanOpen(g, W, s); return; } }
 };
+
+/* ============================ OPTIONS : conduire n’importe quel véhicule dès le départ ============================ */
+const _gmStart32 = gmStart;
+gmStart = function (w) {
+  const mv = S.move; let post = null;
+  if (mv === 'voiture' && S.veh && S.veh !== 'car' && VK[S.veh] && VK[S.veh].mode === 'voiture') post = { kind: S.veh };
+  else if (mv === 'tram' || mv === 'train') { S.move = 'pied'; post = { rail: mv }; }
+  try { _gmStart32(w); } finally { S.move = mv; }
+  const g = G.gm; if (!g || !post) return;
+  if (post.kind) {
+    const k = post.kind, paint = (CPAINT[k] || [[0.8, 0.1, 0.1]]), tint = paint[(Math.random() * paint.length) | 0], { mode, spec } = gSpecFor(k, tint);
+    gSwitch(g, w, mode, spec, { x: g.p[0], z: g.p[2], yaw: g.yaw, tint }); toast(spec.name.toUpperCase(), '', 2.6, EMGK[k] ? 'Y : sirène + gyrophare' : BCN[k] ? (k === 'camgrue' ? 'Entrée : déployer la flèche · Y : gyrophare' : 'Y : gyrophare orange') : '');
+    return;
+  }
+  const want = post.rail === 'tram' ? (k) => k === 'tram' : (k) => k === 'tgvHead' || k === 'ter' || k === 'loco';
+  let best = null, bd = 1e12; for (const t of w.trains) { const c0 = t.cars && t.cars[0]; if (!c0 || t.owned || t.road || !want(c0.kind)) continue; const h = gTrainHead(t), d = (h.x - g.p[0]) ** 2 + (h.z - g.p[2]) ** 2; if (d < bd) { bd = d; best = t; } }
+  if (best) { gTrainBoard(g, w, best); toast((post.rail === 'tram' ? 'TRAM' : 'TRAIN'), '', 2.6, 'W / S : accélérer · freiner — respecte les signaux'); } else toast(post.rail === 'tram' ? 'PAS DE TRAM ICI' : 'PAS DE TRAIN ICI', '', 3, 'choisis un terrain avec des rails (ville, mégapole, gare…) — tu pars à pied');
+};
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -8444,7 +8462,7 @@ function finish() {
 
 /* ---------- mise à jour du jeu ---------- */
 /* libellé du bouton de départ selon le moyen de déplacement : on ne « décolle » pas en voiture */
-const GO_LBL = { drone: ['Décoller', '🚁', 'Décoller ici'], oiseau: ['Prendre son envol', '🕊', 'Voler ici'], avion: ['Décoller', '✈', 'Décoller ici'], cessna: ['Décoller', '🛩', 'Décoller ici'], pied: ['Marcher', '🚶', 'Marcher ici'], velo: ['Pédaler', '🚲', 'Pédaler ici'], trottinette: ['Rouler', '🛴', 'Rouler ici'], voiture: ['Conduire', '🚗', 'Conduire ici'], taxi: ['Conduire le taxi', '🚕', 'Conduire ici'], autocar: ['Conduire le bus', '🚌', 'Conduire ici'] };
+const GO_LBL = { drone: ['Décoller', '🚁', 'Décoller ici'], oiseau: ['Prendre son envol', '🕊', 'Voler ici'], avion: ['Décoller', '✈', 'Décoller ici'], cessna: ['Décoller', '🛩', 'Décoller ici'], pied: ['Marcher', '🚶', 'Marcher ici'], velo: ['Pédaler', '🚲', 'Pédaler ici'], trottinette: ['Rouler', '🛴', 'Rouler ici'], voiture: ['Conduire', '🚗', 'Conduire ici'], taxi: ['Conduire le taxi', '🚕', 'Conduire ici'], autocar: ['Conduire le bus', '🚌', 'Conduire ici'], tram: ['Conduire un tram', '🚋', 'Monter ici'], train: ['Conduire un train', '🚆', 'Monter ici'] };
 const goLbl = () => GO_LBL[S.move] || GO_LBL.drone;
 function toggleMode() { if (G.auto) { setAuto(false, 'COMMANDE MANUELLE'); return; } S.mode = S.mode === 'acro' ? 'angle' : 'acro'; if (S.mode === 'angle') { const f = Q.rot(D.q, [0, 0, -1]); if (Math.hypot(f[0], f[2]) > 0.2) D.psi = Math.atan2(-f[0], -f[2]); } saveS(); toast(S.mode === 'acro' ? 'ACRO' : 'ANGLE', '', 0.7); }
 function updateGame(dt) {
@@ -8556,7 +8574,7 @@ function toggleFS() { try { if (document.fullscreenElement) document.exitFullscr
 const OPT = {
   grav: [['normale', 'Normale (ou celle de la carte)'], ['lune', 'Lunaire ×0,17'], ['mars', 'Martienne ×0,38'], ['jupiter', 'Jupiter ×2,4'], ['zero', 'Apesanteur ×0,04']], jet: [['oui', 'Activé : double saut puis maintiens'], ['non', 'Désactivé']],
   feux: [['court', 'Courts (cycle ≈ 26 s)'], ['normal', 'Normaux (cycle ≈ 46 s)'], ['long', 'Longs (cycle ≈ 70 s)'], ['tres', 'Très longs (cycle ≈ 110 s)']],
-  move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
+  move: [['drone', 'Drone FPV (vol)'], ['oiseau', 'Oiseau (vol libre)'], ['avion', 'Avion de ligne (pilotage)'], ['cessna', 'Avion de tourisme'], ['pied', 'À pied'], ['velo', 'À vélo'], ['trottinette', 'En trottinette'], ['voiture', 'En voiture'], ['taxi', 'En taxi (courses)'], ['autocar', 'En autocar (ligne de bus)'], ['tram', 'En tram (conduire la rame)'], ['train', 'En train (TER, TGV, fret)']], veh: [['car', 'Voiture'], ['suv', 'SUV'], ['van', 'Fourgon'], ['sport', 'Voiture de sport'], ['moto', 'Moto'], ['police', 'Voiture de police 🚨'], ['motop', 'Moto de police 🚨'], ['samu', 'Ambulance SAMU 🚨'], ['pompier', 'Camion de pompiers 🚨'], ['truck', 'Camion (poids lourd)'], ['benne', 'Camion benne de chantier 🟠'], ['toupie', 'Camion toupie (béton) 🟠'], ['camgrue', 'Camion-grue 🟠 (Entrée : déployer la flèche)'], ['pelle', 'Pelleteuse 🟠']], dcam: [['fpv', 'FPV (comme un vrai drone)'], ['tps', '3e personne (derrière le drone)'], ['tpsl', '3e personne (plus loin)']],
   quest: [['oui', 'Oui (missions automatiques)'], ['non', 'Non (balade libre)']], voix: [['oui', 'Oui (annonces d’arrêts, passages à niveau, piétons)'], ['non', 'Non (silence)']], heure: [['reel', 'Heure réelle de ton ordinateur'], ['06:00', 'Aube · 06 h'], ['08:00', 'Matin · 08 h'], ['12:00', 'Midi · 12 h'], ['15:00', 'Après-midi · 15 h'], ['18:30', 'Crépuscule · 18 h 30'], ['20:00', 'Soirée · 20 h'], ['22:00', 'Nuit · 22 h'], ['00:00', 'Minuit · 00 h'], ['03:00', 'Petit matin · 03 h']], voixnom: [['paul', 'Paul (voix masculine française, si disponible)'], ['auto', 'Voix par défaut du navigateur']], bmap: [['oui', 'Grande carte (sprint / nitro sur RB)'], ['non', 'Sprint / nitro comme avant']], minimap: [['oui', 'Oui (coin de l’écran, touche N : zoom)'], ['non', 'Non']], rules: [['strict', 'Strict (points du permis + amendes)'], ['souple', 'Souple (avertissements)'], ['libre', 'Libre (aucune règle)']], vcam: [['poursuite', '3e personne (derrière)'], ['cockpit', 'Subjective (cockpit / yeux)']],
   abtn: [['auto', 'Selon le stick (looping / tonneau / flip)'], ['loop', 'Looping'], ['iloop', 'Looping inversé'], ['roll', 'Tonneau'], ['flip', 'Flip rapide'], ['cycle', 'Enchaînement (une figure après l’autre)'], ['combo', 'Combo (tonneau + looping)'], ['off', 'Désactivé']],
   bbtn: [['boost', 'Boost (turbo)'], ['off', 'Désactivé']], boostp: [['faible', 'Faible'], ['normale', 'Normale'], ['forte', 'Forte'], ['turbo', 'Turbo'], ['extreme', 'Extrême (≈ 500 km/h)']],
@@ -8595,7 +8613,8 @@ function menuItems() {
     it.push({ sep: 'Terrain' }, sel('map', 'Terrain'));
     if (S.map === 'reel') { it.push({ k: 'cat', label: 'Catégorie', opts: CATS }); if (S.cat === 'perso') it.push({ search: true }); else { const inC = PLACES.filter((p) => p[4] === S.cat), cs = [...new Set(inC.map(countryOf))].sort((a, b) => (a === 'XO') - (b === 'XO') || countryName(a).localeCompare(countryName(b), 'fr')); if (S.country && !cs.includes(S.country)) S.country = ''; const lst = S.country ? inC.filter((p) => countryOf(p) === S.country) : inC; it.push({ k: 'country', label: 'Pays', opts: [['', 'Tous les pays (' + inC.length + ')'], ...cs.map((cc) => [cc, countryName(cc) + ' (' + inC.filter((p) => countryOf(p) === cc).length + ')'])] }, { k: 'place', label: 'Lieu (' + lst.length + ')', opts: lst.map((p) => [p[0], p[1]]) }); } it.push({ btn: '🎲 Lieu au hasard (' + PLACES.length + ' lieux)', cls: '', act: randomPlace }, { btn: '📍 Autour de moi', cls: '', act: geoHere }); }
     it.push(sel('race', 'Mode'), sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'));
-    it.push({ sep: 'Déplacement : drone, oiseau, à pied, vélo, trottinette, voiture, taxi, autocar' }, sel('move', 'Déplacement'));
+    it.push({ sep: 'Déplacement : drone, oiseau, avions, à pied, vélo, trottinette, voiture, moto, secours, chantier, taxi, autocar, tram, train' }, sel('move', 'Déplacement'));
+    if (S.move === 'voiture') it.push(sel('veh', 'Véhicule'));
     if (S.move === 'drone') it.push(sel('dcam', 'Caméra du drone (touche C / clic stick D)'));
     if (S.move !== 'drone') it.push({ sep: 'Trucs fous (au sol)' }, sel('grav', 'Gravité'), sel('jet', 'Jetpack'), { btn: '⏳ Ralenti (touche O) : ' + (CZ.bt ? 'activé' : 'désactivé'), act: () => { if (G.gm) { btToggle(); if (G.phase === 'pause') resume(); } else toast('RALENTI', '', 1.4, 'disponible au sol, une fois lancé'); } }, { btn: '🎆 Feux d’artifice (touche U)', act: () => { if (G.gm) { resume(); fwLaunch(G.gm); } else toast('FEUX D’ARTIFICE', '', 1.4, 'disponible au sol, une fois lancé'); } }, { sep: 'Missions et réglages au sol' }, sel('quest', 'Quêtes'), sel('voix', 'Voix off'), sel('voixnom', 'Voix de l’IA'), sel('bmap', 'Bouton B manette (au sol)'), sel('minimap', 'Mini-carte'), sel('rules', 'Code de la route'), sel('vcam', 'Caméra (3e personne / subjective)'));
   } else if (G.tab === 'monde') {
