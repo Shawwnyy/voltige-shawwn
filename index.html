@@ -2020,7 +2020,7 @@ function mapVille(R, ctx) {
   }
   W.city = { P, RW, N }; W.sig = (i, j, ax) => sigAt(i, j, ax, G.t)[0]; W.sigInfo = (i, j, ax) => sigAt(i, j, ax, G.t);
   const spots = [[0, -3, 'n'], [-3, -2, 'e'], [2, -1, 'w'], [-1, 0, 's'], [1, 1, 'n'], [-2, 1, 'e'], [0, 2, 'w'], [-3, 2, 's'], [2, 2, 'n'], [1, -2, 's'], [-1, -3, 'e'], [2, -3, 'w'], [-2, -1, 'n'], [0, -1, 'e'], [1, 0, 'w'], [-1, 2, 's']];
-  const names = ['Gare centrale', 'Hôtel de ville', 'Banque nationale', 'Musée d’art moderne', 'Cinéma Odéon', 'Boulangerie Dupont', 'Bar à cocktails', 'Hôpital Saint-Louis', 'Université', 'Pub O’Malley', 'Théâtre des Arts', 'Brasserie du Coin', 'Commissariat', 'Hôtel Excelsior', 'Bar Le Zinc', 'Café de la Place'];
+  const names = ['Gare centrale', 'Hôtel de ville', 'Banque nationale', 'Musée d’art moderne', 'Cinéma Odéon', 'Boulangerie Dupont', 'Bar à cocktails', 'Hôpital Saint-Louis', 'Université', 'Pub O’Malley', 'Théâtre des Arts', 'Restaurant Chez Marcel', 'Commissariat', 'Hôtel Excelsior', 'Bar Le Zinc', 'Café de la Place'];
   W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: () => 50,
     poi: spots.map(([bi, bj, sd], k) => { const cx = (bi + 0.5) * P, cz = (bj + 0.5) * P; let x, z, fx, fz; if (sd === 'n') { x = fx = cx; z = bj * P + 9; fz = bj * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (bj + 1) * P - 9; fz = (bj + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = bi * P + 9; fx = bi * P + 14.6; } else { z = fz = cz; x = (bi + 1) * P - 9; fx = (bi + 1) * P - 14.6; } return { n: names[k], x, z, fx, fz, r: 9, rf: 3.2, sd }; }),
     side: (x, z, vx, vz) => { const i = Math.round(x / P), j = Math.round(z / P), ox = x - i * P, oz = z - j * P, inX = Math.abs(ox) < RW / 2, inZ = Math.abs(oz) < RW / 2; if (inX && inZ) return null; if (inX) return vz < -3 ? ox < -1.5 : vz > 3 ? ox > 1.5 : null; if (inZ) return vx > 3 ? oz < -1.5 : vx < -3 ? oz > 1.5 : null; return null; },
@@ -2361,7 +2361,7 @@ function zebraSet(b, cx, cz) {
     }
   }
 }
-const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Brasserie du Coin', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Conservatoire'];
+const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Restaurant Chez Marcel', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Pizzeria Napoli'];
 const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
 const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
 /* station de métro à l'intersection (i,j) : 1 intersection sur 7, déterministe */
@@ -4119,6 +4119,7 @@ function gmUpdate(dt) {
   if (G.ride) { mgRideTick(g, W, dt); gHud(g, dt); return; }
   if (G.scene) { sceneTick(g, W, dt); gHud(g, dt); return; }
   if (G.venue) { vnTick(g, W, dt); gHud(g, dt); return; }
+  if (G.chc) { chcTick(g, W, dt); gHud(g, dt); return; }
   if (c.paul && !BM.open && !FT.open) { cboxOpen(g, null); gHud(g, dt); return; }
   if (JB.open) { jobsTick(g, W, c, dt); gHud(g, dt); return; }
   if (c.job && !BM.open && !FT.open) { jobsOpen(g); gHud(g, dt); return; }
@@ -4673,6 +4674,7 @@ function gSeedTalkers(W, info) {
 function gTalkTick(W, dt) {
   if (!W.talkers) return;
   for (const p of W.talkers) {
+    if (p.fixed) { p.vx = p.vz = 0; if (p.chatT > 0) { p.chatT -= dt; if (p.face !== undefined) p.yaw = p.face; if (p.chatT <= 0) p.face = undefined; } continue; }
     if (p.st === 'down') { p.dn -= dt; p.box.c = [p.x, -80, p.z]; if (p.dn <= 0) { p.st = 'walk'; p.box.c = [p.x, W.ground(p.x, p.z) + 0.9, p.z]; } continue; }
     if (p.chatT > 0) { p.chatT -= dt; p.vx = p.vz = 0; p.box.v = [0, 0, 0]; if (p.face !== undefined) p.yaw = p.face; if (p.chatT <= 0) p.face = undefined; continue; }
     p.w += dt * p.sp * 0.5; const x = p.hx + Math.cos(p.w) * 1.8, z = p.hz + Math.sin(p.w * 1.3) * 1.4, dx = x - p.x, dz = z - p.z; p.vx = dt > 0 ? dx / dt : 0; p.vz = dt > 0 ? dz / dt : 0; p.x = x; p.z = z;
@@ -4682,7 +4684,7 @@ function gTalkTick(W, dt) {
 function gTalkDraws(W, cam, out) {
   if (!W.talkers) return; if (!GM.ready) gmInit(); const cx = cam.pos[0], cz = cam.pos[2];
   for (const p of W.talkers) {
-    const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 22000) continue; const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), moving = Math.hypot(p.vx, p.vz) > 0.1, bob = moving ? Math.abs(Math.sin(p.ph)) * 0.04 : 0;
+    const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 22000) continue; if (p.fixed) { if (typeof sdfDraw === 'function' && !p.gone) sdfDraw(W, p, out); continue; } const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), moving = Math.hypot(p.vx, p.vz) > 0.1, bob = moving ? Math.abs(Math.sin(p.ph)) * 0.04 : 0;
     if (p.st === 'down') out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.16, p.z], [r[0], 0, r[1]], [f[0], 0, f[1]], [0, 1, 0]), tint: p.tint });
     else out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.1 + bob, p.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: p.tint });
   }
@@ -5222,8 +5224,8 @@ function bmPlaces(g, W, cx, cz, R) {
   const L = [], foot = g.kind === 'foot';
   if (W.mg) {
     const P = MG.P, i0 = Math.floor((cx - R) / P), i1 = Math.ceil((cx + R) / P), j0 = Math.floor((cz - R) / P), j1 = Math.ceil((cz + R) / P);
-    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const q = mgPoi(i, j); if (q) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie/.test(q.n) ? 'cafe' : 'poi' }); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, gx: s.x - 2.5, gz: s.z - 5.5, type: 'metro' }); }
-  } else for (const q of (g.info.poi || [])) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie/.test(q.n) ? 'cafe' : 'poi' });
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const q = mgPoi(i, j); if (q) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie|Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie/.test(q.n) ? 'cafe' : 'poi' }); const s = mgStation(i, j); if (s) L.push({ n: 'Métro ' + s.name + ' (L' + s.line + ')', x: s.x - 5, z: s.z - 5, gx: s.x - 2.5, gz: s.z - 5.5, type: 'metro' }); }
+  } else for (const q of (g.info.poi || [])) L.push({ n: q.n, x: q.x, z: q.z, gx: foot ? q.fx : q.x, gz: foot ? q.fz : q.z, type: /^Bar |Pub/.test(q.n) ? 'bar' : /Caf|Brasserie|Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie/.test(q.n) ? 'cafe' : 'poi' });
   if (W.mg && R <= 2200) { const P = MG.P, i0 = Math.floor((cx - R) / P), i1 = Math.ceil((cx + R) / P), j0 = Math.floor((cz - R) / P), j1 = Math.ceil((cz + R) / P); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { if (mgTramX(i) && mgMod(j, 2) === 0) L.push({ n: 'Tram ' + mgTramName('ns', i, j), x: i * P, z: (j + 0.5) * P, gx: i * P + (foot ? 6 : 0), gz: (j + 0.5) * P, type: 'tram', axis: 'ns', k: i, id: j }); if (mgTramZ(j) && mgMod(i, 2) === 0) L.push({ n: 'Tram ' + mgTramName('ew', j, i), x: (i + 0.5) * P, z: j * P, gx: (i + 0.5) * P, gz: j * P + (foot ? 6 : 0), type: 'tram', axis: 'ew', k: j, id: i }); } }
   ftMarks(W).forEach((m) => L.push({ n: '📍 ' + m.n, x: m.x, z: m.z, gx: m.x, gz: m.z, yaw: m.yaw, type: 'mark' }));
   return L.filter((o) => Math.hypot(o.x - cx, o.z - cz) < R * 1.5);
@@ -5330,22 +5332,24 @@ const VN_FL = [
   { lv: 1, n: 'Étage — salon', ico: '🛋', amb: 'Canapés, livres, tables basses : on y parle tranquillement.', menu: [['Chocolat chaud', 4, 0], ['Thé', 3, 0], ['Bière pression', 5, 1]] },
   { lv: 2, n: 'Rooftop', ico: '🌆', amb: 'Toit-terrasse : la ville s’étend à tes pieds, les trams brillent entre les avenues.', menu: [['Spritz', 8, 1], ['Mojito', 9, 1], ['Limonade', 4, 0]] },
 ];
-const VN_RE = /Caf|^Bar |Pub|Brasserie|Karaok/;
+const RS_RE = /Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie|Brasserie/;
+const VN_RE = /Caf|^Bar |Pub|Brasserie|Karaok|Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie/;
 const VN_STY = {
   jazz: { va: '#ffb347', bg: 'radial-gradient(ellipse at 50% 30%,#3a1d0a 0%,#0d0603 80%)', lab: '♪ Jazz — contrebasse, piano et murmures' },
   pub: { va: '#62d96e', bg: 'radial-gradient(ellipse at 50% 30%,#12341a 0%,#050d07 80%)', lab: '♪ Folk-rock de pub, chopes qui s’entrechoquent' },
   lounge: { va: '#c06bff', bg: 'radial-gradient(ellipse at 50% 30%,#2c0f4d 0%,#07030f 80%)', lab: '♪ Lounge électro doux, néons violets' },
   cafe: { va: '#ffb870', bg: 'radial-gradient(ellipse at 50% 30%,#3a2412 0%,#0d0805 80%)', lab: '♪ Radio, tasses et conversations' },
+  resto: { va: '#ff9a7a', bg: 'radial-gradient(ellipse at 50% 30%,#3d1a14 0%,#0d0504 80%)', lab: '♪ Bruit de vaisselle, rires, guitare lointaine' },
   roof: { va: '#4dc8ff', bg: 'radial-gradient(ellipse at 50% 20%,#0c2e5c 0%,#030812 85%)', lab: '♪ Vent léger, basses lointaines, la ville en bas' },
 };
-function vnStyleOf(v) { const n = v.name; if (v.cur === 3) return 'roof'; if (v.cur === 0) return 'jazz'; if (/Pub/.test(n)) return 'pub'; if (/cocktails|vins|Karaok/.test(n)) return 'lounge'; if (/^Bar /.test(n)) return 'jazz'; return 'cafe'; }
+function vnStyleOf(v) { const n = v.name; if (v.kind === 'resto') return 'resto'; if (v.cur === 3) return 'roof'; if (v.cur === 0) return 'jazz'; if (/Pub/.test(n)) return 'pub'; if (/cocktails|vins|Karaok/.test(n)) return 'lounge'; if (/^Bar /.test(n)) return 'jazz'; return 'cafe'; }
 function gVenueNear(g, W) {
   if (g.kind !== 'foot') return null; let best = null, bd = 1e9;
   for (const q of ((g.info && g.info.poi) || [])) { if (!VN_RE.test(q.n)) continue; const d = Math.hypot(q.fx - g.p[0], q.fz - g.p[2]); if (d < Math.max(7, (q.rf || 3.4) + 4) && d < bd) { bd = d; best = q; } }
   return best;
 }
-const vnKindOf = (n) => (/^Bar |Pub|Karaok/.test(n) ? 'bar' : 'cafe');
-function gVenueFor(g, kind) { const L = ((g.info && g.info.poi) || []).filter((q) => vnKindOf(q.n) === kind && VN_RE.test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2])); return L[0] ? L[0].n : (kind === 'bar' ? 'Le bar du coin' : 'Le café du coin'); }
+const vnKindOf = (n) => (RS_RE.test(n) ? 'resto' : /^Bar |Pub|Karaok/.test(n) ? 'bar' : 'cafe');
+function gVenueFor(g, kind) { const L = ((g.info && g.info.poi) || []).filter((q) => vnKindOf(q.n) === kind && VN_RE.test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2])); return L[0] ? L[0].n : (kind === 'bar' ? 'Le bar du coin' : kind === 'resto' ? 'Restaurant Chez Marcel' : 'Le café du coin'); }
 function vnEl() { let el = document.getElementById('venue'); if (el) return el; el = document.createElement('div'); el.id = 'venue'; (H.hud.parentNode || document.body).appendChild(el); return el; }
 /* ---------- ambiance sonore synthétisée : murmure + musique générative selon le style ---------- */
 const VA = { t: null, nodes: [], g: null, style: null, step: 0 };
@@ -5498,14 +5502,14 @@ function clkLight0() {
   for (const k in A) o[k] = k === 'name' ? (t < 0.5 ? A.name : B.name) : clkLerp(A[k], B[k], t); o.sunDir = V.norm(o.sunDir); return o;
 }
 /* ouvert ? café 6 h → 23 h 30, bar 17 h → 4 h */
-function vnOpenNow(kind) { const h = CLK.h; return kind === 'bar' ? (h >= 17 || h < 4) : (h >= 6 && h < 23.5); }
-const vnHours = (kind) => (kind === 'bar' ? 'ouvert de 17 h à 4 h' : 'ouvert de 6 h à 23 h 30');
+function vnOpenNow(kind) { const h = CLK.h; if (kind === 'resto') return (h >= 11.5 && h < 15) || (h >= 18.5 && h < 23.5); return kind === 'bar' ? (h >= 17 || h < 4) : (h >= 6 && h < 23.5); }
+const vnHours = (kind) => (kind === 'resto' ? 'déjeuner 11 h 30 – 15 h · dîner 18 h 30 – 23 h 30' : kind === 'bar' ? 'ouvert de 17 h à 4 h' : 'ouvert de 6 h à 23 h 30');
 /* enseignes lumineuses des cafés et bars (éteintes quand c'est fermé) */
 function vnDraws(W, cam, out) {
   const L = W.gm && W.gm.poi; if (!L) return; if (!GM.ready) gmInit();
   for (const q of L) {
     if (!VN_RE.test(q.n)) continue; if (Math.hypot(q.fx - cam.pos[0], q.fz - cam.pos[2]) > 230) continue;
-    const bar = /^Bar |Pub|Karaok/.test(q.n), open = vnOpenNow(bar ? 'bar' : 'cafe'), tint = bar ? [1, 0.18, 0.62] : [1, 0.62, 0.2], sd = q.sd || 'n', ns = sd === 'n' || sd === 's', dir = sd === 'n' || sd === 'w' ? -1 : 1, gl = open ? 3.4 : 0.15;
+    const bar = /^Bar |Pub|Karaok/.test(q.n), rs = RS_RE.test(q.n), open = vnOpenNow(rs ? 'resto' : bar ? 'bar' : 'cafe'), tint = rs ? [1, 0.25, 0.22] : bar ? [1, 0.18, 0.62] : [1, 0.62, 0.2], sd = q.sd || 'n', ns = sd === 'n' || sd === 's', dir = sd === 'n' || sd === 'w' ? -1 : 1, gl = open ? 3.4 : 0.15;
     const x = ns ? q.fx : q.fx + dir * 0.9, z = ns ? q.fz + dir * 0.9 : q.fz, y = 3.7;
     out.push({ mesh: GM.cube, model: M4.basisModel([x, y, z], [ns ? 0.09 : 1.3, 0, 0], [0, 0.7, 0], [0, 0, ns ? 1.3 : 0.09]), tint: open ? tint : [0.25, 0.22, 0.22], glowK: gl });
     out.push({ mesh: GM.cube, model: M4.basisModel([x, y + 0.95, z], [ns ? 0.06 : 0.9, 0, 0], [0, 0.1, 0], [0, 0, ns ? 0.9 : 0.06]), tint: open ? [1, 1, 0.9] : [0.2, 0.2, 0.2], glowK: open ? 2.2 : 0 });
@@ -5541,7 +5545,7 @@ function voPick() {
     VO.voiceF = vs.find((v) => /hortense|julie|amelie|amélie|audrey|marie|female|femme|denise|eloise|éloïse/i.test(v.name)) || fr; VO.voice = VO.voiceM; } catch (e) { /* pas de voix */ }
 }
 /* ---------- moteur de réponses : comprend l'heure, la météo, les trams, les lieux… ---------- */
-const AI_CAT = [['bar|pub|verre|boire|cocktail', /^Bar |Pub|Karaok/], ['cafe|brasserie|croissant|petit dej', /Caf|Brasserie/], ['metro', /^Métro/], ['hotel de ville|mairie', /Hôtel de ville/], ['hotel', /Hôtel Excelsior/], ['musee|expo', /Musée|Galerie/], ['cinema|film', /Cinéma/], ['gare', /Gare/], ['pharmacie', /Pharmacie/], ['boulangerie|pain', /Boulangerie/], ['hopital|urgence', /Hôpital/], ['poste', /poste/], ['banque|argent liquide', /Banque/], ['bibliotheque|livre', /Biblio/], ['theatre|spectacle', /Théâtre/], ['universite|fac', /Univers/], ['stade|sport', /Stade/], ['marche', /Marché/], ['piscine|nager', /Piscine/], ['commissariat|police', /Commissariat/], ['centre commercial|shopping', /Centre commercial/], ['opera', /Opéra/]];
+const AI_CAT = [['bar|pub|verre|boire|cocktail', /^Bar |Pub|Karaok/], ['cafe|croissant|petit dej', /Caf/], ['resto|restaurant|manger|diner|dejeuner|pizza|crepe|sushi|brasserie|faim', RS_RE], ['metro', /^Métro/], ['hotel de ville|mairie', /Hôtel de ville/], ['hotel', /Hôtel Excelsior/], ['musee|expo', /Musée|Galerie/], ['cinema|film', /Cinéma/], ['gare', /Gare/], ['pharmacie', /Pharmacie/], ['boulangerie|pain', /Boulangerie/], ['hopital|urgence', /Hôpital/], ['poste', /poste/], ['banque|argent liquide', /Banque/], ['bibliotheque|livre', /Biblio/], ['theatre|spectacle', /Théâtre/], ['universite|fac', /Univers/], ['stade|sport', /Stade/], ['marche', /Marché/], ['piscine|nager', /Piscine/], ['commissariat|police', /Commissariat/], ['centre commercial|shopping', /Centre commercial/], ['opera', /Opéra/]];
 function aiPois(g, W, re) { const foot = g.kind === 'foot'; return ((g.info && g.info.poi) || []).filter((q) => re.test(q.n)).map((q) => ({ q, x: foot && q.fx !== undefined ? q.fx : q.x, z: foot && q.fz !== undefined ? q.fz : q.z, d: Math.hypot(q.x - g.p[0], q.z - g.p[2]) })).sort((a, b) => a.d - b.d); }
 function aiGo(g, W, x, z, n) { G.gps = { x, z, n }; if (!tripOffer(g, W, false)) { sfx('quest'); toast('GPS ACTIVÉ', '', 1.6, n); } }
 function aiSetTime(t) {
@@ -5577,7 +5581,7 @@ function aiReply(g, W, raw, who) {
     return `La station la plus proche, c’est ${s.name}, à ${Math.round(s.d)} mètres. Prochains passages : ${lst}. Dis « emmène-moi à la station » et je lance le GPS.`;
   }
   for (const [kw, re] of AI_CAT) if (new RegExp('\\b(' + kw + ')').test(t)) {
-    const L = aiPois(g, W, re), open = (q) => (re === AI_CAT[0][1] ? vnOpenNow('bar') : re === AI_CAT[1][1] ? vnOpenNow('cafe') : true); const q = L.find((o) => open(o.q)) || L[0];
+    const L = aiPois(g, W, re), open = (q) => (re === AI_CAT[0][1] ? vnOpenNow('bar') : re === AI_CAT[1][1] ? vnOpenNow('cafe') : re === AI_CAT[2][1] ? vnOpenNow('resto') : true); const q = L.find((o) => open(o.q)) || L[0];
     if (!q) return `Je ne vois pas de ${kw.split('|')[0]} dans le coin. Éloigne-toi un peu, ou ouvre la grande carte (M).`;
     const isV = VN_RE.test(q.q.n), op = isV ? vnOpenNow(vnKindOf(q.q.n)) : true, d = Math.round(q.d / 10) * 10;
     if (goto || /(emmene|va |veux|envie)/.test(t)) { aiGo(g, W, q.x, q.z, q.q.n); return `Allons-y : ${q.q.n}, à ${d} mètres, ${gDirWord(g, q.x, q.z)}.${isV ? (op ? ' C’est ouvert !' : ' Attention, c’est fermé pour l’instant : ' + vnHours(vnKindOf(q.q.n)) + '.') : ''}`; }
@@ -6221,9 +6225,10 @@ const VN3_PAL = {
   jazz: { fac: [0.3, 0.1, 0.09], wall: [0.34, 0.19, 0.11], floor: [0.23, 0.13, 0.08], wood: [0.42, 0.25, 0.12], seat: [0.62, 0.12, 0.1], neon: [1, 0.68, 0.22], lamp: [1, 0.72, 0.38] },
   pub: { fac: [0.08, 0.2, 0.12], wall: [0.12, 0.28, 0.16], floor: [0.22, 0.15, 0.09], wood: [0.36, 0.22, 0.1], seat: [0.16, 0.38, 0.2], neon: [0.4, 1, 0.45], lamp: [1, 0.82, 0.5] },
   lounge: { fac: [0.14, 0.07, 0.24], wall: [0.2, 0.1, 0.34], floor: [0.1, 0.08, 0.15], wood: [0.22, 0.15, 0.27], seat: [0.5, 0.15, 0.62], neon: [0.78, 0.4, 1], lamp: [0.9, 0.55, 1] },
+  resto: { fac: [0.36, 0.1, 0.1], wall: [0.5, 0.2, 0.16], floor: [0.32, 0.2, 0.14], wood: [0.55, 0.38, 0.24], seat: [0.7, 0.14, 0.14], neon: [1, 0.35, 0.28], lamp: [1, 0.8, 0.52] },
   cafe: { fac: [0.62, 0.5, 0.36], wall: [0.66, 0.5, 0.34], floor: [0.42, 0.31, 0.2], wood: [0.5, 0.34, 0.18], seat: [0.72, 0.4, 0.2], neon: [1, 0.7, 0.35], lamp: [1, 0.85, 0.55] },
 };
-const vn3Base = (n) => (/Pub/.test(n) ? 'pub' : /cocktails|vins|Karaok/.test(n) ? 'lounge' : /^Bar /.test(n) ? 'jazz' : 'cafe');
+const vn3Base = (n) => (RS_RE.test(n) ? 'resto' : /Pub/.test(n) ? 'pub' : /cocktails|vins|Karaok/.test(n) ? 'lounge' : /^Bar /.test(n) ? 'jazz' : 'cafe');
 const vn3Side = (lv) => (lv === 0 ? -1 : 1); /* côté de l'escalier qui relie lv à lv+1 */
 const vn3Rng = (s) => () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const vn3Mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -6447,7 +6452,7 @@ function vn3Cam(v) {
   return { pos, basis: [[r[0] * c + u[0] * s, r[1] * c + u[1] * s, r[2] * c + u[2] * s], [u[0] * c - r[0] * s, u[1] * c - r[1] * s, u[2] * c - r[2] * s], B[2]], fov: (66 + Math.sin(t * 0.9) * 3 * kd) * D2R, speed: 0 };
 }
 function vn3Light(v, L0) {
-  const I = v.i3, k = I.indoor, day = CLK.h >= 7 && CLK.h < 18, sc = I.lv === -1 ? 0.42 : (v.kind === 'cafe' && day ? 0.78 : 0.56), sd = V.norm(vn3Mix(L0.sunDir, V.norm([-0.25, 0.9, 0.35]), k));
+  const I = v.i3, k = I.indoor, day = CLK.h >= 7 && CLK.h < 18, sc = I.lv === -1 ? 0.42 : ((v.kind === 'cafe' || v.kind === 'resto') && day ? 0.78 : 0.56), sd = V.norm(vn3Mix(L0.sunDir, V.norm([-0.25, 0.9, 0.35]), k));
   return Object.assign({}, L0, { sunDir: sd, sunCol: vn3Mix(L0.sunCol, [0.2 * sc, 0.16 * sc, 0.12 * sc], k), ambA: vn3Mix(L0.ambA, [0.58 * sc, 0.46 * sc, 0.37 * sc], k), ambG: vn3Mix(L0.ambG, [0.32 * sc, 0.25 * sc, 0.2 * sc], k), exp: L0.exp + (1.05 - L0.exp) * k, fogD: L0.fogD * (1 - k * 0.8) });
 }
 function vn3Draws(v, out) {
@@ -6723,7 +6728,7 @@ gmDraws = function (W, cam, out) {
 
 /* ---------- parkour ---------- */
 const PK = { air: false, from: null, vy: 0, wj: 0, ct: 0, chain: 0 };
-const pkBonus = (g, pts, name, sub) => { g.style = (g.style || 0) + pts; PK.chain = G.t - PK.ct < 4 ? PK.chain + 1 : 1; PK.ct = G.t; const x = PK.chain > 1 ? ' · enchaînement ×' + PK.chain : ''; if (PK.chain > 1) g.style += 25 * PK.chain; toast(name, '', 1.0, '+' + pts + ' style' + (sub ? ' · ' + sub : '') + x); sfx('ok', 0.7); };
+let pkBonus = (g, pts, name, sub) => { g.style = (g.style || 0) + pts; PK.chain = G.t - PK.ct < 4 ? PK.chain + 1 : 1; PK.ct = G.t; const x = PK.chain > 1 ? ' · enchaînement ×' + PK.chain : ''; if (PK.chain > 1) g.style += 25 * PK.chain; toast(name, '', 1.0, '+' + pts + ' style' + (sub ? ' · ' + sub : '') + x); sfx('ok', 0.7); };
 /* obstacle devant : hauteur de son sommet par rapport aux pieds (null si rien) */
 function pkAhead(g, W, dist, h0) {
   const f = fwdOf(g.yaw), pr = [g.p[0] + f[0] * dist, g.p[1] + h0, g.p[2] + f[1] * dist]; let best = null;
@@ -6773,6 +6778,406 @@ gAvatarDraw = function (g, W, out) {
 };
 const _crazyTick25 = crazyTick;
 crazyTick = function (g, W, dt) { _crazyTick25(g, W, dt); umbTick(g, W, dt); };
+/* ============================ SOL 26 : discussions à choix (accepter / refuser), propositions dans la rue, bienveillance, noms de rues & panneaux ============================ */
+/* ---------- noms de rues ---------- */
+const stArt = (n) => (/^Boulevard/.test(n) ? 'le ' : /^Avenue/.test(n) ? 'l’' : 'la ') + n.replace(/^(Rue|Avenue|Boulevard)/, (m) => m.toLowerCase());
+function stAt(W, x, z) { if (!W.city) return (G.world && G.world.name) || ''; const P = W.city.P, i = Math.round(x / P), j = Math.round(z / P); return Math.abs(x - i * P) <= Math.abs(z - j * P) ? stName(W, 'ns', i) : stName(W, 'ew', j); }
+/* ---------- bienveillance ---------- */
+const KARMA_T = [[0, 'Passant'], [8, 'Bon voisin'], [20, 'Cœur d’or'], [40, 'Ange gardien'], [80, 'Légende du quartier']];
+const karmaLvl = (k) => { let l = 0; for (let i = 0; i < KARMA_T.length; i++) if (k >= KARMA_T[i][0]) l = i; return l; };
+function karmaAdd(n) {
+  const k0 = CAREER.karma || 0, k1 = Math.max(0, k0 + n); CAREER.karma = k1; saveCareer(); const l0 = karmaLvl(k0), l1 = karmaLvl(k1);
+  if (l1 > l0) { toast('💛 ' + KARMA_T[l1][1].toUpperCase(), '', 3, 'bienveillance ' + k1 + ' : les gens te sourient'); sfx('quest'); } else if (n > 0) sfx('ok', 0.5);
+}
+
+/* ---------- fenêtre de dialogue à choix : ↑ ↓ choisir · Entrée valider · Échap refuser ---------- */
+const CHC = { el: null, st: null, n: 0, ly: 0 };
+function chcEl() {
+  if (CHC.el) return CHC.el; const st = document.createElement('style');
+  st.textContent = '#chc{max-height:86vh;overflow-y:auto;position:fixed;left:50%;bottom:4%;transform:translateX(-50%);z-index:46;width:min(700px,94vw);display:none;font:15px/1.45 system-ui,sans-serif;color:#eef6ff;background:linear-gradient(180deg,rgba(10,16,32,.92),rgba(6,10,22,.95));border:1px solid rgba(140,200,255,.3);border-radius:16px;padding:14px 18px 12px;box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(6px)}#chc .ch{display:flex;align-items:center;gap:12px;margin-bottom:4px}#chc .ci{font-size:30px}#chc .cn{font-weight:700;font-size:16px}#chc .cs{opacity:.6;font-size:12px}#chc .ct{font-size:16px;margin:6px 0 10px}#chc .co{padding:8px 12px;border-radius:10px;margin:4px 0;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}#chc .co.sel{background:rgba(90,170,255,.28);border-color:rgba(130,200,255,.7)}#chc .co i{opacity:.65;font-style:normal;font-size:12px;margin-left:8px}#chc .co b{opacity:.5;margin-right:8px;font-weight:600}#chc .cf{margin-top:8px;font-size:11px;opacity:.5}';
+  document.head.appendChild(st); const d = document.createElement('div'); d.id = 'chc'; (H.hud.parentNode || document.body).appendChild(d);
+  d.addEventListener('click', (e) => { const r = e.target.closest('.co'); if (r) { CHC.st.sel = +r.dataset.i; chcPick(); } });
+  return (CHC.el = d);
+}
+function chcOpen(sp) {
+  const el = chcEl(); sp.sel = 0; CHC.st = sp; G.chc = true; chcRender(); el.style.display = 'block';
+  if (sp.say !== false && sp.text) VO.say(sp.text.replace(/<[^>]+>/g, ''), 'chc' + (CHC.n++ % 9), 0, false, true, sp.fem ? 'f' : 'm'); sfx('open', 0.6);
+}
+function chcRender() {
+  const s = CHC.st; if (!s) return; const el = CHC.el; const keep = el.scrollTop;
+  el.innerHTML = '<div class="ch"><div class="ci">' + (s.ico || '💬') + '</div><div><div class="cn">' + s.who + '</div>' + (s.sub ? '<div class="cs">' + s.sub + '</div>' : '') + '</div></div><div class="ct">' + s.text + '</div>' + s.opts.map((o, i) => '<div class="co' + (i === s.sel ? ' sel' : '') + '" data-i="' + i + '"><b>' + (i + 1) + '</b>' + o.t + (o.sub ? '<i>' + o.sub + '</i>' : '') + '</div>').join('') + '<div class="cf">↑ ↓ choisir · Entrée / A valider · chiffres : choix direct · Échap / B : refuser poliment</div>';
+  const se = el.querySelector('.sel'); if (se && se.scrollIntoView) se.scrollIntoView({ block: 'nearest' });
+}
+function chcClose() { const el = CHC.el; if (el) el.style.display = 'none'; CHC.st = null; G.chc = false; const p = CHC.partner; if (p) { p.chatT = 1.5; p.face = undefined; CHC.partner = null; } }
+function chcPick() {
+  const s = CHC.st; if (!s) return; const o = s.opts[s.sel]; if (!o) return; if (o.dis) { sfx('nope'); return; } sfx('tick'); const r = o.fn ? o.fn() : null; if (CHC.st === s) { if (r === 'keep') { chcRender(); return; } chcClose(); }
+}
+function chcInput(g) {
+  const s = CHC.st; if (!s) return false; const ly = Input.raw.ly; let mv = (keyEdge('ArrowDown') || keyEdge('KeyS') || padBtn(13) ? 1 : 0) - (keyEdge('ArrowUp') || keyEdge('KeyW') || padBtn(12) ? 1 : 0);
+  if (ly > 0.6 && CHC.ly <= 0.6) mv = 1; else if (ly < -0.6 && CHC.ly >= -0.6) mv = -1; CHC.ly = ly;
+  if (mv) { s.sel = (s.sel + mv + s.opts.length) % s.opts.length; sfx('tick', 0.6); chcRender(); }
+  for (let i = 0; i < Math.min(9, s.opts.length); i++) if (keyEdge('Digit' + (i + 1)) || keyEdge('Numpad' + (i + 1))) { s.sel = i; chcPick(); return true; }
+  if (keyEdge('Enter') || keyEdge('Space') || padBtn(0)) { chcPick(); return true; }
+  if (keyEdge('Escape') || keyEdge('Backspace') || padBtn(1)) { const c = s.onCancel; sfx('back'); if (c) c(); if (CHC.st === s) chcClose(); return true; }
+  return true;
+}
+function chcTick(g, W, dt) {
+  if (!CHC.st) { G.chc = false; return; } chcInput(g);
+  const p = CHC.partner; if (p && g.kind === 'foot') { const want = Math.atan2(-(p.x - g.p[0]), -(p.z - g.p[2])); g.yaw += wrapA(want - g.yaw) * Math.min(1, 4 * dt); p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); p.chatT = 600; }
+  g.vx *= 0.8; g.vz *= 0.8; for (const t of W.trains) t.update(dt); trafficTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); gCamera(g, W, dt);
+}
+
+/* ---------- petite discussion : sujets, réponses, complicité ---------- */
+const TALKS = [
+  { q: (n) => 'Tu as déjà remarqué que cette ville ne dort jamais ? Moi j’adore. Et toi, tu préfères le calme ou l’animation ?', o: [['Le calme, toujours.', 'Je te comprends. On se trouve un banc tranquille un jour ?', 1], ['L’animation, évidemment !', 'Ha ! Tu vas bien t’entendre avec les trams de nuit.', 1], ['Ça dépend de mon humeur.', 'Sage réponse. Moi aussi, ça change toutes les heures.', 1]] },
+  { q: () => 'Question importante : croissant ou pain au chocolat ?', o: [['Croissant, sans hésiter.', 'Le camp des puristes ! Respect.', 1], ['Pain au chocolat, évidemment.', 'Bon goût. Ne le dis pas aux croissants.', 1], ['Les deux, un de chaque.', 'Un esprit pratique. On est amis maintenant.', 2]] },
+  { q: () => 'Si tu pouvais voyager n’importe où demain, tu irais où ?', o: [['Au bord de la mer, sans rien faire.', 'Magnifique. J’emporte le parasol.', 1], ['En montagne, à pied.', 'Respirer à fond… ça fait rêver.', 1], ['Dans une autre ville, en tram.', 'Ha ! Voyager sans quitter la ville, j’adore l’idée.', 1]] },
+  { q: () => 'Tu écoutes quoi, en ce moment ? J’ai besoin d’une nouvelle musique pour la route.', o: [['Du jazz, le soir.', 'Le soir, avec un petit café… parfait.', 1], ['De l’électro pour marcher vite.', 'Ça donne envie de courir. Merci du conseil.', 1], ['Je laisse la radio de la ville décider.', 'Se laisser surprendre, c’est la meilleure playlist.', 1]] },
+  { q: () => 'Franchement, c’est quoi ton plat réconfort quand il pleut ?', o: [['Une soupe bien chaude.', 'Oh oui ! La soupe, ça répare tout.', 1], ['Des crêpes, toujours.', 'Les crêpes ! Je t’en dois une, c’est décidé.', 2], ['Un chocolat chaud et un livre.', 'Le bonheur tout simple. Tu as raison.', 1]] },
+  { q: () => 'Tu fais quoi dans la vie, quand tu ne te promènes pas ?', o: [['Un peu de tout : taxi, livraison, pilote…', 'Un aventurier ! Raconte-moi un jour.', 1], ['Je prends mon temps, je profite.', 'C’est un vrai métier, ça. Très sous-estimé.', 1], ['Je suis en pleine reconversion.', 'Courage ! Les meilleurs virages sont les inattendus.', 1]] },
+  { q: () => 'Tu as un rituel du matin ? Le mien, c’est écouter le tram passer avant de me lever.', o: [['Un café, debout à la fenêtre.', 'Ça me donne envie d’en prendre un tout de suite.', 1], ['Je marche sans but pendant dix minutes.', 'Marcher sans but : le meilleur des buts.', 1], ['Je dors jusqu’à la dernière minute.', 'Honnête ! J’aimerais avoir ton courage.', 1]] },
+  { q: () => 'Tu crois qu’on peut devenir ami(e) avec quelqu’un en cinq minutes ?', o: [['Oui, si on rit ensemble.', 'Alors on est déjà bien partis.', 2], ['Non, ça prend du temps.', 'Honnête et juste. Le temps, ça se prend… ensemble.', 1], ['Peut-être, avec un bon café.', 'Un bon café arrange tout : je note.', 1]] },
+  { q: () => 'Pour toi, le meilleur moment de la journée ? Moi, c’est l’heure où les lumières s’allument.', o: [['L’aube, quand tout est calme.', 'Peu de gens la voient. Tu fais partie des chanceux.', 1], ['Le soir, quand la ville brille.', 'Voilà. Tu comprends tout.', 1], ['Quand je ne regarde pas l’heure.', 'Très beau. Je vais voler cette phrase.', 2]] },
+  { q: () => 'Dis-moi : tu es plutôt voiture de sport, vélo ou tram ?', o: [['Voiture de sport, bien sûr !', 'Rouge, jaune ? Tu me fais rêver.', 1], ['Vélo : on voit tout.', 'Le vent dans les cheveux… et pas de bouchons.', 1], ['Tram : on lit, on rêve, on arrive.', 'Les trams, c’est de la poésie roulante.', 2]] },
+  { q: () => 'Hier j’ai vu un parapluie rouge traverser la rue tout seul ! Enfin… quelqu’un dessous. Tu y crois ?', o: [['Ha ! C’était peut-être moi.', 'Ha ! Alors on s’est déjà croisés.', 2], ['Je te crois, la ville est magique.', 'Voilà, quelqu’un qui comprend.', 1], ['Tu as trop regardé les nuages.', 'C’est possible, c’est possible…', 0]] },
+  { q: () => 'Un conseil pour garder le moral quand tout va trop vite ?', o: [['S’arrêter sur un banc cinq minutes.', 'Simple et efficace. Merci.', 1], ['Parler à des inconnus, comme maintenant.', 'Ça fait du bien, tu as raison.', 2], ['Courir sur les toits (façon parkour).', 'Haha ! Pas sûr que mes genoux suivent.', 1]] },
+];
+function smallTalk(g, W, p) {
+  const name = gPedName(p), fem = FEM.test(name); p.tk = p.tk || { used: [], n: 0 };
+  if (p.tk.n >= 5) { chcOpen({ who: name, ico: fem ? '👩' : '🧑', fem, text: 'On a bien discuté ! Il faut que j’y aille. Merci pour ce moment, c’était vraiment sympa.', opts: [{ t: '👋 À bientôt !', fn: () => { karmaAdd(1); } }] }); return 'keep'; }
+  let i; do { i = (Math.random() * TALKS.length) | 0; } while (p.tk.used.includes(i) && p.tk.used.length < TALKS.length); p.tk.used.push(i); const T = TALKS[i];
+  chcOpen({ who: name, ico: fem ? '👩' : '🧑', fem, sub: 'rapport ' + '♥'.repeat(Math.min(5, p.rap || 0)) + '♡'.repeat(Math.max(0, 5 - (p.rap || 0))), text: T.q(name), opts: T.o.map((o) => ({ t: o[0], fn: () => { p.rap = Math.min(9, (p.rap || 0) + o[2]); p.tk.n++; karmaAdd(0); chatAfter(g, W, p, o[1]); return 'keep'; } })).concat([{ t: '↩ Changer de sujet', fn: () => { chatMenu(g, W, p, false); return 'keep'; } }]) });
+  return 'keep';
+}
+/* réponse de l’interlocuteur, puis retour au menu */
+function chatAfter(g, W, p, text) {
+  const name = gPedName(p), fem = FEM.test(name), f = gFriend(p);
+  if ((p.rap || 0) >= 3 && f === 0 && !p.befr) { p.befr = true; CAREER.friends = CAREER.friends || {}; CAREER.friends[name] = 1; saveCareer(); toast('NOUVEL AMI : ' + name.toUpperCase(), '', 2.6, 'vous vous entendez bien'); sfx('quest'); }
+  chcOpen({ who: name, ico: fem ? '👩' : '🧑', fem, sub: 'rapport ' + '♥'.repeat(Math.min(5, p.rap || 0)) + '♡'.repeat(Math.max(0, 5 - (p.rap || 0))), text, opts: [{ t: '💬 Continuer à discuter', fn: () => smallTalk(g, W, p) }, { t: '↩ Autre chose', fn: () => { chatMenu(g, W, p, false); return 'keep'; } }, { t: '👋 Je te laisse', fn: () => { } }] });
+}
+function askWay(g, W, p) {
+  const name = gPedName(p), fem = FEM.test(name), poi = (g.info && g.info.poi || []).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).filter((o) => o.d > 25).sort((a, b) => a.d - b.d).slice(0, 6), st = W.city ? bmStreets(g, W).filter((s) => Math.hypot(s.x - g.p[0], s.z - g.p[2]) < 260) : [];
+  const opts = poi.slice(0, 3).map((o) => ({ t: '📍 ' + o.q.n, sub: Math.round(o.d / 10) * 10 + ' m', fn: () => { G.gps = { x: g.kind === 'foot' ? o.q.fx : o.q.x, z: g.kind === 'foot' ? o.q.fz : o.q.z, n: o.q.n }; p.rap = (p.rap || 0) + 1; chatAfter(g, W, p, o.q.n + ' ? C’est ' + gDirWord(g, o.q.fx, o.q.fz) + ', à environ ' + Math.round(o.d / 10) * 10 + ' m. ' + (st.length ? 'Tu prends ' + stArt(st[(Math.random() * st.length) | 0].n) + ' et tu ne peux pas te tromper.' : 'Bonne route !')); return 'keep'; } }));
+  opts.push({ t: '↩ Autre chose', fn: () => { chatMenu(g, W, p, false); return 'keep'; } });
+  chcOpen({ who: name, ico: fem ? '👩' : '🧑', fem, text: 'Un endroit en particulier ? Je connais bien le coin.', opts }); return 'keep';
+}
+/* invitation : café, bar, restaurant */
+function inviteTo(g, W, p, kind) {
+  const name = gPedName(p), fem = FEM.test(name), tr = gAiTraits({ id: p.id }), f = gFriend(p), rap = p.rap || 0;
+  const open = kind === 'resto' ? (typeof vnOpenNow === 'function' && vnOpenNow('resto')) : vnOpenNow(kind), pr = clamp(0.28 + 0.45 * (tr.kind - 0.5) - 0.3 * (tr.wary - 0.5) + 0.1 * rap + 0.2 * Math.min(2, f), 0.05, 0.95);
+  if (!open) { chatAfter(g, W, p, 'Il est ' + clkStr() + ' : ' + (kind === 'resto' ? 'les restaurants sont fermés à cette heure-ci (déjeuner 11 h 30 – 15 h, dîner 18 h 30 – 23 h 30).' : kind === 'bar' ? 'les bars ouvrent à 17 h.' : 'les cafés sont fermés.') + ' Une autre fois ?'); return 'keep'; }
+  if (Math.random() < pr) { chatAfter0(g, W, p, kind); return; }
+  chatAfter(g, W, p, cpick(['Merci, c’est gentil… mais je ne peux pas aujourd’hui.', 'Oh, j’aurais adoré ! Une prochaine fois, promis.', 'Je suis un peu pressé(e), désolé(e). Merci d’avoir proposé !'])); return 'keep';
+}
+function chatAfter0(g, W, p, kind) {
+  const name = gPedName(p), fem = FEM.test(name);
+  chcOpen({ who: name, ico: fem ? '👩' : '🧑', fem, text: cpick(['Avec plaisir ! Allons-y.', 'Oh oui, bonne idée ! Je te suis.', 'Super, ça me fait plaisir. Je connais l’endroit idéal.']), opts: [{ t: kind === 'resto' ? '🍽 Aller au restaurant' : kind === 'bar' ? '🍸 Aller au bar' : '☕ Aller au café', fn: () => { p.chatT = 3; if (kind === 'resto') gRestoWith(g, W, [{ name, p }], 'me'); else gSocial(g, W, p, { kind }); } }, { t: '✋ Finalement non', fn: () => { } }] });
+}
+function chatMenu(g, W, p, first) {
+  const name = gPedName(p), fem = FEM.test(name), tr = gAiTraits({ id: p.id }), f = gFriend(p), friendly = tr.kind > 0.55, wary = tr.wary > 0.62; CHC.partner = p; p.chatT = 600; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z));
+  if (!p.rap) p.rap = 0; const hi = first ? (f ? cpick(['Tiens, te revoilà ! Content(e) de te voir.', 'Hé, mon ami(e) ! Comment ça va ?']) : friendly ? cpick(['Bonjour ! Ça fait plaisir de croiser un sourire. Moi c’est ' + name + '.', 'Salut toi ! Tu te promènes ?']) : wary ? cpick(['Euh… bonjour. Je suis un peu pressé(e).', 'Oui ? Je peux vous aider ?']) : cpick(['Bonjour.', 'Salut. Je peux t’aider ?'])) + ' ' + cpick(gWeatherChat()) : cpick(['Alors, qu’est-ce qu’on fait ?', 'Je t’écoute.', 'Dis-moi tout.']);
+  const hour = CLK.h, opts = [{ t: '💬 Discuter de tout et de rien', fn: () => smallTalk(g, W, p) }, { t: '🧭 Demander mon chemin / un bon endroit', fn: () => askWay(g, W, p) }];
+  opts.push({ t: '☕ Proposer un café', sub: vnOpenNow('cafe') ? 'ouvert' : 'fermé', fn: () => inviteTo(g, W, p, 'cafe') }, { t: '🍽 Inviter au restaurant', sub: vnOpenNow('resto') ? 'ouvert · tu peux inviter 2 autres personnes' : 'fermé', fn: () => inviteTo(g, W, p, 'resto') });
+  if (hour >= 17 || hour < 4) opts.push({ t: '🍸 Proposer un verre', fn: () => inviteTo(g, W, p, 'bar') });
+  opts.push({ t: '👋 Au revoir', fn: () => { karmaAdd(1); p.chatT = 2; } });
+  chcOpen({ who: name, ico: fem ? '👩' : '🧑', fem, sub: f ? 'ami(e) · niveau ' + f : 'inconnu(e)', text: hi, opts, onCancel: () => { } });
+}
+const _gTalk = gTalk;
+gTalk = function (g, W, tg) { const p = tg.ref; if (p.kind === 'cross' && p.st !== 'wait' && p.t > 0.02 && p.t < 0.98) return _gTalk(g, W, tg); chatMenu(g, W, p, true); };
+
+/* ---------- propositions dans la rue : quelqu’un t’aborde, tu acceptes ou tu refuses ---------- */
+const PR = { t: 40, p: null, cool: 0 };
+const gqGoto = (g, title, o, reward, why) => { if (g.q || G.shift) return false; const foot = g.kind === 'foot', d = Math.hypot(o.fx - g.p[0], o.fz - g.p[2]), q = { kind: 'goto', title, steps: [{ poi: o, type: 'goto', lab: why }], limit: Math.round(d * 1.35 / (foot ? 3.6 : 9) + 40), reward, si: 0, t: 0, dw: 0, infr: 0, late: false, dist: 0, shock: 0 }; g.q = q; toast('NOUVELLE MISSION', '', 2.2, title); sfx('ding'); return true; };
+const FOODS = ['Un dîner à plusieurs, c’est toujours mieux qu’une assiette seule.', 'On allait déguster un bon plat du jour.'];
+const PROPS = [
+  { id: 'resto', w: 1.5, ok: (g) => (CLK.h >= 11.5 && CLK.h < 14.5) || (CLK.h >= 18.5 && CLK.h < 23), build: (g, W, p, n) => ({ text: 'Salut ! On est trois amis et on allait manger au restaurant. Il reste une place à notre table : tu viens avec nous ? Je t’invite !', opts: [{ t: '🍽 Avec plaisir, je viens !', fn: () => { karmaAdd(1); gRestoWith(g, W, [{ name: n, p }, { name: cpick(['Inès', 'Malik', 'Camille', 'Théo']), p: null }, { name: cpick(['Léa', 'Hugo', 'Sofia', 'Karim']), p: null }], 'them'); } }, { t: '⏳ Peut-être plus tard', fn: () => { PR.later = G.t + 120; } }, { t: '🙅 Non merci, bon appétit !', fn: () => { } }] }) },
+  { id: 'photo', w: 1, ok: () => true, build: (g, W, p, n) => ({ text: 'Pardon, vous pourriez nous prendre en photo devant ce bâtiment ? C’est pour mes parents, ils adorent les photos de ville !', opts: [{ t: '📸 Bien sûr, souriez !', fn: () => { karmaAdd(2); sfx('ok'); toast('📸 CLIC !', '', 1.2, 'ils sont ravis'); chatAfter(g, W, p, 'Merci mille fois ! Tiens, pour te remercier…'); CAREER.cash += 3; saveCareer(); return 'keep'; } }, { t: '🤳 On la prend ensemble, un selfie !', fn: () => { karmaAdd(2); p.rap = 2; chatAfter(g, W, p, 'Haha, excellente idée ! Je t’envoie la photo… enfin, je la garde dans mon cœur.'); return 'keep'; } }, { t: '⌚ Désolé, je suis pressé', fn: () => { } }] }) },
+  { id: 'way', w: 1.3, ok: (g, W) => !!W.city, build: (g, W, p, n) => { const L = bmStreets(g, W).filter((s) => Math.hypot(s.x - g.p[0], s.z - g.p[2]) > 60 && Math.hypot(s.x - g.p[0], s.z - g.p[2]) < 320), s = L.length ? cpick(L) : null; if (!s) return null; const d = Math.round(Math.hypot(s.x - g.p[0], s.z - g.p[2]) / 10) * 10; return { text: 'Excusez-moi, je cherche ' + stArt(s.n) + '. Je suis un peu perdu(e) avec toutes ces avenues. Vous savez où c’est ?', opts: [{ t: '🚶 Je t’accompagne jusque-là', sub: 'mission +25 €', fn: () => { karmaAdd(3); gqGoto(g, 'Accompagner ' + n, { n: s.n, x: s.x, z: s.z, fx: s.gx, fz: s.gz, r: 14, rf: 7 }, 25, 'Accompagne ' + n + ' jusqu’à ' + stArt(s.n)); } }, { t: '🧭 C’est ' + gDirWord(g, s.x, s.z) + ', à ' + d + ' m', fn: () => { karmaAdd(1); G.gps = { x: s.gx, z: s.gz, n: s.n }; chatAfter(g, W, p, 'Merci beaucoup ! Je note : ' + gDirWord(g, s.x, s.z) + ', environ ' + d + ' mètres.'); return 'keep'; } }, { t: '🤷 Je ne sais pas, désolé', fn: () => { } }] }; } },
+  { id: 'coffee', w: 1, ok: () => vnOpenNow('cafe'), build: (g, W, p, n) => ({ text: 'Je crois qu’on a déjà croisé le même sourire ! Un petit café, c’est moi qui offre ?', opts: [{ t: '☕ Avec plaisir', fn: () => { karmaAdd(1); gSocial(g, W, p, { kind: 'cafe' }); } }, { t: '🙂 Je t’invite plutôt, à charge de revanche', sub: '−5 €', fn: () => { if (CAREER.cash < 5) { toast('PAS ASSEZ D’ARGENT', '', 1.2); return; } CAREER.cash -= 5; saveCareer(); karmaAdd(2); p.rap = 3; gSocial(g, W, p, { kind: 'cafe' }); } }, { t: '🚫 Non merci', fn: () => { } }] }) },
+  { id: 'change', w: 1.1, ok: () => true, build: (g, W, p, n) => ({ text: 'Excusez-moi, vous auriez un peu de monnaie ? Je n’ai plus assez pour mon ticket de bus…', opts: [{ t: '🪙 Donner 2 €', fn: () => { if (CAREER.cash < 2) return; CAREER.cash -= 2; saveCareer(); karmaAdd(2); chatAfter(g, W, p, 'Merci, vraiment ! Les gens comme vous, ça réchauffe.'); return 'keep'; } }, { t: '💶 Donner 5 €', fn: () => { if (CAREER.cash < 5) return; CAREER.cash -= 5; saveCareer(); karmaAdd(4); p.rap = 3; chatAfter(g, W, p, 'C’est énorme ! Merci. Je vous rendrai ça, c’est promis.'); return 'keep'; } }, { t: '🙏 Désolé, pas aujourd’hui', fn: () => { } }] }) },
+  { id: 'bet', w: 1, ok: (g) => g.kind === 'foot', build: (g, W, p, n) => ({ text: 'Je parie 5 € que tu ne sautes pas plus de 8 mètres d’un seul bond ! Tu as 90 secondes. Tu relèves le défi ?', opts: [{ t: '🏃 Défi accepté !', sub: 'sprint + saut', fn: () => { PK.bet = { until: G.t + 90, dist: 8, who: n, win: 5 }; toast('DÉFI : SAUT DE 8 m', '', 3, 'prends ton élan (B), saute, 90 s'); sfx('ding'); } }, { t: '😅 Non, je n’ai pas les jambes', fn: () => { } }] }) },
+  { id: 'rain', w: 3, ok: () => wetNow(), build: (g, W, p, n) => ({ text: 'Il pleut des cordes ! Vous voulez partager mon parapluie jusqu’au prochain abri ? Il est assez grand pour deux.', opts: [{ t: '🌂 Merci, avec plaisir !', fn: () => { karmaAdd(2); p.rap = 2; chatAfter(g, W, p, 'Voilà, serrés comme ça on ne sera pas mouillés. Quelle belle journée, malgré tout !'); return 'keep'; } }, { t: '🌂 J’ai le mien, merci !', fn: () => { chatAfter(g, W, p, 'Oh, un parapluie rouge ! Il est magnifique, vous avez du goût.'); return 'keep'; } }] }) },
+  { id: 'petition', w: 0.8, ok: () => true, build: (g, W, p, n) => ({ text: 'Bonjour ! Nous récoltons des signatures pour garder le parc du quartier ouvert la nuit. Vous voulez signer ?', opts: [{ t: '✍ Je signe', fn: () => { karmaAdd(2); chatAfter(g, W, p, 'Merci ! Chaque signature compte. Le parc sera toujours là.'); return 'keep'; } }, { t: '💶 Je signe et je donne 2 €', fn: () => { if (CAREER.cash < 2) return; CAREER.cash -= 2; saveCareer(); karmaAdd(3); chatAfter(g, W, p, 'Vous êtes formidable ! On plantera un arbre en votre nom.'); return 'keep'; } }, { t: '🚫 Pas aujourd’hui', fn: () => { } }] }) },
+  { id: 'busker', w: 0.9, ok: () => true, build: (g, W, p, n) => ({ text: 'Je joue un morceau pour qui veut bien l’entendre. Je peux jouer ce que tu veux, enfin… ce que je sais jouer ! Une chanson ?', opts: [{ t: '🎵 Oui, une chanson pour la route', fn: () => { karmaAdd(1); Music.next(1); toast('🎵 ' + n.toUpperCase() + ' JOUE POUR TOI', '', 2.4, 'nouvelle ambiance musicale'); chatAfter(g, W, p, 'Alors voilà… écoute bien, celle-là est pour toi.'); return 'keep'; } }, { t: '🪙 Laisser 2 € dans l’étui', fn: () => { if (CAREER.cash < 2) return; CAREER.cash -= 2; saveCareer(); karmaAdd(2); sfx('cash'); } }, { t: '👏 Applaudir et passer', fn: () => { karmaAdd(1); } }] }) },
+  { id: 'dog', w: 0.9, ok: () => true, build: (g, W, p, n) => ({ text: 'Mon chien adore dire bonjour à tout le monde. Il s’appelle Biscotte. Vous voulez le caresser ?', opts: [{ t: '🐕 Caresser Biscotte', fn: () => { karmaAdd(1); g.bst = 1; p.rap = 2; toast('🐕 WOUF !', '', 1.6, 'endurance pleine'); chatAfter(g, W, p, 'Il est ravi ! Il ne fait ça qu’avec les gens bien. Bonne journée à vous deux !'); return 'keep'; } }, { t: '🙂 Un petit coucou de loin', fn: () => { } }] }) },
+  { id: 'tourist', w: 1, ok: (g) => !!(g.info && g.info.poi && g.info.poi.length > 3), build: (g, W, p, n) => { const o = pickPoi(g, 100, 360); if (!o) return null; const d = Math.round(Math.hypot(o.fx - g.p[0], o.fz - g.p[2]) / 10) * 10; return { text: 'Hello ! We are… euh, nous sommes touristes. On cherche « ' + o.n + ' ». C’est loin ? Vous pourriez nous y conduire ?', opts: [{ t: '🧭 Je vous y conduis', sub: 'mission +30 €', fn: () => { karmaAdd(3); gqGoto(g, 'Guider des touristes', o, 30, 'Conduis les touristes à ' + o.n); } }, { t: '📍 C’est ' + gDirWord(g, o.fx, o.fz) + ', à ' + d + ' m', fn: () => { karmaAdd(1); G.gps = { x: o.fx, z: o.fz, n: o.n }; chatAfter(g, W, p, 'Merci ! Thank you very much ! Vous êtes très gentil.'); return 'keep'; } }, { t: '🤷 Désolé, je ne sais pas', fn: () => { } }] }; } },
+];
+function prSpawn(g, W) {
+  const f = fwdOf(g.yaw), r = rgtOf(g.yaw); for (let k = 0; k < 8; k++) {
+    const a = (Math.random() - 0.5) * 1.5, d = 15 + Math.random() * 7, x = g.p[0] + (f[0] * Math.cos(a) + r[0] * Math.sin(a)) * d, z = g.p[2] + (f[1] * Math.cos(a) + r[1] * Math.sin(a)) * d; if (!gFree(W, x, z, 0.9) || (W.city && gOnRoad && gOnRoad(W, x, z))) continue;
+    const id = ++g_pedId * 97 + 13, p = { kind: 'prop', x, z, yaw: 0, ph: 0, id, tint: PEDTINT[(Math.random() * PEDTINT.length) | 0], st: 'come', t: 0, vx: 0, vz: 0 }; gPedName(p); PR.p = p; return true;
+  } return false;
+}
+function prTick(g, W, dt) {
+  const p = PR.p;
+  if (p) {
+    if (g.kind !== 'foot' || G.venue || G.scene || G.sit || G.pax || G.ride || G.chc || G.cbox) { if (!G.chc) PR.p = null; return; }
+    const dx = g.p[0] - p.x, dz = g.p[2] - p.z, d = Math.hypot(dx, dz); p.t += dt; p.ph += dt * 5;
+    if (p.st === 'come') { if (d > 2.3) { const s = 2.4 * dt; p.x += dx / d * s; p.z += dz / d * s; p.yaw = Math.atan2(-dx, -dz); p.vx = dx / d * 2.4; p.vz = dz / d * 2.4; } else { p.vx = p.vz = 0; p.st = 'ask'; toast('👋 QUELQU’UN T’ABORDE', '', 1.4, gPedName(p)); sfx('open'); }
+      if (p.t > 40 || d > 40) PR.p = null; }
+    if (p.st === 'ask') {
+      const ok = PROPS.filter((q) => q.ok(g, W)), tot = ok.reduce((a, q) => a + q.w, 0); let x = Math.random() * tot, q = ok[0]; for (const c of ok) { x -= c.w; if (x <= 0) { q = c; break; } }
+      const n = gPedName(p), fem = FEM.test(n), b = q && q.build(g, W, p, n); if (!b) { PR.p = null; PR.t = 30; return; }
+      p.st = 'talk'; p.chatT = 600; CHC.partner = p; chcOpen({ who: n, ico: fem ? '👩' : '🧑', fem, sub: 'quelqu’un t’aborde', text: b.text, opts: b.opts.concat(b.opts.length < 4 ? [{ t: '👋 Pas le temps, désolé', fn: () => { } }] : []), onCancel: () => { } }); PR.cool = 1; PR.t = 90 + Math.random() * 90;
+    } else if (p.st === 'talk' && !G.chc) { p.st = 'leave'; p.t = 0; }
+    if (p.st === 'leave') { const s = 2.2 * dt; p.x -= dx / (d || 1) * s; p.z -= dz / (d || 1) * s; p.yaw = Math.atan2(dx, dz); if (p.t > 6) PR.p = null; }
+    return;
+  }
+  if (g.kind !== 'foot' || G.venue || G.scene || G.sit || G.pax || G.ride || G.chc || G.cbox || G.shift && false) return; if (S.prop === 'non') return;
+  PR.t -= dt * (Math.hypot(g.vx, g.vz) > 0.5 ? 1 : 0.4); if (PR.later && G.t > PR.later) { PR.later = 0; PR.t = Math.min(PR.t, 4); }
+  if (PR.t <= 0) { PR.t = 6; if (!g.q || Math.random() < 0.4) prSpawn(g, W) && (PR.t = 60); }
+}
+const _gmDraws26 = gmDraws;
+gmDraws = function (W, cam, out) {
+  _gmDraws26(W, cam, out); const p = PR.p; if (!p || !GM.ready) return; const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), mv = Math.hypot(p.vx, p.vz) > 0.1 ? Math.abs(Math.sin(p.ph)) * 0.05 : 0;
+  out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.1 + mv, p.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: p.tint });
+};
+const _crazyTick26 = crazyTick;
+crazyTick = function (g, W, dt) { _crazyTick26(g, W, dt); prTick(g, W, dt); stTick(g, W, dt); };
+
+/* ---------- le défi de saut ---------- */
+const _pkBonus = pkBonus;
+pkBonus = function (g, pts, name, sub) { _pkBonus(g, pts, name, sub); const b = PK.bet; if (b && /^SAUT DE/.test(name)) { const d = parseFloat(name.replace(/[^0-9.]/g, '')); if (G.t > b.until) PK.bet = null; else if (d >= b.dist) { PK.bet = null; CAREER.cash += b.win; saveCareer(); karmaAdd(1); toast('🏆 DÉFI RÉUSSI', '', 2.4, b.who + ' te doit ' + b.win + ' € · +' + b.win + ' €'); sfx('quest'); } } };
+
+/* ---------- noms de rues : bandeau « Rue Victor Hugo » + panneaux aux carrefours ---------- */
+const ST = { el: null, cur: '', t: 0, lab: [], plate: null };
+function stEl() {
+  if (ST.el) return ST.el; const st = document.createElement('style');
+  st.textContent = '#stn{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:19;background:rgba(8,14,26,.72);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:4px 14px;font:600 13px/1.3 system-ui,sans-serif;color:#eaf6ff;white-space:nowrap;display:none}#stn small{opacity:.6;font-weight:400;margin-left:8px}.vn3 #stn,.vn3 .strn{display:none!important}.strn{position:fixed;z-index:12;transform:translate(-50%,-50%);font:700 11px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none;display:none;letter-spacing:.2px}';
+  document.head.appendChild(st); const d = document.createElement('div'); d.id = 'stn'; (H.hud.parentNode || document.body).appendChild(d); ST.el = d;
+  for (let i = 0; i < 4; i++) { const l = document.createElement('div'); l.className = 'strn'; document.body.appendChild(l); ST.lab.push(l); } return d;
+}
+function stTick(g, W, dt) {
+  const el = stEl(); const hide = S.hud !== 'oui' || H.hud.classList.contains('off') || G.venue || G.scene || G.ride || g.kind === 'bird';
+  if (hide) { if (el.style.display !== 'none') el.style.display = 'none'; for (const l of ST.lab) if (l.style.display !== 'none') l.style.display = 'none'; return; }
+  ST.t -= dt; if (ST.t <= 0) { ST.t = 0.4; let h; try { h = bmHere(g, W); } catch (e) { h = null; } if (h) { const t = '📍 ' + h.street + (h.near ? '<small>près de ' + h.near + '</small>' : ''); if (t !== ST.cur) { ST.cur = t; el.innerHTML = t; } el.style.display = 'block'; } }
+  /* panneaux au-dessus des carrefours proches : texte projeté à l'écran */
+  const cam = G.cam, c0 = ST.lab; if (!W.city || !cam) { for (const l of c0) l.style.display = 'none'; return; }
+  const P = W.city.P, RW = W.city.RW, cx = cam.pos[0], cz = cam.pos[2], i0 = Math.round(cx / P), j0 = Math.round(cz / P), cand = [], r = cam.basis[0], u = cam.basis[1], b = cam.basis[2], th = Math.tan(cam.fov / 2), cvs = document.querySelector('canvas'), asp = cvs ? cvs.width / cvs.height : 1.78;
+  for (let i = i0 - 2; i <= i0 + 2; i++) for (let j = j0 - 2; j <= j0 + 2; j++) { if (Math.abs(i) > W.city.N || Math.abs(j) > W.city.N) continue; const x = i * P + RW / 2 + 1.2, z = j * P + RW / 2 + 1.2, y = W.ground(x, z) + 3.4, dx = x - cx, dy = y - cam.pos[1], dz = z - cz, zc = -(dx * b[0] + dy * b[1] + dz * b[2]); if (zc < 4 || zc > 80) continue; const xc = dx * r[0] + dy * r[1] + dz * r[2], yc = dx * u[0] + dy * u[1] + dz * u[2], nx = xc / zc / (th * asp), ny = yc / zc / th; if (Math.abs(nx) > 0.95 || Math.abs(ny) > 0.9) continue; cand.push({ zc, nx, ny, i, j }); }
+  cand.sort((a, b2) => a.zc - b2.zc); const rect = cvs ? cvs.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+  for (let k = 0; k < c0.length; k++) { const c = cand[k], l = c0[k]; if (!c) { l.style.display = 'none'; continue; } const nm = stName(W, 'ns', c.i).replace(/^(Rue|Avenue|Boulevard) /, '$1 ') + '  ⟂  ' + stName(W, 'ew', c.j); l.textContent = nm; l.style.left = (rect.left + (c.nx * 0.5 + 0.5) * rect.width) + 'px'; l.style.top = (rect.top + (0.5 - c.ny * 0.5) * rect.height) + 'px'; l.style.fontSize = clamp(150 / c.zc, 8, 15).toFixed(1) + 'px'; l.style.opacity = clamp(1.4 - c.zc / 80, 0.2, 1).toFixed(2); l.style.background = 'rgba(20,70,160,.88)'; l.style.padding = '2px 6px'; l.style.borderRadius = '3px'; l.style.border = '1px solid rgba(255,255,255,.75)'; l.style.display = 'block'; }
+}
+function stPlates(W, cam, out) {
+  if (!W.city || !GM.ready) return; const P = W.city.P, RW = W.city.RW, cx = cam.pos[0], cz = cam.pos[2], i0 = Math.round(cx / P), j0 = Math.round(cz / P);
+  for (let i = i0 - 2; i <= i0 + 2; i++) for (let j = j0 - 2; j <= j0 + 2; j++) { if (Math.abs(i) > W.city.N || Math.abs(j) > W.city.N) continue; const x = i * P + RW / 2 + 1.2, z = j * P + RW / 2 + 1.2, y = W.ground(x, z); if ((x - cx) ** 2 + (z - cz) ** 2 > 14400) continue;
+    out.push({ mesh: GM.cube, model: M4.basisModel([x, y + 1.75, z], [0.07, 0, 0], [0, 3.5, 0], [0, 0, 0.07]), tint: [0.2, 0.2, 0.22], glowK: 0 });
+    out.push({ mesh: GM.cube, model: M4.basisModel([x, y + 3.35, z], [1.2, 0, 0], [0, 0.34, 0], [0, 0, 0.05]), tint: [0.05, 0.22, 0.62], glowK: 0.5 }); out.push({ mesh: GM.cube, model: M4.basisModel([x, y + 3.0, z], [0.05, 0, 0], [0, 0.34, 0], [0, 0, 1.2]), tint: [0.05, 0.22, 0.62], glowK: 0.5 }); }
+}
+const _gmDraws26b = gmDraws;
+gmDraws = function (W, cam, out) { _gmDraws26b(W, cam, out); stPlates(W, cam, out); };
+/* ============================ SOL 27 : restaurants (invités, menus, addition) + SDF (mini-jeu chill, confiance, histoires) ============================ */
+
+/* =============== RESTAURANTS =============== */
+const RS_MENUS = {
+  bistro: { ico: '🍽', drink: [['Eau plate', 0, 0], ['Jus d’orange pressé', 4, 0], ['Limonade maison', 4, 0], ['Verre de vin rouge', 6, 1], ['Bière blonde', 5, 1], ['Kir pétillant', 7, 1]], starter: [['Soupe à l’oignon gratinée', 7], ['Salade de chèvre chaud', 8], ['Terrine de campagne', 9], ['Carpaccio de bœuf', 11], ['Pas d’entrée', 0]], main: [['Steak-frites', 17], ['Poisson du jour, riz', 19], ['Pâtes fraîches au basilic', 14], ['Risotto aux champignons (végé)', 15], ['Plat du jour', 12]], dessert: [['Crème brûlée', 7], ['Tarte tatin', 7], ['Mousse au chocolat', 6], ['Café gourmand', 8], ['Pas de dessert', 0]] },
+  pizza: { ico: '🍕', drink: [['Eau gazeuse', 0, 0], ['Limonade', 4, 0], ['Coca', 4, 0], ['Verre de chianti', 6, 1], ['Birra italiana', 5, 1]], starter: [['Bruschetta', 6], ['Salade caprese', 8], ['Antipasti', 10], ['Pas d’entrée', 0]], main: [['Pizza Margherita', 11], ['Pizza Reine', 13], ['Quatre fromages', 14], ['Calzone', 14], ['Diavola piquante', 14], ['Lasagnes maison', 15]], dessert: [['Tiramisu', 7], ['Panna cotta', 6], ['Glace 2 boules', 5], ['Pas de dessert', 0]] },
+  crepe: { ico: '🥞', drink: [['Cidre brut', 5, 1], ['Cidre doux', 5, 1], ['Jus de pomme', 4, 0], ['Eau', 0, 0]], starter: [['Soupe de saison', 6], ['Salade bretonne', 8], ['Pas d’entrée', 0]], main: [['Galette complète', 10], ['Galette saumon fumé', 13], ['Galette chèvre-miel', 11], ['Galette saucisse', 11]], dessert: [['Crêpe sucre', 4], ['Crêpe Nutella', 6], ['Crêpe Suzette flambée', 9], ['Pas de dessert', 0]] },
+  sushi: { ico: '🍣', drink: [['Thé vert', 3, 0], ['Eau', 0, 0], ['Saké chaud', 6, 1], ['Bière japonaise', 5, 1]], starter: [['Soupe miso', 4], ['Edamame', 5], ['Gyozas', 7], ['Pas d’entrée', 0]], main: [['Plateau 12 pièces', 16], ['Ramen shoyu', 14], ['Poke bowl saumon', 15], ['Brochettes yakitori', 13]], dessert: [['Mochi glacé', 6], ['Thé matcha', 4], ['Pas de dessert', 0]] },
+};
+const rsMenuOf = (n) => RS_MENUS[/Pizzeria|Trattoria/.test(n) ? 'pizza' : /Crêperie/.test(n) ? 'crepe' : /Sushi/.test(n) ? 'sushi' : 'bistro'];
+const RS_AMB = ['— Tu as déjà essayé ce restaurant ? — Jamais ! — Alors tu vas adorer.', '— Il paraît que le chef cuisine depuis trente ans. — Ça se sent à l’odeur.', '— On commande à partager ? — Seulement si on partage aussi l’addition.', '— Tu as vu la vue sur la cuisine ? — On dirait un ballet.', '— Ce pain est incroyable. — Garde-m’en un bout !'];
+function rsGuestLine(v, a, text, fem) { if (a) a.rbub = 3.2; VO.say(text, 'rsg', 0.1, false, false, fem ? 'f' : 'm'); }
+
+/* ouvre un restaurant avec des invités : guests = [{name, p, sdf?}], host = 'me' (je paie) | 'them' (ils m’invitent) */
+function gRestoWith(g, W, guests, host) {
+  if (!vnOpenNow('resto')) { toast('LE RESTAURANT EST FERMÉ', '', 2.2, vnHours('resto')); return; }
+  const poi = ((g.info && g.info.poi) || []).filter((q) => RS_RE.test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2]))[0], name = poi ? poi.n : 'Restaurant Chez Marcel';
+  gVenue(g, W, { name, kind: 'resto', friend: guests[0] || null, guests, host, poi, onLeave: rsLeave });
+}
+const _gVenue27 = gVenue;
+gVenue = function (g, W, o) { _gVenue27(g, W, o); const v = G.venue; if (v && v.kind === 'resto') rsInit(g, W, v, o); };
+function rsInit(g, W, v, o) {
+  const I = v.i3, guests = (o.guests || []).map((x) => ({ name: x.name, p: x.p || null, sdf: !!x.sdf, def: x.def || null, rap: 0, act: null, fem: FEM.test(x.name), items: {} }));
+  const poi = o.poi || ((g.info && g.info.poi) || []).find((q) => q.n === o.name), addr = poi ? (1 + (Math.abs(((poi.x * 7 + poi.z * 13) | 0)) % 88)) + ', ' + stAt(G.world, poi.x, poi.z) : '';
+  v.rs = { guests, host: o.host || 'me', menu: rsMenuOf(v.name), step: -1, wait: 0.2, tab: 0, mine: 0, addr, stage: 0, started: false, pend: null, tip: 0 };
+  if (!I) return; const L = VN3_LV[0], seats = [L.pats[0], L.pats[1]], P = vn3Pop(I, 0);
+  /* guests[0] = I.fr ; les autres prennent les tabourets voisins */
+  if (guests[0]) guests[0].act = I.fr;
+  I.gs = []; for (let k = 1; k < guests.length && k <= 2; k++) { const s = seats[k - 1], fx = 0.35 + k * 0.2, tint = (guests[k].p && guests[k].p.tint) || VN3_TINTS[(Math.random() * VN3_TINTS.length) | 0]; const a = vn3Act({ x: fx, y: 0, z: -5.4, yaw: vn3Yaw(0, 1), tint: guests[k].sdf ? [0.34, 0.3, 0.26] : tint, wait: 0.5 + k * 0.5, spd: 2.6 }); a.path = [{ x: fx, z: -0.4 }, { x: fx, z: 1.6 }, { x: s[0], z: 5.4 }, { x: s[0], z: s[1] - 0.5 }, { x: s[0], z: s[1], sit: true, h: s[4], yaw: vn3Yaw(s[2], s[3]) }]; guests[k].act = a; I.gs.push(a); P.pats = P.pats.filter((q) => !(Math.abs(q.z - s[1]) < 0.05 && Math.abs(q.x - s[0]) < 0.05)); }
+  if (guests[0] && guests[0].sdf && I.fr) I.fr.tint = [0.34, 0.3, 0.26];
+  if (!guests.length && Math.random() < 0.4) v.rs.stranger = true;
+}
+const _vn3Draws27 = vn3Draws;
+vn3Draws = function (v, out) {
+  _vn3Draws27(v, out); const I = v.i3, rs = v.rs; if (!rs || I.lv !== 0) return; const tm = G.t;
+  for (const a of I.gs || []) if (!a.hide) vn3ActDraw(a, out, tm);
+  const P = vn3Pop(I, 0); const acts = rs.guests.map((x) => x.act).concat([I.me]);
+  /* assiettes posées sur le comptoir pour chaque convive */
+  if (rs.plates) for (const a of acts) { if (!a || a.pose !== 'sit') continue; const c = rs.plates; vn3Cube(out, a.x + 0.02, 1.08, 7.55, 0.14, 0.015, 0.14, [0.96, 0.96, 0.94]); if (c > 1) vn3Cube(out, a.x + 0.02, 1.11, 7.55, 0.07, 0.03, 0.07, c === 2 ? [0.85, 0.5, 0.2] : c === 3 ? [0.55, 0.28, 0.14] : [0.4, 0.2, 0.1]); }
+  for (const a of acts.concat([P.srv])) if (a && a.rbub > 0) { a.rbub -= 1 / 60; for (let i = 0; i < 3; i++) { const s = 0.06 + 0.03 * Math.max(0, Math.sin(tm * 8 - i * 1.2)); vn3Cube(out, a.x + (i - 1) * 0.15, a.y + (a.pose === 'sit' ? a.h + 1.35 : 2.15), a.z, s, s, s, [1, 1, 1], 1.4); } }
+};
+const _vn3Leave27 = vn3Leave;
+vn3Leave = function (v) {
+  _vn3Leave27(v); const I = v.i3; if (!I || !I.gs || I.mode !== 'out') return; let k = 0;
+  for (const a of I.gs) { if (a.hide) continue; a.pose = 'walk'; a.wait = 0.4 + 0.4 * k++; a.path = [{ x: a.x, z: Math.max(a.z - 0.8, 5.2) }, { x: a.x, z: 3.0 }, { x: a.x * 0.4, z: 1.4 }, { x: 0.3, z: -0.3 }, { x: 0.5, z: -6.5 }]; }
+};
+const _vnTick27 = vnTick;
+vnTick = function (g, W, dt) { const v = G.venue; if (v && v.kind === 'resto' && v.rs && v.i3) return rsTick(g, W, dt, v); return _vnTick27(g, W, dt); };
+function rsTick(g, W, dt, v) {
+  const I = v.i3, rs = v.rs; v.t += dt; vn3Step(g, W, dt); if (G.venue !== v) return; for (const a of I.gs || []) vn3ActStep(a, Math.min(dt, 0.05)); v.el.classList.add('vnhide'); I.bub = 0; const m = I.mode;
+  if (m === 'in') { if (keyEdge('Escape') || keyEdge('Backspace') || padBtn(1)) vnClose(g); else if (keyEdge('Enter') || keyEdge('Space') || padBtn(0)) { vn3Skip(v); for (const a of I.gs || []) { a.wait = 0; a.path = []; } } return; }
+  if (m === 'out') { if (CHC.st) chcClose(); if (keyEdge('Escape') || keyEdge('Enter') || keyEdge('Space') || padBtn(0) || padBtn(1)) { I.fadeDir = 1; I.end = true; } return; }
+  if (CHC.st) { chcInput(g); return; }
+  if (rs.wait > 0) { rs.wait -= dt; return; }
+  if (!rs.started) { for (const x of rs.guests) if (x.act && (x.act.path.length || x.act.wait > 0)) return; rs.started = true; rsGreet(g, W, v); return; }
+  if (rs.pend) { const f = rs.pend; rs.pend = null; f(); return; }
+  if (keyEdge('Escape') || padBtn(1)) { chcOpen({ who: v.bar.name + ', le serveur', ico: '🤵', text: 'Vous partez déjà ? Je vous prépare l’addition.', say: false, opts: [{ t: '💳 Oui, l’addition s’il vous plaît', fn: () => rsBill(g, W, v) }, { t: '🍽 Non, je reste !', fn: () => { rs.pend = () => rsNextStage(g, W, v); } }] }); }
+}
+const rsWho = (v) => v.bar.name + (FEM.test(v.bar.name) ? ', la serveuse' : ', le serveur');
+function rsGreet(g, W, v) {
+  const rs = v.rs, n = rs.guests.length + 1, soir = CLK.h >= 17, party = n > 1 ? n + ' personnes' : 'une personne';
+  const txt = (soir ? 'Bonsoir' : 'Bonjour') + ' et bienvenue à ' + v.name + ' ! Table pour ' + party + (rs.addr ? ' · ' + rs.addr : '') + '. Vous êtes installés au comptoir de la cuisine : le chef cuisine devant vous.';
+  I3bub(v, null, true);
+  const go = () => { rs.pend = () => rsNextStage(g, W, v); };
+  if (rs.stranger) { const nm = cpick(CHAT_NAMES), fem = FEM.test(nm); chcOpen({ who: rsWho(v), ico: '🤵', text: txt, opts: [{ t: '🙂 Merci, je m’installe', fn: () => { rs.pend = () => rsStranger(g, W, v, nm, fem); } }] }); } else chcOpen({ who: rsWho(v), ico: '🤵', sub: v.name, text: txt, opts: [{ t: '🙂 Merci, avec plaisir', fn: go }, { t: '🚪 Finalement, je repars', fn: () => { vnClose(g); } }], onCancel: () => { } });
+}
+function I3bub(v, who, srv) { const I = v.i3; if (srv) { vn3Pop(I, 0).srv.rbub = 3.2; } else if (who) who.rbub = 3.2; }
+/* un(e) inconnu(e) propose de partager le comptoir */
+function rsStranger(g, W, v, nm, fem) {
+  const I = v.i3, s = VN3_LV[0].pats[1], P = vn3Pop(I, 0); P.pats = P.pats.filter((q) => !(Math.abs(q.z - s[1]) < 0.05 && Math.abs(q.x - s[0]) < 0.05)); const a = vn3SeatAct(0, s, VN3_TINTS[(Math.random() * VN3_TINTS.length) | 0]); P.pats.push(a); a.rbub = 3.2;
+  const txt = 'Excuse-moi, je mange seul(e) ce soir et je déteste ça. Je m’appelle ' + nm + '. Ça te dérange si on partage le comptoir et la conversation ?';
+  chcOpen({ who: nm, ico: fem ? '👩' : '🧑', fem, sub: 'à côté de toi', text: txt, opts: [{ t: '🤝 Avec plaisir, installe-toi !', fn: () => { v.rs.guests.push({ name: nm, p: null, rap: 1, act: a, fem, items: {} }); karmaAdd(1); toast('NOUVELLE RENCONTRE', '', 1.8, nm); v.rs.pend = () => rsNextStage(g, W, v); } }, { t: '🙏 Je préfère manger tranquille', fn: () => { v.rs.pend = () => rsNextStage(g, W, v); } }], onCancel: () => { v.rs.pend = () => rsNextStage(g, W, v); } });
+}
+const RS_ST = [['drink', '🥂 Boissons', 'Pour commencer, qu’est-ce que je vous sers à boire ?'], ['starter', '🥗 Entrée', 'Très bien. Une entrée pour commencer ?'], ['main', '🍝 Plat', 'Et pour le plat, qu’est-ce qui vous ferait plaisir ?'], ['dessert', '🍰 Dessert', 'Un petit dessert pour finir en beauté ?']];
+function rsNextStage(g, W, v) {
+  const rs = v.rs; if (rs.stage >= RS_ST.length) return rsBill(g, W, v); const st = RS_ST[rs.stage], list = rs.menu[st[0]], free = rs.host === 'them';
+  const opts = list.map((it) => ({ t: it[0], sub: it[1] ? it[1] + ' €' + (it[2] ? ' · 🍷' : '') + (free ? ' · invité' : '') : (st[0] === 'drink' ? 'gratuit' : ''), fn: () => rsOrder(g, W, v, st[0], it) }));
+  opts.push({ t: '🚪 Régler et partir', fn: () => { rs.stage = 99; rsBill(g, W, v); } });
+  chcOpen({ who: rsWho(v), ico: '🤵', sub: st[1] + ' · ' + v.name, text: st[2], opts, onCancel: () => { rsOrder(g, W, v, st[0], ['—', 0, 0]); } });
+}
+function rsOrder(g, W, v, stage, it) {
+  const rs = v.rs, list = rs.menu[stage]; if (stage === 'drink' && it[2]) { g.tipsy = (g.tipsy || 0) + 30; v.drunk++; }
+  rs.mine += it[1]; rs.tab += it[1]; if (it[1]) v.orders++; saveCareer();
+  /* chaque invité choisit lui aussi */
+  const says = []; for (const x of rs.guests) { const c = x.sdf ? list.filter((q) => q[1] <= 14 && !q[2])[(Math.random() * Math.max(1, list.filter((q) => q[1] <= 14 && !q[2]).length)) | 0] || list[0] : list[(Math.random() * list.length) | 0], skip = /^Pas d/.test(c[0]); x.items[stage] = c; rs.tab += c[1]; if (!skip) says.push(x.name + ' prend ' + c[0].toLowerCase()); if (x.act) x.act.rbub = 2.4; }
+  v.lastItem = it; if (it[1] || stage === 'main') vn3Serve(v, it); sfx('coffee');
+  rs.plates = stage === 'drink' ? 0 : stage === 'starter' ? 1 : stage === 'main' ? 3 : 2; I3bub(v, null, true);
+  const wait = !it[1] && /^(—|Pas d)/.test(it[0]) ? 0.3 : 1.6; if (it[1] || !/^(—|Pas d)/.test(it[0])) toast(it[0].toUpperCase(), '', 1.6, it[1] ? (rs.host === 'them' ? 'tu es invité(e)' : '−' + it[1] + ' € sur l’addition') : 'servi'); if (says.length) { const t = says[(Math.random() * says.length) | 0]; setTimeout(() => { if (G.venue === v) toast('🍴 À TABLE', '', 1.6, t); }, 700); }
+  rs.stage++; rs.wait = wait; rs.pend = () => rsChat(g, W, v);
+}
+/* conversation entre deux plats */
+function rsChat(g, W, v) {
+  const rs = v.rs; const gs = rs.guests; if (!gs.length || rs.stage >= 5) return rsNextStage(g, W, v);
+  const x = gs[rs.stage % gs.length], fem = x.fem, nm = x.name;
+  if (x.sdf) return rsSdfChat(g, W, v, x);
+  if (rs.stage % 2 === 1 && gs.length > 1 && Math.random() < 0.6) toast('💬 À TABLE', '', 3.4, RS_AMB[(Math.random() * RS_AMB.length) | 0]);
+  const T = TALKS[(Math.random() * TALKS.length) | 0];
+  chcOpen({ who: nm, ico: fem ? '👩' : '🧑', fem, sub: 'rapport ' + '♥'.repeat(Math.min(5, x.rap)) + '♡'.repeat(Math.max(0, 5 - x.rap)), text: T.q(nm), opts: T.o.map((o) => ({ t: o[0], fn: () => { x.rap += o[2]; if (x.act) x.act.rbub = 3; if (x.p) x.p.rap = (x.p.rap || 0) + o[2]; chcOpen({ who: nm, ico: fem ? '👩' : '🧑', fem, text: o[1], opts: [{ t: '🍴 On continue le repas', fn: () => { rs.wait = 0.5; rs.pend = () => rsNextStage(g, W, v); } }] }); return 'keep'; } })).concat([{ t: '🙂 Sourire sans répondre', fn: () => { rs.pend = () => rsNextStage(g, W, v); } }]), onCancel: () => { rs.pend = () => rsNextStage(g, W, v); } });
+}
+function rsSdfChat(g, W, v, x) {
+  const rs = v.rs, d = x.def || SDFS[0], st = sdfSt(d), nm = x.name, i = Math.min(2, rs.stage - 1);
+  const L = ['Ça fait longtemps que je n’ai pas mangé assis à une vraie table, avec une nappe et un serveur. Merci… vraiment.', d.dine, 'Je n’ose pas trop dire ça, mais… ce soir, je me sens redevenir quelqu’un. Pas juste « le monsieur du coin de la rue ».'];
+  chcOpen({ who: nm, ico: '🧔', text: L[i], opts: [{ t: '🙂 Ça me fait plaisir, sincèrement', fn: () => { x.rap += 2; st.trust += 0.8; if (x.act) x.act.rbub = 3; rs.pend = () => rsNextStage(g, W, v); } }, { t: '💬 Raconte-moi un peu', fn: () => { x.rap += 1; st.trust += 0.6; chcOpen({ who: nm, ico: '🧔', text: d.ch[Math.min(st.ch, 2)], opts: [{ t: '🍴 Merci de me l’avoir confié', fn: () => { if (st.ch < 3 && st.trust >= [0, 2, 4.5][st.ch]) st.ch++; saveCareer(); rs.pend = () => rsNextStage(g, W, v); } }] }); return 'keep'; } }], onCancel: () => { rs.pend = () => rsNextStage(g, W, v); } });
+}
+function rsBill(g, W, v) {
+  const rs = v.rs, tab = rs.tab, n = rs.guests.length + 1, part = Math.ceil(tab / n), mine = rs.mine, hasSdf = rs.guests.some((x) => x.sdf);
+  const finish = (pay, why, tipAsk) => {
+    if (pay > 0) { if (CAREER.cash < pay) { pay = CAREER.cash; why += ' (tout ce que tu avais)'; } CAREER.cash -= pay; sfx('cash'); }
+    saveCareer(); toast('ADDITION RÉGLÉE', '', 2.2, pay > 0 ? '−' + pay + ' € · ' + why : why);
+    const tips = [[0, 'Pas de pourboire'], [2, 'Laisser 2 €'], [5, 'Laisser 5 € (généreux)']];
+    if (!tipAsk) return rsEnd(g, W, v);
+    chcOpen({ who: rsWho(v), ico: '🤵', text: 'Merci beaucoup ! Votre repas s’est bien passé ?', opts: tips.map((t) => ({ t: (t[0] ? '🪙 ' : '🙂 ') + t[1], fn: () => { if (t[0] && CAREER.cash >= t[0]) { CAREER.cash -= t[0]; karmaAdd(t[0] > 2 ? 2 : 1); saveCareer(); } rsEnd(g, W, v); } })), onCancel: () => rsEnd(g, W, v) });
+  };
+  const opts = [];
+  if (rs.host === 'them') { opts.push({ t: '🙏 Merci de m’inviter !', sub: 'offert · ' + tab + ' € payés par ' + (rs.guests[0] ? rs.guests[0].name : 'eux'), fn: () => { karmaAdd(1); rs.guests.forEach((x) => { x.rap += 1; }); finish(0, 'invité(e)', true); } }, { t: '💳 Je tiens à payer ma part', sub: mine + ' € (ma commande)', fn: () => { rs.guests.forEach((x) => { x.rap += 2; }); karmaAdd(2); finish(mine, 'ma part', true); } }); }
+  else {
+    opts.push({ t: '💳 Je règle pour tout le monde', sub: tab + ' €', dis: CAREER.cash < tab, fn: () => { rs.guests.forEach((x) => { x.rap += 2; }); karmaAdd(hasSdf ? 4 : 2); finish(tab, 'toute la table', true); } });
+    if (n > 1) opts.push({ t: '➗ On partage en parts égales', sub: part + ' € chacun', fn: () => { karmaAdd(0); rs.guests.forEach((x) => { x.rap += 1; }); finish(part, 'ma part', true); } });
+    opts.push({ t: '🧽 Je n’ai pas assez : je fais la vaisselle', sub: 'pas de paiement', dis: CAREER.cash >= part, fn: () => { toast('🧽 VAISSELLE !', '', 2.2, 'le chef sourit : « Ça ira pour cette fois. »'); karmaAdd(1); finish(0, 'vaisselle faite', false); } });
+  }
+  chcOpen({ who: rsWho(v), ico: '🤵', sub: 'l’addition', text: 'Voici l’addition : ' + tab + ' € en tout pour ' + n + ' personne' + (n > 1 ? 's' : '') + '.', opts, onCancel: () => { } });
+}
+function rsEnd(g, W, v) {
+  const rs = v.rs; if (CHC.st) chcClose(); CAREER.dinners = (CAREER.dinners || 0) + 1; saveCareer(); sfx('quest'); rs.done = true; vnClose(g);
+}
+function rsLeave(n, aff) {
+  const v = null, g = G.gm, rs = G.lastRs; /* non utilisé : voir wrapper ci-dessous */
+}
+const _vnClose027 = vnClose0;
+vnClose0 = function (g, silent) {
+  const v = G.venue, rs = v && v.kind === 'resto' && v.rs; if (CHC.st) chcClose();
+  _vnClose027(g, silent);
+  if (rs && rs.done && !silent) {
+    g.bst = 1; const lines = [];
+    for (const x of rs.guests) {
+      if (x.sdf) { const st = sdfSt(x.def); st.trust += 3; st.fed = (st.fed || 0) + 1; st.meals = (st.meals || 0) + 1; karmaAdd(4); saveCareer(); lines.push(x.name + ' ne t’oubliera pas'); continue; }
+      const f = (CAREER.friends || {})[x.name] || 0; if (x.rap >= 3 && !f) { CAREER.friends = CAREER.friends || {}; CAREER.friends[x.name] = 1; saveCareer(); toast('NOUVEL AMI : ' + x.name.toUpperCase(), '', 2.6, 'repas partagé · rapport ' + x.rap); sfx('quest'); }
+      else if (x.rap >= 6 && f < 3) { CAREER.friends[x.name] = f + 1; saveCareer(); lines.push(x.name + ' : amitié niveau ' + (f + 1)); }
+      if (x.p) x.p.rap = Math.max(x.p.rap || 0, x.rap);
+    }
+    const s = rs.guests.length ? 'repas avec ' + rs.guests.map((x) => x.name).join(', ') : 'repas en solitaire'; toast('🍽 BON APPÉTIT !', '', 2.8, s + (lines.length ? ' · ' + lines[0] : '')); if (rs.guests.length) karmaAdd(1);
+    setTimeout(() => sdfCheckWin(), 1400);
+  }
+};
+
+/* =============== SDF : mini-jeu calme, confiance, histoires =============== */
+const SDFS = [
+  { n: 'Marcel', tint: [0.3, 0.26, 0.22], dog: true, hello: 'Bonjour… Excusez-moi de vous déranger. Une petite pièce, ou même juste un sourire, ça m’aide à tenir.', ask: ['Une petite pièce, s’il vous plaît ?', 'Bonne journée à vous… un peu de monnaie ?'], ch: ['Je faisais des escaliers en chêne, trente ans de métier. Puis l’atelier a fermé, et le loyer… tout est allé très vite.', 'Mon chien Pirate, c’est ma seule famille. Les foyers refusent souvent les chiens, alors on reste dehors ensemble.', 'Si j’avais un coup de main pour un dossier, je pourrais reprendre un atelier. J’ai encore mes outils chez un ami.'], dine: 'Pirate attend dehors, sage comme une image. Il a l’habitude… et moi je n’ai pas l’habitude qu’on pense à moi.', win: 'Un atelier a besoin d’un menuisier et m’offre un logement au-dessus. Je reprends ma vie, grâce à toi.' },
+  { n: 'Nadine', tint: [0.38, 0.22, 0.28], fem: true, hello: 'Bonjour. Je n’aime pas demander, mais ce soir j’ai vraiment besoin d’un peu d’aide.', ask: ['Pardon… une petite aide, si vous pouvez ?', 'Quelques centimes pour manger ?'], ch: ['J’étais aide-soignante. Après mon divorce, j’ai perdu l’appartement, puis le travail à cause des horaires et du stress.', 'Le plus dur, c’est la nuit. On a peur, on dort mal. Les maraudes du soir, ça change tout : un thé chaud, un mot gentil.', 'Je voudrais retravailler dans les soins. J’ai gardé mes diplômes dans une pochette plastique… ça aide à rester debout.'], dine: 'Prendre soin des autres, c’était mon métier. Qu’on prenne soin de moi, ça me fait bizarre. Mais ça fait du bien.', win: 'Une maison de retraite m’a embauchée, avec une chambre sur place. Je soigne de nouveau, et je dors tranquille.' },
+  { n: 'Jacky', tint: [0.26, 0.28, 0.32], hello: 'Salut ! Un peu de monnaie pour un sandwich ? Je te raconte mes histoires en échange.', ask: ['Un petit coup de pouce pour manger ?', 'Salut chef, t’aurais un peu de monnaie ?'], ch: ['J’ai été cuisinier pendant vingt ans : brasseries, banquets, tout. Un burn-out, une dispute, et on se retrouve sans rien.', 'Je connais toutes les cuisines de la ville. Quand je passe devant, je sens l’odeur et je sais ce qu’ils préparent.', 'Mon rêve : tenir un petit comptoir à soupe. Pas grand-chose, juste de quoi nourrir les gens comme moi.'], dine: 'Le jus de la viande est parfait, le chef connaît son métier. Tu vois, je suis difficile, mais c’est un compliment.', win: 'Le chef de cette brasserie m’a pris en cuisine, avec une chambre de service. Je fais de nouveau la soupe !' },
+  { n: 'Fatou', tint: [0.42, 0.3, 0.2], fem: true, hello: 'Bonjour… Excusez-moi. Je suis étudiante, j’ai perdu ma bourse et je dors chez des amis. Un peu d’aide ?', ask: ['Une petite pièce pour manger, s’il vous plaît ?', 'Bonjour… un peu d’aide ?'], ch: ['Je fais des études d’art. Le loyer a doublé, la bourse a sauté, et mes amis ne peuvent plus m’héberger.', 'Je dessine les passants dans mon carnet pour oublier. Tiens, je t’ai dessiné le parapluie rouge, un jour.', 'Si je trouvais une chambre, je pourrais finir mes études. Après, je voudrais peindre des fresques dans les rues.'], dine: 'Ce serait un bon tableau : une nappe à carreaux, la lumière chaude, des gens qui rient. Je vais le dessiner.', win: 'Une résidence d’artistes m’a donné une chambre en échange d’une fresque. Je peins sur les murs de la ville !' },
+  { n: 'Dédé', tint: [0.3, 0.3, 0.24], hello: 'Salut, mon grand. Une petite pièce ? Je ne dis jamais non à un café chaud non plus.', ask: ['Une petite pièce, camarade ?', 'Un café chaud, ça ne se refuse pas…'], ch: ['J’ai conduit des camions pendant trente-cinq ans. L’Espagne, l’Italie, la mer du Nord. Puis le dos a lâché.', 'Sur la route, on rêvait d’une maison avec un jardin. J’y ai cru longtemps… puis la retraite n’a jamais suffi.', 'Les gens qui s’arrêtent pour parler, c’est comme les routiers qui klaxonnent pour dire bonjour : ça réchauffe.'], dine: 'Avant, je mangeais sur les aires d’autoroute. Une vraie table, avec des gens… j’avais oublié ce que c’était.', win: 'Mon ancien patron m’a trouvé un petit studio et un poste de dispatcher au sol. Je suis sorti de la route… pour de bon.' },
+  { n: 'Rosa', tint: [0.4, 0.24, 0.3], fem: true, hello: 'Bonjour, madame, monsieur… Un peu d’argent pour un repas chaud ?', ask: ['Un petit quelque chose pour manger, s’il vous plaît ?', 'Bonjour… un peu de monnaie ?'], ch: ['Je cousais pour les maisons de couture. Puis la boutique a fermé et ma sœur est partie vivre loin.', 'Je répare encore les manteaux des autres SDF avec du fil de fortune. Personne ne me demande rien, c’est bien.', 'Une machine à coudre, c’est tout ce qu’il me faut. Avec ça, je peux gagner ma vie et un toit.'], dine: 'On dirait que cette nappe a été cousue par quelqu’un d’honnête. La finition, ça se voit toujours.', win: 'Une retoucherie m’a embauchée et me loge au-dessus de l’atelier. Je recouds la ville, point par point.' },
+];
+const sdfSt = (d) => { CAREER.sdf = CAREER.sdf || {}; return CAREER.sdf[d.n] || (CAREER.sdf[d.n] = { trust: 0, ch: 0, fed: 0, given: 0, vis: 0, help: false, gone: false }); };
+function sdfSeed(g, W) {
+  if (W.sdf24) return; W.sdf24 = true; W.talkers = W.talkers || []; CAREER.sdf = CAREER.sdf || {}; const pool = SDFS.filter((s) => !(CAREER.sdf[s.n] && CAREER.sdf[s.n].gone)); if (!pool.length) return;
+  const rnd = rng(7700 + (((g.p[0] | 0) * 31 + (g.p[2] | 0)) & 0xffff)), spots = [];
+  if (W.city) { const P = W.city.P, RW = W.city.RW, i0 = Math.round(g.p[0] / P), j0 = Math.round(g.p[2] / P);
+    for (let di = -3; di <= 3; di++) for (let dj = -3; dj <= 3; dj++) { const sx = rnd() < 0.5 ? 1 : -1, sz = rnd() < 0.5 ? 1 : -1; for (const off of [3.4, 4.6, 5.8]) { const x = (i0 + di) * P + sx * (RW / 2 + off), z = (j0 + dj) * P + sz * (RW / 2 + off); if (Math.hypot(x - g.p[0], z - g.p[2]) < 22) continue; if (W.city.N !== undefined && (Math.abs(i0 + di) > W.city.N || Math.abs(j0 + dj) > W.city.N)) continue; if (!gFree(W, x, z, 1.0) || (gOnRoad && gOnRoad(W, x, z))) continue; spots.push({ x, z, yaw: Math.atan2(sx, sz) }); break; } } }
+  else for (const q of (g.info && g.info.poi) || []) { const a = rnd() * TAU, r = 3.6 + rnd() * 1.8, x = q.fx + Math.cos(a) * r, z = q.fz + Math.sin(a) * r; if (Math.hypot(x - g.p[0], z - g.p[2]) < 18 || !gFree(W, x, z, 1.0)) continue; spots.push({ x, z, yaw: a + Math.PI }); }
+  for (let i = spots.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [spots[i], spots[j]] = [spots[j], spots[i]]; }
+  const n = Math.min(pool.length, W.city ? 4 : 3, spots.length);
+  for (let k = 0; k < n; k++) {
+    const d = pool[k], s = spots[k], box = { type: 'box', c: [s.x, W.ground(s.x, s.z) + 0.5, s.z], h: [0.45, 0.5, 0.45], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], v: [0, 0, 0], ped: null };
+    const p = { kind: 'sdf', fixed: true, def: d, name: d.n, x: s.x, z: s.z, hx: s.x, hz: s.z, vx: 0, vz: 0, yaw: s.yaw, ph: rnd() * 6, st: 'sit', dn: 0, tint: d.tint, box, w: 0, sp: 0, chatT: 0, ask: 0 }; box.ped = p; W.moving.push(box); W.talkers.push(p); sdfSt(d).vis = sdfSt(d).vis || 0;
+  }
+}
+function sdfDraw(W, p, out) {
+  const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), x = p.x, z = p.z, br = Math.sin(G.t * 1.3 + p.ph) * 0.012;
+  out.push({ mesh: GM.cube, model: M4.basisModel([x, gy + 0.03, z], [r[0] * 0.55, 0, r[1] * 0.55], [0, 0.04, 0], [-f[0] * 0.95, 0, -f[1] * 0.95]), tint: [0.2, 0.22, 0.3] }); /* couverture */
+  out.push({ mesh: GM.ped, model: M4.basisModel([x - f[0] * 0.05, gy + 0.05 + br, z - f[1] * 0.05], [r[0], 0, r[1]], [0, 0.62, 0], [-f[0] * 0.9, 0, -f[1] * 0.9]), tint: p.tint });
+  out.push({ mesh: GM.cube, model: M4.basisModel([x + f[0] * 0.6 + r[0] * 0.05, gy + 0.2, z + f[1] * 0.6 + r[1] * 0.05], [r[0] * 0.36, 0, r[1] * 0.36], [0, 0.2, 0], [-f[0] * 0.015, 0, -f[1] * 0.015]), tint: [0.78, 0.66, 0.46] }); /* pancarte en carton */
+  out.push({ mesh: GM.cube, model: M4.basisModel([x + f[0] * 0.72 + r[0] * 0.5, gy + 0.05, z + f[1] * 0.72 + r[1] * 0.5], [r[0] * 0.07, 0, r[1] * 0.07], [0, 0.05, 0], [-f[0] * 0.07, 0, -f[1] * 0.07]), tint: [0.9, 0.85, 0.2], glowK: 0.1 }); /* gobelet */
+  if (p.def.dog) { const dx = x - r[0] * 0.75, dz = z - r[1] * 0.75; out.push({ mesh: GM.cube, model: M4.basisModel([dx, gy + 0.2, dz], [r[0] * 0.18, 0, r[1] * 0.18], [0, 0.17, 0], [-f[0] * 0.38, 0, -f[1] * 0.38]), tint: [0.55, 0.38, 0.2] }); out.push({ mesh: GM.cube, model: M4.basisModel([dx + f[0] * 0.3, gy + 0.3, dz + f[1] * 0.3], [r[0] * 0.14, 0, r[1] * 0.14], [0, 0.13, 0], [-f[0] * 0.14, 0, -f[1] * 0.14]), tint: [0.5, 0.34, 0.18] }); }
+}
+function sdfCold() { return wetNow() || CLK.h < 7 || CLK.h >= 21 || (WX && WX.kind === 'neige'); }
+function sdfTick(g, W, dt) {
+  if (!W.sdf24) { sdfSeed(g, W); return; } if (G.venue || G.scene || G.chc) return; const slow = g.kind === 'foot' || Math.hypot(g.vx || 0, g.vz || 0) < 6;
+  for (const p of W.talkers || []) { if (!p.def || p.gone) continue; const d = Math.hypot(p.x - g.p[0], p.z - g.p[2]); if (d < 4 && slow && G.t > p.ask) { p.ask = G.t + 55; const st = sdfSt(p.def); toast('🙏 ' + p.def.n.toUpperCase(), '', 3, '« ' + (st.trust > 3 ? 'Ah, te revoilà ! ' : '') + cpick(p.def.ask) + '»  ·  T pour parler'); VO.say(cpick(p.def.ask), 'sdf' + p.def.n, 20, false, false, p.def.fem ? 'f' : 'm'); } }
+}
+function sdfCheckWin() {
+  const g = G.gm, W = G.world; if (!W || !W.talkers || G.venue || G.chc) return; for (const p of W.talkers) { if (!p.def || p.gone) continue; const st = sdfSt(p.def); if (st.trust >= 7 && st.ch >= 3 && st.help && !st.gone) { if (Math.hypot(p.x - g.p[0], p.z - g.p[2]) < 6) { sdfWin(g, W, p); return; } } }
+}
+function sdfWin(g, W, p) {
+  const d = p.def, st = sdfSt(d); CHC.partner = p; p.chatT = 600;
+  chcOpen({ who: d.n, ico: '🌟', fem: d.fem, sub: 'quelqu’un a changé de vie', text: 'Je ne pensais pas te revoir si vite… j’ai une grande nouvelle. ' + d.win + ' Sans toi, sans le 115 et sans ces repas, je ne sais pas où je serais.', opts: [{ t: '💛 Je suis tellement heureux/se pour toi', fn: () => { st.gone = true; p.gone = true; CAREER.sdfHelped = (CAREER.sdfHelped || 0) + 1; CAREER.cash += 25; saveCareer(); karmaAdd(10); toast('💛 ' + d.n.toUpperCase() + ' A RETROUVÉ UN TOIT', '', 4, 'il/elle te laisse 25 € « pour le prochain café »'); sfx('quest'); const k = W.talkers.indexOf(p); if (k >= 0) W.talkers.splice(k, 1); const bx = W.moving.indexOf(p.box); if (bx >= 0) W.moving.splice(bx, 1); } }] });
+}
+const sdfLine = (a) => a[(Math.random() * a.length) | 0];
+function sdfTalk(g, W, p) {
+  const d = p.def, st = sdfSt(d), fem = !!d.fem; CHC.partner = p; p.chatT = 600; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); st.vis++;
+  if (st.trust >= 7 && st.ch >= 3 && st.help && !st.gone) return sdfWin(g, W, p);
+  const hi = st.vis <= 1 ? d.hello : sdfLine(st.trust > 4 ? ['Ça fait plaisir de te voir, vraiment.', 'Ah, mon ami(e) ! Comment vas-tu ?', 'Tu es là, tant mieux : j’avais envie de parler.'] : st.trust > 1.5 ? ['Bonjour ! Tu t’arrêtes, c’est gentil.', 'Salut, content(e) de te revoir.'] : ['Bonjour…', 'Oui ? Je peux vous aider ?']);
+  const cold = sdfCold() ? (wetNow() ? ' Avec cette pluie, on est trempé jusqu’aux os…' : CLK.h < 7 || CLK.h >= 21 ? ' La nuit est froide…' : ' Il neige, on gèle.') : '';
+  const back = () => { sdfTalk(g, W, p); return 'keep'; }, rsp = (txt, tr, ka, fn) => { st.trust += tr; if (ka) karmaAdd(ka); saveCareer(); chcOpen({ who: d.n, ico: fem ? '👩' : '🧔', fem, sub: 'confiance ' + '♥'.repeat(Math.min(5, Math.floor(st.trust / 1.4))) + '♡'.repeat(Math.max(0, 5 - Math.floor(st.trust / 1.4))), text: txt, opts: [{ t: '💬 Continuer à parler', fn: back }, { t: '👋 Je te laisse', fn: () => { p.chatT = 2; sdfCheckWin(); } }] }); if (fn) fn(); return 'keep'; };
+  const today = CLK.day, opts = [];
+  opts.push({ t: '🪙 Donner 1 €', dis: CAREER.cash < 1, fn: () => { CAREER.cash -= 1; st.given++; sfx('cash'); return rsp(sdfLine(['Merci, madame, monsieur. Que Dieu vous garde.', 'Merci, ça compte, même une petite pièce.']), 0.4, 1); } });
+  opts.push({ t: '💶 Donner 5 €', dis: CAREER.cash < 5, fn: () => { CAREER.cash -= 5; st.given += 5; sfx('cash'); return rsp(sdfLine(['Oh… c’est énorme ! Merci, vraiment.', 'Avec ça, je mange chaud deux jours. Merci du fond du cœur.']), 1.2, 3); } });
+  opts.push({ t: '🥪 Offrir un sandwich', sub: '4 €', dis: CAREER.cash < 4, fn: () => { if (st.fedDay === today) return rsp('Merci, mais j’ai déjà mangé tout à l’heure. Garde-le pour un autre jour, d’accord ?', 0.2, 0); CAREER.cash -= 4; st.fedDay = today; st.fed++; sfx('coffee'); return rsp(sdfLine(['Il mange lentement, comme pour faire durer. « Ça faisait longtemps. Merci. »', 'Un vrai sandwich, avec du beurre ! Tu es gentil(le).']), 1.6, 3); } });
+  opts.push({ t: '☕ Offrir un café chaud', sub: '2 €', dis: CAREER.cash < 2, fn: () => { CAREER.cash -= 2; sfx('coffee'); return rsp(sdfCold() ? 'Il serre le gobelet à deux mains. « Ça fait un bien fou, par ce temps. »' : sdfLine(['Un café, c’est un vrai luxe. Merci.', 'Il sourit : « Noir, sans sucre : ma façon de commencer la journée. »']), sdfCold() ? 1.3 : 0.8, sdfCold() ? 2 : 1); } });
+  if (wetNow()) opts.push({ t: '🌂 Lui prêter mon parapluie', fn: () => rsp('Il se met à l’abri et te regarde, ému. « Personne n’avait fait ça depuis longtemps. Rends-le-moi quand tu veux : je le garderai bien. »', 1.8, 3) });
+  opts.push({ t: '💬 Prendre le temps de discuter', sub: 'histoire ' + Math.min(3, st.ch) + '/3', fn: () => { const need = [0, 2, 4.5], i = Math.min(2, st.ch); if (st.ch >= 3) return rsp(sdfLine(['On a tout dit, tu sais plus de moi que beaucoup de gens. Merci de ne pas m’avoir oublié.', 'Parle-moi de toi, maintenant : quelle est ta journée ?']), 0.4, 1); if (st.trust < need[i]) return rsp(sdfLine(['Merci de t’arrêter. Ça fait du bien de parler à quelqu’un. Reviens me voir, je te raconterai plus.', 'Je ne parle pas souvent de moi… mais prends le temps. J’aime ça.']), 0.4, 1); const txt = d.ch[i]; st.ch++; return rsp(txt, 0.8, 2); } });
+  if (st.trust >= 2) opts.push({ t: '📞 Parler du 115 / d’un accueil de jour', sub: st.help ? 'déjà évoqué' : 'confiance requise', fn: () => { if (st.help) return rsp('Oui, j’ai gardé le numéro. Je n’ai pas oublié ce que tu m’as dit.', 0.2, 0); if (st.trust >= 4) { st.help = true; return rsp('Le 115… oui, tu as raison. Je vais appeler ce soir, ils ont peut-être une place. Merci de ne pas me juger.', 1.4, 4); } return rsp('Les foyers… j’y ai eu des mauvaises expériences. Mais je vais y penser. Merci d’y penser pour moi.', 0.6, 1); } });
+  if (st.trust >= 3 && (vnOpenNow('resto'))) opts.push({ t: '🍽 L’inviter à manger au restaurant', sub: 'ouvert · je paie', fn: () => { p.chatT = 3; gRestoWith(g, W, [{ name: d.n, p, sdf: true, def: d }], 'me'); } });
+  else if (st.trust >= 3) opts.push({ t: '🍽 L’inviter à manger au restaurant', sub: 'fermé · ' + vnHours('resto'), dis: true, fn: () => { } });
+  opts.push({ t: '🙏 Désolé, pas aujourd’hui', fn: () => { p.chatT = 2; return rsp(sdfLine(['Aucun souci. Bonne journée à toi.', 'Ce n’est pas grave. Merci de m’avoir répondu poliment.']), 0.1, 0); } });
+  chcOpen({ who: d.n, ico: fem ? '👩' : '🧔', fem, sub: 'sans domicile · confiance ' + '♥'.repeat(Math.min(5, Math.floor(st.trust / 1.4))) + '♡'.repeat(Math.max(0, 5 - Math.floor(st.trust / 1.4))), text: hi + cold, opts, onCancel: () => { p.chatT = 2; sdfCheckWin(); } });
+}
+const _gTalk27 = gTalk;
+gTalk = function (g, W, tg) { const p = tg.ref; if (p && p.def && p.kind === 'sdf') return sdfTalk(g, W, p); return _gTalk27(g, W, tg); };
+const _crazyTick27 = crazyTick;
+crazyTick = function (g, W, dt) { _crazyTick27(g, W, dt); sdfTick(g, W, dt); };
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
