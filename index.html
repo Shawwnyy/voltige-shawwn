@@ -2020,7 +2020,7 @@ function mapVille(R, ctx) {
   }
   W.city = { P, RW, N }; W.sig = (i, j, ax) => sigAt(i, j, ax, G.t)[0]; W.sigInfo = (i, j, ax) => sigAt(i, j, ax, G.t);
   const spots = [[0, -3, 'n'], [-3, -2, 'e'], [2, -1, 'w'], [-1, 0, 's'], [1, 1, 'n'], [-2, 1, 'e'], [0, 2, 'w'], [-3, 2, 's'], [2, 2, 'n'], [1, -2, 's'], [-1, -3, 'e'], [2, -3, 'w'], [-2, -1, 'n'], [0, -1, 'e'], [1, 0, 'w'], [-1, 2, 's']];
-  const names = ['Gare centrale', 'Hôtel de ville', 'Banque nationale', 'Musée d’art moderne', 'Cinéma Odéon', 'Boulangerie Dupont', 'Bar à cocktails', 'Hôpital Saint-Louis', 'Université', 'Pub O’Malley', 'Théâtre des Arts', 'Restaurant Chez Marcel', 'Commissariat', 'Hôtel Excelsior', 'Bar Le Zinc', 'Café de la Place'];
+  const names = ['Gare centrale', 'Hôtel de ville', 'Banque nationale', 'Musée d’art moderne', 'Cinéma Odéon', 'Boulangerie Dupont', 'Bar à cocktails', 'Hôpital Saint-Louis', 'Université', 'Pub O’Malley', 'Aéroport Charles-de-Gaulle', 'Restaurant Chez Marcel', 'Commissariat', 'Hôtel Excelsior', 'Bar Le Zinc', 'Café de la Place'];
   W.gm = { lights: true, spawn: { foot: { x: 14.6, z: 36, yaw: 0 }, veh: { x: 7.8, z: 44, yaw: 0 } }, limit: () => 50,
     poi: spots.map(([bi, bj, sd], k) => { const cx = (bi + 0.5) * P, cz = (bj + 0.5) * P; let x, z, fx, fz; if (sd === 'n') { x = fx = cx; z = bj * P + 9; fz = bj * P + 14.6; } else if (sd === 's') { x = fx = cx; z = (bj + 1) * P - 9; fz = (bj + 1) * P - 14.6; } else if (sd === 'w') { z = fz = cz; x = bi * P + 9; fx = bi * P + 14.6; } else { z = fz = cz; x = (bi + 1) * P - 9; fx = (bi + 1) * P - 14.6; } return { n: names[k], x, z, fx, fz, r: 9, rf: 3.2, sd }; }),
     side: (x, z, vx, vz) => { const i = Math.round(x / P), j = Math.round(z / P), ox = x - i * P, oz = z - j * P, inX = Math.abs(ox) < RW / 2, inZ = Math.abs(oz) < RW / 2; if (inX && inZ) return null; if (inX) return vz < -3 ? ox < -1.5 : vz > 3 ? ox > 1.5 : null; if (inZ) return vx > 3 ? oz < -1.5 : vx < -3 ? oz > 1.5 : null; return null; },
@@ -2361,7 +2361,7 @@ function zebraSet(b, cx, cz) {
     }
   }
 }
-const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Restaurant Chez Marcel', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Piscine municipale', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Pizzeria Napoli'];
+const MG_NAMES = ['Boulangerie Dupont', 'Pharmacie du Centre', 'Musée d’art moderne', 'Cinéma Odéon', 'Hôpital Saint-Louis', 'Bureau de poste', 'Commissariat', 'Hôtel Excelsior', 'Centre commercial', 'Bibliothèque', 'Théâtre des Arts', 'Banque nationale', 'Université', 'Stade municipal', 'Hôtel de ville', 'Gare routière', 'Café de la Place', 'Bar Le Zinc', 'Bar à cocktails', 'Pub O’Malley', 'Restaurant Chez Marcel', 'Bar de la Marine', 'Bar Le Chat Noir', 'Café des Arts', 'Café du Commerce', 'Bar à vins', 'Karaoké Bar', 'Marché couvert', 'Aéroport Charles-de-Gaulle', 'Librairie Moderne', 'Opéra', 'Tour Panorama', 'Galerie d’art', 'Pizzeria Napoli'];
 const MG_STN = ['Châtelet-Nord', 'République', 'Bastille', 'Nation', 'Opéra', 'Montparnasse', 'Belleville', 'Gare de l’Est', 'Saint-Michel', 'Concorde', 'Pigalle', 'Odéon', 'Voltaire', 'Jaurès', 'Stalingrad', 'Bercy', 'Madeleine', 'Trocadéro', 'Cité', 'Ménilmontant', 'Alésia', 'Convention', 'Étoile', 'Louvre'];
 const MG_LINE = [[0.95, 0.75, 0.1], [0.15, 0.4, 0.85], [0.55, 0.7, 0.2], [0.8, 0.2, 0.25], [0.55, 0.3, 0.7], [0.1, 0.65, 0.6], [0.9, 0.5, 0.15], [0.45, 0.45, 0.5], [0.85, 0.4, 0.65]];
 /* station de métro à l'intersection (i,j) : 1 intersection sur 7, déterministe */
@@ -4608,7 +4608,7 @@ function gInteract(g, W, c, dt) {
   if (g.kind === 'foot') {
     if (W.parked) for (let i = W.parked.length - 1; i >= 0; i--) { const p = W.parked[i]; if (p.tmp && gOnLane(W, p.x, p.z) && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 60) gParkRemove(W, p); }
     const tg = gFindTarget(g, W), ms = W.mg ? mgStationNear(W, g.p[0], g.p[2]) : null;
-    const vq = gVenueNear(g, W); if (vq && (!tg || tg.d > 3) && !(ms && Math.hypot(ms.x - g.p[0], ms.z - g.p[2]) < 6)) { gHint(vnOpenNow(vnKindOf(vq.n)) ? '<b>T</b> / <b>X</b> : entrer — <b>' + vq.n + '</b> <span class="dim">(monter, descendre, commander, discuter)</span>' : '<span class="warn">' + vq.n + ' — fermé</span> <span class="dim">(' + vnHours(vnKindOf(vq.n)) + ')</span>'); if (c.use) { const kd = vnKindOf(vq.n); if (!vnOpenNow(kd)) { toast('FERMÉ', '', 1.6, vq.n + ' · ' + vnHours(kd)); sfx('nope'); } else gVenue(g, W, { name: vq.n, kind: kd }); } return; }
+    const vq = gVenueNear(g, W); if (vq && (!tg || tg.d > 3) && !(ms && Math.hypot(ms.x - g.p[0], ms.z - g.p[2]) < 6)) { gHint(vnOpenNow(vnKindOf(vq.n)) ? '<b>T</b> / <b>X</b> : entrer — <b>' + vq.n + '</b> <span class="dim">' + (vnKindOf(vq.n) === 'voy' ? '(billets, contrôles, voyager)' : vnKindOf(vq.n) === 'resto' ? '(table, menu, invités)' : '(monter, descendre, commander, discuter)') + '</span>' : '<span class="warn">' + vq.n + ' — fermé</span> <span class="dim">(' + vnHours(vnKindOf(vq.n)) + ')</span>'); if (c.use) { const kd = vnKindOf(vq.n); if (!vnOpenNow(kd)) { toast('FERMÉ', '', 1.6, vq.n + ' · ' + vnHours(kd)); sfx('nope'); } else gVenue(g, W, { name: vq.n, kind: kd }); } return; }
     if (ms && (!tg || tg.d > 3)) { gHint('<b>T</b> / <b>X</b> : prendre le métro — <b>' + ms.name + '</b> <span class="dim">(ligne ' + ms.line + ' · 2 €)</span>'); if (c.use) mgMetroOpen(g, W, ms); return; }
     const bn = benchNear(g, W, 2.4); if (bn && (!tg || tg.d > 3 || (tg.vk === 'tram' && tg.speed > 0.8))) { gHint('<b>T</b> / <b>X</b> : s’asseoir sur le banc' + (bn.st ? ' <span class="dim">(attendre le tram)</span>' : '')); if (c.use) benchStart(g, W, bn); return; }
     if (!tg) { gHint(''); if (c.use) { toast('RIEN À PORTÉE', '', 0.9, 'approche-toi d’un véhicule, vélo, trottinette ou train'); sfx('tick'); } return; }
@@ -5333,7 +5333,7 @@ const VN_FL = [
   { lv: 2, n: 'Rooftop', ico: '🌆', amb: 'Toit-terrasse : la ville s’étend à tes pieds, les trams brillent entre les avenues.', menu: [['Spritz', 8, 1], ['Mojito', 9, 1], ['Limonade', 4, 0]] },
 ];
 const RS_RE = /Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie|Brasserie/;
-const VN_RE = /Caf|^Bar |Pub|Brasserie|Karaok|Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie/;
+const VN_RE = /Caf|^Bar |Pub|Brasserie|Karaok|Restaurant|Pizzeria|Bistro|Trattoria|Sushi|Crêperie|Aéroport|Terminal|^Gare/;
 const VN_STY = {
   jazz: { va: '#ffb347', bg: 'radial-gradient(ellipse at 50% 30%,#3a1d0a 0%,#0d0603 80%)', lab: '♪ Jazz — contrebasse, piano et murmures' },
   pub: { va: '#62d96e', bg: 'radial-gradient(ellipse at 50% 30%,#12341a 0%,#050d07 80%)', lab: '♪ Folk-rock de pub, chopes qui s’entrechoquent' },
@@ -5348,7 +5348,7 @@ function gVenueNear(g, W) {
   for (const q of ((g.info && g.info.poi) || [])) { if (!VN_RE.test(q.n)) continue; const d = Math.hypot(q.fx - g.p[0], q.fz - g.p[2]); if (d < Math.max(7, (q.rf || 3.4) + 4) && d < bd) { bd = d; best = q; } }
   return best;
 }
-const vnKindOf = (n) => (RS_RE.test(n) ? 'resto' : /^Bar |Pub|Karaok/.test(n) ? 'bar' : 'cafe');
+const vnKindOf = (n) => (RS_RE.test(n) ? 'resto' : /Aéroport|Terminal|^Gare/.test(n) ? 'voy' : /^Bar |Pub|Karaok/.test(n) ? 'bar' : 'cafe');
 function gVenueFor(g, kind) { const L = ((g.info && g.info.poi) || []).filter((q) => vnKindOf(q.n) === kind && VN_RE.test(q.n)).sort((a, b) => Math.hypot(a.x - g.p[0], a.z - g.p[2]) - Math.hypot(b.x - g.p[0], b.z - g.p[2])); return L[0] ? L[0].n : (kind === 'bar' ? 'Le bar du coin' : kind === 'resto' ? 'Restaurant Chez Marcel' : 'Le café du coin'); }
 function vnEl() { let el = document.getElementById('venue'); if (el) return el; el = document.createElement('div'); el.id = 'venue'; (H.hud.parentNode || document.body).appendChild(el); return el; }
 /* ---------- ambiance sonore synthétisée : murmure + musique générative selon le style ---------- */
@@ -5502,14 +5502,14 @@ function clkLight0() {
   for (const k in A) o[k] = k === 'name' ? (t < 0.5 ? A.name : B.name) : clkLerp(A[k], B[k], t); o.sunDir = V.norm(o.sunDir); return o;
 }
 /* ouvert ? café 6 h → 23 h 30, bar 17 h → 4 h */
-function vnOpenNow(kind) { const h = CLK.h; if (kind === 'resto') return (h >= 11.5 && h < 15) || (h >= 18.5 && h < 23.5); return kind === 'bar' ? (h >= 17 || h < 4) : (h >= 6 && h < 23.5); }
-const vnHours = (kind) => (kind === 'resto' ? 'déjeuner 11 h 30 – 15 h · dîner 18 h 30 – 23 h 30' : kind === 'bar' ? 'ouvert de 17 h à 4 h' : 'ouvert de 6 h à 23 h 30');
+function vnOpenNow(kind) { const h = CLK.h; if (kind === 'resto') return (h >= 11.5 && h < 15) || (h >= 18.5 && h < 23.5); if (kind === 'voy') return h >= 5; return kind === 'bar' ? (h >= 17 || h < 4) : (h >= 6 && h < 23.5); }
+const vnHours = (kind) => (kind === 'voy' ? 'ouvert de 5 h à minuit' : kind === 'resto' ? 'déjeuner 11 h 30 – 15 h · dîner 18 h 30 – 23 h 30' : kind === 'bar' ? 'ouvert de 17 h à 4 h' : 'ouvert de 6 h à 23 h 30');
 /* enseignes lumineuses des cafés et bars (éteintes quand c'est fermé) */
 function vnDraws(W, cam, out) {
   const L = W.gm && W.gm.poi; if (!L) return; if (!GM.ready) gmInit();
   for (const q of L) {
     if (!VN_RE.test(q.n)) continue; if (Math.hypot(q.fx - cam.pos[0], q.fz - cam.pos[2]) > 230) continue;
-    const bar = /^Bar |Pub|Karaok/.test(q.n), rs = RS_RE.test(q.n), open = vnOpenNow(rs ? 'resto' : bar ? 'bar' : 'cafe'), tint = rs ? [1, 0.25, 0.22] : bar ? [1, 0.18, 0.62] : [1, 0.62, 0.2], sd = q.sd || 'n', ns = sd === 'n' || sd === 's', dir = sd === 'n' || sd === 'w' ? -1 : 1, gl = open ? 3.4 : 0.15;
+    const bar = /^Bar |Pub|Karaok/.test(q.n), rs = RS_RE.test(q.n), vy = /Aéroport|Terminal|^Gare/.test(q.n), open = vnOpenNow(vy ? 'voy' : rs ? 'resto' : bar ? 'bar' : 'cafe'), tint = vy ? [0.35, 0.72, 1] : rs ? [1, 0.25, 0.22] : bar ? [1, 0.18, 0.62] : [1, 0.62, 0.2], sd = q.sd || 'n', ns = sd === 'n' || sd === 's', dir = sd === 'n' || sd === 'w' ? -1 : 1, gl = open ? 3.4 : 0.15;
     const x = ns ? q.fx : q.fx + dir * 0.9, z = ns ? q.fz + dir * 0.9 : q.fz, y = 3.7;
     out.push({ mesh: GM.cube, model: M4.basisModel([x, y, z], [ns ? 0.09 : 1.3, 0, 0], [0, 0.7, 0], [0, 0, ns ? 1.3 : 0.09]), tint: open ? tint : [0.25, 0.22, 0.22], glowK: gl });
     out.push({ mesh: GM.cube, model: M4.basisModel([x, y + 0.95, z], [ns ? 0.06 : 0.9, 0, 0], [0, 0.1, 0], [0, 0, ns ? 0.9 : 0.06]), tint: open ? [1, 1, 0.9] : [0.2, 0.2, 0.2], glowK: open ? 2.2 : 0 });
@@ -7178,6 +7178,418 @@ const _gTalk27 = gTalk;
 gTalk = function (g, W, tg) { const p = tg.ref; if (p && p.def && p.kind === 'sdf') return sdfTalk(g, W, p); return _gTalk27(g, W, tg); };
 const _crazyTick27 = crazyTick;
 crazyTick = function (g, W, dt) { _crazyTick27(g, W, dt); sdfTick(g, W, dt); };
+/* ============================ SOL 28 : VOYAGES — moteur de scènes (script à générateurs), aéroport 3D, cabine d’avion ============================ */
+const VY = { cache: {} };
+/* ---------- décors : un maillage statique par zone (repère local, y relatif à VN3.Y0) ---------- */
+function vyBuild(zone) {
+  const b = new Builder(), B = (cx, cy, cz, sx, sy, sz, c, m, o) => b.box(cx, cy, cz, sx, sy, sz, c, m || 0, Object.assign({ solid: false }, o)), X = (x0, x1, y0, y1, z0, z1, c, m) => B((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, c, m);
+  const WH = [0.92, 0.93, 0.95], GR = [0.5, 0.52, 0.56], DK = [0.14, 0.16, 0.22], BL = [0.1, 0.28, 0.66], RD = [0.8, 0.12, 0.14], ST = [0.62, 0.64, 0.68], GL = [0.55, 0.78, 0.92];
+  const seat = (x, z, y0, col, dz) => { X(x - 0.22, x + 0.22, y0 + 0.34, y0 + 0.45, z - 0.2, z + 0.25, col); X(x - 0.22, x + 0.22, y0 + 0.45, y0 + 1.12, z - 0.3 * dz, z - 0.2 * dz + (dz < 0 ? 0.1 : 0), col); X(x - 0.17, x + 0.17, y0 + 0.95, y0 + 1.22, z - 0.32 * dz, z - 0.24 * dz, WH); X(x - 0.04, x + 0.04, y0, y0 + 0.34, z - 0.04, z + 0.04, DK); };
+  if (zone === 'hall') {
+    X(-14, 14, -0.4, 0, -2.3, 36, [0.78, 0.78, 0.8]); for (let i = -6; i < 7; i++) X(i * 2 - 0.02, i * 2 + 0.02, 0, 0.005, -2.3, 34, [0.68, 0.68, 0.72]);
+    X(-14.3, -14, 0, 6, -2.3, 36, WH); X(14, 14.3, 0, 6, -2.3, 36, WH); X(-14, 14, 6, 6.4, -2.3, 36, [0.96, 0.96, 0.98]);
+    X(-14, -2.4, 0, 6, -2.6, -2.3, WH); X(2.4, 14, 0, 6, -2.6, -2.3, WH); X(-2.4, 2.4, 3.2, 6, -2.6, -2.3, WH); X(-2.4, -2.3, 0, 3.2, -2.6, -2.3, GR, 3); X(2.3, 2.4, 0, 3.2, -2.6, -2.3, GR, 3);
+    X(-14, 14, 0, 0.8, 34, 34.4, WH); X(-14, 14, 5, 6, 34, 34.4, WH); for (let x = -14; x <= 14; x += 4.67) X(x - 0.2, x + 0.2, 0.8, 5, 34, 34.4, WH); X(-14, 14, 0.8, 5, 34.15, 34.25, GL, 7);
+    X(-130, 130, -0.5, -0.05, 34.4, 220, [0.3, 0.31, 0.34]); X(-0.15, 0.15, -0.05, -0.04, 34.4, 120, [0.95, 0.82, 0.2]); X(-130, 130, -0.6, -0.5, 220, 400, [0.35, 0.5, 0.3]);
+    X(-30, 12, 1.2, 5.2, 46, 52, [0.96, 0.96, 0.98]); X(12, 15, 1.8, 4.8, 47, 51, [0.96, 0.96, 0.98]); X(15, 17, 2.4, 4.2, 47.6, 50.4, [0.9, 0.9, 0.93]); X(-34, -30, 2.4, 5.4, 47.2, 50.8, [0.96, 0.96, 0.98]); X(-37, -30, 5.2, 10, 48.7, 49.3, BL); X(-36, -32, 4.4, 4.7, 44.5, 53.5, [0.9, 0.9, 0.93]);
+    X(-14, -3, 1.8, 2.2, 36, 46, [0.9, 0.9, 0.93]); X(-14, -3, 1.8, 2.2, 52, 62, [0.9, 0.9, 0.93]); X(-10, -5, 0.5, 1.8, 38, 40.4, [0.7, 0.72, 0.76], 3); X(-10, -5, 0.5, 1.8, 57.6, 60, [0.7, 0.72, 0.76], 3);
+    X(-30, 12, 2.5, 3.1, 45.94, 46, BL); for (let i = 0; i < 26; i++) X(-27 + i * 1.5, -26.4 + i * 1.5, 3.55, 4.1, 45.93, 46, [0.1, 0.14, 0.22]); X(7.4, 8.9, 1.3, 4.6, 45.9, 46, [0.62, 0.66, 0.72]);
+    X(7.5, 8.8, 2.6, 4.4, 34.4, 45.9, [0.72, 0.74, 0.78]); X(7.4, 8.9, 2.5, 2.7, 34.4, 45.9, GR, 3);
+    for (const z of [4, 10, 16, 22, 28]) for (const x of [-8, 0, 8]) X(x - 1.2, x + 1.2, 5.9, 6, z, z + 0.7, [1, 1, 0.95], 2);
+    /* enregistrement */
+    X(-12, -4, 0, 1.05, 8, 9.2, [0.82, 0.84, 0.88]); X(-12.1, -3.9, 1.05, 1.1, 7.9, 9.3, [0.25, 0.28, 0.36]); for (let i = 0; i < 3; i++) X(-11 + i * 2.6, -10.4 + i * 2.6, 1.1, 1.6, 8.5, 8.58, [0.4, 0.8, 1], 2); X(-13, -3, 3.6, 4.4, 12, 12.1, BL); X(-12.5, -3.5, 3.9, 4.1, 11.98, 12, WH, 2); X(-13, -3, 0, 2.2, 12.4, 12.5, [0.88, 0.9, 0.94]);
+    for (let i = 0; i < 6; i++) { X(-11.5 + i * 1.4 - 0.03, -11.5 + i * 1.4 + 0.03, 0, 0.9, 4.6, 4.66, ST, 3); if (i) X(-11.5 + (i - 1) * 1.4, -11.5 + i * 1.4, 0.82, 0.86, 4.6, 4.66, BL); }
+    /* sécurité */
+    for (const s of [-1, 1]) X(s * 0.9 - 0.08, s * 0.9 + 0.08, 0, 2.2, 15, 15.3, ST, 3); X(-0.9, 0.9, 2.2, 2.45, 15, 15.3, ST, 3); X(-0.15, 0.15, 2.25, 2.4, 15.3, 15.34, [0.2, 1, 0.3], 2);
+    X(3, 7, 0.7, 0.95, 13.5, 17.8, [0.15, 0.15, 0.18]); X(2.8, 7.2, 0.95, 1.8, 17.8, 18.4, ST, 3); X(3.4, 4.6, 0.95, 1.05, 14.4, 15.4, [0.9, 0.8, 0.2]); X(5, 6.2, 0.95, 1.05, 15.8, 16.6, [0.9, 0.8, 0.2]); X(-3, -1.5, 0, 0.9, 16.3, 17.6, GR, 3);
+    for (const s of [-1, 1]) for (let z = 12; z <= 18; z += 3) X(s * 5 - 0.04, s * 5 + 0.04, 0, 0.9, z - 0.04, z + 0.04, ST, 3);
+    /* douane */
+    X(-2.5, 2.5, 0, 0.012, 20, 20.18, [0.95, 0.85, 0.2]); X(-2, 2, 0, 1.15, 22.8, 24, [0.28, 0.34, 0.5]); X(-2.1, 2.1, 1.15, 1.2, 22.7, 24.1, [0.2, 0.22, 0.28]); for (const s of [-1, 1]) X(s * 2.05 - 0.05, s * 2.05 + 0.05, 0, 2.4, 21.6, 25, GL, 7);
+    X(-1.6, -0.6, 3.1, 3.8, 22.4, 22.5, BL); X(-0.6, 0.4, 3.1, 3.8, 22.4, 22.5, WH); X(0.4, 1.4, 3.1, 3.8, 22.4, 22.5, RD); X(-2.2, 2.2, 2.4, 2.5, 22.3, 24.2, GR, 3); X(-0.5, 0.5, 1.2, 1.5, 23.4, 23.5, [0.3, 0.8, 1], 2);
+    X(-5.5, -3.5, 3.4, 4.2, 28, 28.1, [0.1, 0.6, 0.2], 2); X(3.5, 5.5, 3.4, 4.2, 28, 28.1, RD, 2); X(-5.6, -5.4, 0, 3.4, 27.9, 28.2, ST, 3); X(-3.6, -3.4, 0, 3.4, 27.9, 28.2, ST, 3); X(3.4, 3.6, 0, 3.4, 27.9, 28.2, ST, 3); X(5.4, 5.6, 0, 3.4, 27.9, 28.2, ST, 3); X(3.6, 5.4, 0, 1.0, 29.2, 30.4, GR, 3);
+    /* salle d'embarquement */
+    for (let r = 0; r < 2; r++) for (const x of [-10, -9.4, -8.8, -8.2, -7.6, 7.6, 8.2, 8.8, 9.4, 10]) seat(x, 31 + r * 1.3, 0, [0.2, 0.3, 0.55], -1);
+    /* boutique duty-free */
+    X(-14, -13.3, 0, 2.4, 13, 21, [0.5, 0.35, 0.2]); for (let i = 0; i < 16; i++) X(-13.9, -13.4, 0.5 + (i % 4) * 0.5, 0.9 + (i % 4) * 0.5, 13.3 + (i >> 2) * 1.8 + (i % 2) * 0.4, 13.6 + (i >> 2) * 1.8 + (i % 2) * 0.4, [[0.9, 0.3, 0.5], [0.3, 0.6, 0.9], [0.9, 0.7, 0.2], [0.4, 0.8, 0.5]][i & 3], 2);
+    X(-10.2, -8.8, 0, 1.05, 15, 19, [0.8, 0.7, 0.5]); X(-10.3, -8.7, 1.05, 1.1, 14.9, 19.1, [0.3, 0.2, 0.1]); X(-13.5, -8.5, 3.4, 4, 13, 13.1, [0.9, 0.7, 0.2], 2);
+    for (const [x, z] of [[-12.8, 6], [12.8, 9], [12.8, 22]]) { X(x - 0.3, x + 0.3, 0, 0.5, z - 0.3, z + 0.3, [0.45, 0.28, 0.18]); for (let i = 0; i < 4; i++) B(x + (i % 2) * 0.2 - 0.1, 0.9 + (i >> 1) * 0.35, z, 0.3, 0.45, 0.3, [0.2, 0.55 + i * 0.07, 0.25]); }
+  } else if (zone === 'cabin' || zone === 'wagon') {
+    const W = zone === 'cabin' ? 4 : 3.2, Hh = zone === 'cabin' ? 2.3 : 2.5, L = zone === 'cabin' ? 28 : 26, pitch = zone === 'cabin' ? 0.95 : 1.2, z0 = zone === 'cabin' ? 4 : 3, n = zone === 'cabin' ? 11 : 17, col = zone === 'cabin' ? [0.12, 0.22, 0.52] : [0.55, 0.12, 0.18], ww = zone === 'cabin' ? 0.3 : 0.9, wy0 = zone === 'cabin' ? 0.95 : 0.9, wy1 = zone === 'cabin' ? 1.45 : 1.8;
+    X(0, W, -0.1, 0, 0, L, zone === 'cabin' ? [0.24, 0.27, 0.34] : [0.3, 0.25, 0.22]); X(0, W, Hh, Hh + 0.1, 0, L, [0.95, 0.95, 0.97]); X(1.6 * W / 4 + 0.35, W - 1.6 * W / 4 - 0.35, Hh - 0.005, Hh, 0, L, [1, 1, 0.95], 2);
+    for (const side of [0, 1]) { const xa = side ? W : -0.12, xb = side ? W + 0.12 : 0; X(xa, xb, 0, wy0, 0, L, [0.86, 0.88, 0.92]); X(xa, xb, wy1, Hh, 0, L, [0.86, 0.88, 0.92]); let z = 0; for (let i = 0; i < n; i++) { const zc = z0 + i * pitch; X(xa, xb, wy0, wy1, z, zc - ww / 2, [0.86, 0.88, 0.92]); z = zc + ww / 2; X(xa - (side ? 0 : 0.0), xb, wy0 - 0.03, wy0, zc - ww / 2 - 0.03, zc + ww / 2 + 0.03, GR); X(xa, xb, wy1, wy1 + 0.03, zc - ww / 2 - 0.03, zc + ww / 2 + 0.03, GR); } X(xa, xb, wy0, wy1, z, L, [0.86, 0.88, 0.92]); if (zone === 'cabin') X(side ? W - 0.9 : 0, side ? W : 0.9, 1.85, 2.3, 0.5, L - 0.5, [0.92, 0.93, 0.96]); }
+    X(-0.12, W + 0.12, 0, Hh, L, L + 0.1, [0.86, 0.88, 0.92]); X(W * 0.15, W * 0.85, 0.2, Hh - 0.2, L - 0.02, L, [0.6, 0.1, 0.15]); X(-0.12, W + 0.12, 0, Hh, -0.1, 0, [0.86, 0.88, 0.92]); X(W / 2 - 0.4, W / 2 + 0.4, 0, 2.0, 0, 0.03, [0.7, 0.72, 0.76], 3); X(W / 2 - 0.1, W / 2 + 0.1, 2.05, 2.2, 0.03, 0.05, [0.3, 1, 0.4], 2);
+    const xs = zone === 'cabin' ? [[0.25, 0.75, 1.25], [2.75, 3.25, 3.75]] : [[0.3, 0.85], [2.35, 2.9]];
+    for (let i = 0; i < n; i++) for (const grp of xs) for (const x of grp) seat(x, z0 + i * pitch, 0, col, 1);
+    if (zone === 'wagon') for (const t of [[0.575], [2.625]]) for (let i = 0; i < n; i += 2) X(t[0] - 0.4, t[0] + 0.4, 0.74, 0.78, z0 + i * pitch + 0.55, z0 + i * pitch + 0.95, [0.5, 0.35, 0.2]);
+  } else if (zone === 'station') {
+    X(-60, 60, -0.5, 0, -3, 11, [0.62, 0.62, 0.64]); X(-60, 60, -0.01, 0, 9.4, 9.6, [0.95, 0.82, 0.2]); X(-60, 60, -0.6, -0.2, 11, 30, [0.32, 0.3, 0.28]); for (let x = -60; x < 60; x += 0.7) X(x - 0.12, x + 0.12, -0.2, -0.12, 11.4, 16.4, [0.3, 0.2, 0.12]); for (const z of [12.2, 15.6]) X(-60, 60, -0.12, -0.04, z - 0.04, z + 0.04, ST, 3);
+    X(-60, 60, 0, 6, -3.3, -3, [0.74, 0.62, 0.5]); for (let x = -50; x <= 50; x += 12) { X(x - 1.2, x + 1.2, 0, 2.8, -3, -2.9, [0.2, 0.25, 0.32]); X(x - 1.3, x + 1.3, 2.8, 3, -3, -2.8, GR); }
+    X(-60, 60, 5, 5.2, -3, 11, [0.85, 0.86, 0.9]); for (let x = -54; x <= 54; x += 9) X(x - 0.12, x + 0.12, 0, 5, 9.7, 9.95, GR, 3); X(-60, 60, 5.2, 5.5, 10.6, 11.2, BL);
+    for (let x = -42; x <= 42; x += 6) X(x - 1.2, x + 1.2, 4.9, 5, 2, 2.4, [1, 1, 0.9], 2);
+    for (const x of [-18, 8, 26]) { X(x - 0.9, x + 0.9, 0.42, 0.5, 4, 4.5, [0.5, 0.33, 0.2]); X(x - 0.9, x + 0.9, 0.5, 0.95, 3.9, 4, [0.5, 0.33, 0.2]); X(x - 0.8, x - 0.7, 0, 0.42, 4.1, 4.4, DK); X(x + 0.7, x + 0.8, 0, 0.42, 4.1, 4.4, DK); }
+    X(-6, 6, 3, 4.2, -2.95, -2.85, DK); X(-5.8, 5.8, 3.2, 4, -2.85, -2.8, [1, 0.8, 0.3], 2); X(-35, -28, 0, 2.2, -2.9, -1.6, [0.7, 0.5, 0.3]); X(-35.1, -27.9, 2.2, 2.4, -2.9, -1.5, RD); X(-14, -12.6, 0, 1.9, 6, 6.5, [0.15, 0.4, 0.6]); X(-13.9, -12.7, 1.5, 1.8, 5.98, 6, [0.3, 0.9, 0.5], 2);
+    for (let x = -60; x < 60; x += 15) { X(x - 0.15, x + 0.15, 0, 7, 24, 24.3, ST, 3); } X(-200, 200, -3, -0.6, 30, 400, [0.35, 0.48, 0.3]);
+  }
+  return R.upload(b);
+}
+const vyMesh = (z) => VY.cache[z] || (VY.cache[z] = vyBuild(z));
+
+/* ---------- ouverture d'une scène de voyage ---------- */
+function vyOpen(g, W, kind, scriptFn) {
+  vn3Meshes(); const el = vnEl(); let fe = document.getElementById('vnfade'); if (!fe) { fe = document.createElement('div'); fe.id = 'vnfade'; fe.style.cssText = 'position:absolute;inset:0;background:#000;pointer-events:none;z-index:8;opacity:1'; el.parentNode.appendChild(fe); }
+  const I = { mode: 'voy', lv: 0, indoor: 1, t: 0, fade: 1, fadeDir: -1, cp: null, ct: null, fe, bub: 0, pop: {}, door: 0, zone: null, fov: 0 };
+  const v = G.venue = { name: kind === 'air' ? 'Aéroport' : 'Gare', kind: 'voy', fr: null, el, i3: I, cur: 1, sel: 0, mv: 0, mode: 'menu', t: 0, dep: {}, seen: {}, orders: 0, aff: 0, drunk: 0, bar: { name: 'x' }, vy: { acts: [], me: null, kind, wait: null, res: null, gen: null, tcol: [0.15, 0.55, 0.9], cam: null } };
+  el.style.display = 'none'; document.body.classList.add('vn3'); el.classList.add('v3', 'vnhide'); v.vy.gen = scriptFn(g, W, v); sfx('open'); return v;
+}
+const vyActor = (v, o) => { const a = vn3Act(o); v.vy.acts.push(a); return a; };
+function vyZone(v, zone, camMode) { const I = v.i3; I.zone = zone; v.vy.cam = camMode || null; I.cp = null; v.vy.acts.length = 0; v.vy.me = null; v.vy.crowd = null; }
+const vyQ = (who, ico, text, opts, o) => Object.assign({ t: 'ask', who, ico, text, opts }, o || {});
+const vyWait = (s) => ({ t: 'time', s }), vyWalk = (a) => ({ t: 'walk', a }), vyFade = (fn) => ({ t: 'fade', fn });
+function vySay(v, a, text, fem, wait) { if (a) a.rbub = 3.4; VO.say(text, 'vy' + ((Math.random() * 99) | 0), 0, false, true, fem ? 'f' : 'm'); return vyWait(wait || Math.min(3.6, 1.2 + text.length / 40)); }
+
+/* ---------- caméra, lumière, dessin : on se greffe sur le système des cafés ---------- */
+const _vn3Cam28 = vn3Cam;
+vn3Cam = function (v) { if (v.kind !== 'voy') return _vn3Cam28(v); const c = _vn3Cam28(v), sh = v.vy.shake || 0; if (sh) { c.pos[0] += Math.sin(v.i3.t * 43) * 0.012 * sh; c.pos[1] += Math.sin(v.i3.t * 37 + 1) * 0.015 * sh; } if (v.i3.fov) c.fov = v.i3.fov * D2R; return c; };
+const _vn3Draws28 = vn3Draws;
+vn3Draws = function (v, out) { if (v.kind !== 'voy') return _vn3Draws28(v, out); vyDraws(v, out); };
+const _vnTick28 = vnTick;
+vnTick = function (g, W, dt) { const v = G.venue; if (v && v.kind === 'voy') return vyTick(g, W, dt, v); return _vnTick28(g, W, dt); };
+function vyCamTarget(v) {
+  const I = v.i3, Y = v.vy, me = Y.me, z = I.zone, m = Y.cam;
+  if (z === 'hall') { if (m === 'fixed' && Y.fx) return Y.fx; const x = me ? me.x : 0, zz = me ? me.z : 0; return [[x * 0.5 + 5.2, 2.9, zz - 4.6], [x * 0.8, 1.15, zz + 2.6]]; }
+  if (z === 'cabin' || z === 'wagon') { const x = me ? me.x : 3, zz = me ? me.z : 8, cb = z === 'cabin'; if (m === 'win') return cb ? [[x - 0.12, 1.2, zz - 0.1], [x + 1.2, 1.15, zz + 0.05]] : [[x - 1.1, 1.5, zz - 0.9], [x + 1.6, 1.3, zz + 0.9]]; if (m === 'face') return [[x - 0.7, 1.35, zz + 2.2], [x + 0.05, 1.1, zz + 0.2]]; return cb ? [[x - 1.9, 1.95, zz - 2.7], [x - 0.15, 0.9, zz + 2.4]] : [[x - 1.5, 2.0, zz - 2.6], [x - 0.1, 0.95, zz + 2.2]]; }
+  if (z === 'station') { if (m === 'fixed' && Y.fx) return Y.fx; const x = me ? me.x : 0; return [[x - 3.2, 2.4, -1.2], [x + 2.5, 1.3, 9.4]]; }
+  return [[0, 2, 0], [0, 1, 5]];
+}
+function vyAdvance(g, W, v) {
+  const Y = v.vy, I = v.i3; let r = Y.gen.next(Y.res); Y.res = null;
+  if (r.done) { Y.wait = null; return vyEnd(g, W, v, r.value); }
+  const w = Y.wait = r.value;
+  if (w.t === 'ask') { const ops = w.opts.map((o, i) => ({ t: o.t, sub: o.sub, dis: o.dis, fn: () => { Y.res = o.v !== undefined ? o.v : i; w.done = true; } })); chcOpen({ who: w.who, ico: w.ico || '💬', fem: w.fem, sub: w.sub, text: w.text, say: w.say, opts: ops, onCancel: () => { Y.res = w.cancel !== undefined ? w.cancel : (w.opts[w.opts.length - 1].v !== undefined ? w.opts[w.opts.length - 1].v : w.opts.length - 1); w.done = true; } }); }
+  else if (w.t === 'fade') I.fadeDir = 1;
+}
+function vyTick(g, W, dt, v) {
+  const I = v.i3, Y = v.vy; v.t += dt; I.t += dt; dt = Math.min(dt, 0.05); v.el.classList.add('vnhide'); I.bub = 0;
+  for (const a of Y.acts) vn3ActStep(a, dt); if (Y.crowd) vyCrowd(Y, dt);
+  if (I.fadeDir) { I.fade = clamp(I.fade + I.fadeDir * dt * (I.fadeDir > 0 ? 2.6 : 2), 0, 1); if (I.fadeDir > 0 && I.fade >= 1) { I.fadeDir = 0; const w = Y.wait; if (w && w.t === 'fade') { if (w.fn) w.fn(); w.opened = true; if (G.venue !== v) return; } if (!I.fadeDir) I.fadeDir = -1; } else if (I.fadeDir < 0 && I.fade <= 0) I.fadeDir = 0; }
+  if (I.fe) I.fe.style.opacity = I.fade.toFixed(3);
+  if (Y.tick) Y.tick(dt);
+  /* caméra */
+  if (I.zone) { const ct = vyCamTarget(v); if (!I.cp) { I.cp = ct[0].slice(); I.ct = ct[1].slice(); } else { const a = 1 - Math.exp(-(Y.rate || 2.4) * dt); for (let i = 0; i < 3; i++) { I.cp[i] += (ct[0][i] - I.cp[i]) * a; I.ct[i] += (ct[1][i] - I.ct[i]) * a; } } }
+  if (CHC.st) { chcInput(g); return; }
+  if (Y.skipKey && (keyEdge('Enter') || keyEdge('Space') || padBtn(0)) && Y.wait && Y.wait.t === 'time') Y.wait.s = 0;
+  const w = Y.wait;
+  if (w) { if (w.t === 'time') { w.s -= dt; if (w.s > 0) return; } else if (w.t === 'walk') { if (w.a.path.length || w.a.wait > 0) return; } else if (w.t === 'fade') { if (!w.opened || I.fadeDir || I.fade > 0) return; } else if (w.t === 'ask') { if (!w.done) { if (!CHC.st) { vyAdvance(g, W, v); } return; } } }
+  if (!I.zone && Y.gen) { vyAdvance(g, W, v); return; }
+  if (Y.gen) vyAdvance(g, W, v);
+}
+function vyEnd(g, W, v, after) {
+  const I = v.i3; I.fadeDir = 1; v.vy.gen = null; v.vy.wait = { t: 'fade', fn: () => { if (CHC.st) chcClose(); vnClose0(g, true); if (after) after(); }, opened: false };
+}
+/* petite foule qui flâne */
+function vyCrowd(Y, dt) { for (const a of Y.crowd.list) { if (a.path.length || a.wait > 0) continue; const R0 = Y.crowd.box; a.pose = 'walk'; a.path = [{ x: R0[0] + Math.random() * (R0[1] - R0[0]), z: R0[2] + Math.random() * (R0[3] - R0[2]) }]; a.wait = Math.random() * 2; } }
+function vyDraws(v, out) {
+  const I = v.i3, Y = v.vy, z = I.zone, tm = G.t; if (!z) return; out.push({ mesh: vyMesh(z), model: M4.basisModel([0, VN3.Y0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), tint: [1, 1, 1] });
+  for (const a of Y.acts) if (!a.hide) vn3ActDraw(a, out, tm);
+  for (const a of Y.acts) if (a.rbub > 0) { a.rbub -= 1 / 60; for (let i = 0; i < 3; i++) { const s = 0.06 + 0.03 * Math.max(0, Math.sin(tm * 8 - i * 1.2)); vn3Cube(out, a.x + (i - 1) * 0.15, a.y + (a.pose === 'sit' ? a.h + 1.35 : 2.15), a.z, s, s, s, [1, 1, 1], 1.4); } }
+  if (Y.draw) Y.draw(out, tm);
+}
+/* ============================ SOL 29 : VOL EN PASSAGER — enregistrement, sécurité, douane, porte, cabine, vol, atterrissage ============================ */
+const AIRD = [
+  { n: 'Paris — la grande ville', map: 'ville', h: 1.0, p: 95, lab: 'Paris' },
+  { n: 'Marseille — le Vieux-Port', map: 'port', h: 1.2, p: 85, lab: 'Marseille' },
+  { n: 'Chamonix — village alpin', map: 'village', h: 1.5, p: 120, lab: 'Chamonix', sea: false },
+  { n: 'Tokyo — la mégapole', map: 'megapole', h: 11.7, p: 560, lab: 'Tokyo' },
+  { n: 'Maldives — île tropicale', map: 'ile', h: 10.5, p: 480, lab: 'les Maldives', sea: true },
+  { n: 'Colorado — grand canyon', map: 'canyon', h: 9.8, p: 450, lab: 'le Colorado' },
+];
+const vyHM = (h) => { const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + (m % 60 < 10 ? '0' : '') + (m % 60); };
+const vyTints = () => VN3_TINTS[(Math.random() * VN3_TINTS.length) | 0];
+const vyPrompt = (who, ico, text, opts, o) => vyQ(who, ico, text, opts, Object.assign({ say: false }, o || {}));
+/* mini-discussion avec un voisin / un voyageur, via les sujets habituels */
+function* vyChat(v, a, name) {
+  const fem = FEM.test(name), T = TALKS[(Math.random() * TALKS.length) | 0]; if (a) a.rbub = 3;
+  const i = yield vyQ(name, fem ? '👩' : '🧑', T.q(name), T.o.map((o, k) => ({ t: o[0], v: k })).concat([{ t: '🙂 Sourire sans répondre', v: -1 }]), { fem, cancel: -1 });
+  if (i >= 0) { const o = T.o[i]; yield vyQ(name, fem ? '👩' : '🧑', o[1], [{ t: '🙂 Ravi(e) de discuter', v: 1 }], { fem }); return o[2]; } return 0;
+}
+/* boutique duty-free (sol et bord) */
+const DF = [['Parfum', 25, '🧴'], ['Chocolats', 8, '🍫'], ['Magazine', 5, '📰'], ['Peluche', 12, '🧸'], ['Eau minérale', 3, '💧'], ['Montre de luxe', 480, '⌚']];
+function* vyShop(v, bag, who, a) {
+  for (;;) {
+    const i = yield vyPrompt(who, '🛍', 'Bienvenue ! Voici notre sélection hors taxes.', DF.map((d, k) => ({ t: d[2] + ' ' + d[0], sub: d[1] + ' €', dis: CAREER.cash < d[1], v: k })).concat([{ t: '👋 Merci, ce sera tout', v: -1 }]), { cancel: -1 });
+    if (i < 0) return; const d = DF[i]; CAREER.cash -= d[1]; saveCareer(); bag.push(d[0]); sfx('cash'); toast(d[2] + ' ' + d[0].toUpperCase(), '', 1.6, '−' + d[1] + ' € · dans ton sac'); if (a) a.rbub = 2;
+  }
+}
+/* ---------- script principal ---------- */
+function* airScript(g, W, v) {
+  const Y = v.vy, I = v.i3, bag = [], H0 = CLK.h, ret = CHAT_NAMES;
+  vyZone(v, 'hall'); const me = Y.me = vyActor(v, { x: 0, y: 0, z: -1.2, yaw: vn3Yaw(0, 1), tint: [0.15, 0.55, 0.9], spd: 2.7 });
+  const ci = vyActor(v, { x: -8, z: 9.9, yaw: vn3Yaw(0, -1), tint: [0.1, 0.22, 0.5] }), sec = vyActor(v, { x: -2.2, z: 17.4, yaw: vn3Yaw(0.4, -1), tint: [0.2, 0.22, 0.26] }), dou = vyActor(v, { x: 0, z: 24.7, yaw: vn3Yaw(0, -1), tint: [0.08, 0.14, 0.34] }), shop = vyActor(v, { x: -9.4, z: 17, yaw: vn3Yaw(1, 0), tint: [0.8, 0.45, 0.2] }), gate = vyActor(v, { x: 7.4, z: 33, yaw: vn3Yaw(0, -1), tint: [0.1, 0.22, 0.5] });
+  Y.crowd = { list: [], box: [-11, 11, 3, 12] }; for (let i = 0; i < 7; i++) Y.crowd.list.push(vyActor(v, { x: -11 + Math.random() * 22, z: 2 + Math.random() * 10, yaw: Math.random() * 6, tint: vyTints(), spd: 1.2 + Math.random() * 0.6 }));
+  for (let i = 0; i < 6; i++) vyActor(v, { x: (i % 2 ? 1 : -1) * (8 + (i % 3) * 0.6), z: 31 + (i >> 1) * 1.3, yaw: vn3Yaw(0, 1), pose: 'sit', h: 0.45, tint: vyTints() });
+  yield vyWait(0.6); toast('✈ AÉROPORT', '', 2.6, 'Terminal 1 · hall des départs · ' + clkStr()); VO.say('Bienvenue au terminal un. Les départs sont à votre gauche.', 'vyw', 0, 'tram');
+  me.path = [{ x: 0, z: 3.2 }]; yield vyWalk(me);
+  /* --- destination --- */
+  const list = AIRD.filter((d) => d.map !== S.map);
+  const dest = yield vyPrompt('Panneau des départs', '🛫', 'Où veux-tu t’envoler aujourd’hui ? Il est ' + clkStr() + ' : les prochains vols sont affichés.', list.map((d) => ({ t: '✈ ' + d.n, sub: d.p + ' € · ' + vyHM(d.h), dis: CAREER.cash < d.p, v: d })).concat([{ t: '🚪 Finalement, je repars', v: null }]), { cancel: null });
+  if (!dest) return () => toast('À BIENTÔT', '', 1.4, 'l’aéroport t’attendra');
+  const cls = yield vyPrompt('Guichet de réservation', '🎫', 'Vol VX ' + (200 + ((dest.p * 7) % 90)) + ' pour ' + dest.lab + '. Quelle classe ?', [{ t: '💺 Économique', sub: dest.p + ' €', dis: CAREER.cash < dest.p, v: 1 }, { t: '🥂 Affaires', sub: Math.round(dest.p * 2.2) + ' €  ·  repas gastronomique', dis: CAREER.cash < Math.round(dest.p * 2.2), v: 2.2 }, { t: '↩ Annuler', v: 0 }], { cancel: 0 });
+  if (!cls) return () => toast('À BIENTÔT', '', 1.4, 'billet non acheté');
+  const price = Math.round(dest.p * cls); CAREER.cash -= price; saveCareer(); sfx('cash'); toast('🎫 BILLET ACHETÉ', '', 2.2, dest.n + ' · −' + price + ' €');
+  const flight = 'VX ' + (200 + ((dest.p * 7) % 90)), row = 8 + ((Math.random() * 12) | 0);
+  /* --- enregistrement --- */
+  me.path = [{ x: -8, z: 7.1 }]; yield vyWalk(me); me.yaw = vn3Yaw(0, 1);
+  yield vySay(v, ci, 'Bonjour ! Votre pièce d’identité, s’il vous plaît.', true);
+  let idc = yield vyPrompt('Hôtesse d’enregistrement', '🛂', 'Votre pièce d’identité, s’il vous plaît. Vol ' + flight + ' pour ' + dest.lab + '.', [{ t: '🪪 Voici mon passeport', v: 1 }, { t: '🪪 Ma carte d’identité', v: 1 }, { t: '😅 Je crois l’avoir oublié…', v: 0 }]);
+  if (!idc) { const ok = yield vyPrompt('Hôtesse d’enregistrement', '🛂', 'Pas de panique : je peux vérifier votre identité avec le dossier de réservation, mais c’est 20 € de frais de réédition.', [{ t: '💶 Payer 20 €', dis: CAREER.cash < 20, v: 1 }, { t: '🚪 Je repars le chercher', v: 0 }]); if (!ok) return () => toast('BILLET REMBOURSÉ', '', 2, 'tu reviendras avec ton passeport'); CAREER.cash -= 20; saveCareer(); sfx('cash'); }
+  const bg = yield vyPrompt('Hôtesse d’enregistrement', '🧳', 'Vous avez un bagage à mettre en soute ?', [{ t: '🧳 Oui, une valise en soute', v: 1 }, { t: '🎒 Non, juste un bagage cabine', v: 0 }]);
+  if (bg && Math.random() < 0.35) { const ov = yield vyPrompt('Hôtesse d’enregistrement', '⚖', 'Votre valise fait 3 kg de trop. Soit un supplément de 30 €, soit vous retirez quelques affaires.', [{ t: '💶 Payer 30 €', dis: CAREER.cash < 30, v: 1 }, { t: '🎒 Je retire des affaires (sac cabine plus lourd)', v: 0 }]); if (ov) { CAREER.cash -= 30; saveCareer(); sfx('cash'); } else toast('🎒 SAC CABINE ALOURDI', '', 1.6, 'tu portes tes affaires en plus'); } else if (bg) { sfx('door'); toast('🧳 VALISE ENREGISTRÉE', '', 1.4, 'poids correct · étiquette posée'); }
+  const hub = yield vyPrompt('Hôtesse d’enregistrement', '💺', 'Place hublot ou couloir ?', [{ t: '🪟 Hublot (F)', v: 'F' }, { t: '🚶 Couloir (D)', v: 'D' }]);
+  toast('🎫 CARTE D’EMBARQUEMENT', '', 3.2, flight + ' · porte B7 · siège ' + row + hub + (cls > 1 ? ' · Affaires' : '')); sfx('announce'); yield vyWait(0.8);
+  /* --- sécurité --- */
+  me.path = [{ x: -3.5, z: 12 }, { x: 0, z: 13.2 }]; yield vyWalk(me); me.yaw = vn3Yaw(0, 1);
+  yield vySay(v, sec, 'Contrôle de sécurité. Posez vos affaires dans le bac : ceinture, clés, téléphone, liquides.', false);
+  const sy = yield vyPrompt('Agent de sécurité', '🛃', 'Contrôle de sécurité. Posez vos affaires dans le bac, s’il vous plaît : ceinture, clés, téléphone, ordinateur, liquides.', [{ t: '🧥 Je pose tout dans le bac', v: 1 }, { t: '😬 Je garde ma ceinture (elle est en métal…)', v: 0 }]);
+  me.path = [{ x: 0, z: 14.3 }, { x: 0, z: 16.2 }]; yield vyWalk(me);
+  if (!sy || Math.random() < 0.12) { sfx('nope'); toast('BIP !', '', 1.4, 'le portique sonne'); const pat = yield vyPrompt('Agent de sécurité', '🛃', 'Ça sonne : c’est sûrement la ceinture. Je vais vous palper rapidement, d’accord ?', [{ t: '🙂 Bien sûr, allez-y', v: 1 }, { t: '😠 Je proteste (c’est long)', v: 0 }]); if (pat) { toast('PALPATION', '', 1.6, 'tout est en ordre'); yield vyWait(1.4); } else { yield vySay(v, sec, 'C’est la procédure, merci de votre compréhension.', false); yield vyWait(1.2); } }
+  else { sfx('ok'); yield vyWait(0.6); }
+  if (Math.random() < 0.35) { const w = yield vyPrompt('Agent de sécurité', '🛃', 'Monsieur, madame : vous avez une bouteille d’eau pleine dans votre sac.', [{ t: '🗑 Je la jette', v: 1 }, { t: '🥤 Je la bois ici, tout de suite', v: 2 }]); toast(w === 2 ? '🥤 GLOU GLOU' : '🗑 BOUTEILLE JETÉE', '', 1.6, w === 2 ? 'l’agent sourit' : 'merci de votre coopération'); yield vyWait(1.2); }
+  /* --- douane & contrôle des passeports --- */
+  me.path = [{ x: 0, z: 19.6 }]; yield vyWalk(me); me.yaw = vn3Yaw(0, 1); toast('🛂 CONTRÔLE DES PASSEPORTS', '', 2.2, 'avancez jusqu’à la ligne jaune');
+  me.path = [{ x: 0, z: 21.4 }]; yield vyWalk(me);
+  yield vySay(v, dou, 'Bonjour. Passeport et carte d’embarquement, s’il vous plaît.', false);
+  const mo = yield vyPrompt('Contrôle aux frontières', '🛂', 'Quel est le motif de votre voyage ?', [{ t: '🌴 Tourisme', v: 'Tourisme' }, { t: '💼 Affaires', v: 'Affaires' }, { t: '👨‍👩‍👧 Visite à la famille', v: 'Famille' }, { t: '🎓 Études', v: 'Études' }]);
+  const du = yield vyPrompt('Contrôle aux frontières', '🛂', 'Très bien, ' + String(mo).toLowerCase() + '. Combien de temps comptez-vous rester ?', [{ t: '📅 Un week-end', v: 1 }, { t: '🗓 Une semaine', v: 2 }, { t: '📆 Un mois', v: 3 }, { t: '🤷 Je ne sais pas encore', v: 0 }]);
+  let susp = du ? 0 : 1;
+  if (!du) { const e = yield vyPrompt('Contrôle aux frontières', '🛂', 'Vous ne savez pas ? Vous avez un billet retour ou une réservation d’hôtel ?', [{ t: '🏨 Oui, une réservation d’hôtel', v: 1 }, { t: '😅 Pas encore…', v: 0 }]); if (!e) susp = 2; }
+  const big = CAREER.cash > 10000, hasLux = bag.includes('Montre de luxe');
+  const dec = yield vyPrompt('Douane', '🛃', 'Avez-vous quelque chose à déclarer ? Plus de 10 000 € en espèces, objets de valeur, produits interdits…', [{ t: '✅ Rien à déclarer', v: 0 }, { t: '💶 Je déclare mon argent liquide' + (big ? ' (' + Math.round(CAREER.cash) + ' €)' : ''), v: 1 }, { t: '🛍 Je déclare mes achats hors taxes', v: 2 }]);
+  if (big && dec === 0) { const fine = Math.round(CAREER.cash * 0.1); CAREER.cash -= fine; saveCareer(); karmaAdd(0); toast('🚨 CONTRÔLE DOUANIER', '', 3.2, 'argent non déclaré : amende de ' + fine + ' €'); sfx('nope'); yield vySay(v, dou, 'Vous aviez plus de 10 000 euros sur vous. La déclaration était obligatoire : amende de dix pour cent.', false); }
+  else if (hasLux && dec === 0) { toast('🚨 OBJET DE VALEUR', '', 2.8, 'tu aurais dû déclarer la montre : taxe de 60 €'); CAREER.cash = Math.max(0, CAREER.cash - 60); saveCareer(); sfx('nope'); }
+  else if (Math.random() < 0.2 + susp * 0.2) { const vl = yield vyPrompt('Douane', '🛃', 'Contrôle aléatoire de votre bagage. Vous voulez bien ouvrir votre sac ?', [{ t: '🧳 Bien sûr, voilà', v: 1 }, { t: '😠 C’est vraiment nécessaire ?', v: 0 }]); toast(vl ? '🧳 BAGAGE VÉRIFIÉ' : '🛃 « C’EST LA PROCÉDURE. »', '', 2, vl ? 'tout est en règle · merci' : 'le douanier reste poli et ferme'); yield vyWait(1.6); if (vl) karmaAdd(1); }
+  else { yield vySay(v, dou, 'Merci. Bon voyage, et bonne continuation !', false); }
+  sfx('stamp'); toast('🛂 PASSEPORT TAMPONNÉ', '', 1.8, 'sortie du territoire'); me.path = [{ x: 0, z: 26 }]; yield vyWalk(me);
+  /* --- zone d'embarquement : boutique, café, attente --- */
+  let waited = 0; toast('🚪 PORTE B7', '', 2.2, 'embarquement prévu bientôt · ' + flight);
+  for (;;) {
+    const act = yield vyPrompt('Salle d’embarquement', '🛫', 'Il est ' + clkStr() + '. Embarquement vol ' + flight + (waited > 1 ? ' : appel imminent !' : ' dans quelques minutes.') + ' En attendant :', [{ t: '🛍 Boutique duty-free', v: 'shop' }, { t: '☕ Prendre un café (3 €)', sub: 'comptoir de la porte', dis: CAREER.cash < 3, v: 'cafe' }, { t: '🪑 M’asseoir et regarder les avions', v: 'sit' }, { t: '💬 Discuter avec un voyageur', v: 'chat' }, { t: '🎫 Aller embarquer (porte B7)', v: 'go' }], { cancel: 'go' });
+    if (act === 'go') break; waited++;
+    if (act === 'shop') { me.path = [{ x: -6.8, z: 17 }]; yield vyWalk(me); me.yaw = vn3Yaw(-1, 0); yield* vyShop(v, bag, 'Vendeuse', shop); me.path = [{ x: 0, z: 26.4 }]; yield vyWalk(me); }
+    else if (act === 'cafe') { CAREER.cash -= 3; saveCareer(); sfx('coffee'); g.bst = 1; toast('☕ CAFÉ CHAUD', '', 1.6, '−3 € · endurance pleine'); yield vyWait(1.6); }
+    else if (act === 'sit') { sfx('jet'); toast('🛫 UN AVION DÉCOLLE', '', 3, 'le hublot du hall tremble doucement'); VO.say('Un avion de la compagnie décolle de la piste deux.', 'vyp', 3); yield vyWait(3.2); }
+    else if (act === 'chat') { const nm = cpick(ret), fem = FEM.test(nm), a = vyActor(v, { x: 3.4, z: 28.6, yaw: vn3Yaw(-1, 0), tint: vyTints() }); const r = yield* vyChat(v, a, nm); if (r) karmaAdd(1); }
+    if (waited === 2) { VO.say('Embarquement immédiat, vol ' + flight + ' à destination de ' + dest.lab + '. Porte B sept.', 'vyg', 0, 'tram'); toast('📢 EMBARQUEMENT IMMÉDIAT', '', 2.6, flight + ' · porte B7'); }
+  }
+  /* --- embarquement --- */
+  me.path = [{ x: 7.4, z: 31.8 }]; yield vyWalk(me); yield vySay(v, gate, 'Carte d’embarquement, s’il vous plaît. Bon vol !', true); sfx('ok'); toast('🎫 CARTE SCANNÉE', '', 1.4, 'passerelle d’embarquement'); me.path = [{ x: 8.1, z: 36 }, { x: 8.1, z: 46 }]; yield vyWalk(me);
+  /* --- cabine --- */
+  const nbName = cpick(ret), nbFem = FEM.test(nbName), seatX = hub === 'F' ? 3.75 : 2.75, nbX = hub === 'F' ? 3.25 : 3.25;
+  yield vyFade(() => { vyZone(v, 'cabin'); Y.rate = 3; });
+  const zr = 4 + (row - 8) % 8 * 0.95, zm = 4 + 4 * 0.95; Y.tick = null;
+  const mep = Y.me = vyActor(v, { x: 2.0, z: 2.4, y: 0, yaw: vn3Yaw(0, 1), tint: [0.15, 0.55, 0.9], spd: 2.4 });
+  const hot = vyActor(v, { x: 2.0, z: 24.6, yaw: vn3Yaw(0, -1), tint: [0.75, 0.12, 0.2] }), nb = vyActor(v, { x: nbX, y: 0, z: zm, yaw: vn3Yaw(0, 1), pose: 'sit', h: 0.45, tint: vyTints() });
+  const xs = [0.25, 0.75, 1.25, 2.75, 3.25, 3.75]; for (let i = 0; i < 11; i++) for (const x of xs) { if (Math.abs(i - 4) < 0.5 && (Math.abs(x - seatX) < 0.1 || Math.abs(x - nbX) < 0.1)) continue; if (Math.random() < 0.55) vyActor(v, { x, y: 0, z: 4 + i * 0.95, yaw: vn3Yaw(0, 1), pose: 'sit', h: 0.45, tint: vyTints() }); }
+  Y.ph = 'ground'; Y.alt = 0; Y.spd = 0; Y.seaBelow = !!dest.sea; Y.prog = 0; Y.shake = 0; Y.rows = row;
+  Y.tick = (dt) => { Y.spd += ((Y.ph === 'takeoff' ? 70 : Y.ph === 'cruise' || Y.ph === 'descent' ? 120 : Y.ph === 'land' ? 55 : 0) - Y.spd) * Math.min(1, dt * 0.5); const ta = Y.ph === 'cruise' ? 1 : Y.ph === 'takeoff' ? 0.5 : Y.ph === 'descent' ? 0.4 : 0; Y.alt += (ta - Y.alt) * Math.min(1, dt * 0.18); Y.shake = Y.ph === 'takeoff' ? 0.9 : Y.ph === 'land' ? 1.2 : Y.ph === 'cruise' ? 0.15 : 0; };
+  Y.draw = (out, tm) => vyAirOutside(Y, v, out, tm);
+  mep.path = [{ x: 2.0, z: 4 + 4 * 0.95 - 0.1 }, { x: seatX + (seatX > 3 ? 0 : 0), z: zm - 0.45 }, { x: seatX, z: zm, sit: true, h: 0.45, yaw: vn3Yaw(0, 1) }]; Y.cam = null; yield vyWalk(mep);
+  hot.path = [{ x: 2, z: 12 }]; yield vyWalk(hot);
+  yield vySay(v, hot, 'Bienvenue à bord du vol ' + flight + ' à destination de ' + dest.lab + '. Durée du vol : ' + vyHM(dest.h) + '.', true);
+  VO.say('Mesdames et messieurs, bienvenue à bord. Veuillez attacher votre ceinture et ranger vos bagages.', 'vyb', 0, 'tram');
+  const nbr = yield vyPrompt(nbName, nbFem ? '👩' : '🧑', 'Bonjour ! On sera voisins pour ' + vyHM(dest.h) + '. Moi c’est ' + nbName + '. Vous voyagez pour le plaisir ?', [{ t: '🙂 Bonjour ! Oui, pour le plaisir', v: 1 }, { t: '🎧 Bonjour (je mets mon casque)', v: 0 }], { fem: nbFem, say: true });
+  let rap = nbr ? 1 : 0; nb.rbub = 2;
+  /* sécurité à bord + décollage */
+  yield vySay(v, hot, 'Les consignes de sécurité : les issues de secours sont situées à l’avant, au centre et à l’arrière.', true, 3.2);
+  sfx('announce'); toast('💺 CEINTURE ATTACHÉE', '', 1.8, 'décollage imminent'); yield vyWait(1.2);
+  Y.ph = 'takeoff'; sfx('jet'); toast('🛫 DÉCOLLAGE', '', 3.6, 'les moteurs montent en puissance…'); VO.say('Cabin crew, take-off.', 'vyt', 0); Y.cam = 'win'; yield vyWait(6); Y.cam = null; Y.ph = 'cruise'; toast('☁ ALTITUDE DE CROISIÈRE', '', 3, '10 000 mètres · la ceinture peut être détachée'); sfx('announce'); yield vyWait(2);
+  /* --- vol : menu --- */
+  let meal = false, turb = false, nap = 0, acts = 0;
+  for (;;) {
+    const opts = []; opts.push({ t: '🪟 Regarder par le hublot', v: 'win' }); if (!meal) opts.push({ t: '🥗 Prendre le repas', sub: cls > 1 ? 'menu gastronomique' : 'plateau repas', v: 'meal' }); opts.push({ t: '🥤 Demander une boisson', v: 'drink' }, { t: '💬 Parler à ' + nbName, sub: 'rapport ' + '♥'.repeat(Math.min(5, rap)) + '♡'.repeat(Math.max(0, 5 - rap)), v: 'chat' }, { t: '🎬 Regarder un film', v: 'film' }, { t: '😴 Dormir un peu', v: 'sleep' }, { t: '🛍 Duty-free de bord', v: 'shop' }, { t: '🚻 Aller aux toilettes', v: 'wc' }, { t: Y.prog >= 1 ? '⬇ Se préparer à atterrir' : '⏳ Laisser le temps passer…', v: Y.prog >= 1 ? 'land' : 'wait' });
+    const a = yield vyPrompt('En vol · ' + flight, '✈', 'Altitude 10 000 m · il est ' + clkStr() + ' · arrivée dans ' + vyHM(Math.max(0, dest.h * (1 - Y.prog))) + ' environ.', opts, { cancel: Y.prog >= 1 ? 'land' : 'wait' });
+    if (a === 'land') break; acts++; Y.prog = Math.min(1, Y.prog + 0.17 + (a === 'wait' ? 0.1 : 0)); CLK.h += dest.h * 0.17;
+    if (a === 'win') { Y.cam = 'win'; const lines = Y.seaBelow ? ['Sous l’aile, l’océan scintille comme du verre bleu.', 'Une longue traînée d’écume : un bateau minuscule, loin en bas.'] : ['Des nuages en coton, et plus bas des champs en damier.', 'Les montagnes enneigées défilent lentement sous l’aile.', 'Une ville illuminée apparaît au loin.']; yield vySay(v, null, cpick(lines), false, 4); yield vyWait(3); Y.cam = null; }
+    else if (a === 'meal') { meal = true; hot.path = [{ x: 2.0, z: zm + 1.2 }]; yield vyWalk(hot); const ch = yield vyPrompt('Hôtesse', '🍽', 'Voulez-vous le poulet à la crème, les pâtes aux légumes ou le menu végétarien ?', [{ t: '🍗 Poulet à la crème', v: 'Poulet' }, { t: '🍝 Pâtes aux légumes', v: 'Pâtes' }, { t: '🥦 Menu végétarien', v: 'Végé' }]); sfx('coffee'); toast('🍽 ' + String(ch).toUpperCase(), '', 2, 'servi sur le plateau · bon appétit !'); g.bst = 1; yield vyWait(2.4); hot.path = [{ x: 2.0, z: 14 }]; }
+    else if (a === 'drink') { const d = yield vyPrompt('Hôtesse', '🥤', 'Qu’est-ce que je vous sers ?', [{ t: '💧 Eau', v: 0 }, { t: '🧃 Jus d’orange', v: 0 }, { t: '☕ Café', v: 0 }, { t: '🍷 Verre de vin', v: 1 }]); sfx('coffee'); if (d) { g.tipsy = (g.tipsy || 0) + 20; toast('🍷 SANTÉ !', '', 1.6, 'attention en descendant'); } else toast('🥤 SERVI', '', 1.2, 'merci !'); yield vyWait(1.4); }
+    else if (a === 'chat') { Y.cam = 'face'; const r = yield* vyChat(v, nb, nbName); rap += r; Y.cam = null; if (rap >= 3 && !(CAREER.friends || {})[nbName]) { CAREER.friends = CAREER.friends || {}; CAREER.friends[nbName] = 1; saveCareer(); toast('NOUVEL AMI : ' + nbName.toUpperCase(), '', 2.6, 'rencontré en vol'); sfx('quest'); } }
+    else if (a === 'film') { toast('🎬 « LA VILLE NE DORT JAMAIS »', '', 3, 'le film passe sur l’écran du siège'); yield vyWait(3.4); }
+    else if (a === 'sleep') { yield vyFade(() => { CLK.h += 0.5; Y.prog = Math.min(1, Y.prog + 0.2); }); toast('😴 TU TE RÉVEILLES', '', 2.2, 'tu as bien dormi · il est ' + clkStr()); g.bst = 1; yield vyWait(0.6); }
+    else if (a === 'shop') { hot.path = [{ x: 2.0, z: zm + 1.2 }]; yield vyWalk(hot); yield* vyShop(v, bag, 'Hôtesse', hot); }
+    else if (a === 'wc') { mep.pose = 'walk'; mep.path = [{ x: seatX, z: zm - 0.6 }, { x: 2, z: zm - 0.6 }, { x: 2, z: 0.8 }]; yield vyWalk(mep); yield vyWait(1.4); mep.path = [{ x: 2, z: zm - 0.6 }, { x: seatX, z: zm - 0.45 }, { x: seatX, z: zm, sit: true, h: 0.45, yaw: vn3Yaw(0, 1) }]; yield vyWalk(mep); toast('🚻 ÇA FAIT DU BIEN', '', 1.4); }
+    else if (a === 'wait') { yield vyWait(1.6); }
+    if (!turb && acts >= 2 && Math.random() < 0.35) { turb = true; Y.shake = 3; sfx('nope'); VO.say('Mesdames et messieurs, nous traversons une zone de turbulences. Veuillez regagner vos sièges.', 'vyu', 0, 'tram'); toast('⚠ TURBULENCES', '', 3, 'l’avion tremble un peu'); const tb = yield vyPrompt('Cabine', '⚠', 'L’avion secoue ! Votre voisin ' + nbName + ' agrippe l’accoudoir…', [{ t: '😨 Serrer l’accoudoir', v: 0 }, { t: '🧘 Respirer calmement', v: 1 }, { t: '🙂 Rassurer ' + nbName, v: 2 }]); if (tb === 2) { karmaAdd(3); rap += 2; toast('💛 ' + nbName.toUpperCase() + ' TE REMERCIE', '', 2, 'un geste qui compte'); } else if (tb === 1) { karmaAdd(1); } yield vyWait(2.4); }
+  }
+  /* --- descente & atterrissage --- */
+  Y.ph = 'descent'; sfx('announce'); VO.say('Mesdames et messieurs, nous commençons notre descente vers ' + dest.lab + '. Veuillez attacher votre ceinture.', 'vyd', 0, 'tram'); toast('⬇ DESCENTE', '', 3, 'ceinture attachée · tablettes relevées'); Y.cam = 'win'; yield vyWait(5); Y.ph = 'land'; Y.alt = 0.05; sfx('jet'); toast('🛬 ATTERRISSAGE', '', 3, 'train d’atterrissage sorti'); yield vyWait(4); Y.ph = 'ground'; sfx('brake'); toast('✅ ATTERRI', '', 2.4, 'bienvenue à ' + dest.lab); VO.say('Bienvenue. Nous venons d’atterrir. La température extérieure est agréable.', 'vyl', 0, 'tram'); Y.cam = null; yield vyWait(3);
+  nb.rbub = 3; yield vyQ(nbName, nbFem ? '👩' : '🧑', rap >= 3 ? 'Quel plaisir de voyager à côté de vous ! Prenez soin de vous, et bonne découverte !' : 'Bon séjour ! Au revoir.', [{ t: '👋 Au revoir, bon séjour !', v: 1 }], { fem: nbFem });
+  /* --- arrivée : douane d'arrivée & valise --- */
+  yield vyFade(() => { vyZone(v, 'hall'); Y.rate = 2.4; Y.tick = null; Y.draw = null; });
+  const me2 = Y.me = vyActor(v, { x: 8.0, y: 0, z: 33.2, yaw: vn3Yaw(0, -1), tint: [0.15, 0.55, 0.9], spd: 2.7 }), dou2 = vyActor(v, { x: 4.6, z: 28.9, yaw: vn3Yaw(0, 1), tint: [0.08, 0.14, 0.34] });
+  Y.crowd = { list: [], box: [-11, 11, 6, 20] }; for (let i = 0; i < 5; i++) Y.crowd.list.push(vyActor(v, { x: -10 + Math.random() * 20, z: 6 + Math.random() * 12, yaw: Math.random() * 6, tint: vyTints(), spd: 1.2 }));
+  toast('🛬 ARRIVÉE À ' + dest.lab.toUpperCase(), '', 2.8, 'récupération des bagages et douane'); me2.path = [{ x: 6, z: 27 }, { x: 0, z: 21 }]; yield vyWalk(me2);
+  if (bg) { toast('🧳 TAPIS À BAGAGES', '', 2.2, 'ta valise arrive…'); yield vyWait(2.8); sfx('ok'); toast('🧳 VALISE RÉCUPÉRÉE', '', 1.6); }
+  me2.path = [{ x: 4.4, z: 25 }, { x: 4.4, z: 27.2 }]; yield vyWalk(me2);
+  const ch2 = yield vyPrompt('Douane d’arrivée', '🛃', 'Deux couloirs : le vert pour « rien à déclarer », le rouge pour les marchandises à déclarer.' + (bag.length ? ' Dans ton sac : ' + bag.join(', ') + '.' : ''), [{ t: '🟢 Couloir vert : rien à déclarer', v: 0 }, { t: '🔴 Couloir rouge : j’ai quelque chose à déclarer', v: 1 }]);
+  if (ch2 === 1 || (bag.includes('Montre de luxe') && ch2 === 0)) { const tax = bag.includes('Montre de luxe') ? 90 : bag.length ? 12 : 0; if (ch2 === 0 && tax) { toast('🚨 FRAUDE DOUANIÈRE', '', 3, 'la montre était dans ton sac : amende ' + tax * 2 + ' €'); CAREER.cash = Math.max(0, CAREER.cash - tax * 2); sfx('nope'); } else { CAREER.cash = Math.max(0, CAREER.cash - tax); toast('✅ DÉCLARÉ', '', 2, tax ? 'taxes : −' + tax + ' €' : 'rien à payer'); karmaAdd(1); } saveCareer(); }
+  else if (Math.random() < 0.15) { const o = yield vyPrompt('Douane d’arrivée', '🛃', 'Contrôle aléatoire. Pouvez-vous ouvrir votre bagage ?', [{ t: '🧳 Bien sûr', v: 1 }]); toast('🧳 BAGAGE VÉRIFIÉ', '', 1.6, 'tout est en règle'); yield vyWait(1.2); }
+  CAREER.flights = (CAREER.flights || 0) + 1; saveCareer(); karmaAdd(1);
+  me2.path = [{ x: 0, z: 10 }, { x: 0, z: -1.5 }]; yield vyWalk(me2); toast('🚪 SORTIE', '', 1.6, 'bienvenue à ' + dest.lab);
+  return () => vyTravel(g, dest.map, H0 + dest.h + (dest.map === 'megapole' ? 8 : 0), '✈ BIENVENUE À ' + dest.lab.toUpperCase(), 'vol ' + flight + ' · ' + vyHM(dest.h) + ' · ' + (CAREER.flights) + ' vol' + (CAREER.flights > 1 ? 's' : '') + ' à ton actif');
+}
+/* ---------- on change de carte : le monde est reconstruit à l’arrivée ---------- */
+function vyTravel(g, map, hour, title, sub) {
+  const keep = G.moveWas || S.move; S.map = map; S.move = 'pied'; if (typeof saveS === 'function') saveS(); G.shift = null;
+  Promise.resolve(launch()).then(() => { CLK.h = ((hour % 24) + 24) % 24; CLK.day += hour >= 24 ? 1 : 0; toast(title, '', 3.6, sub); sfx('quest'); S.move = keep === 'drone' ? 'pied' : keep; }).catch((e) => console.warn('voyage', e));
+}
+/* ---------- extérieur des hublots : ciel, nuages, sol, aile, piste ---------- */
+function vyAirOutside(Y, v, out, tm) {
+  const me = Y.me; if (!me || v.i3.zone !== 'cabin') return; const zc = me.z, h = CLK.h, night = h < 6 || h >= 20.5, dusk = (h >= 18.2 && h < 20.5) || (h >= 6 && h < 8), sky = night ? [0.02, 0.04, 0.12] : dusk ? [0.95, 0.55, 0.32] : [0.4, 0.66, 0.98], alt = Y.alt, gy = -2 - alt * 220, sp = Y.spd, cruise = Y.ph === 'cruise';
+  const gcol = cruise ? (night ? [0.05, 0.06, 0.12] : Y.seaBelow ? [0.08, 0.3, 0.65] : [0.93, 0.95, 0.98]) : night ? [0.06, 0.1, 0.07] : Y.seaBelow ? [0.1, 0.4, 0.7] : [0.3, 0.52, 0.28];
+  for (const s of [1, -1]) {
+    const bx = s > 0 ? 64 : -60; vn3Cube(out, bx, 120, zc, 1, 900, 1800, sky, 0.5); vn3Cube(out, bx - s * 0.5, gy - 220, zc, 1, 440, 1800, gcol, night ? 0.1 : 0.7);
+    for (let i = 0; i < 12; i++) { const z = zc + 140 - ((tm * (sp * 0.8 + 15) + i * 53) % 280), x = s * (22 + (i * 7) % 26) + (s > 0 ? 4 : 0), y = gy + 12 + (i % 5) * 4 + (cruise ? 10 : 0); vn3Cube(out, x, y, z, 10 + (i % 3) * 5, 2.6, 18 + (i % 4) * 6, night ? [0.15, 0.17, 0.25] : [1, 1, 1], night ? 0.1 : 0.55); }
+    if (Y.ph === 'ground' || Y.ph === 'takeoff' || Y.ph === 'land') { vn3Cube(out, s * 30 + (s > 0 ? 4 : 0), gy + 0.1, zc, 40, 0.3, 1200, [0.25, 0.25, 0.28]); for (let i = 0; i < 14; i++) { const z = zc + 160 - ((tm * (sp + 4) + i * 22) % 320); vn3Cube(out, s * 30 + (s > 0 ? 4 : 0), gy + 0.3, z, 1.2, 0.1, 8, [1, 1, 0.85], 0.4); } }
+    else if (cruise && night) for (let i = 0; i < 24; i++) { const z = zc + 160 - ((tm * 90 + i * 37) % 320), x = s * (10 + (i * 13) % 40) + (s > 0 ? 4 : 0); vn3Cube(out, x, gy + 3, z, 1.2, 0.4, 1.2, [1, 0.85, 0.5], 2.2); }
+  }
+  vn3Cube(out, 8.4, 0.12 + Math.sin(tm * 6) * 0.01 * (Y.shake || 0), zc + 1.2, 8, 0.2, 6.5, [0.9, 0.92, 0.96]); vn3Cube(out, 8.4, -0.2, zc + 1.2, 1, 0.5, 5.5, [0.7, 0.72, 0.76]); vn3Cube(out, 12.2, 0.55, zc + 1.2, 0.12, 0.9, 0.6, [0.9, 0.2, 0.2], 1.4 * (Math.sin(tm * 5) > 0 ? 1 : 0.1)); vn3Cube(out, 5.8, -0.8, zc + 1.5, 2.2, 1.4, 2.2, [0.72, 0.74, 0.78]);
+}
+/* ============================ SOL 30 : TRAIN — gare, billet, attente sur le quai, wagon, contrôleur ; contrôle des billets dans le tram ; entrées ============================ */
+Object.assign(SFX, {
+  stamp: (c, o, t, v = 1) => { nz(c, o, t, 0.09, 0.5 * v, 700, 120, 'lowpass', 1, 0.002); tn(c, o, t, 140, 0.12, 0.4 * v, 'square', 70, 0.002); },
+  brake: (c, o, t, v = 1) => { nz(c, o, t, 1.4, 0.35 * v, 3000, 400, 'bandpass', 1.2, 0.05); },
+  trainin: (c, o, t, v = 1) => { nz(c, o, t, 4.2, 0.28 * v, 600, 180, 'lowpass', 0.8, 0.8); tn(c, o, t, 90, 4, 0.1 * v, 'sawtooth', 60, 0.6); },
+});
+const TRD = [
+  { n: 'Paris — la grande ville', map: 'ville', h: 1.0, p: 22, lab: 'Paris' },
+  { n: 'Marseille — le Vieux-Port', map: 'port', h: 3.1, p: 58, lab: 'Marseille' },
+  { n: 'Chamonix — village alpin', map: 'village', h: 4.2, p: 49, lab: 'Chamonix' },
+  { n: 'La mégapole', map: 'megapole', h: 2.2, p: 36, lab: 'la mégapole' },
+  { n: 'Le parc urbain', map: 'parc', h: 0.6, p: 12, lab: 'le parc' },
+  { n: 'Gare centrale — grande halle', map: 'gare', h: 0.8, p: 15, lab: 'la Gare centrale' },
+];
+/* ---------- script du voyage en train ---------- */
+function* trainScript(g, W, v) {
+  const Y = v.vy, H0 = CLK.h, ret = CHAT_NAMES, tk = { ok: false, none: false };
+  vyZone(v, 'station'); Y.cam = null; const me = Y.me = vyActor(v, { x: 0, y: 0, z: -1.6, yaw: vn3Yaw(0, 1), tint: [0.15, 0.55, 0.9], spd: 2.7 });
+  Y.crowd = { list: [], box: [-22, 22, 1.5, 8.5] }; for (let i = 0; i < 8; i++) Y.crowd.list.push(vyActor(v, { x: -22 + Math.random() * 44, z: 2 + Math.random() * 6, yaw: Math.random() * 6, tint: vyTints(), spd: 1 + Math.random() * 0.6 }));
+  const agent = vyActor(v, { x: -31.5, z: -1.0, yaw: vn3Yaw(0, 1), tint: [0.1, 0.2, 0.42] }), cafe = vyActor(v, { x: -31.5, z: -2.0, yaw: vn3Yaw(0, 1), tint: [0.75, 0.4, 0.2] });
+  Y.tx = -140; Y.trainState = 'away'; Y.doors = 0; Y.draw = (out, tm) => vyTrainDraw(Y, out, tm);
+  Y.tick = (dt) => { if (Y.trainState === 'in') { Y.tx += (0 - Y.tx) * Math.min(1, dt * 0.55); if (Math.abs(Y.tx) < 0.4) { Y.tx = 0; Y.trainState = 'stop'; sfx('brake'); } } else if (Y.trainState === 'stop') Y.doors = Math.min(1, Y.doors + dt * 0.8); else if (Y.trainState === 'out') { Y.tx += dt * 20; Y.doors = Math.max(0, Y.doors - dt); } };
+  yield vyWait(0.6); toast('🚉 ' + String(v.name).toUpperCase(), '', 2.6, 'hall des départs · ' + clkStr()); VO.say('Bienvenue en gare. Le tableau des départs est à votre droite.', 'vtw', 0, 'tram');
+  me.path = [{ x: -14, z: 3.6 }]; yield vyWalk(me);
+  const list = TRD.filter((d) => d.map !== S.map);
+  const dest = yield vyPrompt('Distributeur de billets', '🎫', 'Où veux-tu aller ? Prochains trains au départ de ' + v.name + '.', list.map((d) => ({ t: '🚆 ' + d.n, sub: d.p + ' € · ' + vyHM(d.h), dis: CAREER.cash < d.p, v: d })).concat([{ t: '🚪 Je repars', v: null }]), { cancel: null });
+  if (!dest) return () => toast('À BIENTÔT', '', 1.4, 'la gare t’attend');
+  const cls = yield vyPrompt('Distributeur de billets', '🎫', 'Billet pour ' + dest.lab + '. Quelle classe ? (le contrôleur passera sûrement)', [{ t: '💺 Seconde classe', sub: dest.p + ' €', dis: CAREER.cash < dest.p, v: 1 }, { t: '🛋 Première classe', sub: Math.round(dest.p * 1.6) + ' €', dis: CAREER.cash < Math.round(dest.p * 1.6), v: 1.6 }, { t: '😈 Prendre le train sans billet', sub: 'risqué : contrôleur', v: -1 }, { t: '↩ Annuler', v: 0 }], { cancel: 0 });
+  if (!cls) return () => toast('À BIENTÔT', '', 1.4);
+  if (cls < 0) { tk.none = true; toast('😈 SANS BILLET', '', 2.4, 'tu passes sans valider… croise les doigts'); } else { const pr = Math.round(dest.p * cls); CAREER.cash -= pr; saveCareer(); sfx('cash'); toast('🎫 BILLET IMPRIMÉ', '', 2.2, dest.n + ' · −' + pr + ' €'); }
+  me.path = [{ x: -6, z: 4.6 }]; yield vyWalk(me);
+  if (!tk.none) { const cp = yield vyPrompt('Borne de compostage', '✅', 'Pense à composter ton billet avant de monter, sinon il n’est pas valable.', [{ t: '✅ Composter mon billet', v: 1 }, { t: '😬 Je le fais plus tard (j’oublie)', v: 0 }]); if (cp) { tk.ok = true; sfx('stamp'); toast('✅ BILLET COMPOSTÉ', '', 1.6, 'valable pour ce voyage'); } else toast('⚠ BILLET NON COMPOSTÉ', '', 2, 'attention au contrôle'); }
+  me.path = [{ x: -2, z: 8.2 }]; yield vyWalk(me); me.yaw = vn3Yaw(0, 1);
+  /* --- attente sur le quai --- */
+  let waited = 0; const flight = 'TGV ' + (6100 + ((dest.p * 11) % 800));
+  for (;;) {
+    const arrived = Y.trainState === 'stop'; const a = yield vyPrompt('Quai n°1', '🚉', arrived ? 'Le train est à quai ! Les portes sont ouvertes.' : 'Il est ' + clkStr() + '. ' + flight + ' vers ' + dest.lab + (waited >= 2 ? ' : arrivée annoncée dans quelques instants.' : ' : départ dans quelques minutes.'), arrived ? [{ t: '🚆 Monter dans le train', v: 'go' }, { t: '☕ Un dernier café (3 €)', dis: CAREER.cash < 3, v: 'cafe' }] : [{ t: '📟 Regarder le tableau des départs', v: 'board' }, { t: '☕ Café du quai (3 €)', dis: CAREER.cash < 3, v: 'cafe' }, { t: '📰 Acheter un journal (2 €)', dis: CAREER.cash < 2, v: 'news' }, { t: '🪑 M’asseoir sur un banc', v: 'bench' }, { t: '💬 Parler à un voyageur', v: 'chat' }, { t: '⏩ Attendre le train', v: 'wait' }], { cancel: arrived ? 'go' : 'wait' });
+    if (a === 'go') break; waited++;
+    if (a === 'board') { toast('📟 DÉPARTS', '', 4, flight + ' → ' + dest.lab + ' · voie 1 · ' + (waited >= 2 ? 'à l’approche' : 'à l’heure')); yield vyWait(1.6); }
+    else if (a === 'cafe') { CAREER.cash -= 3; saveCareer(); sfx('coffee'); g.bst = 1; toast('☕ CAFÉ CHAUD', '', 1.6, '−3 €'); yield vyWait(1.4); }
+    else if (a === 'news') { CAREER.cash -= 2; saveCareer(); sfx('tick'); toast('📰 JOURNAL', '', 3, 'météo, sport, une nouvelle expo en ville… tu lis au calme'); yield vyWait(2.6); }
+    else if (a === 'bench') { me.path = [{ x: -18, z: 4.7 }]; yield vyWalk(me); me.pose = 'sit'; me.h = 0.5; me.yaw = vn3Yaw(0, 1); toast('🪑 TU T’ASSOIS', '', 1.6, 'les pigeons font la queue'); yield vyWait(3.2); me.pose = 'stand'; me.path = [{ x: -2, z: 8.2 }]; yield vyWalk(me); }
+    else if (a === 'chat') { const nm = cpick(ret), p = Y.crowd.list[(Math.random() * Y.crowd.list.length) | 0]; const r = yield* vyChat(v, p, nm); if (r) karmaAdd(1); }
+    if (waited >= 3 && Y.trainState === 'away') { Y.trainState = 'in'; sfx('trainin'); VO.say('Le train à destination de ' + dest.lab + ' entre en gare, voie un. Éloignez-vous de la bordure du quai.', 'vta', 0, 'tram'); toast('🚆 TRAIN EN GARE', '', 3, flight + ' · voie 1'); yield vyWait(6.5); }
+    else if (a === 'wait') yield vyWait(1.8);
+  }
+  /* --- montée --- */
+  me.path = [{ x: -1.5, z: 10.2 }]; yield vyWalk(me); sfx('door'); toast('🚆 À BORD', '', 1.6, flight);
+  yield vyFade(() => { vyZone(v, 'wagon'); Y.rate = 3; Y.tick = null; Y.draw = null; });
+  const zm = 3 + 5 * 1.2, seatX = 2.9, nbName = cpick(ret), nbFem = FEM.test(nbName);
+  const mep = Y.me = vyActor(v, { x: 1.6, y: 0, z: 1.6, yaw: vn3Yaw(0, 1), tint: [0.15, 0.55, 0.9], spd: 2.4 }), nb = vyActor(v, { x: 2.35, y: 0, z: zm, yaw: vn3Yaw(0, 1), pose: 'sit', h: 0.45, tint: vyTints() }), ctl = vyActor(v, { x: 1.6, z: 26, yaw: vn3Yaw(0, -1), tint: [0.08, 0.16, 0.36], hide: true });
+  for (let i = 0; i < 17; i++) for (const x of [0.3, 0.85, 2.35, 2.9]) { if (i === 5 && (x === 2.9 || x === 2.35)) continue; if (Math.random() < 0.5) vyActor(v, { x, y: 0, z: 3 + i * 1.2, yaw: vn3Yaw(0, 1), pose: 'sit', h: 0.45, tint: vyTints() }); }
+  Y.ph = 'cruise'; Y.spd = 0; Y.prog = 0; Y.shake = 0;
+  Y.tick = (dt) => { Y.spd += ((Y.ph === 'cruise' ? 52 : 0) - Y.spd) * Math.min(1, dt * 0.35); Y.shake = Y.spd > 5 ? 0.45 : 0; };
+  Y.draw = (out, tm) => vyWagonOutside(Y, v, out, tm, dest);
+  mep.path = [{ x: 1.6, z: zm - 0.4 }, { x: seatX, z: zm - 0.35 }, { x: seatX, z: zm, sit: true, h: 0.45, yaw: vn3Yaw(0, 1) }]; Y.cam = null; yield vyWalk(mep);
+  sfx('door'); yield vyWait(1.2); VO.say('Mesdames et messieurs, bienvenue à bord du ' + flight + ' à destination de ' + dest.lab + '. Le train va partir.', 'vtb', 0, 'tram'); toast('🚆 DÉPART', '', 2.6, 'doucement, le quai s’éloigne'); Y.ph = 'cruise'; yield vyWait(3);
+  let rap = 0, ctrlDone = false, acts = 0, snack = false;
+  for (;;) {
+    const opts = [{ t: '🪟 Regarder le paysage', v: 'win' }, { t: '📖 Lire un peu', v: 'read' }, { t: '🎧 Écouter de la musique', v: 'music' }]; if (!snack) opts.push({ t: '🍫 Snack du chariot (4 €)', dis: CAREER.cash < 4, v: 'snack' }); opts.push({ t: '💬 Parler à ' + nbName, sub: 'rapport ' + '♥'.repeat(Math.min(5, rap)) + '♡'.repeat(Math.max(0, 5 - rap)), v: 'chat' }, { t: '😴 Somnoler', v: 'sleep' }, { t: '🚻 Toilettes', v: 'wc' }, { t: Y.prog >= 1 ? '🚉 Se préparer à descendre' : '⏳ Laisser le temps passer…', v: Y.prog >= 1 ? 'end' : 'wait' });
+    const a = yield vyPrompt('En train · ' + flight, '🚆', 'Il est ' + clkStr() + ' · arrivée à ' + dest.lab + ' dans ' + vyHM(Math.max(0, dest.h * (1 - Y.prog))) + ' environ.', opts, { cancel: Y.prog >= 1 ? 'end' : 'wait' });
+    if (a === 'end') break; acts++; Y.prog = Math.min(1, Y.prog + 0.2 + (a === 'wait' ? 0.1 : 0)); CLK.h += dest.h * 0.2;
+    if (a === 'win') { Y.cam = 'win'; yield vySay(v, null, cpick(['Les champs défilent comme un tableau mouvant.', 'Une rivière, un clocher, des vaches immobiles…', 'Un tunnel, puis la lumière revient d’un coup.', 'Des villages minuscules, des toits rouges : la France en accéléré.']), false, 3.6); yield vyWait(2); Y.cam = null; }
+    else if (a === 'read') { toast('📖 TU LIS', '', 2.4, 'quelques pages passent, doucement'); yield vyWait(2.2); }
+    else if (a === 'music') { Music.next(1); toast('🎧 MUSIQUE', '', 2, 'nouvelle ambiance dans les écouteurs'); yield vyWait(1.8); }
+    else if (a === 'snack') { snack = true; CAREER.cash -= 4; saveCareer(); sfx('coffee'); g.bst = 1; toast('🍫 SNACK', '', 1.6, '−4 € · le chariot passe'); yield vyWait(1.6); }
+    else if (a === 'chat') { Y.cam = 'face'; const r = yield* vyChat(v, nb, nbName); rap += r; Y.cam = null; if (rap >= 3 && !(CAREER.friends || {})[nbName]) { CAREER.friends = CAREER.friends || {}; CAREER.friends[nbName] = 1; saveCareer(); toast('NOUVEL AMI : ' + nbName.toUpperCase(), '', 2.6, 'rencontré dans le train'); sfx('quest'); } }
+    else if (a === 'sleep') { yield vyFade(() => { CLK.h += 0.25; Y.prog = Math.min(1, Y.prog + 0.15); }); toast('😴 TU TE RÉVEILLES', '', 1.8, 'il est ' + clkStr()); g.bst = 1; yield vyWait(0.5); }
+    else if (a === 'wc') { mep.path = [{ x: seatX, z: zm - 0.4 }, { x: 1.6, z: zm - 0.4 }, { x: 1.6, z: 1 }]; yield vyWalk(mep); yield vyWait(1.2); mep.path = [{ x: 1.6, z: zm - 0.4 }, { x: seatX, z: zm - 0.35 }, { x: seatX, z: zm, sit: true, h: 0.45, yaw: vn3Yaw(0, 1) }]; yield vyWalk(mep); }
+    else if (a === 'wait') yield vyWait(1.5);
+    /* ----- le contrôleur ----- */
+    if (!ctrlDone && Y.prog >= 0.2) {
+      ctrlDone = true; ctl.hide = false; ctl.pose = 'walk'; sfx('announce'); VO.say('Contrôle des billets, s’il vous plaît. Préparez vos titres de transport.', 'vtc', 0, 'tram'); toast('🎫 CONTRÔLE DES BILLETS', '', 3.2, 'le contrôleur remonte la rame');
+      ctl.path = [{ x: 1.6, z: zm + 1.1 }]; yield vyWalk(ctl); ctl.yaw = vn3Yaw(1, 0); Y.cam = 'face';
+      const res = yield* trainControl(v, tk, dest, cls); Y.cam = null; ctl.path = [{ x: 1.6, z: zm - 0.2 }, { x: 1.6, z: 1 }]; ctl.hide = false; yield vyWalk(ctl); ctl.hide = true;
+      if (res === 'off') { toast('🚉 TU DESCENDS AU PROCHAIN ARRÊT', '', 2.8, 'sans amende, mais ton voyage s’arrête là'); yield vyWait(2); break; }
+    }
+  }
+  /* --- arrivée --- */
+  Y.ph = 'stop'; sfx('brake'); VO.say('Mesdames et messieurs, nous arrivons en gare de ' + dest.lab + '. N’oubliez aucun objet personnel.', 'vte', 0, 'tram'); toast('🚉 ARRIVÉE', '', 3, dest.n); yield vyWait(3.4);
+  nb.rbub = 3; yield vyQ(nbName, nbFem ? '👩' : '🧑', rap >= 3 ? 'C’était un plaisir de voyager avec vous ! À bientôt !' : 'Bonne journée !', [{ t: '👋 Au revoir !', v: 1 }], { fem: nbFem });
+  CAREER.trains = (CAREER.trains || 0) + 1; saveCareer(); karmaAdd(1);
+  return () => vyTravel(g, dest.map, Math.max(H0 + dest.h, CLK.h), '🚆 BIENVENUE À ' + String(dest.lab).toUpperCase(), flight + ' · ' + vyHM(dest.h) + ' · ' + CAREER.trains + ' voyage' + (CAREER.trains > 1 ? 's' : '') + ' en train');
+}
+/* contrôle des billets : valide, non composté, sans billet */
+function* trainControl(v, tk, dest, cls) {
+  const who = 'Contrôleur SNCF';
+  if (tk.none) {
+    const c = yield vyQ(who, '🧑‍✈️', 'Votre billet, s’il vous plaît ? … Vous n’en avez pas ? Dans ce cas c’est un tarif de régularisation majoré à régler tout de suite : ' + Math.round(dest.p * 1.5 + 35) + ' €.', [{ t: '💶 Payer la régularisation (' + Math.round(dest.p * 1.5 + 35) + ' €)', dis: CAREER.cash < Math.round(dest.p * 1.5 + 35), v: 'pay' }, { t: '🙏 Expliquer, plaider ma cause', v: 'plead' }, { t: '🚪 Demander à descendre au prochain arrêt', v: 'off' }], { say: true, cancel: 'plead' });
+    if (c === 'pay') { const m = Math.round(dest.p * 1.5 + 35); CAREER.cash -= m; saveCareer(); sfx('cash'); toast('🧾 RÉGULARISÉ', '', 2.4, '−' + m + ' €'); return 'ok'; }
+    if (c === 'off') return 'off';
+    if (Math.random() < 0.3) { toast('😮 LE CONTRÔLEUR SOURIT', '', 2.8, 'cette fois seulement… l’avertissement est noté'); karmaAdd(0); return 'ok'; } const f = Math.min(CAREER.cash, Math.round(dest.p * 1.5 + 35)); CAREER.cash -= f; saveCareer(); toast('🧾 AMENDE', '', 2.6, '−' + f + ' € · « Les règles sont les règles. »'); sfx('nope'); return 'ok';
+  }
+  const c = yield vyQ(who, '🧑‍✈️', 'Contrôle des billets, bonjour ! Votre titre de transport, s’il vous plaît.', [{ t: '🎫 Voici mon billet', v: 'show' }, { t: '😅 Je l’ai perdu…', v: 'lost' }], { say: true, cancel: 'show' });
+  if (c === 'lost') { const m = yield vyQ(who, '🧑‍✈️', 'Sans billet je ne peux pas vérifier : il faudra régler ' + Math.round(dest.p + 20) + ' € (billet + frais).', [{ t: '💶 Payer ' + Math.round(dest.p + 20) + ' €', dis: CAREER.cash < Math.round(dest.p + 20), v: 'pay' }, { t: '🙏 Plaider ma cause', v: 'plead' }], { cancel: 'plead' }); if (m === 'pay') { CAREER.cash -= Math.round(dest.p + 20); saveCareer(); sfx('cash'); toast('🧾 RÉGULARISÉ', '', 2, '−' + Math.round(dest.p + 20) + ' €'); } else if (Math.random() < 0.4) toast('😮 CETTE FOIS, ÇA PASSE', '', 2.6, 'le contrôleur vérifie ta réservation'); else { const f = Math.min(CAREER.cash, 35); CAREER.cash -= f; saveCareer(); toast('🧾 AMENDE', '', 2.4, '−' + f + ' €'); sfx('nope'); } return 'ok'; }
+  if (!tk.ok) { const m = yield vyQ(who, '🧑‍✈️', 'Votre billet n’est pas composté… Il n’est donc pas valable. C’est 20 € de frais de régularisation, ou je note un avertissement.', [{ t: '💶 Payer 20 €', dis: CAREER.cash < 20, v: 'pay' }, { t: '🙏 Expliquer que j’ai oublié', v: 'plead' }, { t: '🏃 Changer de wagon discrètement', v: 'run' }], { cancel: 'plead' }); if (m === 'pay') { CAREER.cash -= 20; saveCareer(); sfx('cash'); toast('🧾 RÉGULARISÉ', '', 2, '−20 €'); } else if (m === 'plead') { if (Math.random() < 0.55) { toast('🙂 AVERTISSEMENT SEULEMENT', '', 2.6, '« Ça arrive à tout le monde. »'); karmaAdd(1); } else { const f = Math.min(CAREER.cash, 20); CAREER.cash -= f; saveCareer(); toast('🧾 FRAIS', '', 2, '−' + f + ' € · « Désolé, c’est le règlement. »'); sfx('nope'); } } else { if (Math.random() < 0.4) toast('😅 TU DISPARAIS DANS LE WAGON SUIVANT', '', 3, 'le contrôleur est passé à autre chose'); else { const f = Math.min(CAREER.cash, 40); CAREER.cash -= f; saveCareer(); toast('🧾 RATTRAPÉ', '', 2.8, 'amende de ' + f + ' €'); sfx('nope'); } } return 'ok'; }
+  yield vyQ(who, '🧑‍✈️', 'Parfait, tout est en règle. Merci et bon voyage' + (cls > 1 ? ', et bon séjour en première !' : ' !'), [{ t: '🙂 Merci, bonne journée', v: 1 }], { say: true }); return 'ok';
+}
+/* ---------- décors dynamiques : le train à quai, et le paysage du wagon ---------- */
+function vyTrainDraw(Y, out, tm) {
+  const tx = Y.tx, open = Y.doors; for (let c = 0; c < 4; c++) { const cx = tx - c * 21 + 10, loco = c === 0; vn3Cube(out, cx, 2.0, 13.4, 20.4, 3.4, 3.0, loco ? [0.78, 0.8, 0.86] : [0.88, 0.89, 0.93]); vn3Cube(out, cx, 1.0, 13.4, 20.4, 0.5, 3.1, [0.14, 0.16, 0.22]); vn3Cube(out, cx, 2.15, 11.88, 20.4, 0.28, 0.05, [0.75, 0.1, 0.15]); vn3Cube(out, cx, 3.82, 13.4, 19.6, 0.12, 2.6, [0.6, 0.62, 0.68]);
+    for (let w = 0; w < 6; w++) vn3Cube(out, cx - 8 + w * 3.1, 2.7, 11.88, 1.8, 0.8, 0.05, [0.1, 0.16, 0.26], 0.6); for (const d of [-9.4, 9.4]) { vn3Cube(out, cx + d, 1.9, 11.86, 1.1, 2.6, 0.06, [0.5, 0.55, 0.62]); vn3Cube(out, cx + d, 1.9 + open * 0.05, 11.84, 1.0 * (1 - open * 0.9), 2.4, 0.04, [0.2, 0.9, 0.4], open > 0.1 ? 1.2 : 0.2); }
+    if (loco) { vn3Cube(out, cx + 11, 1.9, 13.4, 3, 3.0, 2.9, [0.78, 0.8, 0.86]); vn3Cube(out, cx + 12.6, 2.0, 13.4, 1.2, 1.6, 2.4, [0.15, 0.2, 0.3]); vn3Cube(out, cx + 13.3, 1.4, 12.4, 0.1, 0.3, 0.3, [1, 1, 0.8], 3); vn3Cube(out, cx + 13.3, 1.4, 14.4, 0.1, 0.3, 0.3, [1, 1, 0.8], 3); } }
+  /* écran d'info du quai */
+  vn3Cube(out, -10, 3.9, 9.6, 4.6, 0.7, 0.1, [0.05, 0.08, 0.15], 0.2); vn3Cube(out, -10, 3.9, 9.54, 4.2, 0.45, 0.04, Y.trainState === 'stop' ? [0.3, 1, 0.4] : [1, 0.75, 0.2], 1.6 + Math.sin(tm * 3) * 0.2);
+}
+function vyWagonOutside(Y, v, out, tm, dest) {
+  const me = Y.me; if (!me || v.i3.zone !== 'wagon') return; const zc = me.z, h = CLK.h, night = h < 6 || h >= 20.5, dusk = (h >= 18.2 && h < 20.5) || (h >= 6 && h < 8), sky = night ? [0.03, 0.05, 0.14] : dusk ? [0.95, 0.58, 0.36] : [0.52, 0.74, 0.97], sp = Y.spd, gr = night ? [0.06, 0.1, 0.07] : /port|ile/.test(dest.map) ? [0.2, 0.5, 0.35] : [0.34, 0.58, 0.28];
+  for (const s of [1, -1]) {
+    const bx = s > 0 ? 40 : -37; vn3Cube(out, bx, 60, zc, 1, 220, 700, sky, 0.5); vn3Cube(out, bx - s * 0.5, -4, zc, 1, 10, 700, gr, night ? 0.1 : 0.6);
+    for (let i = 0; i < 6; i++) vn3Cube(out, bx - s * 1, 2 + (i % 3) * 3, zc + (i - 3) * 55, 1, 14 + (i % 3) * 8, 60, night ? [0.05, 0.08, 0.1] : [0.38, 0.5, 0.48], night ? 0.05 : 0.4);
+    for (let i = 0; i < 16; i++) { const z = zc + 70 - ((tm * (sp * 1.1 + 2) + i * 17) % 140), x = (s > 0 ? 3.2 : 0) + s * (5 + (i % 4) * 3); vn3Cube(out, x, 1.6, z, 0.2, 3.2, 0.2, [0.28, 0.2, 0.14]); if (i % 3 === 0) vn3Cube(out, x, 4 + (i % 2), z, 2.2, 2.4, 2.2, night ? [0.05, 0.12, 0.06] : [0.15, 0.45, 0.2], 0.2); }
+    if (s > 0) { for (let i = 0; i < 6; i++) { const z = zc + 70 - ((tm * (sp * 0.3 + 1) + i * 40) % 160); vn3Cube(out, 3.2 + 15, 1.4, z, 3, 2.4, 3.4, night ? [0.25, 0.2, 0.15] : [0.85, 0.78, 0.62]); vn3Cube(out, 3.2 + 15, 3.0, z, 3.4, 0.9, 3.8, [0.6, 0.2, 0.15]); if (night) vn3Cube(out, 3.2 + 13.4, 1.6, z, 0.2, 0.8, 0.8, [1, 0.85, 0.5], 2.2); } }
+  }
+  vn3Cube(out, 3.2 + 0.4 - 1.5, 0.1 - 0.6, zc, 0.1, 0.1, 0.1, [0, 0, 0]);
+}
+/* ---------- contrôle des billets dans le tram (mode passager existant) ---------- */
+const _paxBoard30 = paxBoard;
+paxBoard = function (g, W, t, free) { const c0 = CAREER.cash; _paxBoard30(g, W, t, free); if (G.pax) { G.pax.paid = !!free || CAREER.cash < c0; G.pax.ctrlAt = Math.random() < 0.45 ? G.t + 22 + Math.random() * 75 : 0; } };
+const _paxTick30 = paxTick;
+paxTick = function (g, W, c, dt) {
+  const P = G.pax; if (P && P.ctrlAt && G.t > P.ctrlAt && !G.chc) { P.ctrlAt = 0; tramControl(g, W, P); }
+  return _paxTick30(g, W, c, dt);
+};
+function tramControl(g, W, P) {
+  const who = 'Contrôleur', ico = '🧑‍✈️'; sfx('announce'); toast('🎫 CONTRÔLE DES BILLETS', '', 2.6, 'un contrôleur monte dans le tram');
+  const fine = 35, bord = 8, done = () => { P.ctrlAt = 0; };
+  if (P.paid) { chcOpen({ who, ico, text: 'Contrôle des billets, bonjour ! Votre titre de transport, s’il vous plaît.', opts: [{ t: '🎫 Voici mon ticket (validé)', fn: () => { toast('✅ TICKET VALIDE', '', 1.8, 'merci, bon voyage'); done(); } }, { t: '🙂 Je le montre sur mon téléphone', fn: () => { toast('✅ TICKET VALIDE', '', 1.8, 'merci, bon voyage'); done(); } }], onCancel: done }); return; }
+  chcOpen({ who, ico, text: 'Contrôle des billets, bonjour ! … Votre ticket n’est pas validé ? C’est une amende de ' + fine + ' €, ou un ticket à bord à ' + bord + ' €.', opts: [{ t: '💶 Acheter un ticket à bord (' + bord + ' €)', dis: CAREER.cash < bord, fn: () => { CAREER.cash -= bord; saveCareer(); sfx('cash'); P.paid = true; toast('🎫 TICKET ACHETÉ', '', 1.8, '−' + bord + ' € · « La prochaine fois, à l’arrêt. »'); done(); } }, { t: '🙏 Plaider ma cause', fn: () => { if (Math.random() < 0.5) { toast('🙂 AVERTISSEMENT', '', 2.4, '« Cette fois, ça passe. »'); karmaAdd(1); } else { const f = Math.min(CAREER.cash, fine); CAREER.cash -= f; saveCareer(); sfx('nope'); toast('🧾 AMENDE', '', 2.4, '−' + f + ' €'); } done(); } }, { t: '💶 Payer l’amende (' + fine + ' €)', dis: CAREER.cash < fine, fn: () => { CAREER.cash -= fine; saveCareer(); sfx('nope'); toast('🧾 AMENDE PAYÉE', '', 2.2, '−' + fine + ' €'); done(); } }], onCancel: done });
+}
+/* ---------- entrées : gares et aéroports deviennent des lieux où l’on entre ---------- */
+const VOY_RE = /Aéroport|Terminal|^Gare/;
+const _gVenue30 = gVenue;
+gVenue = function (g, W, o) {
+  if (VOY_RE.test(o.name || '')) { const air = /Aéroport|Terminal/.test(o.name); if (!vnOpenNow('voy')) { toast('FERMÉ', '', 1.8, vnHours('voy')); return; } if (CHC.st) chcClose(); vyOpen(g, W, air ? 'air' : 'train', air ? airScript : trainScript).name = o.name; return; }
+  return _gVenue30(g, W, o);
+};
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
