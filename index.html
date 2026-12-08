@@ -240,7 +240,7 @@ const DEFAULTS = {
   invp: 'oui', invt: 'non', vibon: 'oui', country: '', ambv: 1, vib: 1, vibm: 'oui', sfx: 1, amb: 'oui', alarm: 'oui', uis: 'oui',
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
-  cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', wxchg: 'souvent', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
+  cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', wxchg: 'souvent', loot: 'parfois', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
   feux: 'normal', grav: 'normale', jet: 'oui', keys: {}, pads: {}, move: 'drone', veh: 'car', askveh: 'oui', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
@@ -8414,6 +8414,70 @@ function wxDynStep(X) {
   WX.setup = function (w) { _setup33.call(this, w); wxDynInit(this); };
   WX.frame = function (cam) { wxDynStep(this); return _frame33.call(this, cam); };
 }
+/* ============================ SOL 34 : de l’argent par terre — pièces, billets, portefeuilles, mallettes (de 1 € à 10 000 €), trouvés par chance ============================ */
+const LOOT_T = ['des pièces', 'un billet', 'un portefeuille', 'une mallette'];
+const LOOT_IV = { jamais: null, rare: [300, 480], parfois: [100, 220], souvent: [30, 80] };
+function lootRoll() {
+  const r = Math.random(), q = Math.random();
+  if (r < 0.0012) return { amt: 10000, tier: 3 };
+  if (r < 0.02) return { amt: Math.round((2000 + Math.pow(q, 1.6) * 7999) / 10) * 10, tier: 3 };
+  if (r < 0.1) return { amt: Math.round((200 + Math.pow(q, 1.5) * 1799) / 5) * 5, tier: 2 };
+  if (r < 0.32) return { amt: Math.round(20 + q * 179), tier: 1 };
+  return { amt: 1 + Math.floor(Math.pow(q, 1.7) * 19), tier: 0 };
+}
+function lootState(W) { return W.lootS || (W.lootS = { list: [], next: -1, found: 0 }); }
+function lootPlace(g, W, st) {
+  const f = fwdOf(g.yaw), spd = Math.hypot(g.vx || 0, g.vz || 0), base = Math.atan2(f[0], f[1]);
+  for (let i = 0; i < 16; i++) {
+    const a = i < 12 ? base + (Math.random() - 0.5) * 2.6 : Math.random() * TAU, d = clamp(14 + spd * 1.6, 14, 70) * (0.8 + Math.random() * 0.5), x = g.p[0] + Math.sin(a) * d, z = g.p[2] + Math.cos(a) * d, gy = W.ground(x, z);
+    if (!isFinite(gy) || gy < -0.6 || !gFree(W, x, z, 0.5)) continue;
+    const o = Object.assign(lootRoll(), { x, y: gy, z, yaw: Math.random() * TAU, t0: G.t }); st.list.push(o);
+    const dx = x - g.p[0], dz = z - g.p[2], D = Math.hypot(dx, dz) || 1, rg = rgtOf(g.yaw), fr = (f[0] * dx + f[1] * dz) / D, ri = (rg[0] * dx + rg[1] * dz) / D;
+    toast('✨ ÇA BRILLE PAR TERRE', '', 2.6, 'à ' + Math.round(D) + ' m ' + (fr > 0.55 ? 'devant toi' : fr < -0.55 ? 'derrière toi' : ri > 0 ? 'sur ta droite' : 'sur ta gauche')); sfx('chime', 0.5); return true;
+  }
+  return false;
+}
+function lootTake(g, W, st, o) {
+  st.list.splice(st.list.indexOf(o), 1); const keep = () => { CAREER.cash += o.amt; CAREER.found = (CAREER.found || 0) + o.amt; saveCareer(); sparks([o.x, o.y + 0.4, o.z], 10 + o.tier * 8, 4 + o.tier * 2, [1, 0.85, 0.25], 0.9, 0.5); };
+  sparks([o.x, o.y + 0.4, o.z], 14, 5, [1, 0.85, 0.3], 0.8, 0.45); sfx(o.tier >= 2 ? 'quest' : 'ok', 0.8);
+  if (o.tier >= 2 && !G.chc && !G.venue) {
+    const big = o.tier === 3, rew = Math.max(5, Math.round(o.amt * 0.1));
+    chcOpen({ who: big ? 'Une mallette !' : 'Un portefeuille', ico: big ? '💼' : '👛', sub: eur(o.amt) + ' à l’intérieur', text: big ? 'Une mallette traînait par terre… elle contient ' + eur(o.amt) + ' en liquide, et une carte de visite. Personne autour de toi.' : 'Tu trouves un portefeuille perdu : ' + eur(o.amt) + ' et une carte d’identité. Tu en fais quoi ?',
+      opts: [{ t: '💰 Le garder', sub: '+' + eur(o.amt) + ' · pas de questions', fn: () => { keep(); toast('💶 +' + eur(o.amt), '', 3, 'trouvé par terre · total trouvé ' + eur(CAREER.found)); karmaAdd(-1); } },
+        { t: '🚔 Le rapporter au poste de police', sub: 'récompense ' + eur(rew) + ' · bienveillance +3', fn: () => { CAREER.cash += rew; CAREER.found = (CAREER.found || 0) + rew; saveCareer(); toast('🚔 MERCI !', '', 3.2, 'récompense ' + eur(rew)); karmaAdd(3); } }],
+      onCancel: () => { keep(); toast('💶 +' + eur(o.amt), '', 3, 'trouvé par terre'); } });
+    return;
+  }
+  keep(); toast('💶 +' + eur(o.amt), '', 2.6, (o.tier === 0 ? 'quelques pièces' : 'un billet') + ' par terre · total trouvé ' + eur(CAREER.found));
+}
+function lootTick(g, W, dt) {
+  const st = lootState(W); if (!W.ground) return; const mode = S.loot || 'parfois', iv = LOOT_IV[mode];
+  const ok = (g.kind === 'foot' || g.kind === 'car') && !G.chc && !G.venue && !G.scene && !G.pax && !G.ride && !G.cbox && !G.crane;
+  if (st.next < 0 && iv) st.next = iv[0] * 0.35 + Math.random() * (iv[1] - iv[0]) * 0.5;
+  if (ok && iv && st.list.length < 3) { st.next -= dt; if (st.next <= 0) { st.next = iv[0] + Math.random() * (iv[1] - iv[0]); if (!lootPlace(g, W, st)) st.next = 4; } }
+  const rad = g.kind === 'foot' ? 1.5 : 3.0;
+  for (let i = st.list.length - 1; i >= 0; i--) { const o = st.list[i], d = Math.hypot(g.p[0] - o.x, g.p[2] - o.z);
+    if (d > 260 || G.t - o.t0 > 420) { st.list.splice(i, 1); continue; }
+    if (ok && d < rad && Math.abs(g.p[1] - o.y) < 4) { lootTake(g, W, st, o); break; } }
+}
+function lootDraws(W, cam, out) {
+  const st = W.lootS; if (!st || !st.list.length) return; if (!GM.ready) gmInit(); const t = G.t, cx = cam.pos[0], cz = cam.pos[2];
+  const box = (o, dx, dy, dz, sx, sy, sz, col, gl, ya) => { const y = o.yaw + (ya || 0), c = Math.cos(y), s = Math.sin(y); out.push({ mesh: GM.cube, model: M4.basisModel([o.x + dx * c + dz * s, o.y + dy, o.z - dx * s + dz * c], [c * sx, 0, -s * sx], [0, sy, 0], [s * sz, 0, c * sz]), tint: col, glowK: gl }); };
+  for (const o of st.list) {
+    if ((o.x - cx) ** 2 + (o.z - cz) ** 2 > 420 * 420) continue; const pu = 0.55 + 0.45 * Math.sin(t * 4 + o.x), T = o.tier;
+    if (T === 0) { for (const [dx, dz, ya] of [[0, 0, 0], [0.22, 0.1, 0.7], [-0.12, 0.2, 1.9]]) box(o, dx, 0.02, dz, 0.2, 0.025, 0.2, [1, 0.8, 0.2], 0.7, ya); }
+    else if (T === 1) { box(o, 0, 0.008, 0, 0.32, 0.012, 0.16, [0.5, 0.85, 0.55], 0.5, 0); box(o, 0.05, 0.02, 0.04, 0.32, 0.012, 0.16, [0.45, 0.8, 0.5], 0.5, 0.5); }
+    else if (T === 2) { box(o, 0, 0.04, 0, 0.24, 0.07, 0.15, [0.33, 0.18, 0.09], 0.2, 0); box(o, 0.1, 0.045, 0, 0.03, 0.08, 0.04, [1, 0.8, 0.2], 0.9, 0); }
+    else { box(o, 0, 0.1, 0, 0.58, 0.18, 0.4, [0.12, 0.12, 0.14], 0.1, 0); box(o, 0, 0.2, 0, 0.6, 0.02, 0.42, [0.65, 0.66, 0.7], 0.2, 0); box(o, 0.2, 0.12, 0.21, 0.07, 0.07, 0.03, [1, 0.8, 0.2], 1, 0); box(o, -0.2, 0.12, 0.21, 0.07, 0.07, 0.03, [1, 0.8, 0.2], 1, 0); }
+    const hs = 0.18 + T * 0.1, hy = 0.5 + T * 0.15 + Math.sin(t * 2.2 + o.z) * 0.08;
+    out.push({ mesh: GM.cube, model: M4.basisModel([o.x, o.y + hy, o.z], [hs, 0, 0], [0, hs, 0], [0, 0, hs]), tint: [1 * pu, 0.82 * pu, 0.2 * pu], glowK: 6 + 6 * pu });
+    const bh = [3, 6, 11, 22][T]; out.push({ mesh: GM.cube, model: M4.basisModel([o.x, o.y + bh / 2, o.z], [0.07 + T * 0.04, 0, 0], [0, bh, 0], [0, 0, 0.07 + T * 0.04]), tint: [1, 0.85, 0.3], glowK: 1.6 + T * 0.6 });
+  }
+}
+const _gmDraws34 = gmDraws;
+gmDraws = function (W, cam, out) { _gmDraws34(W, cam, out); lootDraws(W, cam, out); };
+const _gmUpdate34 = gmUpdate;
+gmUpdate = function (dt) { _gmUpdate34(dt); const g = G.gm; if (g && G.world && !G.crane) lootTick(g, G.world, dt); };
 /* ============================ JEU ============================ */
 const canvas = $('#gl');
 let R;
@@ -8772,7 +8836,7 @@ const OPT = {
   map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['villeinf', 'Ville infinie — gratte-ciel & grandes avenues'], ['quartier', 'Quartier infini — maisons, jardins & rues calmes'], ['portinf', 'Port infini — conteneurs, grues & entrepôts'], ['parcinf', 'Parc infini — pelouses, étangs & sentiers'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['ile', 'Île tropicale — lagon, volcan & phare'], ['village', 'Village alpin — chalets, neige & téléphérique'], ['canyon', 'Canyon — mesas, arche naturelle & train'], ['lune', 'Base lunaire — cratères, fusée & faible gravité'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['cycle', 'Cycle jour / nuit (1 min = 10 min)'], ['dore', 'Heure dorée (fixe)'], ['jour', 'Plein jour (fixe)'], ['nuit', 'Nuit néon (fixe)']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
-  fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], wxchg: [['jamais', 'Jamais (météo fixe)'], ['rare', 'Rarement (toutes les 8–14 min)'], ['souvent', 'Souvent (toutes les 2–4 min)'], ['tres', 'Très souvent (toutes les 1–2 min)']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
+  fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], loot: [['jamais', 'Jamais'], ['rare', 'Rarement (toutes les 5–8 min)'], ['parfois', 'De temps en temps (toutes les 2–4 min)'], ['souvent', 'Souvent (toutes les 30–80 s)']], wxchg: [['jamais', 'Jamais (météo fixe)'], ['rare', 'Rarement (toutes les 8–14 min)'], ['souvent', 'Souvent (toutes les 2–4 min)'], ['tres', 'Très souvent (toutes les 1–2 min)']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
   auto: [['oui', 'Oui'], ['non', 'Non']], aa: [['oui', 'Oui (MSAA ×4)'], ['non', 'Non']], bloom: [[0, 'Aucun'], [0.3, 'Doux'], [0.55, 'Normal'], [0.9, 'Fort'], [1.4, 'Intense']],
   fish: [[0, 'Aucun'], [0.25, 'Léger'], [0.45, 'FPV'], [0.7, 'Fort']], grain: [[0, 'Aucun'], [0.35, 'Léger'], [0.7, 'Fort']], fov: [[80, '80°'], [90, '90°'], [100, '100°'], [110, '110°'], [120, '120°']],
   music: [['off', 'Coupée'], ...['ch_lofi', 'ch_jazz', 'ch_bossa', 'ch_piano', 'ch_mist', 'sr_midnight', 'ts_808', 'ci_piano'].map((x) => [x, STYLES[x].name]), ['perso', 'Mes musiques (fichiers)']], mvol: [[0, 'Muet'], [0.2, '20 %'], [0.45, '45 %'], [0.7, '70 %'], [1, '100 %']], shuffle: [['non', 'Non'], ['oui', 'Oui']],
@@ -8818,7 +8882,7 @@ function menuItems() {
   } else if (G.tab === 'pilotage') {
     it.push({ sep: 'Drone' }, sel('mode', 'Mode de vol'), sel('power', 'Puissance'), sel('rates', 'Sensibilité'), sel('tilt', 'Inclinaison caméra'));
     it.push({ sep: 'Boutons A / B (clavier : Espace / Maj) · drone : figures + boost · à pied : saut + course · véhicule : frein à main + nitro' }, sel('abtn', 'Bouton A : figures'), sel('bbtn', 'Bouton B : boost'), sel('boostp', 'Force du boost'), sel('boostd', 'Durée du boost (réservoir plein)'), sel('boostr', 'Recharge du boost'), sel('boostm', 'Mode du boost'), sel('boostfx', 'Effets du boost'));
-    it.push({ sep: 'Au sol : carrière (permis à points, argent, missions)' }, { k: 'career', btn: '📋 Permis ' + Math.max(0, CAREER.pts) + '/12 · ' + eur(CAREER.cash) + ' · ' + CAREER.q + ' mission' + (CAREER.q > 1 ? 's' : '') + ' · ' + CAREER.km.toFixed(1) + ' km · ' + CAREER.infr + ' infraction' + (CAREER.infr > 1 ? 's' : '') + ' (' + eur(CAREER.fines) + ' d’amendes)', cls: '', act: () => setMsg('Gains et amendes sont conservés entre les parties. Au sol : respecte les feux et les limites !') }, { k: 'career-reset', btn: '↺ Remettre le permis à 12 points et l’argent à 500 €', cls: '', act: () => { Object.assign(CAREER, { pts: 12, cash: 500, q: 0, km: 0, fines: 0, infr: 0, lic: 0 }); saveCareer(); setMsg('Carrière remise à zéro.'); renderMenu(); } });
+    it.push({ sep: 'Au sol : carrière (permis à points, argent, missions)' }, sel('loot', 'Argent trouvé par terre (de 1 € à 10 000 €)'), { k: 'career', btn: '📋 Permis ' + Math.max(0, CAREER.pts) + '/12 · ' + eur(CAREER.cash) + ' · ' + CAREER.q + ' mission' + (CAREER.q > 1 ? 's' : '') + ' · ' + CAREER.km.toFixed(1) + ' km · ' + CAREER.infr + ' infraction' + (CAREER.infr > 1 ? 's' : '') + ' (' + eur(CAREER.fines) + ' d’amendes)', cls: '', act: () => setMsg('Gains et amendes sont conservés entre les parties. Au sol : respecte les feux et les limites !') }, { k: 'career-reset', btn: '↺ Remettre le permis à 12 points et l’argent à 500 €', cls: '', act: () => { Object.assign(CAREER, { pts: 12, cash: 500, q: 0, km: 0, fines: 0, infr: 0, lic: 0 }); saveCareer(); setMsg('Carrière remise à zéro.'); renderMenu(); } });
     it.push({ sep: 'Commandes' }, sel('thr', 'Gaz'), sel('layout', 'Manette'), sel('invp', 'Stick droit : haut / bas'), sel('invt', 'Stick gauche : haut / bas (gaz)'));
     it.push({ sep: 'Confort' }, sel('shake', 'Secousses caméra'), sel('hud', 'Affichage OSD'));
     it.push({ sep: 'Vibrations de la manette (touche V en vol)' }, sel('vibon', 'Vibrations'), sel('vib', 'Intensité'), sel('vibm', 'Vibration moteur continue'), { k: 'vibtest', btn: '📳 Tester la vibration', cls: '', act: () => Fx.vibTest() });
