@@ -7723,17 +7723,25 @@ function cstToupie() {
   for (const s of [-1, 1]) P.push([s * 1.0, 1.5, 4.0, 0.25, 0.2, 0.05, COL.red, 2]);
   return P;
 }
-function cstCamgrue() {
+function cstCamgrue(dep) {
   const P = [], T = [1, 1, 1], D = CST_DK, S = COL.steel, GL = [1, 1, 1];
   for (const s of [-1, 1]) for (const z of [-3.9, -2.5, 2.0, 3.4]) cstWheel(P, s * 1.15, 0.6, z, 0.6, 0.42);
   P.push([0, 1.0, 0, 2.3, 0.4, 10.4, D, 0]); cstCab(P, -4.3, 2.1, T);
-  P.push([0, 1.45, 0.9, 2.45, 0.6, 6.0, T, 6], [0, 1.9, 0.8, 2.2, 0.4, 2.4, S, 3], [-0.65, 2.5, -0.2, 1.0, 1.1, 1.3, T, 6], [-0.65, 2.6, -0.87, 0.9, 0.7, 0.05, GL, 7], [-1.16, 2.6, -0.2, 0.05, 0.7, 1.0, GL, 7], [0, 0.9, -1.0, 3.3, 0.28, 0.35, S, 3], [0, 0.9, 3.6, 3.3, 0.28, 0.35, S, 3], [0, 1.6, 4.9, 2.0, 0.7, 0.5, D, 0]);
-  for (const s of [-1, 1]) P.push([s * 1.7, 0.55, -1.0, 0.5, 0.1, 0.5, D, 0], [s * 1.7, 0.55, 3.6, 0.5, 0.1, 0.5, D, 0], [s * 1.0, 1.45, 5.02, 0.25, 0.2, 0.05, COL.red, 2]);
-  const th = Math.atan(1.0 / 6.9); /* flèche repliée au-dessus de la cabine */
-  const Rb = rotMat(0, th, 0), A = [0.3, 2.7, 2.0];
-  const bm = [[-1.8, 0.85, 0.95, T, 6], [-4.0, 0.7, 0.8, [0.95, 0.72, 0.08], 0], [-5.8, 0.55, 0.65, [0.95, 0.72, 0.08], 0]], L = [3.6, 3.2, 2.4];
-  const B = []; bm.forEach(([z, w, h, c, m], i) => B.push([0, 0, z, w, h, L[i], c, m])); B.push([0, -0.45, -7.1, 0.3, 0.5, 0.25, D, 0], [0, -0.1, -7.05, 0.06, 0.4, 0.06, S, 3]);
-  for (const q of B) { const c = mv3(Rb, [q[0], q[1], q[2]]); P.push([c[0] + A[0], c[1] + A[1], c[2] + A[2], q[3], q[4], q[5], q[6], q[7], { pitch: th }]); }
+  P.push([0, 1.45, 0.9, 2.45, 0.6, 6.0, T, 6], [0, 1.6, 4.9, 2.0, 0.7, 0.5, D, 0]);
+  if (dep) {
+    P.push([0, 1.9, 0.8, 2.4, 0.3, 2.6, S, 3]);
+    for (const s of [-1, 1]) for (const z of [-1.0, 3.6]) P.push([s * 2.3, 0.95, z, 2.8, 0.28, 0.35, S, 3], [s * 3.5, 0.5, z, 0.3, 1.0, 0.3, S, 3], [s * 3.5, 0.08, z, 0.9, 0.16, 0.9, D, 0]);
+  } else {
+    P.push([0, 1.9, 0.8, 2.2, 0.4, 2.4, S, 3], [-0.65, 2.5, -0.2, 1.0, 1.1, 1.3, T, 6], [-0.65, 2.6, -0.87, 0.9, 0.7, 0.05, GL, 7], [-1.16, 2.6, -0.2, 0.05, 0.7, 1.0, GL, 7], [0, 0.9, -1.0, 3.3, 0.28, 0.35, S, 3], [0, 0.9, 3.6, 3.3, 0.28, 0.35, S, 3]);
+    for (const s of [-1, 1]) P.push([s * 1.7, 0.55, -1.0, 0.5, 0.1, 0.5, D, 0], [s * 1.7, 0.55, 3.6, 0.5, 0.1, 0.5, D, 0]);
+  }
+  for (const s of [-1, 1]) P.push([s * 1.0, 1.45, 5.02, 0.25, 0.2, 0.05, COL.red, 2]);
+  if (!dep) {
+    const th = Math.atan(1.0 / 6.9), Rb = rotMat(0, th, 0), A = [0.3, 2.7, 2.0];
+    const bm = [[-1.8, 0.85, 0.95, T, 6], [-4.0, 0.7, 0.8, [0.95, 0.72, 0.08], 0], [-5.8, 0.55, 0.65, [0.95, 0.72, 0.08], 0]], L = [3.6, 3.2, 2.4];
+    const B = []; bm.forEach(([z, w, h, c, m], i) => B.push([0, 0, z, w, h, L[i], c, m])); B.push([0, -0.45, -7.1, 0.3, 0.5, 0.25, D, 0], [0, -0.1, -7.05, 0.06, 0.4, 0.06, S, 3]);
+    for (const q of B) { const c = mv3(Rb, [q[0], q[1], q[2]]); P.push([c[0] + A[0], c[1] + A[1], c[2] + A[2], q[3], q[4], q[5], q[6], q[7], { pitch: th }]); }
+  }
   return P;
 }
 /* ---------- pelleteuse : chenilles, tourelle, bras en 3 segments (modèle animable) ---------- */
@@ -7767,7 +7775,7 @@ function cstPelle() {
 }
 function cstBuild(kind, len) {
   const b = new Builder(); let P;
-  if (kind === 'benne') P = cstBenne(); else if (kind === 'toupie') P = cstToupie(); else if (kind === 'camgrue') P = cstCamgrue(); else P = cstPelle();
+  if (kind === 'benne') P = cstBenne(); else if (kind === 'toupie') P = cstToupie(); else if (kind === 'camgrue') P = cstCamgrue(false); else P = cstPelle();
   for (const q of P) { if (Array.isArray(q)) { const o = q[8]; b.box(q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7] || 0, { rot: o ? rotMat(o.yaw || 0, o.pitch || 0, o.roll || 0) : CST_I3, solid: false }); } else b.box(q.c[0], q.c[1], q.c[2], q.s[0], q.s[1], q.s[2], q.col, q.m, { rot: q.rot, solid: false }); }
   return b;
 }
@@ -7872,8 +7880,8 @@ function mgSiteAt(ci, cj) {
   return h < (S.block ? 6 : 12);
 }
 /* tour de grue : pied + mât en treillis (statique) */
-function cstMast(b, x, z) {
-  const ns = { solid: false }, H = CRN.H, g0 = 0.24, W2 = 0.8;
+function cstMast(b, x, z, H) {
+  const ns = { solid: false }, g0 = 0.24, W2 = 0.8; H = H || CRN.H;
   b.box(x, g0 + 0.7, z, 5.4, 1.4, 5.4, [0.46, 0.46, 0.48], 0, { top: [0.52, 0.52, 0.54] });
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box(x + sx * W2, g0 + 1.4 + (H - 1.4) / 2, z + sz * W2, 0.24, H - 1.4, 0.24, CRY, 0, sz < 0 && sx < 0 ? {} : ns);
   for (let y = g0 + 3, i = 0; y < g0 + H; y += 3, i++) {
@@ -7923,8 +7931,14 @@ function mgSiteBlock(b, cx, cz, rand, X, Z, ci, cj) {
   for (let k = 0; k < 4; k++) { const x = cx + 6 + (k % 2) * 3.6, z = cz + 16 + ((k / 2) | 0) * 2.6; b.box(x, g0 + 0.55, z, 3.2, 1.1, 2.0, [0.56, 0.3, 0.22], 0); b.box(x, g0 + 1.15, z, 3.0, 0.1, 1.9, [0.5, 0.3, 0.2], 0, ns); }
   for (let k = 0; k < 6; k++) b.box(cx - 24 + k * 0.5, g0 + 0.3, cz - 22, 0.4, 0.6, 5, [0.3, 0.3, 0.34], 0, ns);
   for (let k = 0; k < 8; k++) { const x = gx - 8 + k * 2.3, z = cz + F + 2.6 + (k % 2) * 0.7; b.cone(x, 0.2, z, 0.5, 0.9, 6, ORG, 0); b.box(x, 0.65, z, 0.34, 0.1, 0.34, WHT, 0, ns); }
-  b.site = { cx, cz, ci, cj, ph: rand() * 6.28, mx, mz, ex: cx - 7, ez: cz + 11, eyaw: -2.0 + rand() * 0.6, gx,
-    park: [['benne', cx + 6, cz + 26, 3.1 + rand() * 0.3], ['toupie', cx - 17, cz + 26, 2.9 - rand() * 0.3], ['camgrue', cx + 17, cz - 28 + 20, 1.6], ['pelle', cx - 25, cz + 6, 1.4 + rand() * 0.4]], pk: [] };
+  const two = rand() < 0.6, tw = [{ x: mx, z: mz, H: CRN.H }]; if (two) { cstMast(b, cx + 25, cz - 25, 46); tw.push({ x: cx + 25, z: cz - 25, H: 46 }); }
+  const my = rand() * 6.28, mob = { x: cx + 4, z: cz + 8, yaw: my }, hit = (x, z, hx, hz, R) => b.boxes.push({ c: [x, 1.5, z], h: [hx, 1.5, hz], R: R || CST_I3 }), exy = -2.0 + rand() * 0.6;
+  hit(mob.x, mob.z, 1.3, 5.2, rotMat(my)); hit(cx - 7, cz + 11, 1.6, 2.2, rotMat(exy));
+  b.site = { cx, cz, ci, cj, ph: rand() * 6.28, mx, mz, ex: cx - 7, ez: cz + 11, eyaw: exy, gx, F, two,
+    tw: tw.map((t, i) => ({ kind: 'tower', x: t.x, z: t.z, H: t.H, L: CRN.L - i * 6, psi: rand() * 6.28 - 3.14, tz: 14, lc: 10, li: i, ph: rand() * 6.28, tint: CST_AT })),
+    mob: Object.assign({ kind: 'mob', psi: 0.6, r: 0.5, lc: 6, li: 1, ph: rand() * 6.28, tint: [0.95, 0.72, 0.08] }, mob),
+    fm: { x: gx + 2.6, z: cz + F - 1.6 },
+    park: [['benne', cx + 6, cz + 26, 3.1 + rand() * 0.3], ['toupie', cx - 17, cz + 26, 2.9 - rand() * 0.3], ['camgrue', cx + 16, cz + 22, 1.57], ['pelle', cx - 25, cz + 6, 1.4 + rand() * 0.4]], pk: [] };
   return true;
 }
 function cstSiteLoad(W, c) {
@@ -7932,44 +7946,146 @@ function cstSiteLoad(W, c) {
   for (const [k, x, z, yaw] of c.site.park) { const p = gParkAdd(W, k, x, z, yaw, CPAINT[k][0], false); c.site.pk.push(p); }
 }
 function cstSiteUnload(W, c) { if (!c.site || !W.parked) return; for (const p of c.site.pk) gParkRemove(W, p); c.site.pk.length = 0; }
-/* animation : grue (rotation, chariot, câble, charge), pelleteuse qui creuse, gyrophare */
-const CST_AT = [1, 1, 1];
+/* ---------- animation : grues à tour, camion-grue, pelleteuse, gyrophare — l’état de chaque grue (psi, chariot, crochet) est conservé ---------- */
+const CST_AT = [1, 1, 1], CST_YT = [0.95, 0.72, 0.08], CST_DT = [0.12, 0.12, 0.13], CST_LOADS = 4;
+const CRL = (t) => (t.L || CRN.L);
+function cstCubeAt(out, c, R, sx, sy, sz, tint, glow) {
+  out.push({ mesh: GM.cube, model: M4.basisModel(c, [R[0] * sx, R[3] * sx, R[6] * sx], [R[1] * sy, R[4] * sy, R[7] * sy], [R[2] * sz, R[5] * sz, R[8] * sz]), tint, glowK: glow });
+}
+/* pilotage automatique : choisit des cibles au hasard, avance doucement vers elles, marque une pause */
+function cstUnitStep(u, dt) {
+  if (u.manual) return; const tw = u.kind === 'tower';
+  if (u.tpsi === undefined) { u.wait = 0.6; u.tpsi = u.psi; u.tr = tw ? u.tz : u.r; u.tl = u.lc; }
+  const mv = (v, tg, sp) => { const d = tg - v; return Math.abs(d) <= sp * dt ? tg : v + Math.sign(d) * sp * dt; };
+  u.psi = mv(u.psi, u.tpsi, tw ? 0.3 : 0.4); if (tw) u.tz = mv(u.tz, u.tr, 3.2); else u.r = mv(u.r, u.tr, 0.12); u.lc = mv(u.lc, u.tl, tw ? 2.4 : 1.6);
+  const done = u.psi === u.tpsi && (tw ? u.tz === u.tr : u.r === u.tr) && u.lc === u.tl;
+  if (done) { u.wait -= dt; if (u.wait <= 0) { u.wait = 1 + Math.random() * 2.5; if (Math.random() < 0.6) u.li = (u.li + 1) % CST_LOADS;
+    if (tw) { u.tpsi = u.psi + (Math.random() - 0.5) * 3.6; u.tr = 8 + Math.random() * (CRL(u) - 14); u.tl = 5 + Math.random() * (u.H - 14); } else { u.tpsi = (Math.random() - 0.5) * 5; u.tr = 0.05 + Math.random() * 0.95; u.tl = 3 + Math.random() * 10; } } }
+}
+function cstLoadDraw(out, li, pos, psi) {
+  if (li >= cstLoadParts.length) return; const lm = cstMesh('ld' + li, cstLoadParts[li]()); out.push({ mesh: lm, model: bmodel(pos, rotMat(psi + (li === 2 ? Math.PI / 2 : 0), 0, 0)), tint: CST_AT });
+}
+/* retourne la position du crochet pour que la caméra de la cabine puisse en tenir compte */
+function cstTowerDraw(out, u, t, mJib, mTr, mHk) {
+  const top = 0.24 + u.H + 0.6, R = rotMat(u.psi, 0, 0), fw = [-Math.sin(u.psi), -Math.cos(u.psi)];
+  out.push({ mesh: mJib, model: bmodel([u.x, top, u.z], R), tint: CST_AT });
+  const tx = u.x + fw[0] * u.tz, tz = u.z + fw[1] * u.tz, ty = top + 0.9, sw = 0.1 * Math.sin(t * 1.3 + u.ph), Lc = u.lc, hx = tx - fw[1] * sw * 0.8, hz = tz + fw[0] * sw * 0.8, hy = ty - 0.3 - Lc;
+  out.push({ mesh: mTr, model: bmodel([tx, ty, tz], R), tint: CST_AT });
+  out.push({ mesh: GM.cube, model: M4.basisModel([(tx + hx) / 2, (ty - 0.3 + hy) / 2, (tz + hz) / 2], [0.06, 0, 0], [0, Lc, 0], [0, 0, 0.06]), tint: CST_DT });
+  out.push({ mesh: mHk, model: bmodel([hx, hy - 0.2, hz], R), tint: CST_AT });
+  const lo = u.li === 2 ? 1.1 : 1.3; cstLoadDraw(out, u.li, [hx, hy - lo - 0.8, hz], u.psi);
+  out.push({ mesh: GM.cube, model: M4.basisModel([hx, hy - 0.4, hz], [0.04, 0, 0], [0, 0.8, 0], [0, 0, 0.04]), tint: CST_DT });
+  const bl = (t * 1.1 + u.ph) % 1 < 0.45 ? 1 : 0.15, rc = [1 * bl, 0.08 * bl, 0.05 * bl];
+  gLamp(out, [u.x + fw[0] * (CRL(u) + 1), top + 3.1, u.z + fw[1] * (CRL(u) + 1)], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], rc, 6 * bl + 0.2);
+  gLamp(out, [u.x, top + 7.9, u.z], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], rc, 6 * bl + 0.2);
+  u.hook = [hx, hy, hz];
+}
+const CGA = [0, 2.1, 0.8];       /* axe de la tourelle du camion-grue (repère du camion) */
+function cstMobParts() { const T = [1, 1, 1], GL = [1, 1, 1]; return [[0, 0.2, 0, 2.3, 0.4, 2.5, T, 6], [-0.65, 0.85, -1.0, 1.0, 1.1, 1.3, T, 6], [-0.65, 0.95, -1.66, 0.9, 0.7, 0.05, GL, 7], [-1.16, 0.95, -1.0, 0.05, 0.7, 1.0, GL, 7], [0, 0.8, 0.95, 2.0, 1.0, 0.8, [0.4, 0.4, 0.43], 0], [0, 0.9, -0.2, 0.8, 1.3, 0.8, T, 6]]; }
+function cstMobGeom(u) {
+  const Rt = rotMat(u.yaw, 0, 0), a = mv3(Rt, CGA), A = [u.x + a[0], 0.24 + a[1], u.z + a[2]], Ru = rotMat(u.yaw + u.psi, 0, 0), len = 8 + 14 * u.r, elev = 1.25 - 0.85 * u.r;
+  const pv = mv3(Ru, [0, 1.5, -0.2]), P = [A[0] + pv[0], A[1] + pv[1], A[2] + pv[2]], Rb = mm3(Ru, rotMat(0, elev, 0)), e = mv3(Rb, [0, 0, -len]), tip = [P[0] + e[0], P[1] + e[1], P[2] + e[2]];
+  return { A, Ru, P, Rb, len, tip, Rt };
+}
+function cstMobDraw(out, u, t, withBody) {
+  const g = cstMobGeom(u), T = u.tint || CST_YT; if (withBody) out.push({ mesh: cstMesh('cgD', cstCamgrue(true)), model: bmodel([u.x, 0.24, u.z], g.Rt), tint: T });
+  out.push({ mesh: cstMesh('cgT', cstMobParts()), model: bmodel(g.A, g.Ru), tint: T });
+  const L3 = 8, sp = (g.len - L3) / 2, W3 = [0.9, 0.72, 0.56], H3 = [0.85, 0.68, 0.52];
+  for (let k = 0; k < 3; k++) { const d0 = k * sp, c = mv3(g.Rb, [0, 0, -(d0 + L3 / 2)]); cstCubeAt(out, [g.P[0] + c[0], g.P[1] + c[1], g.P[2] + c[2]], g.Rb, W3[k], H3[k], L3, k ? CST_YT : T, 0); }
+  const tp = g.tip, sw = 0.08 * Math.sin(t * 1.4 + (u.ph || 0)), hx = tp[0] + sw, hz = tp[2] + sw * 0.6, hy = Math.max(0.5, tp[1] - 0.6 - u.lc);
+  cstCubeAt(out, [(tp[0] + hx) / 2, (tp[1] - 0.4 + hy) / 2, (tp[2] + hz) / 2], CST_I3, 0.05, tp[1] - 0.4 - hy, 0.05, CST_DT, 0);
+  out.push({ mesh: cstMesh('hk', cstHookParts()), model: bmodel([hx, hy - 0.2, hz], g.Rb), tint: CST_AT }); cstLoadDraw(out, u.li, [hx, hy - 1.7, hz], u.yaw + u.psi);
+  const bp = mv3(g.Ru, [-0.65, 1.75, -1.0]); cstBeacon(out, [g.A[0] + bp[0], g.A[1] + bp[1], g.A[2] + bp[2]], (u.ph || 0), 1.2);
+  u.hook = [hx, hy, hz]; u.g = g;
+}
+let CST_PH = 0;
 function cstSiteDraws(W, cam, out) {
-  const cx = cam.pos[0], cz = cam.pos[2], t = G.t; if (!GM.ready) gmInit();
-  const mJib = cstMesh('jib', cstJibParts()), mTr = cstMesh('tr', cstTrolleyParts()), mHk = cstMesh('hk', cstHookParts()), mTk = cstMesh('ptrk', pelTracks()), mUp = cstMesh('pup', pelUpper()), mBm = cstMesh('pbm', pelBoom()), mSt = cstMesh('pst', pelStick()), mBk = cstMesh('pbk', pelBucket());
+  const cx = cam.pos[0], cz = cam.pos[2], t = G.t; if (!GM.ready) gmInit(); const dtt = Math.min(0.1, Math.max(0, t - CST_PH)); CST_PH = t;
+  const mJib = cstMesh('jib', cstJibParts()), mTr = cstMesh('tr', cstTrolleyParts()), mHk = cstMesh('hk', cstHookParts()), mTk = cstMesh('ptrk', pelTracks()), mUp = cstMesh('pup', pelUpper()), mBm = cstMesh('pbm', pelBoom()), mSt = cstMesh('pst', pelStick()), mBk = cstMesh('pbk', pelBucket()), mFm = null;
   for (const c of W.mg.chunks.values()) {
-    const s = c.site; if (!s) continue; if (!s.loaded) cstSiteLoad(W, c); const dx = s.cx - cx, dz = s.cz - cz; if (dx * dx + dz * dz > 520 * 520) continue; const near = dx * dx + dz * dz < 160 * 160;
-    /* grue à tour */
-    const psi = s.ph + 1.5 * Math.sin(t * 0.1 + s.ph), top = 0.24 + CRN.H + 0.6, R = rotMat(psi, 0, 0), fw = [-Math.sin(psi), -Math.cos(psi)];
-    out.push({ mesh: mJib, model: bmodel([s.mx, top, s.mz], R), tint: CST_AT });
-    const cyc = (t * 0.05 + s.ph) % 6.2832, tz = 9 + 24 * (0.5 + 0.5 * Math.sin(t * 0.17 + s.ph * 2)), ty = top + 0.9, tx = s.mx + fw[0] * tz, tzz = s.mz + fw[1] * tz;
-    out.push({ mesh: mTr, model: bmodel([tx, ty, tzz], R), tint: CST_AT });
-    const down = 0.5 + 0.5 * Math.sin(t * 0.23 + s.ph * 3), Lc = 6 + 20 * down, sw = 0.12 * Math.sin(t * 1.3 + s.ph), hx = tx - fw[1] * sw * Lc * 0.2, hz = tzz + fw[0] * sw * Lc * 0.2, hy = ty - 0.3 - Lc;
-    out.push({ mesh: GM.cube, model: M4.basisModel([(tx + hx) / 2, (ty - 0.3 + hy) / 2, (tzz + hz) / 2], [0.06, 0, 0], [0, Lc, 0], [0, 0, 0.06]), tint: [0.12, 0.12, 0.13] });
-    out.push({ mesh: mHk, model: bmodel([hx, hy - 0.2, hz], R), tint: CST_AT });
-    const li = Math.floor(t / 40 + s.ph) % 3, lm = cstMesh('ld' + li, cstLoadParts[li]()), lyOff = li === 2 ? 1.1 : 1.3;
-    out.push({ mesh: lm, model: bmodel([hx, hy - lyOff - 0.8, hz], rotMat(psi + (li === 2 ? Math.PI / 2 : 0), 0, 0)), tint: CST_AT });
-    out.push({ mesh: GM.cube, model: M4.basisModel([hx, hy - 0.4, hz], [0.04, 0, 0], [0, 0.8, 0], [0, 0, 0.04]), tint: [0.12, 0.12, 0.13] });
-    /* feux d'obstacle de la grue : rouges, clignotants */
-    const bl = (t * 1.1 + s.ph) % 1 < 0.45 ? 1 : 0.15, tip = [s.mx + fw[0] * (CRN.L + 1), top + 3.1, s.mz + fw[1] * (CRN.L + 1)], hd = [s.mx - fw[1] * 0, top + 7.8, s.mz + 0.5];
-    gLamp(out, tip, [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], [1 * bl, 0.08 * bl, 0.05 * bl], 6 * bl + 0.2);
-    gLamp(out, [s.mx + 0.0, top + 7.9, s.mz + 0.0], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.5], [1 * bl, 0.08 * bl, 0.05 * bl], 6 * bl + 0.2);
+    const s = c.site; if (!s) continue; if (!s.loaded) cstSiteLoad(W, c); const dx = s.cx - cx, dz = s.cz - cz, d2 = dx * dx + dz * dz; if (d2 > 520 * 520) continue; const near = d2 < 160 * 160;
+    for (const u of s.tw) { cstUnitStep(u, dtt); cstTowerDraw(out, u, t, mJib, mTr, mHk); }
     if (!near) continue;
+    cstUnitStep(s.mob, dtt); cstMobDraw(out, s.mob, t, true);
     /* pelleteuse au travail */
     const w = t * 0.7 + s.ph, swing = 0.9 * Math.sin(w), yaw0 = s.eyaw, Ru = rotMat(yaw0 + swing, 0, 0), tu = [s.ex, 0.24 + 1.14, s.ez];
     const f = pelFK(Ru, tu, { b: 0.62 + 0.22 * Math.sin(w * 2 + 1), s: -0.95 + 0.4 * Math.sin(w * 2), k: -1.7 + 0.6 * Math.sin(w * 2 + 2) });
-    out.push({ mesh: mTk, model: bmodel([s.ex, 0.24, s.ez], rotMat(yaw0, 0, 0)), tint: [0.95, 0.72, 0.08] });
-    out.push({ mesh: mUp, model: bmodel(tu, Ru), tint: [0.95, 0.72, 0.08] });
-    out.push({ mesh: mBm, model: bmodel(f.pb, f.Rb), tint: [0.95, 0.72, 0.08] });
-    out.push({ mesh: mSt, model: bmodel(f.ps, f.Rs), tint: [0.95, 0.72, 0.08] });
-    out.push({ mesh: mBk, model: bmodel(f.pk, f.Rk), tint: [0.95, 0.72, 0.08] });
+    out.push({ mesh: mTk, model: bmodel([s.ex, 0.24, s.ez], rotMat(yaw0, 0, 0)), tint: CST_YT }); out.push({ mesh: mUp, model: bmodel(tu, Ru), tint: CST_YT });
+    out.push({ mesh: mBm, model: bmodel(f.pb, f.Rb), tint: CST_YT }); out.push({ mesh: mSt, model: bmodel(f.ps, f.Rs), tint: CST_YT }); out.push({ mesh: mBk, model: bmodel(f.pk, f.Rk), tint: CST_YT });
     const bp = mv3(Ru, [-0.6, 2.35, 0.05]); cstBeacon(out, [tu[0] + bp[0], tu[1] + bp[1], tu[2] + bp[2]], s.ph, 1.2);
-    /* feux orange du portail */
-    for (const sg of [-1, 1]) { const on = ((t * 1.6 + (sg > 0 ? 0.5 : 0)) % 1) < 0.5; gLamp(out, [s.gx + sg * 7.4, 0.24 + 3.4, s.cz + 30.5], [0.45, 0, 0], [0, 0.45, 0], [0, 0, 0.45], on ? [1, 0.55, 0.05] : [0.12, 0.06, 0.01], on ? 6 : 0.2); }
+    /* feux orange du portail + chef de chantier */
+    for (const sg of [-1, 1]) { const on = ((t * 1.6 + (sg > 0 ? 0.5 : 0)) % 1) < 0.5; gLamp(out, [s.gx + sg * 7.4, 0.24 + 3.4, s.cz + s.F], [0.45, 0, 0], [0, 0.45, 0], [0, 0, 0.45], on ? [1, 0.55, 0.05] : [0.12, 0.06, 0.01], on ? 6 : 0.2); }
+    const gm = G.gm, fy = gm && Math.hypot(gm.p[0] - s.fm.x, gm.p[2] - s.fm.z) < 22 ? Math.atan2(-(gm.p[0] - s.fm.x), -(gm.p[2] - s.fm.z)) : Math.PI, ff = fwdOf(fy), rr = rgtOf(fy);
+    out.push({ mesh: GM.ped, model: M4.basisModel([s.fm.x, 0.3 + Math.abs(Math.sin(t * 0.9 + s.ph)) * 0.01, s.fm.z], [rr[0], 0, rr[1]], [0, 1, 0], [-ff[0], 0, -ff[1]]), tint: [1, 0.5, 0.05] });
   }
+  /* camion-grue du joueur, flèche déployée */
+  const C = G.crane; if (C && C.veh) { cstMobDraw(out, C.u, t, true); }
 }
 const _tsDraws32 = tsDraws;
 tsDraws = function (W, cam, out) { _tsDraws32(W, cam, out); if (W.mg) cstSiteDraws(W, cam, out); };
+/* le camion-grue du joueur se dessine aussi hors des villes infinies */
+const _gmDraws32b = gmDraws;
+gmDraws = function (W, cam, out) { _gmDraws32b(W, cam, out); const C = G.crane; if (C && C.veh && !W.mg) { if (!GM.ready) gmInit(); cstMobDraw(out, C.u, G.t, true); } };
+
+/* ---------- le mode « cabine de grue » : pivoter, avancer le chariot / la flèche, monter et descendre le crochet ---------- */
+const cstWrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
+function craneEnter(g, W, u, veh, extra) {
+  G.crane = Object.assign({ u, veh: !!veh, look: 0, pit: -0.3, back: { p: g.p.slice(), yaw: g.yaw, show: g.show, pitch: g.pitch }, t: 0 }, extra || {}); u.manual = true; g.show = false; g.vx = g.vz = 0; sfx('open', 0.6);
+  toast(veh ? '🚛 CAMION-GRUE' : '🏗 GRUE À TOUR', '', 3.4, veh ? 'A/D pivoter · W/S flèche · Q/E crochet' : 'A/D pivoter · W/S chariot · Q/E crochet');
+}
+function craneLeave(g, W) {
+  const C = G.crane; if (!C) return; C.u.manual = false; C.u.tpsi = undefined; g.show = C.back.show !== false; g.p = C.back.p.slice(); g.yaw = C.back.yaw; g.pitch = C.back.pitch || 0; g.vx = g.vz = 0; G.crane = null; sfx('door'); toast(C.veh ? 'FLÈCHE RENTRÉE' : 'TU REDESCENDS DE LA CABINE', '', 1.6);
+}
+function craneTick(g, W, dt) {
+  const C = G.crane, u = C.u, K = Input.keys, r = Input.raw, kd = (a, b) => (K[a] || (b && K[b]) ? 1 : 0); C.t += dt;
+  for (const o of W.trains) o.update(dt);
+  if (C.t > 0.4 && (keyEdge('Space') || keyEdge('KeyT') || keyEdge('Escape') || padBtn(0) || padBtn(1) || (C.veh && keyEdge('Enter')))) { craneLeave(g, W); return false; }
+  const rot = clamp(r.lx + kd('KeyD', 'ArrowRight') - kd('KeyA', 'ArrowLeft'), -1, 1), rea = clamp(-r.ly + kd('KeyW', 'ArrowUp') - kd('KeyS', 'ArrowDown'), -1, 1), hk = clamp((r.rt || 0) - (r.lt || 0) + kd('KeyE') - kd('KeyQ'), -1, 1), tw = u.kind === 'tower';
+  u.psi += -rot * (tw ? 0.26 : 0.34) * dt; if (tw) u.tz = clamp(u.tz + rea * 3.4 * dt, 4, CRL(u) - 3); else u.r = clamp(u.r + rea * 0.3 * dt, 0, 1);
+  u.lc = clamp(u.lc + hk * (tw ? 3.6 : 2.2) * dt, 1.5, tw ? u.H - 3 : 15); if (keyEdge('Enter') || padBtn(3)) { u.li = (u.li + 1) % CST_LOADS; sfx('tick'); toast(['🧱 PALETTE DE BRIQUES', '🪣 BENNE À BÉTON', '🔩 POUTRE D’ACIER', 'CROCHET VIDE'][u.li], '', 1.2); }
+  const mdx = Input.mdx || 0, mdy = Input.mdy || 0; Input.mdx = Input.mdy = 0;
+  C.look = cstWrap(C.look - (r.rx + kd('Period') - kd('Comma')) * 1.8 * dt - mdx * 0.0065); C.pit = clamp(C.pit - (r.ry) * 1.2 * dt - mdy * 0.005, -1.1, 0.5);
+  let pos, base;
+  if (tw) { const top = 0.24 + u.H + 0.6, R = rotMat(u.psi, 0, 0), cb = mv3(R, [2.0, 2.1, -2.8]); pos = [u.x + cb[0], top + cb[1], u.z + cb[2]]; base = u.psi; }
+  else { const gm = cstMobGeom(u), cb = mv3(gm.Ru, [-0.65, 1.3, -1.95]); pos = [gm.A[0] + cb[0], gm.A[1] + cb[1], gm.A[2] + cb[2]]; base = u.yaw + u.psi; }
+  const yw = base + C.look, f = fwdOf(yw), cp = Math.cos(C.pit); let aim = [pos[0] + f[0] * cp, pos[1] + Math.sin(C.pit), pos[2] + f[1] * cp]; if (C.dbg) { pos = C.dbg.pos; aim = C.dbg.aim; }
+  G.cam = { pos, basis: lookAt(pos, aim), fov: 74 * D2R, speed: 0 }; g.p = C.back.p.slice(); g.vx = g.vz = 0; g.spd = 0; g.show = false;
+  gHint('<span class="dim"><b>A</b>/<b>D</b> pivoter · <b>W</b>/<b>S</b> ' + (tw ? 'chariot' : 'flèche') + ' · <b>Q</b> monte / <b>E</b> descend le crochet · <b>Entrée</b> ' + (C.veh ? 'rentrer la flèche' : 'changer la charge') + ' · <b>Espace</b> ' + (C.veh ? 'sortir' : 'redescendre') + '</span>');
+  G.obs = (G.crossObs || []).slice(); trafficTick(W, dt); if (W.rc) rcTick(W, dt); pedsTick(W, dt); gTalkTick(W, dt); voTick(g, W, dt); mmTick(g, W, dt); tsTick(g, W, dt); tpTick(g, W, dt); vnDrunk(g, W, dt); paulTick(g, W, dt); tripTick(g, W, dt);
+  Aud.update(0, 0, false); Eng.update(false, 0, 0, 0, 'car'); Music.update(dt, 1, 'fly', false); Fx.update(dt); Amb.update(dt); updateParts(dt); G.dmg = Math.max(0, G.dmg - dt * 1.6); G.glitch = Math.max(0, G.glitch - dt * 1.1);
+  if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) { H.toast.style.opacity = 0; H.sub.textContent = ''; } }
+  return true;
+}
+const _gmUpdate32 = gmUpdate;
+gmUpdate = function (dt) {
+  const g = G.gm; if (g && G.crane) { const W = G.world; if (W.stream) W.stream(g.p[0], g.p[2], 2); craneTick(g, W, dt); gHud(g, dt); return; } _gmUpdate32(dt);
+};
+/* ---------- le chef de chantier t’aborde à l’entrée ; camion-grue : Entrée pour déployer la flèche ---------- */
+function cstTake(g, W, s, kind) {
+  const p = s.pk.find((q) => q.kind === kind && W.parked.includes(q));
+  if (p) { gBoard(g, W, { src: 'parked', ref: p, x: p.x, z: p.z }, 0); } else { const { mode, spec } = gSpecFor(kind, CPAINT[kind][0]); gSwitch(g, W, mode, spec, { x: s.gx, z: s.cz + s.F + 6, yaw: Math.PI, tint: CPAINT[kind][0] }); }
+  toast(VK[kind].name.toUpperCase(), '', 2.4, kind === 'camgrue' ? 'Entrée : déployer la flèche' : 'Y : gyrophare');
+}
+function foremanOpen(g, W, s) {
+  CHC.partner = { x: s.fm.x, z: s.fm.z, face: 0, chatT: 600, kind: 'fm' };
+  const tower = s.tw[0];
+  chcOpen({ who: 'Chef de chantier', ico: '👷', sub: 'casque obligatoire', text: 'Bonjour ! Ici, on construit à notre rythme, personne n’est pressé. Aujourd’hui il me manque quelqu’un aux commandes : tu veux essayer un de nos engins ? Tout est assuré, promis.',
+    opts: [{ t: '🏗 Piloter la grue à tour', sub: 'cabine tout en haut', fn: () => craneEnter(g, W, tower, false) },
+      { t: '🚛 Prendre le camion-grue', sub: 'Entrée : stabilisateurs + flèche télescopique', fn: () => cstTake(g, W, s, 'camgrue') },
+      { t: '🚜 Prendre la pelleteuse', fn: () => cstTake(g, W, s, 'pelle') },
+      { t: '🚚 Prendre le camion benne', fn: () => cstTake(g, W, s, 'benne') },
+      { t: '👋 Pas aujourd’hui, merci', fn: () => karmaAdd(1) }], onCancel: () => { } });
+  s.fmCool = G.t + 150;
+}
+const _crazyTick32b = crazyTick;
+crazyTick = function (g, W, dt) {
+  _crazyTick32b(g, W, dt); if (!W.mg || G.crane) return;
+  if (g.kind === 'car' && g.spec && g.spec.mesh === 'camgrue' && Math.hypot(g.vx, g.vz) < 2.5 && keyEdge('Enter') && !G.chc && !G.venue) {
+    const u = { kind: 'mob', x: g.p[0], z: g.p[2], yaw: g.yaw, psi: 0, r: 0.4, lc: 6, li: 0, ph: 0, tint: g.spec.tint || CST_YT }; g.vx = g.vz = 0; craneEnter(g, W, u, true); return;
+  }
+  if (g.kind !== 'foot' || G.chc || G.venue || G.scene || G.sit || G.pax || G.ride || G.cbox || S.prop === 'non') return;
+  for (const c of W.mg.chunks.values()) { const s = c.site; if (!s || (s.fmCool || 0) > G.t) continue; if (Math.hypot(g.p[0] - s.fm.x, g.p[2] - s.fm.z) < 4.2) { foremanOpen(g, W, s); return; } }
+};
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
