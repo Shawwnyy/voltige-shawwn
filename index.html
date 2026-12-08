@@ -38,6 +38,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:syste
 #clk{position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:6;display:none;pointer-events:auto;cursor:pointer;background:rgba(10,14,28,.66);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:4px 16px;font-size:20px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}#clk span{color:#b9c4e6;font-size:12px}
 #venue .vnclk{display:block;font-size:12px;font-weight:400;color:#c9c0e6;margin-top:2px}#venue .vnmu{color:var(--va,#ffb347);font-size:13px}#venue .vntabs{display:flex;gap:8px}#venue .vntabs span{padding:4px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font-size:13px;opacity:.55}#venue .vntabs span.on{opacity:1;border-color:var(--va,#ffb347);color:var(--va,#ffb347)}#venue .vnhe{color:#ff6b9e}#venue .vnb,#venue .vnp{border-color:var(--va,#6a5a8a)}#venue .vnd.on{border-color:var(--va,#ffb347)}#venue .vnt{text-align:center}
 #venue{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,8,16,.86);z-index:9;color:#f2ecff;padding:2vh 3vw}#venue .vnt{font-size:20px;font-weight:700;letter-spacing:.04em}#venue .vnw{display:flex;gap:20px;align-items:stretch;width:min(900px,94vw)}#venue .vnb{position:relative;width:240px;border:2px solid #6a5a8a;border-radius:10px;background:#141126;overflow:hidden;flex:none}#venue .vnf{height:64px;box-sizing:border-box;padding:8px 10px 8px 56px;border-bottom:1px solid #2c2547;display:flex;flex-direction:column;justify-content:center;font-size:14px;opacity:.5}#venue .vnf small{color:var(--mut);font-size:11px}#venue .vnf.on{opacity:1;background:rgba(255,200,120,.13)}#venue .vnm{position:absolute;left:12px;font-size:30px;top:14px}#venue .vnp{flex:1;background:rgba(20,17,38,.95);border:1px solid #6a5a8a;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}#venue .vnh2{font-size:18px;font-weight:700}#venue .vna{color:#c9c0e6;font-size:14px}#venue .vnd{display:flex;justify-content:space-between;padding:7px 12px;border-radius:8px;border:1px solid transparent;font-size:15px}#venue .vnd.on{background:rgba(255,200,120,.16);border-color:rgba(255,200,120,.55)}#venue .vns{min-height:48px;font-size:15px;line-height:1.4}#venue .vnc{color:var(--mut);font-size:13px}#venue .vnf2{color:var(--mut);font-size:13px}
+#venue.v3{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 50%,rgba(4,5,12,.9) 100%)!important;justify-content:space-between;padding:1.6vh 2vw 2vh;gap:8px}#venue.v3 .vnt{background:rgba(10,8,22,.55);padding:6px 18px;border-radius:20px;text-shadow:0 1px 6px #000;font-size:18px;align-self:center}#venue.v3 .vnw{width:min(1080px,96vw);gap:14px;align-items:flex-end}#venue.v3 .vnb{width:178px}#venue.v3 .vnf{height:44px;padding:4px 8px 4px 44px;font-size:12px}#venue.v3 .vnf small{font-size:10px}#venue.v3 .vnm{font-size:24px;left:9px}#venue.v3 .vnp{display:grid;grid-template-columns:1fr 1.15fr;gap:4px 18px;padding:10px 14px;background:rgba(18,15,34,.9)}#venue.v3 .vnh2{grid-column:1;grid-row:1}#venue.v3 .vna{grid-column:1;grid-row:2;font-size:12px}#venue.v3 .vnmu{grid-column:1;grid-row:3}#venue.v3 .vns{grid-column:1;grid-row:4;min-height:0;font-size:14px}#venue.v3 .vntabs{grid-column:2;grid-row:1}#venue.v3 .vnl{grid-column:2;grid-row:2/5}#venue.v3 .vnc{grid-column:1/3;grid-row:5}#venue.v3 .vnd{padding:4px 10px;font-size:14px}#venue.v3 .vnf2{font-size:12px;background:rgba(10,8,22,.55);padding:4px 12px;border-radius:12px}#venue .vnw,#venue .vnf2{transition:opacity .45s}#venue.vnhide .vnw,#venue.vnhide .vnf2{opacity:0;pointer-events:none}body.vn3 #hud>*:not(#toast):not(#sub){visibility:hidden}body.vn3 #qst,body.vn3 #mm,body.vn3 #tsig,body.vn3 #clk,body.vn3 #shiftb,body.vn3 #wx,body.vn3 #tpid{display:none!important}
 #bm{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,16,.82);z-index:8;padding:2vh 3vw}#bm .bmh{width:min(1800px,98vw);display:flex;justify-content:space-between;color:#cfe;font-size:15px}#bm .bmh span{color:var(--mut)}#bmc{width:min(1800px,98vw);height:min(72vh,860px);border:1px solid rgba(120,200,255,.45);border-radius:12px;cursor:grab;background:#0a101e}#bm .bmi{width:min(1800px,98vw);min-height:42px;background:rgba(10,16,30,.9);border:1px solid rgba(120,200,255,.3);border-radius:10px;padding:8px 14px;font-size:15px}#bm .bmb{margin-top:6px;font-size:14px}#bm .bmb div{display:inline-block;margin-right:14px}#bm .bmb i{font-style:normal;color:#fff;border-radius:4px;padding:0 5px;margin-right:4px;font-weight:700}#bm .bmrow{display:flex;gap:10px;align-items:stretch}#bm .bmrow #bmc{width:min(1500px,calc(98vw - 350px))}#bm .bmrow #bmc.foc{border-color:#35e0ff;box-shadow:0 0 0 2px rgba(53,224,255,.25)}#bm .bml{width:330px;height:min(72vh,860px);display:flex;flex-direction:column;background:rgba(10,16,30,.92);border:1px solid rgba(120,200,255,.3);border-radius:12px;overflow:hidden}#bm .bml.foc{border-color:#35e0ff;box-shadow:0 0 0 2px rgba(53,224,255,.25)}#bm .bmtabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px 8px 4px}#bm .bmtabs span{font-size:12.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);cursor:pointer;color:#cfe}#bm .bmtabs span i{font-style:normal;opacity:.6;font-size:11px}#bm .bmtabs span.on{background:#1b7fd1;color:#fff}#bm .bmtabs span.nil{opacity:.4}#bmq{margin:4px 8px 6px;padding:7px 10px;border-radius:8px;border:1px solid rgba(120,200,255,.35);background:rgba(4,8,16,.8);color:#fff;font-size:14px;outline:none}#bmq:focus{border-color:#35e0ff}#bm .bmlist{flex:1;overflow:auto;padding:0 6px 8px}#bm .bmr{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent;font-size:13.5px}#bm .bmr:hover{background:rgba(255,255,255,.06)}#bm .bmr.sel{background:rgba(53,224,255,.16);border-color:rgba(53,224,255,.7)}#bm .bmr .ic{width:20px;text-align:center}#bm .bmr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bm .bmr .nm small{display:block;opacity:.65;font-size:11.5px}#bm .bmr .ds{opacity:.7;font-size:12px;white-space:nowrap}#bm .bmn{padding:14px 10px;opacity:.65;font-size:13px}#bm .bmf{width:min(1800px,98vw);color:var(--mut);font-size:12.5px}
 .ftw{display:flex;gap:12px;align-items:flex-start}.ftw .ftl{flex:1;min-width:0}#ftm{width:170px;height:170px;border-radius:10px;border:1px solid rgba(120,200,255,.35);flex:none}
 #tsig{position:absolute;left:50%;top:64px;transform:translateX(-50%);padding:6px 14px;border-radius:10px;background:rgba(8,12,22,.78);color:#fff;font-size:clamp(12px,2vh,17px);z-index:5;pointer-events:none;display:none;white-space:nowrap}#tsig .tg{display:inline-block;vertical-align:-3px;margin-right:4px;background:#fff}#tsig .tg.v{width:5px;height:16px}#tsig .tg.h{width:18px;height:5px;background:#ff4a3d;margin-bottom:5px}#tsig .tg.y{width:10px;height:10px;transform:rotate(45deg);background:#ffb320}#tsig .warn{color:#ffd060}
@@ -5364,7 +5365,7 @@ function vaStep() {
 function gVenue(g, W, o) {
   const el = vnEl(), kind = o.kind || vnKindOf(o.name);
   G.venue = { name: o.name, kind, fr: o.friend || null, onLeave: o.onLeave, cur: 1, fy: 2, mv: 0, sel: 0, orders: 0, drunk: 0, line: '', el, ly: 0, dirty: true, seen: {}, t: 0, mode: 'menu', tsel: 0, dep: {}, aff: 0, secret: false, bar: { name: cpick(['Marco', 'Salomé', 'Jules', 'Inès', 'Noé']) } };
-  el.style.display = 'flex'; sfx('open'); vnArrive(g, true);
+  el.style.display = 'flex'; if (typeof vn3Init === 'function') { try { vn3Init(g, G.venue); } catch (e) { G.venue.i3 = null; el.classList.remove('v3', 'vnhide'); document.body.classList.remove('vn3'); console.warn('vn3', e); } } if (!G.venue.i3) sfx('open'); vnArrive(g, true);
 }
 function vnLines(v, i) {
   const f = v.fr, who = f ? f.name : v.bar.name + ', le serveur', h = CLK.h, soir = h >= 18 || h < 5;
@@ -5416,38 +5417,47 @@ function vnRender(g) {
   v.mk = v.el.querySelector('.vnm'); v.dirty = false;
 }
 function vnClose(g, silent) {
-  const v = G.venue; if (!v) return; G.venue = null; v.el.style.display = 'none'; vaStop(); if (silent) return; sfx('back');
+  const v = G.venue; if (!v) return; if (v.i3 && !silent) { vn3Leave(v); return; } vnClose0(g, silent);
+}
+function vnClose0(g, silent) {
+  const v = G.venue; if (!v) return; G.venue = null; v.el.style.display = 'none'; v.el.classList.remove('v3', 'vnhide'); document.body.classList.remove('vn3'); vaStop();
+  const fe = v.i3 && v.i3.fe; if (fe) { if (silent) fe.style.opacity = 0; else { fe.style.opacity = 1; setTimeout(() => { fe.style.transition = 'opacity .7s'; fe.style.opacity = 0; setTimeout(() => { fe.style.transition = ''; }, 800); }, 60); } }
+  if (silent) return; sfx('back');
   if (v.onLeave) v.onLeave(v.orders, v.aff); else toast('À BIENTÔT', '', 1.4, v.name);
 }
 function vnTick(g, W, dt) {
   const v = G.venue; v.t += dt; const ly = Input.raw.ly;
+  if (v.i3) {
+    vn3Step(g, W, dt); if (G.venue !== v) return; const m = v.i3.mode;
+    if (m === 'in' || m === 'out') { if (m === 'in') { if (keyEdge('Escape') || keyEdge('Backspace') || padBtn(1)) vnClose(g); else if (keyEdge('Enter') || keyEdge('Space') || padBtn(0)) vn3Skip(v); } else if (keyEdge('Escape') || keyEdge('Enter') || keyEdge('Space') || padBtn(0) || padBtn(1)) { v.i3.fadeDir = 1; v.i3.end = true; } if (v.dirty) vnRender(g); return; }
+  }
   let mv = (keyEdge('ArrowDown') || keyEdge('KeyS') || padBtn(13) ? -1 : 0) + (keyEdge('ArrowUp') || keyEdge('KeyW') || padBtn(12) ? 1 : 0);
   if (ly < -0.6 && v.ly >= -0.6) mv = 1; else if (ly > 0.6 && v.ly <= 0.6) mv = -1; v.ly = ly;
   const sx = (keyEdge('ArrowRight') || keyEdge('KeyD') || padBtn(15) ? 1 : 0) - (keyEdge('ArrowLeft') || keyEdge('KeyA') || padBtn(14) ? 1 : 0);
   if (keyEdge('Escape') || keyEdge('Backspace') || padBtn(1) || keyEdge('KeyJ')) { vnClose(g); return; }
   if (keyEdge('KeyC') || keyEdge('Tab') || padBtn(3)) { v.mode = v.mode === 'talk' ? 'menu' : 'talk'; v.dirty = true; sfx('tick'); }
   if (v.mv > 0) v.mv -= dt;
-  else if (mv) { const n = clamp(v.cur + mv, 0, 3); if (n !== v.cur) { v.cur = n; v.sel = 0; v.mv = 0.85; sfx('slide'); toast(mv > 0 ? 'TU MONTES' : 'TU DESCENDS', '', 0.8, VN_FL[n].n); v.line = '<span class="dim">' + (mv > 0 ? 'Tu montes l’escalier…' : 'Tu descends l’escalier…') + '</span>'; v.dirty = true; v.arr = true; } else sfx('nope'); }
+  else if (mv) { const n = clamp(v.cur + mv, 0, 3); if (n !== v.cur) { const o = v.cur; v.cur = n; v.sel = 0; v.mv = 0.85; if (v.i3) vn3Floor(v, o, n); sfx('slide'); toast(mv > 0 ? 'TU MONTES' : 'TU DESCENDS', '', 0.8, VN_FL[n].n); v.line = '<span class="dim">' + (mv > 0 ? 'Tu montes l’escalier…' : 'Tu descends l’escalier…') + '</span>'; v.dirty = true; v.arr = true; } else sfx('nope'); }
   if (v.mv <= 0 && v.arr) { v.arr = false; vnArrive(g); }
   if (sx && v.mv <= 0) { if (v.mode === 'talk') v.tsel = (v.tsel + sx + VN_TOPICS.length) % VN_TOPICS.length; else { const m = VN_FL[v.cur].menu; v.sel = (v.sel + sx + m.length) % m.length; } v.dirty = true; sfx('tick'); }
   if (v.mv <= 0 && (keyEdge('Enter') || keyEdge('Space') || padBtn(0))) {
     if (v.mode === 'talk') {
       if (VN_TOPICS[v.tsel][0] === 'ecrire') { cboxOpen(g, { kind: v.fr ? 'friend' : 'bar', name: v.fr ? v.fr.name : v.bar.name, f: v.fr ? FEM.test(v.fr.name) : false }); return; }
-      const t = VN_TOPICS[v.tsel], text = vnTalk(g, W, v, t[0]), who = v.fr ? v.fr.name : v.bar.name + ', le serveur'; v.line = '<b>' + who + '</b> « ' + text + ' »'; v.dirty = true; VO.say(text, 'vnt', 0.1, false, false, v.fr && FEM.test(v.fr.name) ? 'f' : 'm'); sfx('tick');
+      const t = VN_TOPICS[v.tsel], text = vnTalk(g, W, v, t[0]), who = v.fr ? v.fr.name : v.bar.name + ', le serveur'; v.line = '<b>' + who + '</b> « ' + text + ' »'; v.dirty = true; if (v.i3) v.i3.bub = 3.2; VO.say(text, 'vnt', 0.1, false, false, v.fr && FEM.test(v.fr.name) ? 'f' : 'm'); sfx('tick');
     } else {
       const it = VN_FL[v.cur].menu[v.sel];
       if (CAREER.cash < it[1]) { toast('PAS ASSEZ D’ARGENT', '', 1.2, it[0] + ' · ' + it[1] + ' €'); sfx('nope'); }
       else {
         CAREER.cash -= it[1]; v.orders++; saveCareer(); sfx('coffee'); if (it[2]) { g.tipsy = (g.tipsy || 0) + 30; v.drunk++; } else g.bst = 1;
         const who = v.fr ? v.fr.name : v.bar.name + ', le serveur', say = it[2] ? (v.fr ? 'À ta santé ! Mais ne prends pas le volant après, d’accord ?' : 'À votre santé ! Et pas de volant après, hein.') : (v.fr ? 'Excellent choix, ' + it[0].toLowerCase() + ' ! Ça fait du bien.' : 'Et un ' + it[0].toLowerCase() + ', voilà !');
-        v.line = '<b>' + who + '</b> « ' + say + ' »'; v.dirty = true; VO.say(say, 'vno', 0.2); toast(it[0].toUpperCase(), '', 1.2, '−' + it[1] + ' € · ' + (it[2] ? 'attention à l’alcool' : 'endurance pleine'));
+        v.line = '<b>' + who + '</b> « ' + say + ' »'; v.dirty = true; if (v.i3) vn3Serve(v, it); VO.say(say, 'vno', 0.2); toast(it[0].toUpperCase(), '', 1.2, '−' + it[1] + ' € · ' + (it[2] ? 'attention à l’alcool' : 'endurance pleine'));
       }
     }
   }
   /* fermeture du bar : le serveur te met dehors poliment */
   if (!vnOpenNow(v.kind)) { toast('ON FERME', '', 2, v.name); VO.say('Désolé, nous fermons. À demain !', 'vnc', 1); vnClose(g); return; }
   if (v.dirty) vnRender(g);
-  v.fy += (v.cur - v.fy) * Math.min(1, dt * 6); if (v.mk) v.mk.style.top = ((3 - v.fy) * 64 + 14) + 'px';
+  v.fy += (v.cur - v.fy) * Math.min(1, dt * 6); if (v.mk) { const fh = v.i3 ? 44 : 64; v.mk.style.top = ((3 - v.fy) * fh + (fh - 34) / 2) + 'px'; }
 }
 function vnDrunk(g, W, dt) {
   if (!(g.tipsy > 0)) return; g.tipsy = Math.max(0, g.tipsy - dt); const k = Math.min(1, g.tipsy / 10);
@@ -6198,6 +6208,266 @@ function bmTerrain(c, w, h, px, pz, sc, W) {
     c.fillStyle = 'rgb(' + Math.round(clamp(col[0] * sh, 0, 255)) + ',' + Math.round(clamp(col[1] * sh, 0, 255)) + ',' + Math.round(clamp(col[2] * sh, 0, 255)) + ')'; c.fillRect(sx, sy, cell + 1, cell + 1);
   }
 }
+/* ============================ INTÉRIEUR 3D DES BARS & CAFÉS : entrée animée, comptoir, escaliers, serveur, clients ============================ */
+/* La scène est bâtie dans le ciel (VN3.Y0 m au-dessus de la carte) : 4 niveaux (cave −1, rez 0, salon 1, rooftop 2), 4 m chacun.
+   Repère local : x ∈ [−6, 6], z ∈ [0, 10] ; la rue est en z < 0, la porte au milieu de la façade (z = 0). */
+const VN3 = { cache: {}, Y0: 700, sit: null };
+const VN3_PAL = {
+  jazz: { fac: [0.3, 0.1, 0.09], wall: [0.34, 0.19, 0.11], floor: [0.23, 0.13, 0.08], wood: [0.42, 0.25, 0.12], seat: [0.62, 0.12, 0.1], neon: [1, 0.68, 0.22], lamp: [1, 0.72, 0.38] },
+  pub: { fac: [0.08, 0.2, 0.12], wall: [0.12, 0.28, 0.16], floor: [0.22, 0.15, 0.09], wood: [0.36, 0.22, 0.1], seat: [0.16, 0.38, 0.2], neon: [0.4, 1, 0.45], lamp: [1, 0.82, 0.5] },
+  lounge: { fac: [0.14, 0.07, 0.24], wall: [0.2, 0.1, 0.34], floor: [0.1, 0.08, 0.15], wood: [0.22, 0.15, 0.27], seat: [0.5, 0.15, 0.62], neon: [0.78, 0.4, 1], lamp: [0.9, 0.55, 1] },
+  cafe: { fac: [0.62, 0.5, 0.36], wall: [0.66, 0.5, 0.34], floor: [0.42, 0.31, 0.2], wood: [0.5, 0.34, 0.18], seat: [0.72, 0.4, 0.2], neon: [1, 0.7, 0.35], lamp: [1, 0.85, 0.55] },
+};
+const vn3Base = (n) => (/Pub/.test(n) ? 'pub' : /cocktails|vins|Karaok/.test(n) ? 'lounge' : /^Bar /.test(n) ? 'jazz' : 'cafe');
+const vn3Side = (lv) => (lv === 0 ? -1 : 1); /* côté de l'escalier qui relie lv à lv+1 */
+const vn3Rng = (s) => () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const vn3Mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+/* mobilier / personnages par niveau : cam [pos, cible], me/fr = places (x, z, direction, hauteur du siège), srv = serveur, dish = où poser la commande */
+const VN3_LV = {
+  '-1': { cam: [[4.6, 2.9, 0.5], [-0.8, -0.7, 6.4]], me: [-1.7, 6.7, 0, 1, 0.78], fr: [-0.6, 6.7, 0, 1, 0.78], srv: [-1.2, 8.85], dish: [-1.7, 1.11, 7.6], counter: true,
+    pats: [[-2.8, 6.7, 0, 1, 0.78], [0.5, 6.7, 0, 1, 0.78], [-3, 2.92, 0, -1, 0.45], [-3, 1.68, 0, 1, 0.45], [1.6, 2.72, 0, -1, 0.45], [1.6, 1.48, 0, 1, 0.45]] },
+  '0': { cam: [[4.6, 2.9, 0.5], [-0.6, -0.7, 6.4]], me: [-0.6, 6.7, 0, 1, 0.78], fr: [0.5, 6.7, 0, 1, 0.78], srv: [-0.1, 8.85], dish: [-0.6, 1.11, 7.6], counter: true,
+    pats: [[-2.8, 6.7, 0, 1, 0.78], [1.6, 6.7, 0, 1, 0.78], [-3.6, 2.62, 0, -1, 0.45], [-3.6, 1.38, 0, 1, 0.45], [-1.2, 3.32, 0, -1, 0.45]] },
+  '1': { cam: [[3.6, 2.8, 0.7], [-0.4, -0.6, 6.2]], me: [-0.9, 6.0, 0, 1, 0.45], fr: [0.3, 6.0, 0, 1, 0.45], srv: [2.4, 4.8], dish: [-0.3, 0.5, 7.2], appr: [-2.2, 7.2], counter: false,
+    pats: [[-3, 6.8, 1, 0, 0.45], [3, 6.8, -1, 0, 0.45], [-3.6, 2.82, 0, -1, 0.45], [-3.6, 1.58, 0, 1, 0.45]] },
+  '2': { cam: [[1.4, 3.0, 10.5], [-0.6, -0.3, 2.4]], me: [-1.4, 3.2, 0, -1, 0.45], fr: [-0.3, 3.2, 0, -1, 0.45], srv: [-3.6, 8.3], dish: [-0.85, 0.78, 2.5], appr: [-2.5, 2.5], counter: false,
+    pats: [[-0.1, 6.5, 1, 0, 0.45], [2.5, 6.5, -1, 0, 0.45], [-4, 2.6, 1, 0, 0.45], [-2.9, 2.6, -1, 0, 0.45]] },
+};
+const VN3_TINTS = [[0.85, 0.3, 0.3], [0.3, 0.6, 0.85], [0.9, 0.75, 0.3], [0.35, 0.75, 0.45], [0.7, 0.4, 0.8], [0.9, 0.9, 0.85], [0.95, 0.5, 0.2], [0.25, 0.28, 0.4]];
+
+function vn3Meshes() {
+  if (VN3.sit) return; if (!GM.ready) gmInit();
+  const p = new Builder(), sk = [0.86, 0.66, 0.52], T = [1, 1, 1], ns = { solid: false }, pa = [0.1, 0.13, 0.24];
+  for (const s of [-1, 1]) { p.box(s * 0.1, 0.1, -0.24, 0.17, 0.17, 0.5, pa, 0, ns); p.box(s * 0.1, -0.2, -0.46, 0.16, 0.5, 0.16, pa, 0, ns); p.box(s * 0.3, 0.55, 0, 0.12, 0.4, 0.16, T, 6, ns); p.box(s * 0.3, 0.36, -0.2, 0.12, 0.12, 0.4, T, 6, ns); }
+  p.box(0, 0.45, 0, 0.46, 0.66, 0.26, T, 6, ns); p.box(0, 0.93, 0, 0.24, 0.26, 0.24, sk, 0, ns); p.box(0, 1.07, 0, 0.26, 0.09, 0.26, [0.12, 0.09, 0.07], 0, ns);
+  VN3.sit = R.upload(p);
+}
+
+/* ---------- le décor statique (un maillage par style) ---------- */
+function vn3Build(style) {
+  const P = VN3_PAL[style], b = new Builder(), rn = vn3Rng(31 + style.length * 17), mul = (c, k) => c.map((v) => v * k);
+  const B = (cx, cy, cz, sx, sy, sz, c, m, o) => b.box(cx, cy, cz, sx, sy, sz, c, m || 0, Object.assign({ solid: false }, o));
+  const X = (x0, x1, y0, y1, z0, z1, c, m, o) => B((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, c, m, o);
+  const C = (x, y, z, r, h, seg, c, m) => b.cyl(x, y, z, r, h, seg, c, m || 0, { solid: false });
+  const STEEL = [0.62, 0.64, 0.68], DARK = mul(P.wood, 0.45), CREAM = [0.92, 0.88, 0.78], STONE = [0.3, 0.26, 0.22];
+  /* repère local d'un meuble qui regarde (dx,dz) : w = largeur, d = profondeur (devant +) */
+  const FB = (x, z, dx, dz, ow, od, lw, ld, y0, y1, c, m) => { const rx = dz, rz = -dx, cx = x + rx * ow + dx * od, cz = z + rz * ow + dz * od, sw = Math.abs(dx) > Math.abs(dz); X(cx - (sw ? ld : lw) / 2, cx + (sw ? ld : lw) / 2, y0, y1, cz - (sw ? lw : ld) / 2, cz + (sw ? lw : ld) / 2, c, m); };
+  const stool = (x, z, y0) => { C(x, y0, z, 0.2, 0.03, 10, STEEL, 3); C(x, y0 + 0.03, z, 0.035, 0.67, 6, STEEL, 3); C(x, y0 + 0.7, z, 0.22, 0.08, 12, P.seat); };
+  const chair = (x, z, dx, dz, y0) => { FB(x, z, dx, dz, 0, 0, 0.42, 0.42, y0 + 0.4, y0 + 0.45, P.seat); for (const sx of [-1, 1]) for (const sy of [-1, 1]) FB(x, z, dx, dz, sx * 0.18, sy * 0.18, 0.04, 0.04, y0, y0 + 0.4, DARK); FB(x, z, dx, dz, 0, -0.2, 0.42, 0.04, y0 + 0.45, y0 + 0.9, P.wood); };
+  const table = (x, z, y0, r, h, candle) => { C(x, y0 + h - 0.04, z, r, 0.04, 14, P.wood); C(x, y0, z, 0.05, h - 0.04, 6, DARK); C(x, y0, z, 0.28, 0.03, 10, DARK); if (candle) { B(x, y0 + h + 0.035, z, 0.05, 0.07, 0.05, CREAM); B(x, y0 + h + 0.09, z, 0.025, 0.04, 0.025, [1, 0.7, 0.3], 2); } };
+  const sofa = (x, z, dx, dz, w, y0) => { FB(x, z, dx, dz, 0, 0, w, 0.85, y0, y0 + 0.42, P.seat); FB(x, z, dx, dz, 0, 0.08, w - 0.4, 0.62, y0 + 0.42, y0 + 0.52, mul(P.seat, 1.15)); FB(x, z, dx, dz, 0, -0.35, w, 0.18, y0 + 0.42, y0 + 0.95, P.seat); for (const s of [-1, 1]) FB(x, z, dx, dz, s * (w / 2 - 0.1), 0, 0.2, 0.85, y0 + 0.42, y0 + 0.7, mul(P.seat, 0.9)); };
+  const pendant = (x, z, y0, k) => { C(x, y0 + 3.0, z, 0.008, 0.6, 4, [0.1, 0.1, 0.1]); C(x, y0 + 2.86, z, 0.22 * k, 0.16, 10, mul(P.wood, 0.6)); B(x, y0 + 2.84, z, 0.26 * k, 0.04, 0.26 * k, P.lamp, 2); };
+  const holeOf = (lv) => { if (lv < 0) return null; const sd = vn3Side(lv - 1); return { x0: Math.min(sd * 4.0, sd * 5.85), x1: Math.max(sd * 4.0, sd * 5.85), z0: 3.4, z1: 9.4 }; };
+  const rects = (h) => (h ? [[-6, 6, 0, h.z0], [-6, 6, h.z1, 10], [-6, h.x0, h.z0, h.z1], [h.x1, 6, h.z0, h.z1]] : [[-6, 6, 0, 10]]).filter((r) => r[1] - r[0] > 0.02 && r[3] - r[2] > 0.02);
+  const front = (y0, ops, z0, z1, col, hh) => { let x = -6.15; for (const o of ops) { if (o[0] > x) X(x, o[0], y0, y0 + hh, z0, z1, col); if (o[2] > 0) X(o[0], o[1], y0, y0 + o[2], z0, z1, col); if (o[3] < hh) X(o[0], o[1], y0 + o[3], y0 + hh, z0, z1, col); x = o[1]; } if (x < 6.15) X(x, 6.15, y0, y0 + hh, z0, z1, col); };
+  const frames = (y0, ops) => { for (const o of ops) { const w = o[1] - o[0]; if (o[2] > 0) { X(o[0] - 0.05, o[1] + 0.05, y0 + o[2] - 0.05, y0 + o[2] + 0.02, -0.22, 0.22, DARK); } X(o[0] - 0.05, o[1] + 0.05, y0 + o[3] - 0.02, y0 + o[3] + 0.06, -0.22, 0.22, DARK); X(o[0] - 0.05, o[0] + 0.03, y0 + o[2], y0 + o[3], -0.2, 0.2, DARK); X(o[1] - 0.03, o[1] + 0.05, y0 + o[2], y0 + o[3], -0.2, 0.2, DARK); if (o[2] > 0 && w > 1.5) X((o[0] + o[1]) / 2 - 0.02, (o[0] + o[1]) / 2 + 0.02, y0 + o[2], y0 + o[3], -0.1, 0.1, DARK); } };
+  const bottles = (x0, x1, y, z, n) => { for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + 0.5) / n, k = rn(), col = k < 0.3 ? [0.1, 0.35, 0.15] : k < 0.55 ? [0.55, 0.3, 0.08] : k < 0.75 ? [0.15, 0.2, 0.4] : [0.8, 0.82, 0.78], h = 0.22 + rn() * 0.1; C(x, y, z, 0.04, h, 6, col, 3); C(x, y + h, z, 0.015, 0.08, 5, col, 3); } };
+  const barBack = (x0, x1, y0) => { X(x0, x1, y0 + 0.9, y0 + 2.8, 9.78, 9.84, [0.5, 0.58, 0.64], 3); for (const sy of [1.25, 1.75, 2.25]) { X(x0, x1, y0 + sy, y0 + sy + 0.04, 9.5, 9.8, P.wood); bottles(x0 + 0.1, x1 - 0.1, y0 + sy + 0.04, 9.65, Math.floor((x1 - x0) * 3.4)); X(x0, x1, y0 + sy - 0.03, y0 + sy, 9.6, 9.8, P.neon, 2); } X(x0 - 0.1, x0, y0, y0 + 2.9, 9.5, 9.8, P.wood); X(x1, x1 + 0.1, y0, y0 + 2.9, 9.5, 9.8, P.wood); };
+  const counter = (x0, x1, y0) => { X(x0, x1, y0, y0 + 1.05, 7.3, 8.1, P.wood); X(x0 - 0.1, x1 + 0.1, y0 + 1.05, y0 + 1.11, 7.2, 8.2, [0.72, 0.74, 0.78], 3); X(x0, x1, y0 + 0.2, y0 + 0.24, 7.12, 7.3, STEEL, 3); X(x0 + 0.05, x1 - 0.05, y0 + 0.06, y0 + 0.1, 7.28, 7.31, P.neon, 2); };
+  const wallSconce = (x, z, y0) => { X(x - 0.04, x + 0.04, y0 + 2.0, y0 + 2.4, z - 0.12, z + 0.12, P.lamp, 2); };
+  const shell = (lv, wallCol, hh) => { const y0 = lv * 4; X(-6.15, -5.85, y0, y0 + hh, -0.15, 10.15, wallCol); X(5.85, 6.15, y0, y0 + hh, -0.15, 10.15, wallCol); X(-6.15, 6.15, y0, y0 + hh, 9.85, 10.15, wallCol); };
+  const slab = (lv, col) => { const y0 = lv * 4; for (const r of rects(holeOf(lv))) X(r[0], r[1], y0 - 0.4, y0, r[2], r[3], col); };
+  const stairs = (lv) => { const y0 = lv * 4, sd = vn3Side(lv), xc = sd * 5.05, N = 20;
+    for (let i = 0; i < N; i++) { const top = 0.2 * (i + 1), z = 9.4 - 0.3 * (i + 0.5); X(xc - 0.75, xc + 0.75, y0, y0 + top, z - 0.15, z + 0.15, i % 2 ? mul(P.wood, 1.1) : P.wood); if (i % 2 === 0) { X(sd * 4.3 - 0.02, sd * 4.3 + 0.02, y0 + top, y0 + top + 0.85, z - 0.03, z + 0.03, STEEL, 3); } }
+    for (let i = 0; i < N; i++) { const top = 0.2 * (i + 1), z = 9.4 - 0.3 * (i + 0.5); X(sd * 4.3 - 0.03, sd * 4.3 + 0.03, y0 + top + 0.82, y0 + top + 0.88, z - 0.17, z + 0.17, [0.4, 0.28, 0.16]); }
+    /* garde-corps du trou, côté intérieur */
+    const hx = sd * 4.0; X(hx - 0.03, hx + 0.03, y0 + 4, y0 + 4.95, 3.4, 9.4, [0.5, 0.52, 0.56], 3); X(hx - 0.04, hx + 0.04, y0 + 4.92, y0 + 5.0, 3.4, 9.4, [0.4, 0.28, 0.16]); };
+  /* ================= extérieur : rue, trottoir, immeubles voisins, horizon ================= */
+  const ASP = [0.09, 0.09, 0.1], SW = [0.38, 0.37, 0.35];
+  X(-300, 300, -1, -0.12, -300, -0.15, ASP); X(-300, 300, -1, -0.12, 10.15, 300, ASP); X(-300, -6.15, -1, -0.12, -0.15, 10.15, ASP); X(6.15, 300, -1, -0.12, -0.15, 10.15, ASP);
+  X(-300, 300, -1, 0, -3.4, -0.15, SW); X(-300, 300, -1, 0, -16.6, -13, SW); X(-300, 300, -0.12, -0.1, -3.45, -3.3, [0.55, 0.55, 0.52]);
+  for (let i = -30; i < 30; i++) X(i * 4 - 0.8, i * 4 + 0.8, -0.115, -0.1, -8.15, -8.05, [0.75, 0.7, 0.4]);
+  const bcol = () => { const k = rn(); return [0.34 + k * 0.2, 0.3 + k * 0.14, 0.28 + k * 0.12]; };
+  X(6.15, 32, -0.12, 11 + rn() * 3, -0.15, 10.15, bcol(), 1); X(-32, -6.15, -0.12, 10 + rn() * 3, -0.15, 10.15, bcol(), 1);
+  for (let k = 0; k < 9; k++) { const x = -62 + k * 14, h = 10 + rn() * 18; X(x, x + 13, -0.12, h, -34 - rn() * 6, -16.6, bcol(), 1); }
+  for (let k = 0; k < 8; k++) { const x = -56 + k * 15, h = 11 + rn() * 26; X(x, x + 14, -0.12, h, 22, 44, bcol(), 1); }
+  for (let k = 0; k < 12; k++) { const x = -110 + k * 19 + rn() * 6, h = 38 + rn() * 55; X(x, x + 14 + rn() * 6, -0.12, h, -100 - rn() * 30, -64, bcol(), 1); }
+  for (let i = -5; i <= 5; i++) for (let j = -3; j <= 4; j++) { if (Math.abs(i) < 2 && j >= -1 && j <= 1) continue; if (Math.abs(i) < 2) continue; const cx = i * 44, cz = 5 + j * 44 + (rn() - 0.5) * 6, h = 14 + rn() * 55, w = 26 + rn() * 8; if (cz > -50 && cz < 60 && Math.abs(cx) < 100) continue; X(cx - w / 2, cx + w / 2, -0.12, h, cz - w / 2, cz + w / 2, bcol(), 1); }
+  for (const sx of [-26, -9, 9, 26]) { C(sx, 0, -2.2, 0.05, 4.6, 6, [0.15, 0.15, 0.17], 3); X(sx - 0.45, sx + 0.1, 4.55, 4.62, -2.3, -2.1, [0.15, 0.15, 0.17]); X(sx - 0.4, sx + 0.05, 4.48, 4.55, -2.28, -2.12, [1, 0.86, 0.55], 2); }
+  /* façade + enseigne + auvent */
+  const FW = [[-5.2, -1.5, 0.9, 2.7], [-0.9, 0.9, 0, 2.4], [1.5, 5.2, 0.9, 2.7]];
+  front(0, FW, -0.15, 0.15, P.fac, 3.6); front(0, FW, 0.15, 0.2, P.wall, 3.6); frames(0, FW);
+  for (let i = 0; i < 11; i++) B(-5.5 + i * 1.1, 3.0, -0.85, 1.05, 0.05, 1.8, i % 2 ? P.neon : CREAM, 0, { pitch: 0.2 });
+  X(-4.4, 4.4, 3.42, 3.56, -0.22, -0.15, P.neon, 2); X(-0.9 - 0.08, 0.9 + 0.08, 2.4, 2.48, -0.2, 0.2, DARK); X(-0.98, -0.9, 0, 2.48, -0.2, 0.2, DARK); X(0.9, 0.98, 0, 2.48, -0.2, 0.2, DARK);
+  X(-6.15, 6.15, 3.6, 4.0, -0.2, 0.15, P.fac); X(-6.3, 6.3, 3.6, 3.75, -0.32, 0.0, mul(P.fac, 1.3));
+  /* ================= niveau −1 : la cave voûtée ================= */
+  { const y0 = -4, sc = [0.34, 0.29, 0.24]; slab(-1, mul(STONE, 0.6)); shell(-1, sc, 3.6); X(-6.15, 6.15, y0, y0 + 3.6, -0.15, 0.15, sc); X(-5.85, 5.85, y0, y0 + 0.02, 0.15, 9.85, mul(STONE, 1.15));
+    for (let i = 0; i < 70; i++) { const w = rn() < 0.5, z = 0.3 + rn() * 9.4, y = y0 + 0.2 + rn() * 3.2, s = 0.25 + rn() * 0.4; if (w) B(rn() < 0.5 ? -5.84 : 5.84, y, z, 0.05, s * 0.6, s, mul(sc, 0.8 + rn() * 0.5)); else B(-5.8 + rn() * 11.6, y, 9.84, s, s * 0.6, 0.05, mul(sc, 0.8 + rn() * 0.5)); }
+    for (const zz of [2.0, 4.6, 7.2]) { X(-5.85, 5.85, y0 + 3.25, y0 + 3.6, zz - 0.2, zz + 0.2, mul(sc, 0.7)); B(-5.15, y0 + 3.0, zz, 1.5, 0.32, 0.4, mul(sc, 0.7), 0, { roll: -0.78 }); B(5.15, y0 + 3.0, zz, 1.5, 0.32, 0.4, mul(sc, 0.7), 0, { roll: 0.78 }); wallSconce(-5.8, zz, y0); wallSconce(5.8, zz, y0); }
+    for (const [x, z] of [[-5.0, 1.3], [-4.0, 1.0], [-5.1, 2.4]]) { C(x, y0, z, 0.42, 0.95, 10, [0.4, 0.24, 0.12]); C(x, y0 + 0.25, z, 0.435, 0.05, 10, [0.15, 0.15, 0.15], 3); C(x, y0 + 0.65, z, 0.435, 0.05, 10, [0.15, 0.15, 0.15], 3); }
+    X(-2.4, 2.4, y0 + 0.005, y0 + 0.025, 2.4, 4.6, [0.45, 0.1, 0.1]); counter(-3.4, 0.8, y0); barBack(-3.4, 0.8, y0); for (const x of [-2.8, -1.7, -0.6, 0.5]) stool(x, 6.7, y0);
+    X(1.5, 3.7, y0, y0 + 0.28, 7.4, 9.7, mul(P.wood, 0.8)); X(2.9, 3.6, y0 + 0.28, y0 + 0.9, 7.6, 8.8, [0.1, 0.1, 0.1]); X(2.9, 3.6, y0 + 0.88, y0 + 0.92, 7.6, 8.8, CREAM); B(1.9, y0 + 0.28 + 0.8, 8.5, 0.12, 1.6, 0.2, [0.45, 0.28, 0.12], 3); C(2.7, y0 + 0.28, 9.1, 0.02, 1.4, 5, STEEL, 3);
+    for (const [x, z] of [[-3, 2.3], [1.6, 2.1]]) { table(x, z, y0, 0.45, 0.75, true); chair(x, z + 0.62, 0, -1, y0); chair(x, z - 0.62, 0, 1, y0); } for (const [x, z] of [[-1.3, 4.6], [1.2, 4.9]]) { table(x, z, y0, 0.4, 0.75, true); chair(x - 0.55, z, 1, 0, y0); chair(x + 0.55, z, -1, 0, y0); }
+    for (const x of [-1.3, 0.2, 2.0]) pendant(x, 6.6, y0, 1); for (const x of [-3, 1.6]) pendant(x, 2.3, y0, 0.9); stairs(-1); }
+  /* ================= niveau 0 : le café / bar ================= */
+  { const y0 = 0; slab(0, P.floor); shell(0, P.wall, 3.6); X(-5.85, 5.85, y0 + 0.9, y0 + 0.95, 9.72, 9.85, mul(P.wood, 0.8)); X(-5.85, -5.72, y0 + 0.9, y0 + 0.95, 0.2, 9.72, mul(P.wood, 0.8)); X(5.72, 5.85, y0 + 0.9, y0 + 0.95, 0.2, 9.72, mul(P.wood, 0.8)); X(-5.85, 5.85, y0, y0 + 0.9, 9.8, 9.85, mul(P.wall, 0.75)); X(-5.88, -5.82, y0, y0 + 0.9, 0.2, 9.85, mul(P.wall, 0.75)); X(5.82, 5.88, y0, y0 + 0.9, 0.2, 9.85, mul(P.wall, 0.75));
+    for (let i = 0; i < 12; i++) X(-5.8 + i * 1.0, -5.8 + i * 1.0 + 0.5, 0.005, 0.02, 0.3, 3.2, mul(P.floor, 1.25));
+    counter(-3.4, 2.8, y0); barBack(-3.4, 2.8, y0); for (let i = 0; i < 6; i++) stool(-2.8 + i * 1.1, 6.7, y0);
+    X(-2.8, -1.9, 1.11, 1.55, 7.5, 7.95, STEEL, 3); X(-2.8, -1.9, 1.5, 1.55, 7.5, 7.95, [1, 0.3, 0.2], 2); X(2.1, 2.5, 1.11, 1.3, 7.55, 7.85, [0.2, 0.2, 0.22], 3); X(0.6, 1.6, 1.11, 1.45, 7.5, 7.95, [0.85, 0.9, 0.92], 3); X(0.62, 1.58, 1.18, 1.38, 7.52, 7.93, [1, 0.75, 0.45], 2);
+    for (const [x, z] of [[-3.6, 2.0], [-1.2, 2.7]]) { table(x, z, y0, 0.45, 0.75, true); chair(x, z + 0.62, 0, -1, y0); chair(x, z - 0.62, 0, 1, y0); }
+    for (const [x, z] of [[-3.2, 5.0], [2.2, 5.0]]) { C(x, y0, z, 0.3, 0.04, 10, DARK); C(x, y0 + 0.04, z, 0.05, 1.0, 6, DARK); C(x, y0 + 1.04, z, 0.35, 0.04, 12, P.wood); stool(x - 0.6, z, y0); stool(x + 0.6, z, y0); }
+    stairs(0); for (const x of [-2.4, -0.4, 1.6]) pendant(x, 6.4, y0, 1); for (const [x, z] of [[-3.6, 2.0], [-1.2, 2.7]]) pendant(x, z, y0, 0.85);
+    X(-4.5, -1.6, 2.05, 3.2, 0.2, 0.26, [0.07, 0.07, 0.08]); for (let i = 0; i < 5; i++) X(-4.35, -2.6 - i * 0.2, 2.8 - i * 0.18, 2.84 - i * 0.18, 0.18, 0.2, P.neon, 2); /* ardoise menu */
+    for (const x of [-4.2, 4.2]) { C(x, y0, 0.7, 0.22, 0.4, 8, [0.45, 0.3, 0.2]); for (let i = 0; i < 6; i++) B(x + (rn() - 0.5) * 0.3, y0 + 0.6 + rn() * 0.3, 0.7 + (rn() - 0.5) * 0.3, 0.3, 0.25, 0.3, [0.15 + rn() * 0.1, 0.4 + rn() * 0.25, 0.15]); } }
+  /* ================= niveau 1 : le salon ================= */
+  { const y0 = 4; slab(1, mul(P.floor, 1.2)); shell(1, P.wall, 3.6); front(y0, [[-5.2, -2.7, 0.8, 2.8], [-1.3, 1.3, 0.8, 2.8], [2.7, 5.2, 0.8, 2.8]], -0.15, 0.15, P.fac, 3.6); front(y0, [[-5.2, -2.7, 0.8, 2.8], [-1.3, 1.3, 0.8, 2.8], [2.7, 5.2, 0.8, 2.8]], 0.15, 0.2, P.wall, 3.6); frames(y0, [[-5.2, -2.7, 0.8, 2.8], [-1.3, 1.3, 0.8, 2.8], [2.7, 5.2, 0.8, 2.8]]);
+    X(-3.4, 3.0, y0 + 0.005, y0 + 0.02, 4.4, 8.2, mul(P.seat, 0.7)); X(-2.6, 2.2, y0 + 0.02, y0 + 0.03, 4.9, 7.8, mul(P.seat, 0.9));
+    X(-3.3, 3.3, y0, y0 + 2.9, 9.55, 9.84, P.wood); for (let r = 0; r < 5; r++) { const yy = y0 + 0.4 + r * 0.55; X(-3.2, 3.2, yy, yy + 0.03, 9.3, 9.55, mul(P.wood, 1.2)); let x = -3.1; while (x < 3.0) { const w = 0.08 + rn() * 0.12, h = 0.25 + rn() * 0.2; B(x + w / 2, yy + 0.03 + h / 2, 9.42, w, h, 0.2, [0.2 + rn() * 0.6, 0.15 + rn() * 0.35, 0.15 + rn() * 0.3]); x += w + 0.01; } }
+    X(-0.8, 0.8, y0, y0 + 1.1, 9.4, 9.8, [0.3, 0.28, 0.26]); X(-0.55, 0.55, y0 + 0.1, y0 + 0.6, 9.5, 9.8, [1, 0.45, 0.12], 2); X(-0.95, 0.95, y0 + 1.1, y0 + 1.2, 9.3, 9.8, [0.25, 0.22, 0.2]);
+    sofa(-0.3, 6.0, 0, 1, 3.0, y0); sofa(-3.0, 6.8, 1, 0, 1.2, y0); sofa(3.0, 6.8, -1, 0, 1.2, y0); X(-1.0, 0.4, y0, y0 + 0.4, 6.95, 7.55, P.wood); X(-1.05, 0.45, y0 + 0.4, y0 + 0.44, 6.9, 7.6, [0.7, 0.72, 0.76], 3);
+    for (const [x, z] of [[-3.6, 2.2]]) { table(x, z, y0, 0.45, 0.75, true); chair(x, z + 0.62, 0, -1, y0); chair(x, z - 0.62, 0, 1, y0); } stairs(1);
+    for (const [x, z] of [[-3.8, 9.0], [3.6, 9.0]]) { C(x, y0, z, 0.03, 1.7, 5, [0.15, 0.15, 0.15]); B(x, y0 + 1.75, z, 0.4, 0.3, 0.4, P.lamp, 2); } for (const x of [-2, 0, 2]) pendant(x, 6.4, y0, 1);
+    for (const [x, z] of [[-5.4, 1.0], [5.4, 1.0], [-5.4, 9.2]]) { C(x, y0, z, 0.2, 0.35, 8, [0.5, 0.32, 0.2]); for (let i = 0; i < 5; i++) B(x + (rn() - 0.5) * 0.3, y0 + 0.5 + rn() * 0.5, z + (rn() - 0.5) * 0.3, 0.3, 0.3, 0.3, [0.12, 0.4 + rn() * 0.2, 0.15]); } }
+  /* ================= niveau 2 : le rooftop ================= */
+  { const y0 = 8; slab(2, mul(P.wood, 0.9)); for (let i = 0; i < 12; i++) X(-6 + i, -6 + i + 0.02, y0, y0 + 0.01, 0, 10, DARK);
+    shell(2, [0.22, 0.22, 0.25], 1.1); X(-6.15, 6.15, y0, y0 + 1.1, -0.15, 0.15, [0.22, 0.22, 0.25]); for (const q of [[-6.2, 6.2, -0.2, 0.2], [-6.2, 6.2, 9.8, 10.2], [-6.2, -5.8, -0.2, 10.2], [5.8, 6.2, -0.2, 10.2]]) X(q[0], q[1], y0 + 1.1, y0 + 1.16, q[2], q[3], [0.5, 0.5, 0.52], 3); X(-6.0, 6.0, y0 + 1.16, y0 + 1.19, -0.04, 0.04, P.neon, 2);
+    for (let i = 0; i < 16; i++) X(-6 + i * 0.8, -6 + i * 0.8 + 0.03, y0 + 1.19, y0 + 1.75, -0.03, 0.03, [0.55, 0.62, 0.7], 3);
+    for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { C(sd * 5.8, y0, 1.5 + k * 2.4, 0.04, 3.2, 5, [0.2, 0.2, 0.22]); }
+    for (let i = 0; i < 14; i++) { const x = -5.8 + i * 0.85, y = y0 + 3.15 - Math.sin((i / 13) * Math.PI) * 0.35; B(x, y, 1.5, 0.12, 0.12, 0.12, P.lamp, 2); B(x, y, 5.1, 0.12, 0.12, 0.12, P.lamp, 2); B(x, y, 8.4, 0.12, 0.12, 0.12, P.lamp, 2); }
+    X(-0.85 - 0.8, -0.85 + 0.8, y0 + 0.74, y0 + 0.78, 2.0, 2.9, P.wood); for (const sx of [-1, 1]) for (const sz of [2.1, 2.8]) X(-0.85 + sx * 0.7 - 0.03, -0.85 + sx * 0.7 + 0.03, y0, y0 + 0.74, sz - 0.03, sz + 0.03, DARK);
+    chair(-1.4, 3.2, 0, -1, y0); chair(-0.3, 3.2, 0, -1, y0); B(-0.85, y0 + 0.82, 2.4, 0.05, 0.07, 0.05, CREAM); B(-0.85, y0 + 0.88, 2.4, 0.025, 0.04, 0.025, [1, 0.7, 0.3], 2);
+    C(1.2, y0, 6.5, 0.7, 0.3, 10, [0.2, 0.18, 0.18]); B(1.2, y0 + 0.4, 6.5, 0.5, 0.2, 0.5, [1, 0.4, 0.08], 2); chair(-0.1, 6.5, 1, 0, y0); chair(2.5, 6.5, -1, 0, y0);
+    X(-5.4, -2.6, y0, y0 + 1.1, 8.0, 8.8, P.wood); X(-5.5, -2.5, y0 + 1.1, y0 + 1.16, 7.9, 8.9, [0.75, 0.77, 0.8], 3); X(-5.4, -2.6, y0 + 2.2, y0 + 2.3, 8.0, 8.9, P.neon, 2); bottles(-5.3, -2.7, y0 + 1.16, 8.5, 9);
+    for (const [x, z] of [[-5.3, 1.2], [3.6, 1.0], [-5.3, 5.8]]) { X(x - 0.3, x + 0.3, y0, y0 + 0.5, z - 0.3, z + 0.3, [0.35, 0.22, 0.14]); for (let i = 0; i < 6; i++) B(x + (rn() - 0.5) * 0.4, y0 + 0.7 + rn() * 0.5, z + (rn() - 0.5) * 0.4, 0.35, 0.35, 0.35, [0.1, 0.4 + rn() * 0.2, 0.15]); }
+    for (let i = 0; i < 40; i++) { const a = rn() * 6.28, d = 60 + rn() * 140; B(Math.cos(a) * d, -2 + rn() * 3, 5 + Math.sin(a) * d, 0.5, 0.2, 0.5, [1, 0.8 + rn() * 0.2, 0.5], 2); } }
+  return R.upload(b);
+}
+
+/* ---------- acteurs : marche le long d'un chemin, s'assoit, se lève ---------- */
+const vn3Act = (o) => Object.assign({ x: 0, y: 0, z: 0, yaw: 0, pose: 'stand', h: 0, path: [], spd: 2.5, ph: Math.random() * 6, tint: [1, 1, 1], wait: 0, shake: 0 }, o);
+const vn3Yaw = (dx, dz) => Math.atan2(-dx, -dz);
+function vn3ActStep(a, dt) {
+  if (a.shake > 0) a.shake -= dt;
+  if (a.wait > 0) { a.wait -= dt; return; }
+  if (!a.path.length) return;
+  const p = a.path[0], dx = p.x - a.x, dz = p.z - a.z, d = Math.hypot(dx, dz), sp = (p.s || a.spd) * dt;
+  if (a.pose !== 'walk') { a.pose = 'walk'; if (a.sitY !== undefined) a.sitY = undefined; }
+  if (d <= sp + 1e-4) {
+    a.x = p.x; a.z = p.z; if (p.y !== undefined) a.y = p.y; if (p.yaw !== undefined) a.yaw = p.yaw; a.path.shift();
+    if (p.sit) { a.pose = 'sit'; a.h = p.h; } else if (!a.path.length) a.pose = 'stand';
+    if (p.fn) p.fn(a);
+    if (p.w) a.wait = p.w;
+  } else {
+    const k = sp / d; if (p.y !== undefined) a.y += (p.y - a.y) * Math.min(1, k); a.x += dx * k; a.z += dz * k;
+    a.yaw += wrapA(vn3Yaw(dx, dz) - a.yaw) * Math.min(1, dt * 10); a.ph += dt * 7.5 * (p.s || a.spd) / 2.5;
+  }
+}
+function vn3ActDraw(a, out, t) {
+  const f = fwdOf(a.yaw), r = rgtOf(a.yaw), Y0 = VN3.Y0;
+  if (a.pose === 'sit') out.push({ mesh: VN3.sit, model: M4.basisModel([a.x, Y0 + a.y + a.h + Math.sin(t * 1.7 + a.ph) * 0.007, a.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: a.tint });
+  else { const bob = a.pose === 'walk' ? Math.abs(Math.sin(a.ph)) * 0.05 : Math.sin(t * 1.6 + a.ph) * 0.006 + (a.shake > 0 ? Math.abs(Math.sin(t * 14)) * 0.05 : 0); out.push({ mesh: GM.ped, model: M4.basisModel([a.x, Y0 + a.y + 0.02 + bob, a.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: a.tint }); }
+}
+const vn3Cube = (out, x, y, z, sx, sy, sz, tint, glow) => out.push({ mesh: GM.cube, model: M4.basisModel([x, VN3.Y0 + y, z], [sx, 0, 0], [0, sy, 0], [0, 0, sz]), tint, glowK: glow || 0 });
+const vn3SeatAct = (lv, s, tint, friend) => vn3Act({ x: s[0], z: s[1], y: lv * 4, yaw: vn3Yaw(s[2], s[3]), pose: 'sit', h: s[4], tint });
+function vn3Pop(I, lv) {
+  if (I.pop[lv]) return I.pop[lv]; const L = VN3_LV[lv], rn = vn3Rng(97 + lv * 13 + I.seed), pats = [];
+  for (const s of L.pats) if (rn() < 0.85) pats.push(vn3SeatAct(lv, s, VN3_TINTS[(rn() * VN3_TINTS.length) | 0]));
+  if (lv === -1) { pats.push(vn3Act({ x: 2.8, y: -3.72, z: 8.9, yaw: vn3Yaw(0, -1), tint: [0.15, 0.15, 0.2] }), vn3Act({ x: 1.9, y: -3.72, z: 8.4, yaw: vn3Yaw(0.3, -1), tint: [0.55, 0.3, 0.2] }), vn3Act({ x: 3.4, y: -3.72, z: 8.0, yaw: vn3Yaw(-0.5, -1), tint: [0.3, 0.5, 0.35], pose: 'sit', h: 0.45 })); }
+  const srv = vn3Act({ x: L.srv[0], z: L.srv[1], y: lv * 4, yaw: vn3Yaw(0, -1), tint: lv === 2 ? [0.15, 0.15, 0.18] : [0.96, 0.96, 0.96] });
+  return (I.pop[lv] = { pats, srv });
+}
+/* ---------- ouverture / fermeture de la scène ---------- */
+function vn3Init(g, v) {
+  if (!v.i3 && typeof R === 'undefined') return; vn3Meshes(); const st = vn3Base(v.name);
+  if (!VN3.cache[st]) VN3.cache[st] = vn3Build(st);
+  const fr = v.fr, ftint = (fr && fr.p && fr.p.tint) || [0.9, 0.45, 0.6], I = v.i3 = { style: st, mode: 'in', t: 0, lv: 0, pop: {}, seed: (Math.random() * 1000) | 0, door: 0, fade: 1, fadeDir: -1, go: null, drink: null, serve: null, bub: 0, indoor: 0, ftint, fe: document.getElementById('vnfade') };
+  if (!I.fe) { const e = document.createElement('div'); e.id = 'vnfade'; e.style.cssText = 'position:absolute;inset:0;background:#000;pointer-events:none;z-index:8;opacity:1'; v.el.parentNode.appendChild(e); I.fe = e; }
+  document.body.classList.add('vn3'); v.el.classList.add('v3', 'vnhide');
+  const L = VN3_LV[0], me = I.me = vn3Act({ x: 0, y: 0, z: -5.4, yaw: vn3Yaw(0, 1), tint: [0.15, 0.55, 0.9], spd: 2.6 });
+  me.path = [{ x: 0, z: -0.4 }, { x: 0, z: 1.6 }, { x: L.me[0], z: 5.4 }, { x: L.me[0], z: L.me[1] - 0.5 }, { x: L.me[0], z: L.me[1], sit: true, h: L.me[4], yaw: vn3Yaw(L.me[2], L.me[3]), fn: () => { I.mode = 'idle'; v.el.classList.remove('vnhide'); } }];
+  if (fr) { const f = I.fr = vn3Act({ x: -0.6, y: 0, z: -5.4, yaw: vn3Yaw(0, 1), tint: ftint, wait: 0.9, spd: 2.6 }); f.path = [{ x: -0.45, z: -0.4 }, { x: -0.45, z: 1.6 }, { x: L.fr[0], z: 5.4 }, { x: L.fr[0], z: L.fr[1] - 0.5 }, { x: L.fr[0], z: L.fr[1], sit: true, h: L.fr[4], yaw: vn3Yaw(L.fr[2], L.fr[3]) }]; }
+  vn3Pop(I, 0); I.cp = [2.4, 1.7, -8.6]; I.ct = [0, 1.3, -3.2]; sfx('open');
+}
+/* itinéraires entre les sièges et les escaliers (on contourne comptoir, scène et tables) */
+const VN3_DEP = { '-1u': [[-1.7, 5.7], [3.9, 5.6], [3.95, 8.0]], '0u': [[-0.6, 5.7], [-3.0, 5.5], [-3.95, 6.4], [-3.95, 8.6]], '1u': [[-0.9, 5.0], [3.2, 5.6], [3.9, 8.6]], '0d': [[-0.6, 5.7], [3.0, 4.2]], '1d': [[-0.9, 5.0], [-2.0, 4.6], [-3.3, 4.0]], '2d': [[-1.4, 4.2], [3.4, 4.0]] };
+const VN3_ARR = { '-1d': [[3.95, 8.0], [3.9, 5.6]], '0u': [[3.0, 4.2]], '0d': [[-3.95, 8.6], [-3.95, 6.4], [-3.0, 5.5]], '1u': [[-3.3, 4.0], [-2.0, 4.6]], '1d': [[3.9, 8.6], [3.2, 5.6]], '2u': [[3.4, 4.0]] };
+function vn3Leave(v) {
+  const I = v.i3; if (!I || I.mode === 'out' || v.leaving) return; v.leaving = true; const L = VN3_LV[0], m = I.me, f = I.fr;
+  const outPath = (fx) => [{ x: fx, z: 3.0 }, { x: fx, z: 1.4 }, { x: fx * 0.5, z: -0.3 }, { x: fx * 0.5 + 0.2, z: -6.5 }];
+  const start = () => { I.mode = 'out'; v.el.classList.add('vnhide'); m.pose = 'walk'; m.path = outPath(0).map((p) => Object.assign({}, p)); m.path.unshift({ x: m.x, z: Math.max(m.z - 0.8, 5.2) }); m.path[m.path.length - 1].fn = () => { I.fadeDir = 1; I.end = true; };
+    if (f) { f.hide = false; f.pose = 'walk'; f.wait = 0.5; f.path = outPath(0.5).map((p) => Object.assign({}, p)); f.path.unshift({ x: f.x, z: Math.max(f.z - 0.8, 5.2) }); } };
+  if (I.mode === 'in') { m.pose = 'walk'; m.path = [{ x: 0, z: -0.3 }, { x: 0.2, z: -6.5 }]; I.mode = 'out'; if (f) { f.path = [{ x: 0.5, z: -0.3 }, { x: 0.7, z: -6.5 }]; } m.path[m.path.length - 1].fn = () => { I.fadeDir = 1; I.end = true; }; return; }
+  if (I.lv !== 0 || I.go) { I.fadeDir = 1; I.mode = 'out'; I.after = () => { I.lv = 0; I.go = null; I.cp = null; m.x = L.me[0]; m.z = L.me[1]; m.y = 0; m.hide = false; if (f) { f.x = L.fr[0]; f.z = L.fr[1]; f.y = 0; } start(); I.fadeDir = -1; }; }
+  else start();
+}
+/* ---------- changement d'étage : on marche vers l'escalier, on monte, fondu, on arrive à l'étage ---------- */
+function vn3Floor(v, from, to) {
+  const I = v.i3; if (!I) return; const a = from - 1, b = to - 1, up = b > a; v.mv = 1e3; if (I.go) return;
+  const sd = vn3Side(up ? a : b), xs = sd * 5.05, yA = a * 4, yB = b * 4; I.go = { a, b, up };
+  const dep = VN3_DEP[a + (up ? 'u' : 'd')] || [];
+  const go = (act, delay) => { act.pose = 'walk'; act.wait = delay; act.hide = false; act.path = dep.map((p) => ({ x: p[0], z: p[1] })); if (up) act.path.push({ x: xs, z: 9.2, y: yA }, { x: xs, z: 3.5, y: yB, s: 2.7 }); else act.path.push({ x: xs, z: 2.9, y: yA }, { x: xs, z: 3.5, y: yA }, { x: xs, z: 9.2, y: yB, s: 2.7 }); };
+  go(I.me, 0); if (I.fr) go(I.fr, 0.8);
+  I.me.path[I.me.path.length - 1].fn = () => { I.fadeDir = 1; I.after = () => vn3Arrive(v); };
+  if (I.fr) I.fr.path[I.fr.path.length - 1].fn = () => { I.fr.hide = true; };
+  sfx('slide');
+}
+function vn3Arrive(v) {
+  const I = v.i3, G0 = I.go; if (!G0) return; const { a, b, up } = G0, L = VN3_LV[b], sd = vn3Side(up ? a : b), xs = sd * 5.05, yB = b * 4, arr = VN3_ARR[b + (up ? 'u' : 'd')] || []; I.lv = b; vn3Pop(I, b);
+  const seat = (act, s, delay) => { act.hide = false; act.pose = 'walk'; act.y = yB; act.wait = delay; act.x = xs; act.z = up ? 3.2 : 9.2; act.yaw = vn3Yaw(0, up ? 1 : -1); act.path = arr.map((p) => ({ x: p[0], z: p[1] })); act.path.push({ x: s[0], z: s[1] - s[3] * 1.0 }, { x: s[0], z: s[1], sit: true, h: s[4], yaw: vn3Yaw(s[2], s[3]) }); };
+  seat(I.me, L.me, 0); I.me.path[I.me.path.length - 1].fn = () => { I.go = null; v.mv = 0.01; };
+  if (I.fr) seat(I.fr, L.fr, 0.7); I.fadeDir = -1; I.cp = null;
+}
+/* commande servie : le barman / la serveuse apporte le verre */
+function vn3Serve(v, it) {
+  const I = v.i3; if (!I || I.mode !== 'idle') return; const L = VN3_LV[I.lv], P = vn3Pop(I, I.lv), s = P.srv, n = it[0], col = /Café|Expresso|Chocolat/.test(n) ? [0.25, 0.13, 0.07] : /Thé/.test(n) ? [0.55, 0.35, 0.15] : /Bière/.test(n) ? [0.95, 0.7, 0.15] : /vin/i.test(n) ? [0.5, 0.05, 0.12] : /Mojito/.test(n) ? [0.5, 1, 0.55] : /Spritz|Jus|Cocktail/.test(n) ? (/Cocktail/.test(n) ? [1, 0.35, 0.55] : [1, 0.55, 0.15]) : /Limonade/.test(n) ? [1, 0.95, 0.5] : [0.8, 0.5, 0.2];
+  I.drink = null; if (L.counter) { s.shake = 1.1; s.yaw = vn3Yaw(L.me[0] - s.x, -1.1); I.pend = { t: 1.1, col, n }; }
+  else { const home = [L.srv[0], L.srv[1]]; s.pose = 'walk'; s.path = [{ x: L.appr[0], z: L.appr[1], w: 0.8, fn: () => { I.drink = { col, t: 0, n }; I.bub = 2.5; sfx('coffee'); } }, { x: home[0], z: home[1], fn: (a) => { a.yaw = vn3Yaw(0, 1); } }]; }
+}
+/* ---------- boucle : acteurs, porte, caméra, fondu ---------- */
+function vn3Step(g, W, dt) {
+  const v = G.venue, I = v.i3; I.t += dt; dt = Math.min(dt, 0.05); const lv = I.lv, L = VN3_LV[lv], P = vn3Pop(I, lv);
+  vn3ActStep(I.me, dt); if (I.fr) vn3ActStep(I.fr, dt); vn3ActStep(P.srv, dt);
+  if (!I.go && I.mode === 'idle') { P.srv.idleT = (P.srv.idleT || 3) - dt; if (P.srv.idleT < 0 && !P.srv.path.length && !P.srv.shake) { P.srv.idleT = 4 + Math.random() * 4; if (L.counter) { const x = L.srv[0] + (Math.random() - 0.5) * 3; P.srv.path = [{ x, z: L.srv[1], fn: (a) => { a.yaw = vn3Yaw(0, -1); } }]; } } }
+  if (I.pend) { I.pend.t -= dt; if (I.pend.t <= 0) { I.drink = { col: I.pend.col, t: 0, n: I.pend.n }; I.pend = null; I.bub = 2.5; sfx('coffee'); } }
+  if (I.drink) I.drink.t += dt; if (I.bub > 0) I.bub -= dt;
+  /* porte : s'ouvre quand quelqu'un approche */
+  let near = false; for (const a of [I.me, I.fr]) if (a && lv === 0 && a.z > -2.4 && a.z < 1.7 && Math.abs(a.x) < 1.4) near = true;
+  if (lv === 0 && I.cp && I.cp[2] > -3.2 && I.cp[2] < 1.4 && Math.abs(I.cp[0]) < 1.4 && I.cp[1] < 2.7 && I.mode !== 'idle') near = true;
+  const dTarget = near ? 1.75 : 0; if (I.door < dTarget) { I.door = Math.min(dTarget, I.door + dt * 3); if (I.door < 0.1 && near && !I.dsnd) { I.dsnd = 1; sfx('open'); } } else I.door = Math.max(dTarget, I.door - dt * 2.4); if (!near) I.dsnd = 0;
+  /* fondu */
+  if (I.fadeDir) { I.fade = clamp(I.fade + I.fadeDir * dt * (I.fadeDir > 0 ? 3 : 2.2), 0, 1); if (I.fadeDir > 0 && I.fade >= 1) { I.fadeDir = 0; const f = I.after; I.after = null; if (I.end) { I.end = false; vnClose0(g); return; } if (f) f(); if (!I.fadeDir) I.fadeDir = -1; } else if (I.fadeDir < 0 && I.fade <= 0) I.fadeDir = 0; }
+  if (I.fe) I.fe.style.opacity = I.fade.toFixed(3);
+  /* caméra voulue */
+  const rest = VN3_LV[lv].cam, me = I.me; let want, tgt, rate = 2.2, k = Math.sin(I.t * 0.35);
+  if (I.mode === 'in' && me.z < 4.0 && lv === 0) { want = [me.x + 0.5, me.y + 2.1, me.z - 4.2]; tgt = [me.x, me.y + 1.1, me.z + 0.6]; rate = 3.2; }
+  else if (I.mode === 'out' && lv === 0) { if (me.z > 2.6) { want = [rest[0][0], rest[0][1], rest[0][2]]; tgt = [rest[1][0] + (me.x - rest[1][0]) * 0.6, rest[1][1] + (1.0 - rest[1][1]) * 0.5, rest[1][2] + (me.z - rest[1][2]) * 0.6]; } else { want = [1.5, 1.9, 2.6]; tgt = [me.x * 0.7, 1.2, me.z - 0.5]; } rate = 2.6; }
+  else if (I.go) { want = [rest[0][0], lv * 4 + rest[0][1], rest[0][2]]; const hy = me.y + 1.1; tgt = [rest[1][0] + (me.x - rest[1][0]) * 0.8, lv * 4 + rest[1][1] + (hy - lv * 4 - rest[1][1]) * 0.8, rest[1][2] + (me.z - rest[1][2]) * 0.8]; rate = 3; }
+  else { want = [rest[0][0] + k * 0.35, lv * 4 + rest[0][1] + Math.sin(I.t * 0.27) * 0.06, rest[0][2] + Math.cos(I.t * 0.3) * 0.12]; tgt = [rest[1][0] + k * 0.12, lv * 4 + rest[1][1], rest[1][2]]; }
+  if (!I.cp) { I.cp = want.slice(); I.ct = tgt.slice(); } else { const a = 1 - Math.exp(-rate * dt); for (let i = 0; i < 3; i++) { I.cp[i] += (want[i] - I.cp[i]) * a; I.ct[i] += (tgt[i] - I.ct[i]) * a; } }
+  const tIn = lv === 2 ? 0.4 : clamp((I.cp[2] + 0.3) / 1.6, 0, 1); I.indoor += (tIn - I.indoor) * Math.min(1, dt * 4);
+}
+function vn3Cam(v) {
+  const I = v.i3, tip = (G.gm && G.gm.tipsy) || 0, kd = clamp(tip / 12, 0, 1), t = I.t, pos = [I.cp[0], VN3.Y0 + I.cp[1], I.cp[2]], tg = [I.ct[0], VN3.Y0 + I.ct[1], I.ct[2]], B = lookAt(pos, tg);
+  const ro = Math.sin(t * 1.1) * 0.07 * kd, c = Math.cos(ro), s = Math.sin(ro), r = B[0], u = B[1];
+  return { pos, basis: [[r[0] * c + u[0] * s, r[1] * c + u[1] * s, r[2] * c + u[2] * s], [u[0] * c - r[0] * s, u[1] * c - r[1] * s, u[2] * c - r[2] * s], B[2]], fov: (66 + Math.sin(t * 0.9) * 3 * kd) * D2R, speed: 0 };
+}
+function vn3Light(v, L0) {
+  const I = v.i3, k = I.indoor, day = CLK.h >= 7 && CLK.h < 18, sc = I.lv === -1 ? 0.42 : (v.kind === 'cafe' && day ? 0.78 : 0.56), sd = V.norm(vn3Mix(L0.sunDir, V.norm([-0.25, 0.9, 0.35]), k));
+  return Object.assign({}, L0, { sunDir: sd, sunCol: vn3Mix(L0.sunCol, [0.2 * sc, 0.16 * sc, 0.12 * sc], k), ambA: vn3Mix(L0.ambA, [0.58 * sc, 0.46 * sc, 0.37 * sc], k), ambG: vn3Mix(L0.ambG, [0.32 * sc, 0.25 * sc, 0.2 * sc], k), exp: L0.exp + (1.05 - L0.exp) * k, fogD: L0.fogD * (1 - k * 0.8) });
+}
+function vn3Draws(v, out) {
+  const I = v.i3, t = I.t, Y0 = VN3.Y0, lv = I.lv, P = vn3Pop(I, lv), tm = G.t;
+  out.push({ mesh: VN3.cache[I.style], model: M4.basisModel([0, Y0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), tint: [1, 1, 1] });
+  /* battants de la porte */
+  for (const s of [-1, 1]) { const ang = I.door, hx = s * 0.9, dx = -s * Math.cos(ang), dz = Math.sin(ang); out.push({ mesh: GM.cube, model: M4.basisModel([hx + dx * 0.45, Y0 + 1.15, dz * 0.45], [dx * 0.9, 0, dz * 0.9], [0, 2.3, 0], [-dz * 0.05, 0, dx * 0.05]), tint: [0.16, 0.26, 0.32], glowK: 0.02 }); out.push({ mesh: GM.cube, model: M4.basisModel([hx + dx * 0.45, Y0 + 2.3, dz * 0.45], [dx * 0.94, 0, dz * 0.94], [0, 0.08, 0], [-dz * 0.08, 0, dx * 0.08]), tint: [0.2, 0.12, 0.08] }); }
+  vn3ActDraw(I.me, out, tm); if (I.fr && !I.fr.hide) vn3ActDraw(I.fr, out, tm); vn3ActDraw(P.srv, out, tm); for (const a of P.pats) vn3ActDraw(a, out, tm);
+  /* verre posé devant le joueur */
+  if (I.drink && I.lv === lv) { const d = VN3_LV[lv].dish, y = d[1] + 0.06, kk = Math.min(1, I.drink.t * 4); vn3Cube(out, d[0] + 0.28, y + (1 - kk) * 0.2, d[2], 0.09, 0.11, 0.09, I.drink.col, 0.35); vn3Cube(out, d[0] + 0.28, y + 0.065 + (1 - kk) * 0.2, d[2], 0.1, 0.02, 0.1, [0.95, 0.95, 0.95]); }
+  /* bulles de dialogue au-dessus de celui qui parle */
+  if (I.bub > 0) { const L = VN3_LV[lv], who = v.fr && I.fr && !I.fr.hide ? I.fr : P.srv; for (let i = 0; i < 3; i++) { const s = 0.07 + 0.03 * Math.max(0, Math.sin(tm * 8 - i * 1.2)); vn3Cube(out, who.x + (i - 1) * 0.16, who.y + (who.pose === 'sit' ? who.h + 1.35 : 2.15), who.z, s, s, s, [1, 1, 1], 1.4); } }
+  /* rue : voitures, piétons, lumières du tram lointain */
+  for (let i = 0; i < 4; i++) { const dir = i % 2 ? -1 : 1, sp = 6 + i * 2.5, x = ((tm * sp * dir + i * 31) % 140 + 140) % 140 - 70, z = dir > 0 ? -5.6 : -10.6, col = [[0.7, 0.1, 0.1], [0.15, 0.3, 0.7], [0.85, 0.85, 0.8], [0.9, 0.7, 0.1]][i];
+    vn3Cube(out, x, 0.55, z, 4.2, 0.65, 1.8, col); vn3Cube(out, x - dir * 0.2, 1.05, z, 2.2, 0.5, 1.6, mul3(col, 0.6)); vn3Cube(out, x + dir * 2.12, 0.6, z - 0.6, 0.06, 0.14, 0.3, [1, 1, 0.8], 3); vn3Cube(out, x + dir * 2.12, 0.6, z + 0.6, 0.06, 0.14, 0.3, [1, 1, 0.8], 3); vn3Cube(out, x - dir * 2.12, 0.6, z - 0.6, 0.06, 0.14, 0.3, [1, 0.1, 0.1], 2.5); vn3Cube(out, x - dir * 2.12, 0.6, z + 0.6, 0.06, 0.14, 0.3, [1, 0.1, 0.1], 2.5); }
+  for (let i = 0; i < 5; i++) { const dir = i % 2 ? -1 : 1, x = ((tm * 1.15 * dir + i * 17) % 90 + 90) % 90 - 45, z = -1.7 - (i % 3) * 0.55, yw = vn3Yaw(dir, 0), f = fwdOf(yw), r = rgtOf(yw); out.push({ mesh: GM.ped, model: M4.basisModel([x, Y0 + 0.02 + Math.abs(Math.sin(tm * 7 + i)) * 0.05, z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: VN3_TINTS[(i * 3) % VN3_TINTS.length] }); }
+}
+const mul3 = (c, k) => c.map((x) => x * k);
+
+function vn3Skip(v) {
+  const I = v.i3, L = VN3_LV[0], m = I.me; m.path = []; m.wait = 0; m.x = L.me[0]; m.z = L.me[1]; m.y = 0; m.pose = 'sit'; m.h = L.me[4]; m.yaw = vn3Yaw(L.me[2], L.me[3]);
+  if (I.fr) { const f = I.fr; f.wait = 0; f.path = []; f.x = L.fr[0]; f.z = L.fr[1]; f.y = 0; f.pose = 'sit'; f.h = L.fr[4]; f.yaw = vn3Yaw(L.fr[2], L.fr[3]); }
+  I.mode = 'idle'; I.cp = null; I.door = 0; v.el.classList.remove('vnhide');
+}
+const VN3_NOPART = { data: new Float32Array(16), n: 0 };
 /* ============================ MÉTÉO : pluie · neige · orage · brouillard · tempête · tornade ============================ */
 const WXT = {
   clair: { cloud: 0, fog: 1, label: '' }, nuageux: { cloud: 0.55, fog: 1.05, label: '☁ NUAGEUX' },
@@ -6615,21 +6885,23 @@ function updateCamera(dt) {
 
 /* ---------- rendu ---------- */
 function renderFrame(cam, fxExtra) {
+  const iv = G.venue && G.venue.i3 ? G.venue : null; if (iv) cam = vn3Cam(iv);
   WX.frame(cam);
-  const W = G.world, L0 = clkLight(), fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk })), aspect = R.W / R.H;
+  const W = G.world, L0 = clkLight(), fk = { clair: 0.45, brume: 2.4 }[S.fogK] || 1, L = ((l) => (iv ? vn3Light(iv, l) : l))(WX.light(fk === 1 ? L0 : Object.assign({}, L0, { fogD: L0.fogD * fk }))), aspect = R.W / R.H;
   const vp = M4.mul(M4.persp(cam.fov, aspect, 0.3, 4000), M4.view(cam.pos, cam.basis)); G.vp = vp;
-  if (W.stream) W.stream(cam.pos[0], cam.pos[2], 2);
-  const draws = []; for (const s of W.statics) draws.push(s); for (const t of W.trains) { if (G.pax && G.pax.tr === t) continue; for (const d of t.draws) draws.push(d); } WX.draws(draws);
-  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.pax && G.gm) paxDraws(W, cam, draws); if (G.gm) { benchDraws(W, cam, draws); crazyDraws(draws); } if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws);
-  if (G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
+  if (W.stream && !iv) W.stream(cam.pos[0], cam.pos[2], 2);
+  const draws = []; if (iv) vn3Draws(iv, draws); else { for (const s of W.statics) draws.push(s); for (const t of W.trains) { if (G.pax && G.pax.tr === t) continue; for (const d of t.draws) draws.push(d); } WX.draws(draws);
+  if (W.sigInfo) sigDraws(W, cam, draws); if (W.rc) rcDraws(W, cam, draws); if (W.mg) tsDraws(W, cam, draws); if (W.gm && G.gm) vnDraws(W, cam, draws); if (G.pax && G.gm) paxDraws(W, cam, draws); if (G.gm) { benchDraws(W, cam, draws); crazyDraws(draws); } if (G.gm && G.phase !== 'menu') gmDraws(W, cam, draws); else if (!G.gm && S.dcam !== 'fpv' && G.phase !== 'menu') droneDraws(draws); }
+  if (!iv && G.race && (G.phase === 'fly' || G.phase === 'countdown' || G.phase === 'dead' || G.phase === 'pause')) {
     for (let i = G.gi; i < Math.min(W.gates.length, G.gi + 4); i++) {
       const g = W.gates[i], right = V.norm(V.cross([0, 1, 0], g.n)), up = V.cross(g.n, right), r = g.r, k = i - G.gi;
       draws.push({ mesh: RING, model: M4.basisModel(g.p, V.mul(right, r), V.mul(up, r), V.mul(g.n, r)), tint: k === 0 ? [0.25, 1, 1] : k === 1 ? [1, 0.3, 0.7] : [0.6, 0.5, 1], glowK: k === 0 ? 2.6 + 0.6 * Math.sin(G.t * 6) : k === 1 ? 1.2 : 0.5 });
     }
   }
   const fx = { fish: S.fish, ca: 0.25 + clamp((cam.speed || 0) / 90, 0, 0.5), vig: 0.42, grain: S.grain, bloom: S.bloom, glitch: G.glitch * (G.glitch > 0.02 ? 1 : 0), dmg: G.dmg * 0.55, exp: L.exp };
+  if (iv) { const tp = (G.gm && G.gm.tipsy) || 0; fx.ca = 0.14 + clamp(tp / 14, 0, 1) * 0.5; fx.vig = 0.5; fx.fish = (fx.fish || 0) * 0.3; fx.dmg = 0; fx.glitch = 0; }
   if (fxExtra) Object.assign(fx, fxExtra);
-  R.render({ light: L, basis: cam.basis, cam: cam.pos, fov: cam.fov, aspect, vp, draws, parts: PART, fx, time: G.t });
+  R.render({ light: L, basis: cam.basis, cam: cam.pos, fov: cam.fov, aspect, vp, draws, parts: iv ? VN3_NOPART : PART, fx, time: G.t });
   H.glitch.style.opacity = G.glitch * 0.5;
 }
 function lookAt(pos, target) { const f = V.norm(V.sub(target, pos)), r = V.norm(V.cross(f, [0, 1, 0])), u = V.cross(r, f); return [r, u, V.mul(f, -1)]; }
