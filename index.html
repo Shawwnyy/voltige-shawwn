@@ -240,7 +240,7 @@ const DEFAULTS = {
   invp: 'oui', invt: 'non', vibon: 'oui', country: '', ambv: 1, vib: 1, vibm: 'oui', sfx: 1, amb: 'oui', alarm: 'oui', uis: 'oui',
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
-  cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
+  cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', wxchg: 'souvent', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
   feux: 'normal', grav: 'normale', jet: 'oui', keys: {}, pads: {}, move: 'drone', veh: 'car', askveh: 'oui', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
 };
 let S = { ...DEFAULTS };
@@ -8280,6 +8280,42 @@ const WX = {
     const inf = this.info; if (inf) { let txt = cfg.label || ''; if (T && txt) { const px = (g ? g.p[0] : D.p[0]), pz = (g ? g.p[2] : D.p[2]), d = Math.hypot(T.x - px, T.z - pz); txt += ' · ' + (d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km'); } if (inf._t !== txt) { inf._t = txt; inf.textContent = txt; } }
   },
 };
+/* ============================ MÉTÉO QUI CHANGE : transitions douces entre dégagé, nuages, pluie, orage, neige, brume, tempête, tornade ============================ */
+const WXN = {
+  clair: [['nuageux', 0.5], ['brume', 0.12], ['pluie', 0.1], ['neige', 0.1], ['tempete', 0.08], ['orage', 0.05], ['tornade', 0.03]],
+  nuageux: [['clair', 0.35], ['pluie', 0.25], ['brume', 0.1], ['orage', 0.1], ['neige', 0.1], ['tempete', 0.08], ['tornade', 0.02]],
+  pluie: [['nuageux', 0.35], ['orage', 0.2], ['clair', 0.15], ['brume', 0.1], ['tempete', 0.1], ['neige', 0.08], ['tornade', 0.02]],
+  orage: [['pluie', 0.4], ['nuageux', 0.25], ['tempete', 0.15], ['clair', 0.1], ['tornade', 0.1]],
+  neige: [['nuageux', 0.45], ['brume', 0.2], ['clair', 0.2], ['pluie', 0.1], ['tempete', 0.05]],
+  brume: [['clair', 0.35], ['nuageux', 0.35], ['pluie', 0.2], ['neige', 0.1]],
+  tempete: [['pluie', 0.3], ['nuageux', 0.3], ['orage', 0.2], ['clair', 0.1], ['tornade', 0.1]],
+  tornade: [['tempete', 0.4], ['orage', 0.3], ['pluie', 0.2], ['nuageux', 0.1]],
+};
+const WXSAY = { clair: ['☀ LE CIEL SE DÉGAGE', 'les nuages s’en vont'], nuageux: ['☁ DES NUAGES ARRIVENT', 'le ciel se couvre'], pluie: ['🌧 LA PLUIE ARRIVE', 'les routes vont devenir glissantes'], orage: ['⛈ ORAGE EN APPROCHE', 'ça gronde au loin'], neige: ['❄ LES PREMIERS FLOCONS', 'la neige arrive : routes glissantes'], brume: ['🌫 LE BROUILLARD SE LÈVE', 'visibilité réduite'], tempete: ['💨 LE VENT SE LÈVE', 'tempête : rafales fortes'], tornade: ['🌪 ALERTE TORNADE', 'une tornade se forme : éloigne-toi'] };
+const WXK = { rain: 0, snow: 0, cloud: 0, fog: 1, wind: 0, bolt: 0, wet: 1, torn: 0 };
+const wxIv = () => ({ jamais: 1e12, rare: [480, 840], souvent: [120, 270], tres: [55, 110] }[S.wxchg || 'souvent'] || [120, 270]);
+const wxNextIn = () => { const iv = wxIv(); return Array.isArray(iv) ? iv[0] + Math.random() * (iv[1] - iv[0]) : 1e12; };
+function wxPick(k) { const L = WXN[k] || WXN.clair, tot = L.reduce((a, q) => a + q[1], 0); let x = Math.random() * tot; for (const [n, w] of L) { x -= w; if (x <= 0) return n; } return L[0][0]; }
+function wxBlend(a, b, e, label) {
+  const o = {}; for (const k in WXK) { const u = a[k] === undefined ? WXK[k] : a[k], v = b[k] === undefined ? WXK[k] : b[k]; let x = u + (v - u) * e; if (k !== 'fog' && k !== 'wet' && k !== 'cloud' && x < 0.03) x = 0; o[k] = x; }
+  o.label = label; return o;
+}
+function wxDynInit(X) { X.dyn = { next: wxNextIn() * 0.55, to: null, k: 1, dur: 24, from: null, last: performance.now() }; }
+function wxDynStep(X) {
+  if (G.world !== X.world) return; const d = X.dyn || (wxDynInit(X), X.dyn), now = performance.now(), dt = clamp((now - d.last) / 1000, 0, 0.1); d.last = now;
+  if (S.wxchg === 'jamais' || !dt || (G.phase !== 'fly' && G.phase !== 'dead')) return;
+  if (!d.to) { d.next -= dt; if (d.next > 0) return; const to = wxPick(X.kind); d.to = to; d.from = WXT[X.kind]; d.k = 0; d.dur = to === 'tornade' ? 40 : 20 + Math.random() * 12; d.sw = false;
+    const sy = WXSAY[to], torn = to === 'tornade'; toast(sy[0], torn ? 'crash' : '', 3.4, sy[1]); if (torn && !X.tor) { const g = G.gm, px = g ? g.p[0] : D.p[0], pz = g ? g.p[2] : D.p[2], a = Math.random() * TAU, B = ((X.world && X.world.bounds) || 1500) * 0.8; X.tor = { x: clamp(px + Math.cos(a) * 320, -B, B), z: clamp(pz + Math.sin(a) * 320, -B, B), vx: 0, vz: 0, ang: a, t: 0 }; } }
+  d.k = Math.min(1, d.k + dt / d.dur); const e = d.k * d.k * (3 - 2 * d.k), tc = WXT[d.to];
+  if (d.k >= 1) { X.kind = d.to; X.cfg = tc; X.wet = tc.wet || 1; if (!tc.torn) X.tor = null; d.to = null; d.next = wxNextIn(); X.ui(); return; }
+  if (d.k >= 0.5 && !d.sw) { d.sw = true; X.kind = d.to; if (!tc.torn && d.from.torn) X.tor = null; }
+  X.cfg = wxBlend(d.from, tc, e, tc.label || '☀ ÉCLAIRCIE'); X.wet = X.cfg.wet || 1; X.ui();
+}
+{
+  const _setup33 = WX.setup, _frame33 = WX.frame;
+  WX.setup = function (w) { _setup33.call(this, w); wxDynInit(this); };
+  WX.frame = function (cam) { wxDynStep(this); return _frame33.call(this, cam); };
+}
 /* ============================ JEU ============================ */
 const canvas = $('#gl');
 let R;
@@ -8638,7 +8674,7 @@ const OPT = {
   map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['villeinf', 'Ville infinie — gratte-ciel & grandes avenues'], ['quartier', 'Quartier infini — maisons, jardins & rues calmes'], ['portinf', 'Port infini — conteneurs, grues & entrepôts'], ['parcinf', 'Parc infini — pelouses, étangs & sentiers'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['ile', 'Île tropicale — lagon, volcan & phare'], ['village', 'Village alpin — chalets, neige & téléphérique'], ['canyon', 'Canyon — mesas, arche naturelle & train'], ['lune', 'Base lunaire — cratères, fusée & faible gravité'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['cycle', 'Cycle jour / nuit (1 min = 10 min)'], ['dore', 'Heure dorée (fixe)'], ['jour', 'Plein jour (fixe)'], ['nuit', 'Nuit néon (fixe)']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
-  fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
+  fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], wxchg: [['jamais', 'Jamais (météo fixe)'], ['rare', 'Rarement (toutes les 8–14 min)'], ['souvent', 'Souvent (toutes les 2–4 min)'], ['tres', 'Très souvent (toutes les 1–2 min)']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
   auto: [['oui', 'Oui'], ['non', 'Non']], aa: [['oui', 'Oui (MSAA ×4)'], ['non', 'Non']], bloom: [[0, 'Aucun'], [0.3, 'Doux'], [0.55, 'Normal'], [0.9, 'Fort'], [1.4, 'Intense']],
   fish: [[0, 'Aucun'], [0.25, 'Léger'], [0.45, 'FPV'], [0.7, 'Fort']], grain: [[0, 'Aucun'], [0.35, 'Léger'], [0.7, 'Fort']], fov: [[80, '80°'], [90, '90°'], [100, '100°'], [110, '110°'], [120, '120°']],
   music: [['off', 'Coupée'], ...['ch_lofi', 'ch_jazz', 'ch_bossa', 'ch_piano', 'ch_mist', 'sr_midnight', 'ts_808', 'ci_piano'].map((x) => [x, STYLES[x].name]), ['perso', 'Mes musiques (fichiers)']], mvol: [[0, 'Muet'], [0.2, '20 %'], [0.45, '45 %'], [0.7, '70 %'], [1, '100 %']], shuffle: [['non', 'Non'], ['oui', 'Oui']],
@@ -8677,7 +8713,7 @@ function menuItems() {
   } else if (G.tab === 'monde') {
     if (S.map === 'reel') it.push({ sep: 'Lieu réel' }, sel('relief', 'Relief (montagnes)'), sel('radius', 'Zone chargée'), sel('traffic', 'Trafic de trains'));
     else if (['ville', 'megapole', 'villeinf', 'quartier', 'portinf', 'parcinf', 'autoroute', 'port', 'aeroport'].includes(S.map)) it.push({ sep: 'Circulation' }, sel('traffic', 'Trafic routier'), sel('feux', 'Feux de circulation : durée du cycle'));
-    it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'), sel('meteo', 'Météo'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
+    it.push({ sep: 'Conditions' }, sel('time', 'Ambiance'), sel('heure', 'Heure de départ (active le cycle jour/nuit)'), sel('meteo', 'Météo au départ'), sel('wxchg', 'La météo change en cours de jeu'), sel('fogK', 'Visibilité'), sel('wind', 'Vent'));
     it.push({ sep: 'Règles' }, sel('race', 'Mode'), sel('gsize', 'Taille des portiques'), sel('crash', 'Collisions'));
   } else if (G.tab === 'image') {
     it.push({ sep: 'Image' }, sel('res', 'Résolution'), sel('auto', 'Résolution dynamique'), sel('aa', 'Anticrénelage'), sel('bloom', 'Lueur (bloom)'), sel('fish', 'Objectif fish-eye'), sel('grain', 'Grain caméra'), sel('fov', 'Champ de vision'));
