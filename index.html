@@ -262,7 +262,7 @@ const DEFAULTS = {
   map: 'gare', race: 'course', time: 'cycle', res: 1080, auto: 'oui', aa: 'oui', bloom: 0.55, fish: 0.45, fov: 100, tilt: 30, grain: 0.35,
   mode: 'angle', thr: 'stick', layout: 2, rates: 'normal', vol: 0.5, hud: 'oui', shake: 0.5, place: 'paris-lyon', radius: 0, lat: '48.8443', lon: '2.3744',
   cat: 'gares-fr', q: '', plabel: '', relief: 'reel', fogK: 'normal', wind: 'aucun', meteo: 'clair', wxchg: 'souvent', loot: 'parfois', power: 'normal', gsize: 'normal', crash: 'oui', traffic: 'normal', music: 'ch_lofi', mvol: 0.45, shuffle: 'non',
-  feux: 'normal', grav: 'normale', jet: 'oui', keys: {}, pads: {}, move: 'drone', veh: 'car', askveh: 'oui', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui',
+  feux: 'normal', grav: 'normale', jet: 'oui', keys: {}, pads: {}, move: 'drone', veh: 'car', askveh: 'oui', dcam: 'fpv', quest: 'oui', voix: 'oui', voixnom: 'paul', bmap: 'oui', heure: 'reel', minimap: 'oui', rules: 'strict', vcam: 'poursuite', abtn: 'auto', bbtn: 'boost', boostp: 'forte', boostd: 'long', boostr: 'rapide', boostv: 2, boostm: 'maintenir', boostfx: 'oui', cash0: 'oui', crazy: 'oui', works: 'oui', checks: 'oui',
 };
 let S = { ...DEFAULTS };
 try { const j = JSON.parse(localStorage.getItem('fpvrail.v1') || '{}'); for (const k in DEFAULTS) if (k in j && typeof j[k] === typeof DEFAULTS[k]) S[k] = j[k]; if (!(j.boostv >= 2)) { if (['faible', 'normale'].includes(S.boostp)) S.boostp = 'forte'; if (['court', 'moyen'].includes(S.boostd)) S.boostd = 'long'; if (['normale', 'lente'].includes(S.boostr)) S.boostr = 'rapide'; S.boostv = 2; } if (S.radius === 700) S.radius = 0; if (S.music === 'mix') S.music = 'ch_lofi'; } catch (e) { /* stockage indisponible */ }
@@ -3703,7 +3703,7 @@ const WM = {
   },
 };
 /* ============================ SOL 1/3 : carrière, sons, feux, trafic IA, piétons ============================ */
-const CAREER = (() => { let c = {}; try { c = JSON.parse(localStorage.getItem('fpvrail.career') || '{}') || {}; } catch (e) { c = {}; } return Object.assign({ pts: 12, cash: 500, q: 0, km: 0, fines: 0, infr: 0, lic: 0 }, c); })();
+const CAREER = (() => { let c = {}; try { c = JSON.parse(localStorage.getItem('fpvrail.career') || '{}') || {}; } catch (e) { c = {}; } return Object.assign({ pts: 12, cash: 1000, q: 0, km: 0, fines: 0, infr: 0, lic: 0 }, c); })();
 const saveCareer = () => { try { localStorage.setItem('fpvrail.career', JSON.stringify(CAREER)); } catch (e) { /* ignoré */ } };
 const wrapA = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
 const fwdOf = (yaw) => [-Math.sin(yaw), -Math.cos(yaw)], rgtOf = (yaw) => [Math.cos(yaw), -Math.sin(yaw)];
@@ -7166,13 +7166,13 @@ const SDFS = [
 ];
 const sdfSt = (d) => { CAREER.sdf = CAREER.sdf || {}; return CAREER.sdf[d.n] || (CAREER.sdf[d.n] = { trust: 0, ch: 0, fed: 0, given: 0, vis: 0, help: false, gone: false }); };
 function sdfSeed(g, W) {
-  if (W.sdf24) return; W.sdf24 = true; W.talkers = W.talkers || []; CAREER.sdf = CAREER.sdf || {}; const pool = SDFS.filter((s) => !(CAREER.sdf[s.n] && CAREER.sdf[s.n].gone)); if (!pool.length) return;
+  if (W.sdf24) return; W.sdf24 = true; W.talkers = W.talkers || []; CAREER.sdf = CAREER.sdf || {}; const pool = SDFS.filter((s) => !(CAREER.sdf[s.n] && CAREER.sdf[s.n].gone) && !W.talkers.some((p) => p.def === s)); if (!pool.length) return;
   const rnd = rng(7700 + (((g.p[0] | 0) * 31 + (g.p[2] | 0)) & 0xffff)), spots = [];
   if (W.city) { const P = W.city.P, RW = W.city.RW, i0 = Math.round(g.p[0] / P), j0 = Math.round(g.p[2] / P);
-    for (let di = -3; di <= 3; di++) for (let dj = -3; dj <= 3; dj++) { const sx = rnd() < 0.5 ? 1 : -1, sz = rnd() < 0.5 ? 1 : -1; for (const off of [3.4, 4.6, 5.8]) { const x = (i0 + di) * P + sx * (RW / 2 + off), z = (j0 + dj) * P + sz * (RW / 2 + off); if (Math.hypot(x - g.p[0], z - g.p[2]) < 22) continue; if (W.city.N !== undefined && (Math.abs(i0 + di) > W.city.N || Math.abs(j0 + dj) > W.city.N)) continue; if (!gFree(W, x, z, 1.0) || (gOnRoad && gOnRoad(W, x, z))) continue; spots.push({ x, z, yaw: Math.atan2(sx, sz) }); break; } } }
+    for (let di = -3; di <= 3; di++) for (let dj = -3; dj <= 3; dj++) { const sx = rnd() < 0.5 ? 1 : -1, sz = rnd() < 0.5 ? 1 : -1; for (const off of [3.4, 4.6, 5.8]) { const x = (i0 + di) * P + sx * (RW / 2 + off), z = (j0 + dj) * P + sz * (RW / 2 + off); if (Math.hypot(x - g.p[0], z - g.p[2]) < 14) continue; if (W.city.N !== undefined && (Math.abs(i0 + di) > W.city.N || Math.abs(j0 + dj) > W.city.N)) continue; if (!gFree(W, x, z, 1.0) || (gOnRoad && gOnRoad(W, x, z))) continue; spots.push({ x, z, yaw: Math.atan2(sx, sz) }); break; } } }
   else for (const q of (g.info && g.info.poi) || []) { const a = rnd() * TAU, r = 3.6 + rnd() * 1.8, x = q.fx + Math.cos(a) * r, z = q.fz + Math.sin(a) * r; if (Math.hypot(x - g.p[0], z - g.p[2]) < 18 || !gFree(W, x, z, 1.0)) continue; spots.push({ x, z, yaw: a + Math.PI }); }
   for (let i = spots.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [spots[i], spots[j]] = [spots[j], spots[i]]; }
-  const n = Math.min(pool.length, W.city ? 4 : 3, spots.length);
+  const n = Math.min(pool.length, W.city ? 6 : 4, spots.length);
   for (let k = 0; k < n; k++) {
     const d = pool[k], s = spots[k], box = { type: 'box', c: [s.x, W.ground(s.x, s.z) + 0.5, s.z], h: [0.45, 0.5, 0.45], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], v: [0, 0, 0], ped: null };
     const p = { kind: 'sdf', fixed: true, def: d, name: d.n, x: s.x, z: s.z, hx: s.x, hz: s.z, vx: 0, vz: 0, yaw: s.yaw, ph: rnd() * 6, st: 'sit', dn: 0, tint: d.tint, box, w: 0, sp: 0, chatT: 0, ask: 0 }; box.ped = p; W.moving.push(box); W.talkers.push(p); sdfSt(d).vis = sdfSt(d).vis || 0;
@@ -7189,7 +7189,7 @@ function sdfDraw(W, p, out) {
 function sdfCold() { return wetNow() || CLK.h < 7 || CLK.h >= 21 || (WX && WX.kind === 'neige'); }
 function sdfTick(g, W, dt) {
   if (!W.sdf24) { sdfSeed(g, W); return; } if (G.venue || G.scene || G.chc) return; const slow = g.kind === 'foot' || Math.hypot(g.vx || 0, g.vz || 0) < 6;
-  for (const p of W.talkers || []) { if (!p.def || p.gone) continue; const d = Math.hypot(p.x - g.p[0], p.z - g.p[2]); if (d < 4 && slow && G.t > p.ask) { p.ask = G.t + 55; const st = sdfSt(p.def); toast('🙏 ' + p.def.n.toUpperCase(), '', 3, '« ' + (st.trust > 3 ? 'Ah, te revoilà ! ' : '') + cpick(p.def.ask) + '»  ·  T pour parler'); VO.say(cpick(p.def.ask), 'sdf' + p.def.n, 20, false, false, p.def.fem ? 'f' : 'm'); } }
+  for (const p of W.talkers || []) { if (!p.def || p.gone) continue; const d = Math.hypot(p.x - g.p[0], p.z - g.p[2]); if (d < 6 && slow && G.t > p.ask) { p.ask = G.t + 55; const st = sdfSt(p.def); toast('🙏 ' + p.def.n.toUpperCase(), '', 3, '« ' + (st.trust > 3 ? 'Ah, te revoilà ! ' : '') + cpick(p.def.ask) + '»  ·  T pour parler'); VO.say(cpick(p.def.ask), 'sdf' + p.def.n, 20, false, false, p.def.fem ? 'f' : 'm'); } }
 }
 function sdfCheckWin() {
   const g = G.gm, W = G.world; if (!W || !W.talkers || G.venue || G.chc) return; for (const p of W.talkers) { if (!p.def || p.gone) continue; const st = sdfSt(p.def); if (st.trust >= 7 && st.ch >= 3 && st.help && !st.gone) { if (Math.hypot(p.x - g.p[0], p.z - g.p[2]) < 6) { sdfWin(g, W, p); return; } } }
@@ -7208,6 +7208,7 @@ function sdfTalk(g, W, p) {
   const today = CLK.day, opts = [];
   opts.push({ t: '🪙 Donner 1 €', dis: CAREER.cash < 1, fn: () => { CAREER.cash -= 1; st.given++; sfx('cash'); return rsp(sdfLine(['Merci, madame, monsieur. Que Dieu vous garde.', 'Merci, ça compte, même une petite pièce.']), 0.4, 1); } });
   opts.push({ t: '💶 Donner 5 €', dis: CAREER.cash < 5, fn: () => { CAREER.cash -= 5; st.given += 5; sfx('cash'); return rsp(sdfLine(['Oh… c’est énorme ! Merci, vraiment.', 'Avec ça, je mange chaud deux jours. Merci du fond du cœur.']), 1.2, 3); } });
+  opts.push({ t: '💶 Donner 20 €', dis: CAREER.cash < 20, fn: () => { CAREER.cash -= 20; st.given += 20; sfx('cash'); return rsp(sdfLine(['Vingt euros ?! Je… je ne sais pas quoi dire. Merci, vraiment.', 'Il porte la main à son cœur : « Que le ciel vous le rende. »']), 2.2, 5); } });
   opts.push({ t: '🥪 Offrir un sandwich', sub: '4 €', dis: CAREER.cash < 4, fn: () => { if (st.fedDay === today) return rsp('Merci, mais j’ai déjà mangé tout à l’heure. Garde-le pour un autre jour, d’accord ?', 0.2, 0); CAREER.cash -= 4; st.fedDay = today; st.fed++; sfx('coffee'); return rsp(sdfLine(['Il mange lentement, comme pour faire durer. « Ça faisait longtemps. Merci. »', 'Un vrai sandwich, avec du beurre ! Tu es gentil(le).']), 1.6, 3); } });
   opts.push({ t: '☕ Offrir un café chaud', sub: '2 €', dis: CAREER.cash < 2, fn: () => { CAREER.cash -= 2; sfx('coffee'); return rsp(sdfCold() ? 'Il serre le gobelet à deux mains. « Ça fait un bien fou, par ce temps. »' : sdfLine(['Un café, c’est un vrai luxe. Merci.', 'Il sourit : « Noir, sans sucre : ma façon de commencer la journée. »']), sdfCold() ? 1.3 : 0.8, sdfCold() ? 2 : 1); } });
   if (wetNow()) opts.push({ t: '🌂 Lui prêter mon parapluie', fn: () => rsp('Il se met à l’abri et te regarde, ému. « Personne n’avait fait ça depuis longtemps. Rends-le-moi quand tu veux : je le garderai bien. »', 1.8, 3) });
@@ -8240,7 +8241,7 @@ const VPICK = [
   { t: '🚶 À pied & deux-roues', c: [['pied', '🚶', 'À pied', 'parkour, sauts, parapluie'], ['velo', '🚲', 'Vélo', ''], ['trottinette', '🛴', 'Trottinette', ''], ['v:moto', '🏍', 'Moto', '']] },
   { t: '🚗 Voitures & poids lourds', c: [['v:car', '🚗', 'Voiture', ''], ['v:suv', '🚙', 'SUV', ''], ['v:van', '🚐', 'Fourgon', ''], ['v:sport', '🏎', 'Voiture de sport', 'très rapide'], ['taxi', '🚕', 'Taxi', 'courses & clients'], ['autocar', '🚌', 'Autocar', 'ligne de bus'], ['v:truck', '🚛', 'Poids lourd', '']] },
   { t: '🚨 Secours', c: [['v:police', '🚓', 'Voiture de police', 'sirène + gyrophare'], ['v:motop', '🏍', 'Moto de police', 'sirène + gyrophare'], ['v:samu', '🚑', 'Ambulance SAMU', 'sirène + gyrophare'], ['v:pompier', '🚒', 'Camion de pompiers', 'sirène + gyrophare']] },
-  { t: '🟠 Chantier', c: [['v:benne', '🚚', 'Camion benne', 'Entrée : benne aux flèches'], ['v:toupie', '🚛', 'Camion toupie', 'béton, gyrophare orange'], ['v:camgrue', '🏗', 'Camion-grue', 'Entrée : grue aux flèches'], ['v:pelle', '🚜', 'Pelleteuse', 'Entrée : bras aux flèches'], ['grue', '🏗', 'Grue à tour', 'cabine à 39 m (villes infinies)']] },
+  { t: '🟠 Chantier', c: [['v:benne', '🚚', 'Camion benne', 'flèches : bras · WASD : rouler'], ['v:toupie', '🚛', 'Camion toupie', 'béton, gyrophare orange'], ['v:camgrue', '🏗', 'Camion-grue', 'flèches : bras · WASD : rouler'], ['v:pelle', '🚜', 'Pelleteuse', 'flèches : bras · WASD : rouler'], ['grue', '🏗', 'Grue à tour', 'cabine à 39 m (villes infinies)']] },
   { t: '🚆 Rails', c: [['tram', '🚋', 'Tram', '↑↓ conduire · ←→ portes'], ['train', '🚆', 'Train', 'TER, TGV, fret']] },
 ];
 const VP = { el: null, sel: 0, items: [], pad: null, tm: 0 };
@@ -8852,23 +8853,28 @@ function tlStep(g, W, dt) {
   if (TLX.kind && mesh !== TLX.kind) tlReset();
   if (mesh !== 'benne' && mesh !== 'pelle' && mesh !== 'camgrue') return;
   const stopped = tlStopped(g), K = Input.keys, r = Input.raw, kd = (a) => (K[a] ? 1 : 0), sh = K.ShiftLeft || K.ShiftRight;
-  if (mesh === 'camgrue') { if (stopped) TLX.idle = ' · <b>Entrée</b> : déployer la grue (flèches)'; return; }
+  TLX.stopT = Math.hypot(g.vx, g.vz) < 0.8 ? (TLX.stopT || 0) + dt : 0; const arrE = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].some((a) => keyEdge(a)), arrGo = TLX.stopT > 0.35 && arrE && !G.chc && !G.venue && !G.crane;
+  if (mesh === 'camgrue') {
+    if (stopped) TLX.idle = ' · <b>Flèches</b> : bras de la grue (<b>W A S D</b> pour rouler)';
+    if (arrGo) { const u = { kind: 'mob', x: g.p[0], z: g.p[2], yaw: g.yaw, psi: 0, r: 0.4, el: 0.8, lc: 6, li: 3, ph: 0, tint: g.spec.tint || CST_YT }; g.vx = g.vz = 0; craneEnter(g, W, u, true); }
+    return;
+  }
   const B = TLX.bed, P = TLX.pel, drive = !TLX.on && !TLX.ret;
   if (drive) {
     if (mesh === 'benne') { B.odo += Math.hypot(g.p[0] - B.lx, g.p[2] - B.lz); if (B.load < 0.98 && B.odo > 140) { B.load = 1; toast('🟠 BENNE RECHARGÉE', '', 1.4, 'chargement de gravats'); } }
     B.lx = g.p[0]; B.lz = g.p[2];
     if (stopped && !G.chc && !G.venue && !G.crane) {
-      TLX.idle = mesh === 'benne' ? ' · <b>Entrée</b> : lever la benne (flèches)' : ' · <b>Entrée</b> : bras de la pelleteuse (flèches)';
-      if (keyEdge('Enter') || keyEdge('NumpadEnter')) {
+      TLX.idle = mesh === 'benne' ? ' · <b>Flèches</b> : lever la benne (<b>W A S D</b> pour rouler)' : ' · <b>Flèches</b> : bras de la pelleteuse (<b>W A S D</b> pour rouler)';
+      if (keyEdge('Enter') || keyEdge('NumpadEnter') || arrGo) {
         delete Input.keyEdge.Enter; delete Input.keyEdge.NumpadEnter; TLX.on = true; TLX.kind = mesh; TLX.sel = 1; g.vx = g.vz = 0; sfx('open', 0.6);
-        toast(mesh === 'benne' ? '🚚 BENNE' : '🚜 PELLETEUSE', '', 4, mesh === 'benne' ? '↑ ↓ lever / baisser la benne · ← → fermer / ouvrir le hayon · Entrée : vider tout seul · T : ranger' : '← → pivoter · ↑ ↓ bouger la partie choisie · Maj+← → ou Tab : choisir · Entrée : creuser / vider · T : ranger');
+        toast(mesh === 'benne' ? '🚚 BENNE' : '🚜 PELLETEUSE', '', 4, mesh === 'benne' ? '↑ ↓ lever / baisser la benne · ← → hayon · Entrée : vider tout seul · W A S D ou T : ranger et rouler' : '← → pivoter · ↑ ↓ bouger la partie choisie · Maj+← → ou Tab : choisir · Entrée : creuser / vider · W A S D ou T : ranger et rouler');
       }
     }
     return;
   }
   g.vx = g.vz = 0;
   const vert = clamp(-r.ly + kd('ArrowUp') - kd('ArrowDown'), -1, 1), rot = clamp(r.lx + (sh && TLX.on && mesh === 'pelle' ? 0 : kd('ArrowRight') - kd('ArrowLeft')), -1, 1);
-  if (TLX.on && (keyEdge('KeyT') || keyEdge('Backspace') || keyEdge('Space') || padBtn(1) || padBtn(0))) { delete Input.keyEdge.KeyT; tlLeave(g); }
+  if (TLX.on && (keyEdge('KeyT') || keyEdge('Backspace') || keyEdge('Space') || keyEdge('KeyW') || keyEdge('KeyA') || keyEdge('KeyS') || keyEdge('KeyD') || padBtn(1) || padBtn(0))) { delete Input.keyEdge.KeyT; tlLeave(g); }
   if (mesh === 'benne') {
     if (TLX.on) {
       if (vert || rot) B.auto = 0;
@@ -8891,7 +8897,7 @@ function tlStep(g, W, dt) {
       if (B.sp <= 0) { B.sp = 0.07; sparks([g.p[0] + e2[0], g.p[1] + 1.5, g.p[2] + e2[2]], 3, 2.2, [0.5, 0.44, 0.34], 0.7, 0.55); if (Math.random() < 0.25) sfx('thud', 0.35); }
     }
     if (TLX.ret && B.ang < 0.01 && B.hay < 0.01) { TLX.ret = false; TLX.kind = null; }
-    if (TLX.on) { TLX.hint = '<span class="dim"><b>↑</b> <b>↓</b> benne · <b>←</b> <b>→</b> hayon · <b>Entrée</b> ' + (B.auto ? 'stop' : 'vider tout seul') + ' · <b>T</b> ranger</span>'; tlPanel('BENNE · ' + (B.load > 0.04 ? Math.round(B.load * 100) + ' % chargée' : 'vide'), [{ ic: '⬆️', n: 'Benne', d: '↑ lever · ↓ baisser (' + Math.round(B.ang * 57.3) + '°)' }, { ic: '🚪', n: 'Hayon', d: '→ ouvrir · ← fermer' }, { ic: '⚙️', n: 'Entrée', d: 'vider automatiquement' }], B.auto ? 2 : (vert ? 0 : rot ? 1 : -1), 'T : ranger et repartir'); }
+    if (TLX.on) { TLX.hint = '<span class="dim"><b>↑</b> <b>↓</b> benne · <b>←</b> <b>→</b> hayon · <b>Entrée</b> ' + (B.auto ? 'stop' : 'vider tout seul') + ' · <b>W A S D</b> ranger et rouler</span>'; tlPanel('BENNE · ' + (B.load > 0.04 ? Math.round(B.load * 100) + ' % chargée' : 'vide'), [{ ic: '⬆️', n: 'Benne', d: '↑ lever · ↓ baisser (' + Math.round(B.ang * 57.3) + '°)' }, { ic: '🚪', n: 'Hayon', d: '→ ouvrir · ← fermer' }, { ic: '⚙️', n: 'Entrée', d: 'vider automatiquement' }], B.auto ? 2 : (vert ? 0 : rot ? 1 : -1), 'T : ranger et repartir'); }
     return;
   }
   /* pelleteuse */
@@ -8910,7 +8916,7 @@ function tlStep(g, W, dt) {
       else if (hh >= 0.8) { P.fill = 0; tlPileAdd(W, q2.tip[0], q2.tip[2], 0.3); sparks([q2.tip[0], q2.tip[1] - 0.2, q2.tip[2]], 22, 3, [0.45, 0.35, 0.25], 1.0, 0.6); sfx('thud', 0.5); toast('TERRE VIDÉE', '', 1.1); }
       else toast('RELÈVE LE GODET', '', 1.4, 'puis Entrée pour vider la terre');
     }
-    TLX.hint = '<span class="dim"><b>←</b> <b>→</b> pivoter · <b>↑</b> <b>↓</b> bouger : <b>' + parts[TLX.sel].n + '</b> · <b>Maj+←→</b> / <b>Tab</b> changer · <b>Entrée</b> creuser / vider · <b>T</b> ranger</span>';
+    TLX.hint = '<span class="dim"><b>←</b> <b>→</b> pivoter · <b>↑</b> <b>↓</b> bouger : <b>' + parts[TLX.sel].n + '</b> · <b>Maj+←→</b> / <b>Tab</b> changer · <b>Entrée</b> creuser / vider · <b>W A S D</b> ranger et rouler</span>';
     tlPanel('PELLETEUSE · choisir la partie : Maj + ← → ou Tab', parts, TLX.sel, 'Entrée : creuser (godet au sol) / vider');
   } else {
     let done = true; P.sw = cstWrap(P.sw); const sw0 = P.sw; P.sw -= clamp(P.sw, -1.2 * dt, 1.2 * dt); if (Math.abs(P.sw) > 0.01) done = false;
@@ -8941,6 +8947,361 @@ gmDraws = function (W, cam, out) {
 };
 const _gHint38 = gHint;
 gHint = function (t) { _gHint38(TLX.hint !== null ? TLX.hint : (t && TLX.idle && /descendre/.test(t)) ? t.replace(/<\/span>\s*$/, '') + TLX.idle + '</span>' : t); };
+/* ============================ PERSONNAGES LOUFOQUES, SDF QUI T'ABORDENT, ARGENT DE DÉPART ============================ */
+const crzN = (t, o) => ({ t, o: o || [] });
+const crzO = (l, next, fx, sub, cost) => ({ l, next, fx, sub, cost });
+const crzCash = (v) => { CAREER.cash += v; saveCareer(); sfx('cash'); };
+const CRZ = [
+  { id: 'gaston', n: 'Gaston', sub: 'chef des pigeons', ico: '🐦', tint: [0.42, 0.42, 0.48], acc: [[0.28, 1.5, 0, 0.16, 0.12, 0.2, [0.55, 0.55, 0.6]], [0.3, 1.6, 0.08, 0.05, 0.05, 0.06, [1, 0.6, 0.1]]],
+    tree: crzN('Chhhut ! Ne regarde pas les pigeons dans les yeux : ils sentent la peur. Moi, c’est Gaston, chef des pigeons de la place. Enfin… c’est eux qui l’ont décidé.', [
+      crzO('🕊 Tu les comprends vraiment ?', crzN('Évidemment ! Celui-là, c’est Bob : il veut la place de la mairie. Elle, c’est Josette : elle ne mange que du bio. Et le gris, là-bas, dit que tu as l’air de quelqu’un de bien.', [
+        crzO('🌾 Leur acheter des graines', crzN('Ils débarquent de partout ! L’un d’eux se pose sur ton épaule. Gaston, très solennel : « Tu es officiellement ambassadeur des pigeons. »', [crzO('🎖 Accepter le titre', null, () => karmaAdd(3))]), null, '2 €', 2),
+        crzO('🤝 Proposer un traité de paix', crzN('Gaston traduit. Les pigeons réfléchissent… puis applaudissent des ailes. Traité signé : plus de fientes sur ta voiture cette semaine (peut-être).', [crzO('😄 Ouf, merci !', null, () => karmaAdd(2))]))])),
+      crzO('🤔 Les pigeons sont un peu sales, non ?', crzN('Pardon ?! Ils sont élégants, ils portent le gris comme personne. Excuse-toi… auprès de Bob.', [
+        crzO('🙏 Pardon, Bob', null, () => karmaAdd(1)),
+        crzO('😏 Bob ne dira rien', crzN('Bob te regarde fixement. Très fixement. Tu sens que ton pare-brise va payer quelque chose…', [crzO('😬 Je m’en vais vite', null, () => toast('🐦 UN PIGEON SE POSE SUR TON ÉPAULE', '', 2.4, 'il te regarde avec mépris'))]))]))]) },
+  { id: 'hortense', n: 'Hortense', sub: 'amie des trams', ico: '👵', fem: true, tint: [0.62, 0.35, 0.6], acc: [[0, 1.78, 0, 0.42, 0.1, 0.42, [0.7, 0.3, 0.55]], [0, 1.88, 0, 0.22, 0.12, 0.22, [0.85, 0.5, 0.7]]],
+    tree: crzN('Chut… le tram 5 est timide, il ne démarre pas si on le regarde. Et le 7, lui, boude depuis mardi. Je leur parle tous les matins, tu sais.', [
+      crzO('🚋 Et ils te répondent ?', crzN('Un petit coup de sonnette pour dire oui, deux pour dire non. Ce matin, le 5 m’a dit qu’il ne t’aimait pas trop… mais il a changé d’avis en te voyant.', [crzO('🥹 Dis-lui merci de ma part', null, () => karmaAdd(2)), crzO('😄 Je vais lui faire un coucou', null, () => karmaAdd(1))])),
+      crzO('☕ Lui offrir un café', crzN('Oh, comme c’est gentil ! Pour te remercier, voilà le secret : quand un tram klaxonne trois fois, il faut sourire, et il s’arrête. Ça ne marche pas, mais ça fait du bien. Tiens, 5 € pour tes trajets.', [crzO('💶 Merci mamie !', null, () => { crzCash(5); karmaAdd(2); })]), null, '2 €', 2)]) },
+  { id: 'baguette', n: 'Professeur Baguette', sub: 'scientifique du pain', ico: '🥖', tint: [0.92, 0.9, 0.85], acc: [[0, 1.86, 0, 0.3, 0.34, 0.3, [1, 1, 1]], [0, 2.1, 0, 0.38, 0.14, 0.38, [1, 1, 1]]],
+    tree: crzN('Silence, je suis en pleine expérience ! Je cherche la baguette parfaite : 250 grammes, 60 centimètres, croûte à 98 % de croustillance. Professeur Baguette, enchanté.', [
+      crzO('🥖 Goûter la baguette scientifique', crzN('Il t’en tend un morceau. C’est incroyable : craquant dehors, moelleux dedans. Tu sens une énergie étrange dans les jambes.', [crzO('⚡ Waouh !', null, (g) => { g.bst = 1; sfx('boost'); toast('⚡ ÉNERGIE BAGUETTE', '', 2.2, 'nitro / souffle rechargés'); karmaAdd(1); })]), null, '3 €', 3),
+      crzO('🔬 C’est quoi, ta théorie ?', crzN('Que le monde se divise en deux : ceux qui croquent le croûton en premier, et les menteurs. Où te situes-tu ?', [
+        crzO('😋 Le croûton, bien sûr', null, () => karmaAdd(2)),
+        crzO('🤥 Euh… le milieu ?', crzN('Tu mens. Je le vois à ta respiration. Mais je te pardonne : c’est la baguette qui décide.', [crzO('😅 Elle a toujours raison', null, () => karmaAdd(1))]))]))]) },
+  { id: 'moustache', n: 'Capitaine Moustache', sub: 'pirate à la retraite', ico: '🏴‍☠️', tint: [0.14, 0.12, 0.16], acc: [[0, 1.82, 0, 0.5, 0.14, 0.4, [0.06, 0.06, 0.07]], [0, 1.96, 0, 0.3, 0.16, 0.3, [0.06, 0.06, 0.07]], [0, 1.52, -0.2, 0.34, 0.07, 0.05, [0.1, 0.07, 0.04]]],
+    tree: crzN('Mille sabords ! Capitaine Moustache, ancien terreur des sept mers, aujourd’hui à la retraite… sur trottoir. J’ai une carte au trésor, mais elle est un peu froissée.', [
+      crzO('🗺 Acheter la carte', crzN('Il déplie la carte avec solennité. « X marque l’endroit : sous le troisième lampadaire en partant de la boulangerie. » Tu y cours… et tu trouves quelque chose.', [crzO('🔍 Fouiller', null, () => {
+        if (Math.random() < 0.6) { const v = 30 + Math.floor(Math.random() * 120); crzCash(v); toast('💰 TRÉSOR !', '', 3, '+' + v + ' € dans un vieux coffre en plastique'); } else { toast('🪨 UN CAILLOU DORÉ', '', 3, 'joli, mais ça ne se mange pas · karma +2'); karmaAdd(2); } })]), null, '5 €', 5),
+      crzO('🏴‍☠️ Raconte-moi tes aventures', crzN('Un jour, j’ai affronté un kraken… enfin, un poulpe, dans un restaurant. Il a gagné. Depuis, je ne mange que des sandwichs.', [
+        crzO('🤣 Tu es un héros', null, () => karmaAdd(1)),
+        crzO('🦑 Et le poulpe ?', crzN('Il est parti en vacances en Grèce. Nous nous écrivons des cartes postales.', [crzO('😂 Incroyable', null, () => karmaAdd(1))]))]))]) },
+  { id: 'mime', n: 'Marcel le mime', sub: 'ne dit pas un mot', ico: '🎭', tint: [0.95, 0.95, 0.97], acc: [[0, 1.78, 0, 0.36, 0.1, 0.36, [0.08, 0.08, 0.1]], [0.1, 1.5, -0.2, 0.05, 0.05, 0.05, [0.05, 0.05, 0.06]]],
+    tree: crzN('*Il te regarde, sourit, puis mime qu’il est enfermé dans une boîte invisible.*', [
+      crzO('👏 Applaudir', crzN('*Il salue, ému, puis mime qu’il te tend une rose invisible. Tu la prends.*', [crzO('🌹 La mettre dans ma poche', null, () => karmaAdd(2))])),
+      crzO('🤝 Entrer dans la boîte avec lui', crzN('*Vous voilà enfermés tous les deux. Il mime que le mur est plus à gauche. Puis à droite. Vous riez sans bruit.*', [crzO('🤫 Chut…', null, () => karmaAdd(2))])),
+      crzO('💶 Mettre 2 € dans son chapeau', crzN('*Il fait un grand salut, puis mime une valise pleine d’or. Il t’offre la valise (invisible).*', [crzO('🧳 Merci, elle est lourde', null, () => karmaAdd(2))]), null, '2 €', 2)]) },
+  { id: 'gerard', n: 'Gérard', sub: 'déguisé en poulet', ico: '🐔', tint: [0.96, 0.96, 0.92], acc: [[0, 1.82, 0, 0.12, 0.18, 0.28, [0.9, 0.1, 0.08]], [0, 1.62, -0.24, 0.1, 0.07, 0.14, [1, 0.72, 0.1]]],
+    tree: crzN('Cot cot ! Euh… pardon. Je distribue des tracts pour un kebab, mais depuis ce matin je me prends pour un poulet. Tu n’aurais pas vu mon œuf ?', [
+      crzO('🥚 Chercher son œuf avec lui', crzN('Vous cherchez partout : sous le banc, dans la poubelle, derrière le lampadaire. Rien. Puis Gérard pâlit : « Attends… je l’ai dans ma poche depuis le début. »', [crzO('😆 Gérard !', crzN('Il te remercie en battant des ailes et te glisse un coupon : « Bon pour 5 € chez le kebab ! (valable ici, enfin… je crois) »', [crzO('💶 Merci, Gérard', null, () => { crzCash(5); karmaAdd(2); })]))])),
+      crzO('📜 Prendre un tract', crzN('« KEBAB DU COIN : le seul où le poulet te regarde manger. » Un peu glauque comme slogan.', [crzO('😅 Je vais y réfléchir', null)]))]) },
+  { id: 'ginette', n: 'Ginette', sub: 'lanceuse d’alerte', ico: '🔦', fem: true, tint: [0.5, 0.52, 0.56], acc: [[0, 1.8, 0, 0.3, 0.3, 0.3, [0.78, 0.8, 0.84]], [0, 2.0, 0, 0.16, 0.18, 0.16, [0.82, 0.84, 0.88]]],
+    tree: crzN('Regarde bien les lampadaires. Ils s’allument tous en même temps, tu ne trouves pas ça louche ? C’est un complot de croissants, j’en suis sûre.', [
+      crzO('🥐 Un complot de croissants ?', crzN('Ils veulent nous faire manger du beurre jusqu’à ce qu’on ne puisse plus s’arrêter. Moi, je me protège avec ça.', [crzO('🎩 C’est quoi, ça ?', crzN('Un chapeau en papier alu. Je t’en fais un pour 4 €, c’est fabriqué à la main, très tendance chez les résistants.', [crzO('🧢 Acheter le chapeau', crzN('Tu portes le chapeau. Ginette te salue comme un camarade. Aucun croissant ne t’atteindra aujourd’hui.', [crzO('🫡 Résistance !', null, () => karmaAdd(2))]), null, '4 €', 4)]))])),
+      crzO('💡 Les lampadaires sont gentils, pourtant', crzN('C’est ce qu’ils veulent que tu penses. Mais… ils ont l’air tellement tristes quand il pleut. Tu as peut-être raison.', [crzO('😌 Ils font ce qu’ils peuvent', null, () => karmaAdd(1))]))]) },
+  { id: 'hans', n: 'Hans', sub: 'touriste perdu', ico: '🧳', tint: [0.3, 0.55, 0.75], acc: [[0, 1.8, 0, 0.5, 0.06, 0.5, [0.9, 0.85, 0.5]], [0, 1.88, 0, 0.26, 0.12, 0.26, [0.9, 0.85, 0.5]]],
+    dyn: (g) => {
+      const poi = ((g.info && g.info.poi) || []).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).filter((o) => o.d > 40).sort((a, b) => a.d - b.d)[0];
+      if (!poi) return crzN('Excusez-moi ! Je suis perdu depuis une heure, mon GPS me parle en italien. Vous savez où est… n’importe quoi d’intéressant ?', [crzO('🙂 Promène-toi, c’est joli partout', null, () => karmaAdd(1))]);
+      const d = Math.round(poi.d / 10) * 10, dir = gDirWord(g, poi.q.fx, poi.q.fz);
+      return crzN('Excusez-moi ! Je cherche « ' + poi.q.n + ' ». Je suis perdu depuis une heure, mon GPS me parle en italien.', [
+        crzO('👉 Lui indiquer le chemin', crzN('« ' + poi.q.n + ' ? C’est ' + dir + ', à environ ' + d + ' m. » Hans te remercie en trois langues et te glisse un pourboire.', [crzO('💶 Bonne visite !', null, () => { crzCash(5); karmaAdd(3); })])),
+        crzO('🙃 Lui indiquer n’importe quoi', crzN('Il part avec enthousiasme… dans la mauvaise direction. Tu as un peu honte.', [crzO('😬 Oups', null, () => karmaAdd(-1))]))]);
+    } },
+  { id: 'kevin', n: 'DJ Kevin', sub: 'enceinte sur le dos', ico: '🎧', tint: [0.9, 0.2, 0.7], acc: [[0, 1.77, 0, 0.42, 0.06, 0.12, [0.1, 0.1, 0.12]], [0, 1.3, 0.3, 0.4, 0.28, 0.2, [0.12, 0.12, 0.14]]],
+    tree: crzN('Yo ! DJ Kevin, enceinte sur le dos, ambiance dans la rue ! Tu danses ou tu regardes ?', [
+      crzO('💃 Je danse !', crzN('Vous dansez devant tout le monde. Un passant filme, un autre applaudit, un pigeon tente un pas de côté. Tu te sens… libéré.', [crzO('🕺 Encore un morceau !', null, (g) => { g.bst = 1; karmaAdd(2); sfx('boost'); toast('🎶 ÉNERGIE DE DANSE', '', 2.2, 'boost rechargé · karma +2'); })])),
+      crzO('🎧 Je regarde', crzN('Pas de souci. Mais la prochaine fois, je te fais danser quand même.', [crzO('😅 On verra', null)]))]) },
+  { id: 'socrate', n: 'Socrate', sub: 'philosophe du banc', ico: '🧓', tint: [0.36, 0.3, 0.26], acc: [[0, 1.5, -0.2, 0.34, 0.5, 0.06, [0.85, 0.85, 0.85]]],
+    tree: crzN('Une question : si un tram passe dans la rue et que personne ne le prend, est-ce qu’il est vraiment en retard ?', [
+      crzO('🤯 Oh là là…', crzN('Voilà. Tu commences à comprendre l’essentiel : les trams ne sont jamais en retard, c’est nous qui sommes en avance sur le temps.', [crzO('🧠 Profond.', null, () => karmaAdd(1))])),
+      crzO('⏱ Oui, d’une minute', crzN('Tu es trop terre-à-terre. Prends un café et reviens quand ta pensée aura de l’altitude.', [crzO('☕ Compris', null)]))]) },
+];
+function crzNode(ctx, node) {
+  const { g, W, p, d } = ctx;
+  const opts = node.o.map((o) => ({ t: o.l, sub: o.sub, dis: o.cost ? CAREER.cash < o.cost : false, fn: () => { if (o.cost) { CAREER.cash -= o.cost; saveCareer(); sfx('cash'); } if (o.fx) o.fx(g, W, p); if (o.next) { crzNode(ctx, o.next); return 'keep'; } p.chatT = 2; return null; } }));
+  opts.push({ t: opts.length ? '👋 Je te laisse' : '👋 À plus !', fn: () => { p.chatT = 2; } });
+  chcOpen({ who: d.n, ico: d.ico, fem: !!d.fem, sub: d.sub, text: node.t, opts, onCancel: () => { p.chatT = 2; } });
+}
+function crzTalk(g, W, p) {
+  const d = p.crazy; CHC.partner = p; p.chatT = 600; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); CAREER.crz = CAREER.crz || {}; const met = CAREER.crz[d.id] || 0; CAREER.crz[d.id] = met + 1; saveCareer();
+  const root = d.dyn ? d.dyn(g) : d.tree, node = met ? Object.assign({}, root, { t: cpick(['Ah, te revoilà ! ', 'Tiens, quelle surprise ! ', 'Toi encore ! Parfait. ']) + root.t }) : root;
+  crzNode({ g, W, p, d }, node);
+}
+/* ---------- apparition de personnages dans la rue ---------- */
+const tlkRemove = (W, p) => { let i = W.talkers.indexOf(p); if (i >= 0) W.talkers.splice(i, 1); if (p.box) { i = W.moving.indexOf(p.box); if (i >= 0) W.moving.splice(i, 1); } };
+function tlkSpot(W, g, rnd, rmin, rmax) {
+  for (let k = 0; k < 40; k++) {
+    let x, z;
+    if (W.city) { const P = W.city.P, RW = W.city.RW, a = rnd() * TAU, r = rmin + rnd() * (rmax - rmin), px = g.p[0] + Math.cos(a) * r, pz = g.p[2] + Math.sin(a) * r, i = Math.round(px / P), j = Math.round(pz / P); if (Math.abs(i) > W.city.N || Math.abs(j) > W.city.N) continue; const sx = rnd() < 0.5 ? 1 : -1, sz = rnd() < 0.5 ? 1 : -1, off = 3.4 + rnd() * 2.4; x = i * P + sx * (RW / 2 + off); z = j * P + sz * (RW / 2 + off); }
+    else { const poi = (g.info && g.info.poi) || []; if (!poi.length) return null; const q = poi[(rnd() * poi.length) | 0], a = rnd() * TAU, r = 3 + rnd() * 3; x = q.fx + Math.cos(a) * r; z = q.fz + Math.sin(a) * r; }
+    const d = Math.hypot(x - g.p[0], z - g.p[2]); if (d < rmin || d > rmax * 1.3) continue; if (!gFree(W, x, z, 0.9) || (gOnRoad && gOnRoad(W, x, z))) continue; return { x, z };
+  }
+  return null;
+}
+function tlkMake(W, s, o) {
+  const rnd = Math.random, box = { type: 'box', c: [s.x, W.ground(s.x, s.z) + 0.9, s.z], h: [0.3, 0.9, 0.3], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], v: [0, 0, 0], ped: null };
+  const p = Object.assign({ kind: 'talker', x: s.x, z: s.z, hx: s.x, hz: s.z, vx: 0, vz: 0, yaw: rnd() * TAU, ph: rnd() * 6, st: 'walk', dn: 0, tint: [0.7, 0.7, 0.7], box, w: rnd() * TAU, sp: 0.3 + rnd() * 0.3, chatT: 0, id: ++g_pedId * 97 + 13 }, o); box.ped = p; W.moving.push(box); W.talkers.push(p); return p;
+}
+function crzSeed(g, W) {
+  W.talkers = W.talkers || []; W.crzAt = [g.p[0], g.p[2]];
+  for (const p of W.talkers.slice()) if (p.crazy && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 200) tlkRemove(W, p);
+  const have = new Set(W.talkers.filter((p) => p.crazy).map((p) => p.crazy.id)), pool = CRZ.filter((d) => !have.has(d.id)).sort(() => Math.random() - 0.5), rnd = Math.random;
+  const want = Math.max(0, 5 - have.size);
+  for (let k = 0; k < Math.min(want, pool.length); k++) { const s = tlkSpot(W, g, rnd, 14, 120); if (!s) continue; const d = pool[k]; tlkMake(W, s, { crazy: d, name: d.n, tint: d.tint, sp: 0.18 + rnd() * 0.25 }); }
+}
+/* ---------- SDF qui viennent te demander de l'argent ---------- */
+const SDA = { next: 50 };
+function sdaSpawn(g, W) {
+  const pool = SDFS.filter((s) => !(CAREER.sdf && CAREER.sdf[s.n] && CAREER.sdf[s.n].gone) && !W.talkers.some((p) => p.def === s)); if (!pool.length) return false;
+  const s = tlkSpot(W, g, Math.random, 22, 34); if (!s) return false; const d = pool[(Math.random() * pool.length) | 0];
+  tlkMake(W, s, { kind: 'sdf', fixed: true, appr: true, def: d, name: d.n, tint: d.tint, ask: 0 }); return true;
+}
+function sdaTick(g, W, dt) {
+  const list = W.talkers.filter((p) => p.appr); const foot = g.kind === 'foot';
+  if (!foot) for (const p of list) { p.appr = false; p.vx = p.vz = 0; p.st = 'sit'; }
+  for (const p of list) {
+    const dx = g.p[0] - p.x, dz = g.p[2] - p.z, d = Math.hypot(dx, dz);
+    if (d > 150) { tlkRemove(W, p); continue; }
+    if (d > 2.6) { const sp = 1.35 * dt; p.x += (dx / d) * sp; p.z += (dz / d) * sp; p.yaw = Math.atan2(-dx, -dz); p.ph += dt * 4; p.box.c = [p.x, W.ground(p.x, p.z) + 0.9, p.z]; p.vx = (dx / d) * 1.35; p.vz = (dz / d) * 1.35; }
+    else if (!G.chc && !G.venue && !G.scene && foot && Math.hypot(g.vx || 0, g.vz || 0) < 3) { p.appr = false; p.vx = p.vz = 0; p.yaw = Math.atan2(dx, dz) + Math.PI; p.st = 'sit'; sfx('open', 0.5); sdfTalk(g, W, p); SDA.next = 110 + Math.random() * 90; }
+  }
+  if (!foot || G.chc || G.venue || G.scene || list.length || W.sdfBusy) return;
+  SDA.next -= dt; if (SDA.next <= 0) { SDA.next = 25; if (sdaSpawn(g, W)) { SDA.next = 120 + Math.random() * 100; toast('🙏 QUELQU’UN S’APPROCHE', '', 2.4, 'une personne vient te demander de l’aide'); } }
+}
+/* ---------- boucle ---------- */
+function crzTick(g, W, dt) {
+  if (!W.talkers) W.talkers = [];
+  if (S.crazy === 'non' || G.venue || G.scene) return;
+  if (!W.crzAt || Math.hypot(W.crzAt[0] - g.p[0], W.crzAt[1] - g.p[2]) > 120) { crzSeed(g, W); if (W.sdf24 && W.sdfAt && Math.hypot(W.sdfAt[0] - g.p[0], W.sdfAt[1] - g.p[2]) > 200) { for (const p of W.talkers.slice()) if (p.kind === 'sdf' && !p.appr && Math.hypot(p.x - g.p[0], p.z - g.p[2]) > 120) tlkRemove(W, p); W.sdf24 = false; } }
+  if (!W.sdfAt && W.sdf24) W.sdfAt = [g.p[0], g.p[2]]; if (!W.sdf24) W.sdfAt = null;
+  sdaTick(g, W, dt);
+}
+const _sdfDraw39 = sdfDraw;
+sdfDraw = function (W, p, out) {
+  if (p.appr) { const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), bob = Math.abs(Math.sin(p.ph)) * 0.04; out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.1 + bob, p.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: p.tint }); out.push({ mesh: GM.cube, model: M4.basisModel([p.x + f[0] * 0.5 + r[0] * 0.18, gy + 1.0 + bob, p.z + f[1] * 0.5 + r[1] * 0.18], [r[0] * 0.3, 0, r[1] * 0.3], [0, 0.2, 0], [-f[0] * 0.015, 0, -f[1] * 0.015]), tint: [0.78, 0.66, 0.46] }); return; }
+  _sdfDraw39(W, p, out);
+};
+const _gmDraws39 = gmDraws;
+gmDraws = function (W, cam, out) {
+  _gmDraws39(W, cam, out); if (!W.talkers || !GM.ready) return; const cx = cam.pos[0], cz = cam.pos[2], t = G.t;
+  for (const p of W.talkers) {
+    if (!p.crazy) continue; const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 16000) continue; const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z) + 0.1;
+    for (const a of p.crazy.acc || []) { const px = p.x + r[0] * a[0] - f[0] * a[2], pz = p.z + r[1] * a[0] - f[1] * a[2]; out.push({ mesh: GM.cube, model: M4.basisModel([px, gy + a[1], pz], [r[0] * a[3], 0, r[1] * a[3]], [0, a[4], 0], [-f[0] * a[5], 0, -f[1] * a[5]]), tint: a[6], glowK: 0 }); }
+    const bob = Math.sin(t * 3 + p.ph) * 0.07; gLamp(out, [p.x, gy + 2.55 + bob, p.z], [0.2, 0, 0], [0, 0.2, 0], [0, 0, 0.2], [1, 0.82, 0.2], 1.6);
+  }
+};
+const _gTalk39 = gTalk;
+gTalk = function (g, W, tg) { const p = tg.ref; if (p && p.crazy) return crzTalk(g, W, p); return _gTalk39(g, W, tg); };
+const _crazyTick39 = crazyTick;
+crazyTick = function (g, W, dt) { _crazyTick39(g, W, dt); crzTick(g, W, dt); };
+/* ---------- argent de départ : 1 000 € à chaque ouverture ---------- */
+let CASH0_DONE = false;
+const _gmStart39 = gmStart;
+gmStart = function (w) {
+  _gmStart39(w);
+  if (!CASH0_DONE) { CASH0_DONE = true; if (S.cash0 !== 'non' && CAREER.cash < 1000) { CAREER.cash = 1000; saveCareer(); setTimeout(() => { toast('💶 TU PARS AVEC 1 000 €', '', 4, 'argent de départ à chaque ouverture du jeu · réglable dans les options'); sfx('cash'); }, 3200); } }
+};
+/* ============================ TRAVAUX SUR LES VOIES + CONTRÔLES DE GENDARMERIE ============================ */
+const WKX = { W: null, sites: new Map(), t: 0, zones: [], cool: 0 };
+const wkH = (ax, k, j, c) => mgH(ax * 7919 + k * 131 + c, j * 17 + 5, 4040 + c);
+function wkType(W, ax, k, j) {
+  if (W.mg) { if (ax === 0 && mgTramX(k)) return 0; if (ax === 1 && (mgTramZ(k) || MG_RAIL(k))) return 0; }
+  const h = wkH(ax, k, j, 0); return h < 0.10 ? 1 : h < 0.15 ? 2 : 0;
+}
+const WK_GEND = ['Lefèvre', 'Moreau', 'Dubois', 'Garnier', 'Roux', 'Perrin', 'Girard', 'Fabre'];
+const WK_WORK = ['Dédé', 'Momo', 'Jeannot', 'Titi', 'Bébert', 'Kévin', 'Manu', 'Rico'];
+function wkPos(s, du, v) { return [s.cx + s.u[0] * du + s.lat[0] * s.sgn * v, s.cz + s.u[1] * du + s.lat[1] * s.sgn * v]; }
+const wkYaw = (s, dir) => Math.atan2(-s.u[0] * dir, -s.u[1] * dir);
+function wkBuild(W, ax, k, j, type) {
+  const P = W.city.P, sgn = wkH(ax, k, j, 9) < 0.5 ? -1 : 1, u = ax === 0 ? [0, 1] : [1, 0], lat = ax === 0 ? [1, 0] : [0, 1];
+  const s = { type, ax, k, j, sgn, u, lat, cx: ax === 0 ? k * P : (j + 0.5) * P, cz: ax === 0 ? (j + 0.5) * P : k * P, pk: [], tk: [], boxes: [], st: 'idle', t0: 0, near: false, seen: -99 };
+  const lane = wkPos(s, 0, 7.6); if (!gOnRoad(W, lane[0], lane[1]) || (W.city.N !== undefined && W.city.N < 1e8 && (Math.abs(k) > W.city.N || j < -W.city.N || j >= W.city.N))) return null;
+  const rnd = rng(((k * 31 + j) * 7 + ax) & 0xffff), dir = rnd() < 0.5 ? 1 : -1;
+  const box = (du, v, hu, hv, hy) => { const p = wkPos(s, du, v), b = { type: 'box', c: [p[0], W.ground(p[0], p[1]) + hy, p[1]], h: [s.ax === 0 ? hv : hu, hy, s.ax === 0 ? hu : hv], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], v: [0, 0, 0] }; W.moving.push(b); s.boxes.push(b); };
+  const man = (du, v, o) => { const p = wkPos(s, du, v), sp = { x: p[0], z: p[1] }; const q = tlkMake(W, sp, o); s.tk.push(q); return q; };
+  if (type === 1) {
+    s.bar = [-11.5, -6.9, -2.3, 2.3, 6.9, 11.5]; for (const du of s.bar) box(du, 9.7, 2.3, 0.2, 0.45);
+    s.cones = []; for (const m of [-1, 1]) for (const [a, b] of [[17.5, 9.6], [15.8, 9.35], [14.6, 9.7]]) s.cones.push([m * a, b]);
+    s.signs = [[-27, 'tr'], [27, 'tr'], [-34, '30'], [34, '30']];
+    for (let i = 0; i < 3; i++) { const q = man([-6, -4.2, -8.2][i], [11.6, 11.1, 11.4][i], { kind: 'talker', work: s, name: WK_WORK[(rnd() * WK_WORK.length) | 0], tint: [1, 0.5, 0.04], sp: 0.2 + rnd() * 0.2 }); q.hx = q.x; q.hz = q.z; }
+    s.pk.push(gParkAdd(W, 'pelle', ...wkPos(s, 4.5, 11.5), wkYaw(s, -1), CPAINT.pelle ? CPAINT.pelle[0] : undefined, true));
+    if (rnd() < 0.7) s.pk.push(gParkAdd(W, 'benne', ...wkPos(s, -22, 11.5), wkYaw(s, 1), CPAINT.benne ? CPAINT.benne[0] : undefined, true));
+  } else {
+    for (const sg of [-1, 1]) man(sg * 2.7, 9.5, { kind: 'gend', fixed: true, gend: s, name: 'Gendarme ' + WK_GEND[(rnd() * WK_GEND.length) | 0], tint: [0.08, 0.12, 0.36], yaw: Math.atan2(s.lat[0] * s.sgn, s.lat[1] * s.sgn), sp: 0 });
+    s.cones = []; for (const m of [-1, 1]) for (const [a, b] of [[12.5, 9.3], [10.8, 9.0], [9.4, 9.45]]) s.cones.push([m * a, b]);
+    s.signs = [[-22, 'ct'], [22, 'ct'], [-30, '30']];
+    s.pk.push(gParkAdd(W, 'police', ...wkPos(s, dir * 8.5, 11.4), wkYaw(s, -dir), CPAINT.police ? CPAINT.police[0] : undefined, true));
+    s.pk.push(gParkAdd(W, 'police', ...wkPos(s, -dir * 9.5, 11.4), wkYaw(s, dir), CPAINT.police ? CPAINT.police[0] : undefined, true));
+  }
+  return s;
+}
+function wkRemove(W, s) { for (const p of s.pk) gParkRemove(W, p); for (const q of s.tk) tlkRemove(W, q); for (const b of s.boxes) { const i = W.moving.indexOf(b); if (i >= 0) W.moving.splice(i, 1); } }
+function wkStream(g, W) {
+  const P = W.city.P, px = g.p[0], pz = g.p[2], i0 = Math.round(px / P), j0 = Math.round(pz / P);
+  for (const [key, s] of WKX.sites) { const d = Math.hypot(s.cx - px, s.cz - pz); if (d > 290 || (s.type === 1 && S.works === 'non') || (s.type === 2 && S.checks === 'non')) { wkRemove(W, s); WKX.sites.delete(key); } }
+  for (let ax = 0; ax < 2; ax++) for (let k = (ax === 0 ? i0 : j0) - 2; k <= (ax === 0 ? i0 : j0) + 2; k++) for (let j = (ax === 0 ? j0 : i0) - 3; j <= (ax === 0 ? j0 : i0) + 2; j++) {
+    const key = ax + '_' + k + '_' + j; if (WKX.sites.has(key)) continue;
+    const cx = ax === 0 ? k * P : (j + 0.5) * P, cz = ax === 0 ? (j + 0.5) * P : k * P; if (Math.hypot(cx - px, cz - pz) > 200) continue;
+    const t = wkType(W, ax, k, j); if (!t || (t === 1 && S.works === 'non') || (t === 2 && S.checks === 'non')) continue;
+    const al = ax === 0 ? pz - cz : px - cx, la = ax === 0 ? px - cx : pz - cz; if (Math.abs(al) < 34 && Math.abs(la) < 22) continue;
+    const s = wkBuild(W, ax, k, j, t); if (s) WKX.sites.set(key, s);
+  }
+  WKX.zones = []; for (const s of WKX.sites.values()) WKX.zones.push({ x: s.cx, z: s.cz, r: s.type === 1 ? 42 : 34, v: s.type === 1 ? 8.3 : 11 });
+}
+/* ---------- circulation : les voitures du trafic ralentissent près des chantiers ---------- */
+const _trafficTick40 = trafficTick;
+trafficTick = function (W, dt) {
+  if (WKX.zones.length && W.lanes) for (const ln of W.lanes) for (const tr of ln.cars) {
+    if (tr.vmax0 === undefined) tr.vmax0 = tr.vmax; const f = tr.sample(tr.s); let v = tr.vmax0;
+    for (const z of WKX.zones) if (Math.abs(f[0] - z.x) < z.r && Math.abs(f[1] - z.z) < z.r) { v = Math.min(v, z.v); break; }
+    tr.vmax = v;
+  }
+  _trafficTick40(W, dt);
+};
+/* ---------- gendarmes : dialogue ---------- */
+const GD_JOKES = ['Savez-vous pourquoi les gendarmes vont toujours par deux ? Pour que l’un lise le procès-verbal à l’autre.', 'On m’a dit de contrôler les voitures rouges. Ça tombe bien : j’adore le rouge.', 'Ne vous inquiétez pas, on contrôle surtout ceux qui ont l’air tranquille. Vous avez l’air très tranquille.', 'Le plus dur dans ce métier, c’est de rester sérieux quand quelqu’un nous tend un croissant.', 'Mon collègue dit que le ciel est bleu pour la gendarmerie. Je n’ai pas encore vérifié.', 'Je fais ça depuis vingt ans : cinq cents contrôles, trois cents sourires, un seul chien perdu.'];
+function gendCtx(g, W, src) { const s = src.gend || src, p = src.gend ? src : s.tk[0] || {}; return { g, W, s, p, foot: g.kind === 'foot', name: p.name || 'Gendarme' }; }
+function gendEnd(c) { c.s.st = 'done'; c.s.tD = G.t; for (const q of c.s.tk) q.chatT = 2; }
+function gendSay(c, text, fx, ico) {
+  chcOpen({ who: c.name, ico: ico || '👮', sub: 'gendarmerie nationale', text, opts: [{ t: '↩ Continuer', fn: () => { if (fx) fx(); gendMenu(c); return 'keep'; } }], onCancel: () => gendEnd(c) });
+}
+function gendMenu(c, text) {
+  const { g, W } = c, opts = [];
+  if (c.foot) opts.push({ t: '🪪 Présenter une pièce d’identité', fn: () => { gendSay(c, 'Tout est en ordre. Merci de votre coopération.', () => karmaAdd(1)); return 'keep'; } });
+  else {
+    opts.push({ t: '📄 Présenter mes papiers', fn: () => { gendCheck(c); return 'keep'; } });
+    opts.push({ t: '🍺 Souffler dans le ballon', fn: () => { gendBreath(c); return 'keep'; } });
+  }
+  opts.push({ t: '🗣 Discuter avec le gendarme', fn: () => { gendChat(c); return 'keep'; } });
+  opts.push({ t: '🥐 Offrir un croissant', sub: '2 €', dis: CAREER.cash < 2, fn: () => { CAREER.cash -= 2; saveCareer(); sfx('coffee'); gendSay(c, 'Un croissant ? Au beurre ? Bon, ce n’est pas réglementaire, mais je ne dirai rien à mon capitaine…', () => karmaAdd(2)); return 'keep'; } });
+  if (!c.foot) opts.push({ t: '💨 Repartir sans attendre', fn: () => { gendEnd(c); gInfr(g, 'refus', 'Refus d’obtempérer', 135, 4, 'tu es parti en plein contrôle', 20); return null; } });
+  opts.push({ t: '👋 Merci, bonne journée', fn: () => { gendEnd(c); toast('🚔 BONNE ROUTE', '', 1.8, 'les gendarmes te font signe de passer'); return null; } });
+  chcOpen({ who: c.name, ico: '👮', sub: 'gendarmerie nationale', text: text || 'Bonjour, contrôle de routine. ' + (c.foot ? 'Vous vous promenez par ici ?' : 'Vos papiers, s’il vous plaît. Et gardez le moteur au ralenti.'), opts, onCancel: () => gendEnd(c) });
+}
+function gendCheck(c) {
+  const { g } = c, L = []; let bad = false;
+  L.push('Permis : ' + Math.max(0, CAREER.pts) + ' points sur 12. ' + (CAREER.pts <= 3 ? 'Ça commence à être juste, soyez prudent.' : CAREER.pts >= 11 ? 'Impeccable.' : 'Correct.'));
+  if (g.dmg > 55) { bad = true; L.push('Votre véhicule est dans un état préoccupant : phares fêlés, tôle froissée…'); gInfr(g, 'etat', 'Véhicule en mauvais état', 68, 1, 'contrôle de gendarmerie', 30); }
+  else L.push('Le véhicule est en bon état.');
+  if (g.tipsy > 0) { bad = true; L.push('Et vous sentez l’alcool… Je vous fais souffler.'); gInfr(g, 'alcool', 'Alcoolémie positive', 135, 6, 'contrôle de gendarmerie', 30); }
+  gendSay(c, L.join(' ') + (bad ? '' : ' Tout est en règle, bonne route !'), () => { if (!bad) karmaAdd(1); });
+}
+function gendBreath(c) {
+  const { g } = c;
+  if (g.tipsy > 0) { gInfr(g, 'alcool', 'Alcoolémie positive', 135, 6, 'ballon positif', 30); gendSay(c, 'Résultat : 0,68 g/L. Ah… oui. On va éviter de reprendre le volant dans cet état, d’accord ?', null, '🍺'); }
+  else gendSay(c, 'Résultat : 0,00 g/L. Parfait. Vous êtes le conducteur modèle de la journée !', () => karmaAdd(1), '✅');
+}
+function gendChat(c) {
+  const { g } = c, poi = ((g.info && g.info.poi) || []).map((q) => ({ q, d: Math.hypot(q.fx - g.p[0], q.fz - g.p[2]) })).filter((o) => o.d > 40).sort((a, b) => a.d - b.d)[0];
+  const t = Math.random() < 0.4 && poi ? 'Vous cherchez quelque chose ? Allez voir « ' + poi.q.n + ' » : c’est ' + gDirWord(g, poi.q.fx, poi.q.fz) + ', à environ ' + Math.round(poi.d / 10) * 10 + ' mètres.' : cpick(GD_JOKES);
+  gendSay(c, t, () => karmaAdd(1), '😄');
+}
+/* ---------- ouvriers : dialogue ---------- */
+const WK_LINES = [
+  ['⏳ Ça va durer longtemps ?', 'Trois semaines. C’est ce qu’on dit depuis deux ans.'],
+  ['🕳 Vous creusez quoi, au juste ?', 'Un trou. Ensuite on le rebouche. Ensuite on en fait un autre, un peu plus loin. C’est le cycle de la vie.'],
+  ['🚧 Je peux passer ?', 'Passer ? Non. Contourner ? Oui. Ralentir ? Surtout. C’est écrit sur le panneau, là, trente.'],
+  ['👷 C’est un beau métier ?', 'Le meilleur ! On voit tous les jours des gens qui nous regardent travailler. C’est valorisant.'],
+];
+function workTalk(g, W, p) {
+  CHC.partner = p; p.chatT = 600; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); const nm = p.name || 'Ouvrier';
+  const back = () => { workTalk(g, W, p); return 'keep'; }, say = (t, fx) => chcOpen({ who: nm, ico: '👷', sub: 'ouvrier du chantier', text: t, opts: [{ t: '↩ Continuer', fn: () => { if (fx) fx(); return back(); } }], onCancel: () => { p.chatT = 2; } });
+  const opts = WK_LINES.map((l) => ({ t: l[0], fn: () => { say(l[1], () => karmaAdd(1)); return 'keep'; } }));
+  opts.push({ t: '☕ Offrir un café', sub: '2 €', dis: CAREER.cash < 2, fn: () => { CAREER.cash -= 2; saveCareer(); sfx('coffee'); say('Un café ! Vous êtes un ange, chef. Tenez, un conseil : évitez la rue de gauche, il y a un trou. Le nôtre, mais un trou quand même.', () => karmaAdd(2)); return 'keep'; } });
+  opts.push({ t: '👋 Bon courage', fn: () => { p.chatT = 2; } });
+  chcOpen({ who: nm, ico: '👷', sub: 'ouvrier du chantier', text: cpick(['Doucement, doucement ! Ici c’est zone de travaux.', 'Salut ! Attention où vous mettez les pieds, le sol est en cours de réparation.', 'Un instant, je finis de remplir un trou. Ou de le creuser, je ne sais plus.']), opts, onCancel: () => { p.chatT = 2; } });
+}
+const _gTalk40 = gTalk;
+gTalk = function (g, W, tg) { const p = tg.ref; if (p && p.gend) { const c = gendCtx(g, W, p); p.chatT = 600; p.face = Math.atan2(-(g.p[0] - p.x), -(g.p[2] - p.z)); CHC.partner = p; return gendMenu(c); } if (p && p.work) return workTalk(g, W, p); return _gTalk40(g, W, tg); };
+/* ---------- jeu : zones de travaux et barrage ---------- */
+function wkPlay(g, W, dt) {
+  if (g.kind !== 'car' || G.chc || G.venue || G.scene) return;
+  const px = g.p[0], pz = g.p[2], spd = Math.hypot(g.vx || 0, g.vz || 0);
+  for (const s of WKX.sites.values()) {
+    const dx = px - s.cx, dz = pz - s.cz, al = dx * s.u[0] + dz * s.u[1], la = Math.abs(dx * s.lat[0] + dz * s.lat[1]);
+    if (s.type === 1) {
+      if (Math.abs(al) < 34 && la < 14) { if (G.t - s.seen > 40) toast('🚧 ZONE DE TRAVAUX', '', 2.4, 'limitée à 30 km/h · ouvriers sur la voie'); s.seen = G.t; if (spd > 14 && Math.abs(al) < 24) gInfr(g, 'travaux', 'Excès de vitesse en zone de travaux', 90, 2, '30 km/h : les ouvriers sont là', 25); }
+      continue;
+    }
+    if (s.st === 'done') { if (Math.hypot(dx, dz) > 130) s.st = 'idle'; continue; }
+    const gp = wkPos(s, 0, 9.5), dg = Math.hypot(px - gp[0], pz - gp[1]), va = (g.vx || 0) * s.u[0] + (g.vz || 0) * s.u[1];
+    if (g.spec && g.spec.emg && g.sir) continue;
+    if (s.st === 'idle') { if (Math.abs(al) < 60 && la < 15 && spd > 1.5 && Math.abs(va) > 0.5 * spd && al * va < 0) { s.st = 'wave'; s.t0 = G.t; s.near = false; toast('🚔 CONTRÔLE DE GENDARMERIE', '', 3, 'arrête-toi à la hauteur des gendarmes'); sfx('open', 0.5); } continue; }
+    if (s.st === 'wave') {
+      if (dg < 9 && spd < 2.2) { s.st = 'talk'; gendMenu(gendCtx(g, W, s)); continue; }
+      if (Math.abs(al) < 9) s.near = true;
+      if (s.near && Math.abs(al) > 14 && spd > 3) { s.st = 'done'; s.tD = G.t; gInfr(g, 'refus', 'Refus d’obtempérer', 135, 4, 'tu n’as pas respecté le contrôle', 20); continue; }
+      if (Math.abs(al) > 75 || la > 24) s.st = 'idle';
+    }
+  }
+}
+function wkTick(g, W, dt) {
+  if (!W.city) return;
+  if (WKX.W !== W) { WKX.W = W; WKX.sites = new Map(); WKX.zones = []; WKX.t = 0; }
+  WKX.t -= dt; if (WKX.t <= 0) { WKX.t = 0.6; wkStream(g, W); }
+  for (const p of W.talkers || []) if (p.gend && p.st === 'down') { p.dn -= dt; p.gone = true; p.box.c = [p.x, -80, p.z]; if (p.dn <= 0) { p.st = 'stand'; p.gone = false; p.box.c = [p.x, W.ground(p.x, p.z) + 0.9, p.z]; } }
+  wkPlay(g, W, dt);
+}
+const _crazyTick40 = crazyTick;
+crazyTick = function (g, W, dt) { _crazyTick40(g, W, dt); wkTick(g, W, dt); };
+/* ---------- dessin ---------- */
+function wkBox(out, W, s, du, v, y, hu, hv, hy, col, glow) {
+  const p = wkPos(s, du, v), gy = W.ground(p[0], p[1]);
+  out.push({ mesh: GM.cube, model: M4.basisModel([p[0], gy + y, p[1]], [s.u[0] * hu, 0, s.u[1] * hu], [0, hy, 0], [s.lat[0] * hv, 0, s.lat[1] * hv]), tint: col, glowK: glow || 0 });
+}
+function wkCone(out, W, s, du, v, blink) {
+  wkBox(out, W, s, du, v, 0.03, 0.22, 0.22, 0.03, [0.1, 0.1, 0.12]); wkBox(out, W, s, du, v, 0.38, 0.12, 0.12, 0.34, [1, 0.42, 0.04]); wkBox(out, W, s, du, v, 0.42, 0.135, 0.135, 0.06, [0.95, 0.95, 0.95]);
+  if (blink !== undefined) { const p = wkPos(s, du, v), on = ((G.t * 1.8 + blink) % 1) < 0.5; gLamp(out, [p[0], W.ground(p[0], p[1]) + 0.82, p[1]], [0.07, 0, 0], [0, 0.07, 0], [0, 0, 0.07], on ? [1, 0.55, 0.05] : [0.25, 0.12, 0.02], on ? 3.2 : 0.2); }
+}
+function wkBarrier(out, W, s, du, v) {
+  wkBox(out, W, s, du - 2.0, v, 0.45, 0.05, 0.28, 0.45, [0.78, 0.78, 0.8]); wkBox(out, W, s, du + 2.0, v, 0.45, 0.05, 0.28, 0.45, [0.78, 0.78, 0.8]);
+  wkBox(out, W, s, du, v, 0.88, 2.3, 0.04, 0.12, [0.95, 0.95, 0.95]); wkBox(out, W, s, du, v, 0.5, 2.3, 0.04, 0.1, [0.9, 0.9, 0.92]);
+  for (const o of [-1.7, -0.57, 0.57, 1.7]) { wkBox(out, W, s, du + o, v, 0.88, 0.3, 0.048, 0.125, [0.88, 0.1, 0.08]); wkBox(out, W, s, du + o, v, 0.5, 0.3, 0.048, 0.105, [0.88, 0.1, 0.08]); }
+}
+function wkPanel(out, W, s, du, v, y, h, a, b, th, col, rot, glow) {
+  const p = wkPos(s, du, v), gy = W.ground(p[0], p[1]), L = [s.lat[0] * s.sgn, s.lat[1] * s.sgn], c = rot ? 0.7071 : 1, d = rot ? 0.7071 : 0;
+  const A1 = [L[0] * c * a, d * a, L[1] * c * a], A2 = rot ? [-L[0] * 0.7071 * b, 0.7071 * b, -L[1] * 0.7071 * b] : [0, b, 0], A3 = [s.u[0] * th, 0, s.u[1] * th];
+  out.push({ mesh: GM.cube, model: M4.basisModel([p[0], gy + y, p[1]], A1, A2, A3), tint: col, glowK: glow || 0 });
+}
+function wkSign(out, W, s, du, kind) {
+  const v = 12.3; wkBox(out, W, s, du, v, 1.15, 0.04, 0.04, 1.15, [0.45, 0.47, 0.5]);
+  if (kind === 'tr') { wkPanel(out, W, s, du, v, 2.45, 0, 0.62, 0.62, 0.02, [0.06, 0.06, 0.07], true); wkPanel(out, W, s, du, v, 2.45, 0, 0.55, 0.55, 0.03, [1, 0.78, 0.05], true); wkPanel(out, W, s, du, v, 2.55, 0, 0.04, 0.2, 0.045, [0.06, 0.06, 0.07], false); wkPanel(out, W, s, du, v, 2.2, 0, 0.05, 0.05, 0.045, [0.06, 0.06, 0.07], false); }
+  else if (kind === 'ct') { wkPanel(out, W, s, du, v, 2.5, 0, 0.62, 0.62, 0.02, [0.05, 0.2, 0.62], false); wkPanel(out, W, s, du, v, 2.5, 0, 0.5, 0.06, 0.035, [0.95, 0.95, 0.97], false); wkPanel(out, W, s, du, v, 2.5, 0, 0.06, 0.5, 0.035, [0.95, 0.95, 0.97], false); }
+  else {
+    wkPanel(out, W, s, du, v, 2.5, 0, 0.55, 0.55, 0.02, [0.85, 0.08, 0.08], false); wkPanel(out, W, s, du, v, 2.5, 0, 0.44, 0.44, 0.03, [0.97, 0.97, 0.97], false);
+    const L = [s.lat[0] * s.sgn, s.lat[1] * s.sgn], R = du < 0 ? [-s.u[1], s.u[0]] : [s.u[1], -s.u[0]], m = L[0] * R[0] + L[1] * R[1] > 0 ? 1 : -1, p = wkPos(s, du, v), gy = W.ground(p[0], p[1]);
+    const dig = (cx, segs) => { for (const k of segs) { const t = [[0, 0.17, 0.06, 0.016], [0.07, 0.085, 0.016, 0.07], [0.07, -0.085, 0.016, 0.07], [0, -0.17, 0.06, 0.016], [-0.07, -0.085, 0.016, 0.07], [-0.07, 0.085, 0.016, 0.07], [0, 0, 0.06, 0.016]][k]; const q = wkPos(s, du, v + 0), off = m * (cx + t[0]); out.push({ mesh: GM.cube, model: M4.basisModel([q[0] + L[0] * off, gy + 2.5 + t[1], q[1] + L[1] * off], [L[0] * t[2], 0, L[1] * t[2]], [0, t[3], 0], [s.u[0] * 0.045, 0, s.u[1] * 0.045]), tint: [0.06, 0.06, 0.07] }); } };
+    dig(-0.13, [0, 1, 2, 3, 6]); dig(0.13, [0, 1, 2, 3, 4, 5]);
+  }
+}
+function wkDrawSite(out, W, s) {
+  for (const [du, v] of s.cones || []) wkCone(out, W, s, du, v, s.type === 1 ? (du + 20) * 0.37 : undefined);
+  for (const [du, kd] of s.signs || []) wkSign(out, W, s, du, kd);
+  if (s.type === 1) {
+    for (const du of s.bar) wkBarrier(out, W, s, du, 9.7);
+    wkBox(out, W, s, -5.8, 11.4, 0.04, 4.7, 1.25, 0.04, [0.2, 0.14, 0.09]); wkBox(out, W, s, -5.8, 11.4, 0.07, 4.2, 0.9, 0.03, [0.1, 0.07, 0.05]);
+    for (const [du, v, h] of [[-11.2, 11.6, 0.4], [-10.6, 12.1, 0.3], [-0.6, 12.2, 0.35]]) wkBox(out, W, s, du, v, h * 0.5, 0.7, 0.55, h, [0.42, 0.3, 0.2]);
+    for (const [du, ph] of [[-13.8, 0], [13.8, 0.5]]) { const on = ((G.t * 2 + ph) % 1) < 0.5, p = wkPos(s, du, 9.7); gLamp(out, [p[0], W.ground(p[0], p[1]) + 1.2, p[1]], [0.12, 0, 0], [0, 0.12, 0], [0, 0, 0.12], on ? [1, 0.55, 0.05] : [0.25, 0.12, 0.02], on ? 4 : 0.2); }
+  } else {
+    for (const p of s.pk) if (W.parked.includes(p)) emgBulbs(out, [p.x, W.ground(p.x, p.z), p.z], p.yaw, 'police', 1.3);
+  }
+}
+const _gmDraws40 = gmDraws;
+gmDraws = function (W, cam, out) {
+  _gmDraws40(W, cam, out); if (!GM.ready || !WKX.sites.size) return; const cx = cam.pos[0], cz = cam.pos[2];
+  for (const s of WKX.sites.values()) { const dx = s.cx - cx, dz = s.cz - cz; if (dx * dx + dz * dz > 22000) continue; wkDrawSite(out, W, s); }
+  for (const p of W.talkers || []) {
+    if (!p.work) continue; const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > 9000) continue; const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z) + 0.1;
+    out.push({ mesh: GM.cube, model: M4.basisModel([p.x, gy + 1.86, p.z], [r[0] * 0.17, 0, r[1] * 0.17], [0, 0.07, 0], [-f[0] * 0.19, 0, -f[1] * 0.19]), tint: [1, 0.85, 0.1], glowK: 0 });
+    out.push({ mesh: GM.cube, model: M4.basisModel([p.x - f[0] * 0.02, gy + 1.28, p.z - f[1] * 0.02], [r[0] * 0.27, 0, r[1] * 0.27], [0, 0.04, 0], [-f[0] * 0.19, 0, -f[1] * 0.19]), tint: [0.92, 0.92, 0.9], glowK: 0 });
+  }
+};
+const _sdfDraw40 = sdfDraw;
+sdfDraw = function (W, p, out) {
+  if (p.gend) {
+    const f = fwdOf(p.yaw), r = rgtOf(p.yaw), gy = W.ground(p.x, p.z), wave = p.gend.st === 'wave', sw = wave ? Math.sin(G.t * 5) * 0.3 : 0;
+    out.push({ mesh: GM.ped, model: M4.basisModel([p.x, gy + 0.1, p.z], [r[0], 0, r[1]], [0, 1, 0], [-f[0], 0, -f[1]]), tint: p.tint });
+    out.push({ mesh: GM.cube, model: M4.basisModel([p.x, gy + 1.9, p.z], [r[0] * 0.17, 0, r[1] * 0.17], [0, 0.08, 0], [-f[0] * 0.2, 0, -f[1] * 0.2]), tint: [0.06, 0.1, 0.3], glowK: 0 });
+    out.push({ mesh: GM.cube, model: M4.basisModel([p.x - f[0] * 0.01, gy + 1.82, p.z - f[1] * 0.01], [r[0] * 0.175, 0, r[1] * 0.175], [0, 0.022, 0], [-f[0] * 0.205, 0, -f[1] * 0.205]), tint: [0.92, 0.92, 0.95], glowK: 0 });
+    const hx = p.x + r[0] * (0.42 + sw) + f[0] * 0.15, hz = p.z + r[1] * (0.42 + sw) + f[1] * 0.15; /* bras + raquette rouge */
+    out.push({ mesh: GM.cube, model: M4.basisModel([hx, gy + (wave ? 1.45 : 1.0), hz], [r[0] * 0.04, 0, r[1] * 0.04], [0, wave ? 0.42 : 0.25, 0], [-f[0] * 0.04, 0, -f[1] * 0.04]), tint: [0.08, 0.12, 0.36], glowK: 0 });
+    if (wave) out.push({ mesh: GM.cube, model: M4.basisModel([hx, gy + 1.98, hz], [r[0] * 0.2, 0, r[1] * 0.2], [0, 0.2, 0], [-f[0] * 0.02, 0, -f[1] * 0.02]), tint: [0.92, 0.1, 0.08], glowK: 0.8 });
+    return;
+  }
+  _sdfDraw40(W, p, out);
+};
 /* ============================ JEU ============================ */
 const canvas = $('#gl');
 let R;
@@ -9299,6 +9660,7 @@ const OPT = {
   map: [['gare', 'Gare centrale — halle & 6 voies'], ['triage', 'Triage fret — grues & wagons'], ['viaduc', 'Viaduc de pierre — vallée'], ['ville', 'Ville — avenues, gratte-ciel & circulation'], ['megapole', 'Mégapole infinie — tram, métro, rues sans fin'], ['villeinf', 'Ville infinie — gratte-ciel & grandes avenues'], ['quartier', 'Quartier infini — maisons, jardins & rues calmes'], ['portinf', 'Port infini — conteneurs, grues & entrepôts'], ['parcinf', 'Parc infini — pelouses, étangs & sentiers'], ['parc', 'Parc urbain — lac, arbres & grande roue'], ['autoroute', 'Autoroute 8 voies — trafic, tunnel, 300 km/h'], ['arene', 'Arène FPV — looping géant & spirale'], ['port', 'Port — conteneurs, grues & navires'], ['aeroport', 'Aéroport — pistes, terminal, avions & navette'], ['ile', 'Île tropicale — lagon, volcan & phare'], ['village', 'Village alpin — chalets, neige & téléphérique'], ['canyon', 'Canyon — mesas, arche naturelle & train'], ['lune', 'Base lunaire — cratères, fusée & faible gravité'], ['reel', 'Lieu réel — OpenStreetMap']],
   race: [['course', 'Course (portiques, chrono)'], ['atterro', 'Atterrissage (portiques puis pose sur le H)'], ['libre', 'Vol libre']], time: [['cycle', 'Cycle jour / nuit (1 min = 10 min)'], ['dore', 'Heure dorée (fixe)'], ['jour', 'Plein jour (fixe)'], ['nuit', 'Nuit néon (fixe)']],
   radius: [[0, 'Auto (adapté au lieu)'], [400, '400 m'], [700, '700 m'], [1000, '1000 m'], [1500, '1500 m (long à charger)']], relief: [['reel', 'Réel (altitudes mondiales)'], ['exa', 'Exagéré ×2 (spectaculaire)'], ['off', 'Plat']], traffic: [['aucun', 'Aucun'], ['normal', 'Normal'], ['dense', 'Dense']],
+  cash0: [['oui', 'Oui : 1 000 € à chaque ouverture'], ['non', 'Non : garder mon argent']], crazy: [['oui', 'Oui'], ['non', 'Non']], works: [['oui', 'Oui'], ['non', 'Non']], checks: [['oui', 'Oui'], ['non', 'Non']],
   fogK: [['clair', 'Très clair'], ['normal', 'Normale'], ['brume', 'Brume épaisse']], wind: [['aucun', 'Aucun'], ['leger', 'Léger'], ['fort', 'Rafales fortes']], loot: [['jamais', 'Jamais'], ['rare', 'Rarement (toutes les 5–8 min)'], ['parfois', 'De temps en temps (toutes les 2–4 min)'], ['souvent', 'Souvent (toutes les 30–80 s)']], wxchg: [['jamais', 'Jamais (météo fixe)'], ['rare', 'Rarement (toutes les 8–14 min)'], ['souvent', 'Souvent (toutes les 2–4 min)'], ['tres', 'Très souvent (toutes les 1–2 min)']], meteo: [['clair', 'Dégagé'], ['nuageux', 'Nuageux'], ['pluie', 'Pluie'], ['orage', 'Orage (éclairs, tonnerre)'], ['neige', 'Neige'], ['brume', 'Brouillard'], ['tempete', 'Tempête de vent'], ['tornade', 'Tornade'], ['alea', 'Aléatoire']], gsize: [['grand', 'Grands (facile)'], ['normal', 'Normaux'], ['petit', 'Petits (expert)']], crash: [['oui', 'Crash réaliste (+3 s)'], ['rebond', 'Rebond sans crash']], power: [['doux', 'Doux (3,2 : 1)'], ['normal', 'Normale (4,5 : 1)'], ['sport', 'Sport (6,5 : 1)'], ['course', 'Course (8,5 : 1) — ≈ 300 km/h'], ['extreme', 'Extrême (12 : 1) — ≈ 400 km/h']], res: [[720, '720p'], [1080, '1080p Full HD'], [1440, '1440p'], [2160, '4K — 2160p'], [0, 'Natif de l’écran']],
   auto: [['oui', 'Oui'], ['non', 'Non']], aa: [['oui', 'Oui (MSAA ×4)'], ['non', 'Non']], bloom: [[0, 'Aucun'], [0.3, 'Doux'], [0.55, 'Normal'], [0.9, 'Fort'], [1.4, 'Intense']],
   fish: [[0, 'Aucun'], [0.25, 'Léger'], [0.45, 'FPV'], [0.7, 'Fort']], grain: [[0, 'Aucun'], [0.35, 'Léger'], [0.7, 'Fort']], fov: [[80, '80°'], [90, '90°'], [100, '100°'], [110, '110°'], [120, '120°']],
@@ -9345,7 +9707,7 @@ function menuItems() {
   } else if (G.tab === 'pilotage') {
     it.push({ sep: 'Drone' }, sel('mode', 'Mode de vol'), sel('power', 'Puissance'), sel('rates', 'Sensibilité'), sel('tilt', 'Inclinaison caméra'));
     it.push({ sep: 'Boutons A / B (clavier : Espace / Maj) · drone : figures + boost · à pied : saut + course · véhicule : frein à main + nitro' }, sel('abtn', 'Bouton A : figures'), sel('bbtn', 'Bouton B : boost'), sel('boostp', 'Force du boost'), sel('boostd', 'Durée du boost (réservoir plein)'), sel('boostr', 'Recharge du boost'), sel('boostm', 'Mode du boost'), sel('boostfx', 'Effets du boost'));
-    it.push({ sep: 'Au sol : carrière (permis à points, argent, missions)' }, sel('loot', 'Argent trouvé par terre (de 1 € à 10 000 €)'), { k: 'career', btn: '📋 Permis ' + Math.max(0, CAREER.pts) + '/12 · ' + eur(CAREER.cash) + ' · ' + CAREER.q + ' mission' + (CAREER.q > 1 ? 's' : '') + ' · ' + CAREER.km.toFixed(1) + ' km · ' + CAREER.infr + ' infraction' + (CAREER.infr > 1 ? 's' : '') + ' (' + eur(CAREER.fines) + ' d’amendes)', cls: '', act: () => setMsg('Gains et amendes sont conservés entre les parties. Au sol : respecte les feux et les limites !') }, { k: 'career-reset', btn: '↺ Remettre le permis à 12 points et l’argent à 500 €', cls: '', act: () => { Object.assign(CAREER, { pts: 12, cash: 500, q: 0, km: 0, fines: 0, infr: 0, lic: 0 }); saveCareer(); setMsg('Carrière remise à zéro.'); renderMenu(); } });
+    it.push({ sep: 'Au sol : carrière (permis à points, argent, missions)' }, sel('loot', 'Argent trouvé par terre (de 1 € à 10 000 €)'), sel('cash0', 'Argent de départ : 1 000 €'), sel('crazy', 'Personnages loufoques et SDF qui t’abordent'), sel('works', 'Travaux sur les voies'), sel('checks', 'Contrôles de gendarmerie'), { k: 'career', btn: '📋 Permis ' + Math.max(0, CAREER.pts) + '/12 · ' + eur(CAREER.cash) + ' · ' + CAREER.q + ' mission' + (CAREER.q > 1 ? 's' : '') + ' · ' + CAREER.km.toFixed(1) + ' km · ' + CAREER.infr + ' infraction' + (CAREER.infr > 1 ? 's' : '') + ' (' + eur(CAREER.fines) + ' d’amendes)', cls: '', act: () => setMsg('Gains et amendes sont conservés entre les parties. Au sol : respecte les feux et les limites !') }, { k: 'career-reset', btn: '↺ Remettre le permis à 12 points et l’argent à 500 €', cls: '', act: () => { Object.assign(CAREER, { pts: 12, cash: 500, q: 0, km: 0, fines: 0, infr: 0, lic: 0 }); saveCareer(); setMsg('Carrière remise à zéro.'); renderMenu(); } });
     it.push({ sep: 'Commandes' }, sel('thr', 'Gaz'), sel('layout', 'Manette'), sel('invp', 'Stick droit : haut / bas'), sel('invt', 'Stick gauche : haut / bas (gaz)'));
     it.push({ sep: 'Confort' }, sel('shake', 'Secousses caméra'), sel('hud', 'Affichage OSD'));
     it.push({ sep: 'Vibrations de la manette (touche V en vol)' }, sel('vibon', 'Vibrations'), sel('vib', 'Intensité'), sel('vibm', 'Vibration moteur continue'), { k: 'vibtest', btn: '📳 Tester la vibration', cls: '', act: () => Fx.vibTest() });
